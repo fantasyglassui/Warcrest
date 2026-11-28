@@ -43,6 +43,7 @@ def media_path(path):
 
 class Renderer:
     def __init__(self, client, scale=2):
+        self.deferred = None
         self.c, self.scale = client, scale
         self.rects = {}
         self.truncated = set()  # one-line text cut short with "..."
@@ -308,14 +309,21 @@ class Renderer:
                               min(child_clip[2], clip[2]), min(child_clip[3], clip[3])]
         for k in self.kids(w):
             if k["kind"] not in ("Texture", "FontString"):
-                self.draw_frame(img, k, child_clip, a)
+                if k["_GetFrameStrata"] in ("FULLSCREEN_DIALOG", "TOOLTIP") and self.deferred is not None:
+                    self.deferred.append((k, a))      # drawn on top, as the game does
+                else:
+                    self.draw_frame(img, k, child_clip, a)
 
     def render(self, frame, path, pad=24):
         self.rects = {}
         l, t, r, b = self.rect(frame)
         s = self.scale
         img = Image.new("RGBA", (1280 * s, 760 * s), (5, 7, 11, 255))
+        self.deferred = []
         self.draw_frame(img, frame)
+        on_top, self.deferred = self.deferred, None
+        for k, a in on_top:
+            self.draw_frame(img, k, None, a)
         crop = (max(0, int((l - pad) * s)), max(0, int((t - pad) * s)),
                 min(img.size[0], int((r + pad) * s)), min(img.size[1], int((b + pad) * s)))
         img.crop(crop).convert("RGB").save(path)
@@ -530,6 +538,10 @@ if __name__ == "__main__":
     print(rd.render(panel, os.path.join(out, "panel-profiles.png")))
     me.ns.ShowCrafters()
     print(rd.render(panel, os.path.join(out, "panel-crafters.png")))
+    prof = me.ns.CraftersProfButton()
+    prof.OpenMenu(prof)
+    print(rd.render(panel, os.path.join(out, "panel-crafters-menu.png")))
+    prof.menu.Hide(prof.menu)
     me.ns.ShowHelp()
     print(rd.render(me.lua.eval("WarcrestHelp"), os.path.join(out, "window-help.png")))
     me.ns.ShowBugReport()

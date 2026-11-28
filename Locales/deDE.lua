@@ -2710,4 +2710,7 @@ ns.LOCALES.deDE = {
   ["The game blocked %s for addons. If it keeps happening, send /warcrest report."] = "Das Spiel hat %s für Addons blockiert. Wenn es weiter passiert, schick /warcrest report.",
   ["Titles in chat are now off unless you turn them on (Achievements > Titles), because they could make the game block chat window actions in combat."] = "Titel im Chat sind jetzt aus, bis du sie einschaltest (Erfolge > Titel), weil sie das Spiel dazu bringen konnten, Aktionen des Chatfensters im Kampf zu blockieren.",
   ["A blocked action is explained once, not every time it happens."] = "Eine blockierte Aktion wird einmal erklärt, nicht jedes Mal.",
+  ["No professions shared yet"] = "Noch keine Berufe geteilt",
+  ["Click to pick a profession and show only its recipes."] = "Klicke, um einen Beruf zu wählen und nur seine Rezepte zu zeigen.",
+  ["The Crafters profession button opens a list to pick from, and now lists every profession with shared recipes."] = "Der Berufe-Knopf bei den Handwerkern öffnet eine Liste zum Auswählen und zeigt jetzt jeden Beruf mit geteilten Rezepten.",
 }

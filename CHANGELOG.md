@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.5.4
+- **Fixed the profession button on Crafters.** On WoW: Forever it could list no professions at all, so clicking it did nothing. It now lists every profession that has shared recipes.
+- The profession button **opens a list to pick from**, instead of stepping through the professions one click at a time.
+
 ## 4.5.3
 - **Fixed "The game blocked ChatFrame1:Show()" in combat.** Putting titles into chat lines made the game treat the chat window as touched by Warcrest, so it blocked the chat window's own actions during combat. Titles in chat are now **off unless you turn them on** (Achievements > Titles > Show titles in chat), and while they're off Warcrest doesn't touch chat at all. If you turn them on and see the message again, turn them off and type /reload.
 - A blocked action is now explained once per session instead of every time, with advice that fits what was blocked.

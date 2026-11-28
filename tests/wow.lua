@@ -180,6 +180,7 @@ widgetMeta = { __index = function(self, key)
   if key == "GetCenter" then return function() return 0, 0 end end
   if key == "GetMinMaxValues" then return function() return 0, 100 end end
   if key == "SetChecked" then return function(w, v) rawset(w, "_GetChecked", v and true or false) end end
+  if key == "SetFrameStrata" then return function(w, v) rawset(w, "_GetFrameStrata", v) end end
   if key == "SetVerticalScroll" then return function(w, v) rawset(w, "_GetVerticalScroll", v) end end
   if key == "Show" then return function(w) rawset(w, "_IsShown", true) end end
   if key == "Hide" then return function(w) rawset(w, "_IsShown", false) end end

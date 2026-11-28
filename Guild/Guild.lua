@@ -115,6 +115,8 @@ function ns.RankOf(name)
     local n, _, rankIndex = GetGuildRosterInfo(i)
     if n and ns.fullName(n) == target then return rankIndex end
   end
+  -- The names are written differently (WoW: Forever's surnames): the member found by name.
+  return m.rankIndex
 end
 
 function ns.MyRank()

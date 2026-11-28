@@ -114,6 +114,85 @@ function UI.Cycle(parent, width, options, onChange)
   return b
 end
 
+-- A button that opens a list to pick from: { { value, label }, ... }. Works
+-- like UI.Cycle (b.index, b.value, b.options can be replaced), but shows every
+-- choice at once. With only one choice it says there's nothing else yet (empty).
+local openMenu
+function UI.Dropdown(parent, width, options, onChange, empty)
+  local b = UI.Cycle(parent, width, options)
+  local menu = CreateFrame("Frame", nil, b)
+  menu:SetFrameStrata("FULLSCREEN_DIALOG")
+  menu:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 0, -2)
+  menu:SetWidth(width)
+  UI.Fill(menu, C.card)
+  UI.Border(menu, C.edge[1], C.edge[2], C.edge[3], 1)
+  menu:EnableMouse(true)
+  menu:Hide()
+  menu.rows = {}
+  b.menu = menu
+  local ROW_H = 22
+  local function close()
+    menu:Hide()
+    if openMenu == menu then openMenu = nil end
+  end
+  local function pick(i)
+    close()
+    b.index = i
+    b.value = b.options[i][1]
+    b:SetText(b.options[i][2])
+    if onChange then onChange(b.value) end
+  end
+  local function row(i)
+    local r = menu.rows[i]
+    if r then return r end
+    r = CreateFrame("Button", nil, menu)
+    r:SetHeight(ROW_H)
+    r:SetPoint("TOPLEFT", 1, -1 - (i - 1) * ROW_H)
+    r:SetPoint("RIGHT", -1, 0)
+    local hover = r:CreateTexture(nil, "HIGHLIGHT")
+    hover:SetAllPoints()
+    hover:SetColorTexture(1, 1, 1, 0.06)
+    r.text = UI.Label(r, "", "Small")
+    r.text:SetPoint("LEFT", 10, 0)
+    r.text:SetPoint("RIGHT", -8, 0)
+    r.text:SetJustifyH("LEFT")
+    r.text:SetWordWrap(false)
+    r:SetScript("OnClick", function(self) if self.choice then pick(self.choice) end end)
+    menu.rows[i] = r
+    return r
+  end
+  function b:OpenMenu()
+    if openMenu and openMenu ~= menu then openMenu:Hide() end
+    local opts = self.options
+    local n = #opts
+    for i, o in ipairs(opts) do
+      local r = row(i)
+      r.choice = i
+      r.text:SetText(ns.T(o[2]))
+      local c = i == self.index and C.accent or C.text
+      r.text:SetTextColor(c[1], c[2], c[3])
+      r:Show()
+    end
+    if n == 1 and empty then
+      n = 2
+      local r = row(2)
+      r.choice = nil
+      r.text:SetText(ns.T(empty))
+      r.text:SetTextColor(C.muted[1], C.muted[2], C.muted[3])
+      r:Show()
+    end
+    for i = n + 1, #menu.rows do menu.rows[i]:Hide() end
+    menu:SetHeight(n * ROW_H + 2)
+    menu:Show()
+    openMenu = menu
+  end
+  b:SetScript("OnClick", function(self)
+    if menu:IsShown() then close() else self:OpenMenu() end
+  end)
+  b:HookScript("OnHide", close)
+  return b
+end
+
 -- A row of options where one is picked, like "This month | Last month | ...":
 -- options { { value, label }, ... }. seg.value is the picked one; seg:SetValue(v)
 -- picks one without calling onChange.

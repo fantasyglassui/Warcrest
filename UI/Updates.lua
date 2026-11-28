@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.5.4", date = "Nov 28, 2026", items = {
+    "The Crafters profession button opens a list to pick from, and now lists every profession with shared recipes.",
+  } },
   { version = "4.5.3", date = "Nov 27, 2026", items = {
     "Titles in chat are now off unless you turn them on (Achievements > Titles), because they could make the game block chat window actions in combat.",
     "A blocked action is explained once, not every time it happens.",

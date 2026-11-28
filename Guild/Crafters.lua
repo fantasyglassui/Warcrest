@@ -270,7 +270,7 @@ end
 function ns.CraftProfessions()
   local set, out = {}, {}
   for _, c in pairs(ns.db.crafters or {}) do
-    if ns.RankOf(c.name) ~= nil then
+    if ns.Member(c.name) then -- the same check as CraftSearch, so every recipe's profession is here
       for prof in pairs(c.profs) do set[prof] = true end
     end
   end

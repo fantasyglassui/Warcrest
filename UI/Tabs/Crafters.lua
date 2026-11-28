@@ -43,13 +43,14 @@ local function Build(page)
     ns.RefreshCrafters()
   end)
   win.search:SetPoint("TOPLEFT", 1, 0)
-  win.prof = UI.Cycle(page, 180, profOptions(), function(v)
+  win.prof = UI.Dropdown(page, 180, profOptions(), function(v)
     prof = v ~= "" and v or nil
     ns.RefreshCrafters()
-  end)
+  end, "No professions shared yet")
   win.prof:SetHeight(26)
   win.prof:SetPoint("LEFT", win.search, "RIGHT", 8, 0)
-  UI.Tooltip(win.prof, "Profession", "Click to show one profession's recipes.")
+  ns.CraftersProfButton = function() return win.prof end -- for tests
+  UI.Tooltip(win.prof, "Profession", "Click to pick a profession and show only its recipes.")
   win.view = UI.Segmented(page.headerBar, { { "recipes", "Recipes" }, { "orders", "Orders" }, { "cooldowns", "Cooldowns" } }, function(v)
     view = v
     ns.RefreshPanel()

@@ -111,3 +111,37 @@ def test_crafters_and_profiles_are_guild_views():
     cara.ns.RefreshCrafters()      # not showing: does nothing
     cara.ns.RefreshProfiles()
     assert cara.errors() == []
+
+
+def test_the_profession_button_opens_a_list_to_pick_from():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    open_window(bob, "tradeSkill = " + TAILOR, "TRADE_SKILL_SHOW")
+    open_window(bob, "craftSkill = " + ENCHANT, "CRAFT_SHOW")
+    guild.run(35)
+    cara = guild["Cara"]
+    cara.ns.ShowCrafters("")
+    b = cara.ns.CraftersProfButton()
+    b.GetScript(b, "OnClick")(b)
+    assert b.menu.IsShown(b.menu)
+    labels = [r.text.GetText(r.text) for r in b.menu.rows.values() if r.IsShown(r)]
+    assert labels == ["All professions", "Enchanting", "Tailoring"]
+    rows = b.menu.rows
+    rows[3].GetScript(rows[3], "OnClick")(rows[3])        # Tailoring
+    assert not b.menu.IsShown(b.menu)
+    assert b.GetText(b) == "Tailoring"
+    assert {r.prof for r in search(cara, "", "Tailoring").values()} == {"Tailoring"}
+    assert cara.errors() == []
+
+
+def test_with_no_lists_the_button_says_so():
+    guild = Guild(M)
+    cara = guild["Cara"]
+    cara.login()
+    cara.ns.ShowCrafters("")
+    b = cara.ns.CraftersProfButton()
+    b.GetScript(b, "OnClick")(b)
+    labels = [r.text.GetText(r.text) for r in b.menu.rows.values() if r.IsShown(r)]
+    assert labels == ["All professions", "No professions shared yet"]
+    assert cara.errors() == []
+
