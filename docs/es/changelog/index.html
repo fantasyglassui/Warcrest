@@ -249,6 +249,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: 
 .release code, .news code { font: 500 .86em var(--f-mono); color: var(--text); }
 .news-more { margin-top: 18px; color: var(--muted); font-size: .9rem; }
 .news-more a { color: var(--gold); }
+/* More add-ons by the same maker */
+.more { border-top: 1px solid var(--line); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.more-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); border-radius: 2px; overflow: hidden; color: var(--soft); }
+.more-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.more-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 560; object-fit: cover; object-position: left center; background: #0b1220; border-bottom: 1px solid var(--line); }
+.more-card img.fit { object-fit: contain; padding: 0 14px; background: #081019; }
+.more-card .more-body { padding: 20px 22px 22px; display: grid; gap: 8px; }
+.more-card h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; color: var(--text); margin: 0; }
+.more-card p { margin: 0; color: var(--muted); }
+.more-card .more-go { color: var(--gold); font-weight: 600; font-size: .92rem; margin-top: 4px; }
+@media (max-width: 860px) { .more-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 960px) { .news-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* The changelog page */

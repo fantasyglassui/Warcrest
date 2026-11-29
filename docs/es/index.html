@@ -254,6 +254,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: 
 .release code, .news code { font: 500 .86em var(--f-mono); color: var(--text); }
 .news-more { margin-top: 18px; color: var(--muted); font-size: .9rem; }
 .news-more a { color: var(--gold); }
+/* More add-ons by the same maker */
+.more { border-top: 1px solid var(--line); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.more-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); border-radius: 2px; overflow: hidden; color: var(--soft); }
+.more-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.more-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 560; object-fit: cover; object-position: left center; background: #0b1220; border-bottom: 1px solid var(--line); }
+.more-card img.fit { object-fit: contain; padding: 0 14px; background: #081019; }
+.more-card .more-body { padding: 20px 22px 22px; display: grid; gap: 8px; }
+.more-card h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; color: var(--text); margin: 0; }
+.more-card p { margin: 0; color: var(--muted); }
+.more-card .more-go { color: var(--gold); font-weight: 600; font-size: .92rem; margin-top: 4px; }
+@media (max-width: 860px) { .more-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 960px) { .news-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <link rel="icon" href="../img/crest.png">
@@ -501,6 +513,34 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: 
           <a class="btn discord" href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Únete al Discord</a>
           <a class="btn" href="#contact">Enviar un mensaje</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Más accesorios</span>
+        <h2 id="more-h">Del creador de Warcrest.</h2>
+        <p>Dos accesorios más para WoW: Forever, hechos con el mismo cuidado.</p>
+      </div>
+      <div class="more-grid">
+        <a class="more-card" href="https://fantasyglassui.com" target="_blank" rel="noopener">
+          <img src="../img/more-fantasy-glass-ui.webp" width="1200" height="560" loading="lazy" alt="Fantasy Glass UI: toda tu interfaz, tallada como una gema.">
+          <div class="more-body">
+            <h3>Fantasy Glass UI</h3>
+            <p>Toda tu interfaz en un accesorio: marcos de unidad, barras de acción, marcos de banda, bolsas, chat y cada ventana del juego, con un aspecto de entre 116 temas de cristal, fantasía y celestiales. Con un planificador de rutas de misiones y un asesor de oro.</p>
+            <span class="more-go">fantasyglassui.com →</span>
+          </div>
+        </a>
+        <a class="more-card" href="https://aetherguide.fantasyglassui.com" target="_blank" rel="noopener">
+          <img src="../img/more-aetherguide.webp" width="1200" height="300" loading="lazy" alt="AetherGuide: la guía de misiones para WoW: Forever, del nivel 1 al 60." class="fit">
+          <div class="more-body">
+            <h3>AetherGuide</h3>
+            <p>Una guía de misiones y de subida de nivel del 1 al 60: rutas paso a paso con flecha de dirección, objetivos en vivo, marcas en el mapa y aceptación y entrega automáticas de misiones. Rutas gratis para cada zona inicial.</p>
+            <span class="more-go">aetherguide.fantasyglassui.com →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
