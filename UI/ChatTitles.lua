@@ -48,8 +48,10 @@ local function filter(_, event, msg, author, ...)
   local ok, text, why = pcall(ns.TitledChatText, msg, author)
   seen.lines = seen.lines + 1
   if not (issecretvalue and issecretvalue(author)) then
-    seen.last = { event = event, author = type(author) == "string" and author or type(author),
+    local line = { event = event, author = type(author) == "string" and author or type(author),
       why = ok and why or ("error: " .. tostring(text)), t = time() }
+    seen.last = line
+    if event == "CHAT_MSG_GUILD" or event == "CHAT_MSG_OFFICER" then seen.lastGuild = line end
   end
   if ok and text then return false, text, author, ... end
   return false, msg, author, ...
@@ -100,9 +102,11 @@ function ns.ChatTitleReport()
       #seen.apis > 0 and table.concat(seen.apis, " and ") or "nothing", seen.lines),
     ("Your title: %s"):format(mine or "none"),
   }
-  local l = seen.last
-  if l then
-    lines[#lines + 1] = ("Last chat line: %s from \"%s\" (%s)"):format(l.event or "?", l.author or "?", l.why or "?")
+  for _, pair in ipairs({ { "Last guild chat line", seen.lastGuild }, { "Last chat line", seen.last } }) do
+    local l = pair[2]
+    if l then
+      lines[#lines + 1] = ("%s: %s from \"%s\" (%s)"):format(pair[1], l.event or "?", l.author or "?", l.why or "?")
+    end
   end
   return table.concat(lines, "\n")
 end

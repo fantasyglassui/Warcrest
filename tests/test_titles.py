@@ -258,3 +258,19 @@ def test_a_blocked_chat_action_is_explained_once():
         cara.fire("ADDON_ACTION_BLOCKED", "Warcrest", "ChatFrame1:Show()")
     lines = cara.said("blocked")
     assert len(lines) == 1 and "Show titles in chat" in lines[0]
+
+
+def test_the_report_keeps_the_last_guild_line_and_what_ran_before_a_block():
+    guild = titled_bob()
+    cara = guild["Cara"]
+    show = cara.lua.eval("ShowChat")
+    show("CHAT_MSG_GUILD", "hi", "Bob-Realm")
+    show("CHAT_MSG_CHANNEL", "WTS stuff", "Stranger-Realm")
+    report = cara.ns.ChatTitleReport()
+    assert 'Last guild chat line: CHAT_MSG_GUILD from "Bob-Realm" (title shown)' in report
+    assert 'Last chat line: CHAT_MSG_CHANNEL from "Stranger-Realm" (not found in the roster)' in report
+    cara.fire("PLAYER_TARGET_CHANGED")
+    cara.fire("ADDON_ACTION_BLOCKED", "Warcrest", "UNKNOWN()")
+    last = list(cara.ns.recentErrors.values())[-1].text
+    assert last.startswith("blocked: UNKNOWN() (in combat: false) after ")
+    assert "titles in chat on" in last

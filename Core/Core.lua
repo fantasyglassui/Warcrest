@@ -123,7 +123,16 @@ ns.recentErrors = {} -- { text, n, t }: the last errors, for bug reports
 -- Run a piece of the addon; if it breaks, note the error instead of
 -- stopping everything else.
 local lastErrorShown = 0
+-- The last few things Warcrest handled, so a blocked action can say what was
+-- running just before it (the game's own report of it says only UNKNOWN()).
+local recentWork, recentN = {}, 0
+ns.recentWork = recentWork
 local function safely(where, fn, ...)
+  if where ~= "ADDON_ACTION_BLOCKED" and where ~= "ADDON_ACTION_FORBIDDEN" then
+    recentN = recentN % 6 + 1
+    recentWork[recentN] = where
+    recentWork.last = recentN
+  end
   local ok, err = pcall(fn, ...)
   if ok then return end
   if #ns.loadErrors < 20 then ns.loadErrors[#ns.loadErrors + 1] = where .. ": " .. tostring(err) end
@@ -696,8 +705,16 @@ local function blocked(kind, who, func)
       ns.Say(ns.TF("The game blocked %s for addons. If it keeps happening, send /warcrest report.", f))
     end
   end
-  local where = debugstack and debugstack(3, 4, 0) or ""
-  local text = (kind .. ": " .. tostring(func) .. " " .. where:gsub("\n", " | ")):sub(1, 300)
+  -- What Warcrest was doing just before, newest first (the stack here is only this handler's).
+  local before = {}
+  local n = recentWork.last or 0
+  for i = 0, 5 do
+    local w = recentWork[(n - i - 1) % 6 + 1]
+    if w and not before[w] then before[#before + 1] = w; before[w] = true end
+  end
+  local where = table.concat(before, ", ")
+  if ns.chatTitleSeen and ns.chatTitleSeen.lines > 0 then where = where .. "; titles in chat on" end
+  local text = (kind .. ": " .. tostring(func) .. " (in combat: " .. tostring(InCombatLockdown()) .. ") after " .. where):sub(1, 300)
   local last = ns.recentErrors[#ns.recentErrors]
   if last and last.text == text then
     last.n, last.t = last.n + 1, time()

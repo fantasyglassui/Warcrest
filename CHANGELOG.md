@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.6.2
+- **/warcrest report** says more about blocked actions: whether you were in combat and what Warcrest handled just before (the game's own report often says only UNKNOWN()).
+- **/warcrest report** keeps the last guild chat line apart from the last chat line, so it shows whether titles in chat work for guildmates even after a trade-channel message.
+
 ## 4.6.1
 - **14 new alert sounds, 101 in all:** a new **Guild sounds** kind in the sound picker with voice lines and clips from The Imperium: Enemy spotted, Tango down, Gunshot, Evil laugh, Are you kidding me, Wipe yourself off, Nuts of steel, Alert!, Ocarina, Dark intro, Cob, Daysblade, Smoking and Meat menu. Pick them for any alert in **Settings > Sounds**.
 

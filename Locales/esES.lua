@@ -2752,4 +2752,5 @@ ns.LOCALES.esES = {
   ["Smoking"] = "Smoking",
   ["Meat menu"] = "Meat menu",
   ["14 new alert sounds, 101 in all: a new Guild sounds kind with voice lines and clips like Enemy spotted, Tango down and Evil laugh (Settings > Sounds)."] = "14 sonidos de alerta nuevos, 101 en total: un nuevo tipo «Sonidos de la hermandad» con frases y fragmentos como Enemigo avistado, Tango down y Risa malvada (Ajustes > Sonidos).",
+  ["/warcrest report says more about blocked actions and titles in chat, to find what causes them."] = "/warcrest report dice más sobre las acciones bloqueadas y los títulos en el chat, para encontrar la causa.",
 }
