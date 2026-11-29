@@ -1026,6 +1026,71 @@ function ns.TitledName(name)
   return title and (short .. " " .. title) or short
 end
 
+-- /wc flex: an emote everyone nearby sees, with or without Warcrest.
+local lastFlex = 0
+function ns.FlexTitle()
+  local title = ns.TitleOf(UnitName("player"))
+  if not title then
+    ns.Say(ns.T("You haven't picked a title yet. Choose one in Achievements > Titles."))
+    return
+  end
+  if GetTime() - lastFlex < 10 then return end
+  lastFlex = GetTime()
+  ns.SendChat(ns.TF("shows off the title %s.", "\"" .. ns.T(title) .. "\""), "EMOTE")
+end
+
+-- A guildmate with Warcrest logged in: if they wear a title, say so (once
+-- every half hour per member, so a /reload doesn't announce them again).
+local helloSeen = {}
+function ns.OnGuildmateHello(sender)
+  if not sender or ns.IsMe(sender) or ns.db.titleLogins == false then return end
+  local k = ns.Key(sender)
+  if helloSeen[k] and GetTime() - helloSeen[k] < 1800 then return end
+  helloSeen[k] = GetTime()
+  C_Timer.After(8, function() -- their title choice reaches the ledger first
+    if not ns.Member(sender) then return end
+    local title = ns.TitleOf(sender)
+    if not title then return end
+    local text = ns.TF("%s is online.", Ambiguate(sender, "short") .. " " .. ns.T(title))
+    ns.Notify(ns.COLOR .. text .. "|r", nil, nil, nil, "achievement", ns.T("Guildmate online"))
+  end)
+end
+
+-- Every title, who has earned it and who wears it: rarest first, then the
+-- ones nobody has yet. Secret titles only once someone has earned them.
+local wall, wallStamp
+function ns.TitleWall()
+  local stamp = ns.LedgerVersion() .. "/" .. historyVersion .. "/" .. (GetNumGuildMembers() or 0)
+  if wall and wallStamp == stamp then return wall end
+  local roster = ns.GetRoster()
+  local rows = {}
+  for _, a in ipairs(LIST) do
+    if a.title then
+      local holders, wearers = {}, {}
+      for _, m in ipairs(roster) do
+        local e = ns.MemberAchievements(m.name)[a.id]
+        if e and e.t then
+          holders[#holders + 1] = m.name
+          local _, id = ns.TitleOf(m.name)
+          if id == a.id then wearers[#wearers + 1] = Ambiguate(m.name, "short") end
+        end
+      end
+      if not a.secret or #holders > 0 then
+        table.sort(wearers)
+        rows[#rows + 1] = { id = a.id, title = a.title, achievement = a, holders = holders, wearers = wearers }
+      end
+    end
+  end
+  table.sort(rows, function(x, y)
+    local hx, hy = #x.holders, #y.holders
+    if (hx > 0) ~= (hy > 0) then return hx > 0 end
+    if hx ~= hy then return hx < hy end
+    return x.title < y.title
+  end)
+  wall, wallStamp = rows, stamp
+  return rows
+end
+
 -- Pick your title (an achievement id), or "" for none.
 function ns.SetTitle(id)
   id = id or ""

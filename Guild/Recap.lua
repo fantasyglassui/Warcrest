@@ -92,7 +92,7 @@ function ns.RecapLines(r)
     local line = ns.TP(r.kills, "PvP: %d enemy player killed.", "PvP: %d enemy players killed.", r.kills)
     local places = {}
     for i, e in ipairs(r.hunters) do
-      if e.count > 0 then places[#places + 1] = ("%d. %s (%d)"):format(i, e.name, e.count) end
+      if e.count > 0 then places[#places + 1] = ("%d. %s (%d)"):format(i, ns.TitledName and ns.TitledName(e.name) or e.name, e.count) end
     end
     if #places > 0 then line = line .. "  " .. ns.TF("Top Head Hunters: %s", table.concat(places, "  ")) end
     lines[#lines + 1] = line

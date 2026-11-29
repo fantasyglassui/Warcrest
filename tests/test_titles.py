@@ -229,7 +229,7 @@ def test_the_bug_report_says_why_a_title_did_or_didnt_show_in_chat():
     show("CHAT_MSG_GUILD", "hi", "Stranger-Realm")
     assert "(not found in the roster)" in cara.ns.ChatTitleReport()
     show("CHAT_MSG_GUILD", "hi", "Alice-Realm")
-    assert "(no title chosen or earned)" in cara.ns.ChatTitleReport()
+    assert "(no title chosen or earned (Alice" in cara.ns.ChatTitleReport()
     # Added only once, even if both of the game's filter lists run.
     once = show("CHAT_MSG_GUILD", "|cffd4af37(the Bounty Hunter)|r hi", "Bob-Realm")
     assert once.count("Bounty Hunter") == 1

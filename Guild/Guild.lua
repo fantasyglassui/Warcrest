@@ -382,6 +382,7 @@ end
 
 -- Someone logged in and asked for the current settings.
 ns.OnMessage("R", function(_, sender)
+  if ns.OnGuildmateHello then ns.OnGuildmateHello(sender) end
   if ns.IsMe(sender) or not ns.IsAddonOfficer() or ns.cfg.stamp == 0 then return end
   local askedAt = GetTime()
   C_Timer.After(1 + math.random() * 4, function()

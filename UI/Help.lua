@@ -113,6 +113,7 @@ local TOPICS = {
     CMD("/warcrest assign", "raid assignments for each boss"),
     CMD("/warcrest polls", "guild polls"),
     CMD("/warcrest orders", "your crafting orders"),
+    CMD("/warcrest flex", "show your title off to everyone nearby"),
     CMD("/warcrest inactive", "members who haven't logged in lately (officers)"),
     CMD("/warcrest recap", "last week's guild recap"),
     CMD("/warcrest quiet", "hold alerts during combat on or off"),

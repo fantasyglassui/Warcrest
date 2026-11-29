@@ -92,3 +92,20 @@ def test_achievements_tab_and_settings_title_card():
     me.ns.OpenPanel("settings", "general")
     me.ns.ShowPlayerCard("Lyra")
     assert not me.errors()
+
+
+def test_the_player_card_button_shows_their_achievements_and_gets_out_of_the_way():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    a.login()
+    guild.run(3)
+    a.ns.OpenPanel("roster")
+    a.ns.ShowPlayerCard("Bob")
+    card = a.lua.eval("WarcrestPlayerCard")
+    b = card.achievements
+    b.GetScript(b, "OnClick")(b)
+    assert not card.IsShown(card)          # it was covering the guild window
+    assert a.ns.PanelSection() == ("achievements", "achievements")
+    tab = a.lua.eval("function(ns) for _, t in ipairs(ns.UI.tabs) do if t.id == 'achievements' then return t end end end")(a.ns)
+    assert tab.subtitle().startswith("Bob:")
+    assert not a.errors()

@@ -124,7 +124,13 @@ local function Build()
   f.achievements = UI.Button(f, "", 120)
   f.achievements:SetHeight(22)
   f.achievements:SetPoint("TOPRIGHT", -16, -78)
-  f.achievements:SetScript("OnClick", function() if shownName then ns.ShowAchievements(shownName) end end)
+  f.achievements:SetScript("OnClick", function()
+    if not shownName then return end
+    -- The card sits on top of the guild window, so it closes to show what opens behind it.
+    local name = shownName
+    f:Hide()
+    ns.ShowAchievements(name)
+  end)
   UI.Tooltip(f.achievements, "Achievements", "Opens their achievements in the guild window.")
 end
 

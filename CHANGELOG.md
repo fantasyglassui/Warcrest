@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.6.0
+### More ways to show off your title
+- **Tooltips:** hover over a guildmate in the world, on raid frames or on the map, and their tooltip shows their title in gold.
+- **Death alerts and the weekly recap** now show titles, like kill alerts already did.
+- **Guildmates coming online:** a banner when a guildmate with Warcrest and a title logs in ("Lyra the Avenger is online."), at most once every half hour each.
+- **/wc flex:** an emote everyone nearby sees, with or without Warcrest: "Sathryus shows off the title "the Blades"."
+- **Titles view** on Achievements: every title in the guild, rarest first, how many have earned it and who wears it.
+- Tooltips and the online banner can be turned off in the title window (Achievements > Titles), next to Show titles in chat.
+- Earning a title is still posted in guild chat with your achievement, when achievements are posted there.
+
+### Fixes
+- **Titles in chat** now look the speaker up by the guild roster's own spelling of their name, in case chat writes it differently, and /warcrest report shows that name too.
+- The **Achievements button on a player card** works: it was opening their achievements behind the card.
+
 ## 4.5.6
 - **Fixed "Blizzard_MapCanvas.lua: assertion failed!"** when a guildmate's death or a wanted sighting was put on the world map. Warcrest's map marks set their own hover handlers, which the game's map doesn't allow; it now sets them itself.
 - Out of combat, right-clicking a Warcrest map mark zooms the map out again, like other map icons.

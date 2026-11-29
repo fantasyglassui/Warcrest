@@ -69,10 +69,11 @@ local function refreshChooser()
   chooser.list:SetItems(rows)
 end
 
+local CH_H = 540
 local function BuildChooser()
-  chooser = UI.Window("WarcrestTitles", 420, 470, "Your title")
+  chooser = UI.Window("WarcrestTitles", 420, CH_H, "Your title")
   local intro = UI.Label(chooser, "Shown after your name on your player card, around the guild window, in kill alerts "
-    .. "and in chat. Guildmates with Warcrest see it. Click an earned title to use it.", "MutedSmall")
+    .. "and on tooltips. Guildmates with Warcrest see it. Click an earned title to use it.", "MutedSmall")
   intro:SetPoint("TOPLEFT", 16, -42)
   intro:SetWidth(388)
   chooser.count = UI.Label(chooser, "", "Subheading")
@@ -120,7 +121,7 @@ local function BuildChooser()
       UI.SetRowSelected(row, r.id == current)
     end, true)
   chooser.list.frame:SetPoint("TOPLEFT", box, "TOPLEFT", 4, -3)
-  chooser.chat = UI.Check(chooser, "Show titles in chat", 10, -(470 - 46))
+  chooser.chat = UI.Check(chooser, "Show titles in chat", 10, -416)
   chooser.chat:SetScript("OnClick", function(self)
     local on = self:GetChecked() and true or false
     ns.SetChatTitles(on)
@@ -129,6 +130,15 @@ local function BuildChooser()
   UI.Tooltip(chooser.chat, "Titles in chat", "Shows guildmates' titles in gold at the start of their chat messages, in your chat window: "
     .. "[Lyra]: (the Avenger) hello. Only you see the change; it doesn't alter what they sent.\n\n"
     .. "On WoW: Forever this can make the game block the chat window's own actions in combat. If you see \"The game blocked ChatFrame1\", turn this off and type /reload.")
+  chooser.tips = UI.Check(chooser, "Show titles on tooltips", 10, -442)
+  chooser.tips:SetScript("OnClick", function(self) ns.db.titleTooltips = self:GetChecked() and true or false end)
+  UI.Tooltip(chooser.tips, "Titles on tooltips", "Hover over a guildmate in the world, on raid frames or on the map, and their tooltip shows their title in gold.")
+  chooser.logins = UI.Check(chooser, "Say when titled guildmates come online", 10, -468)
+  chooser.logins:SetScript("OnClick", function(self) ns.db.titleLogins = self:GetChecked() and true or false end)
+  UI.Tooltip(chooser.logins, "Guildmates online", "A banner when a guildmate with Warcrest and a title logs in: \"Lyra the Avenger is online.\"")
+  local flex = UI.Label(chooser, "Type /wc flex to show your title off to everyone nearby.", "MutedSmall")
+  flex:SetPoint("BOTTOMLEFT", 16, 20)
+  flex:SetWidth(270)
   local done = UI.Button(chooser, "Done", 100, "primary")
   done:SetHeight(28)
   done:SetPoint("BOTTOMRIGHT", -16, 14)
@@ -139,6 +149,8 @@ function ns.ShowTitleChooser()
   if not chooser then BuildChooser() end
   chooser.pendingId = nil
   chooser.chat:SetChecked(ns.db.chatTitles and true or false)
+  chooser.tips:SetChecked(ns.db.titleTooltips ~= false)
+  chooser.logins:SetChecked(ns.db.titleLogins ~= false)
   chooser:Show()
   refreshChooser()
 end
@@ -281,7 +293,7 @@ local function RefreshTiles(cat)
   refreshChooser()
 end
 
-local RefreshGoals, BuildGoals
+local RefreshGoals, BuildGoals, RefreshTitles
 local function RefreshGuild()
   local feed = ns.GuildAchievements()
   P.feed:SetEmptyText("Nobody in the guild has earned an achievement yet.")
@@ -302,11 +314,24 @@ local function RefreshGuild()
   P.leadersEmpty:SetShown(#leaders == 0)
 end
 
+-- The title wall: every title in the guild, rarest first.
+function RefreshTitles()
+  local rows = ns.TitleWall()
+  local held = 0
+  for _, r in ipairs(rows) do if #r.holders > 0 then held = held + 1 end end
+  P.titlesCount:SetText(ns.TF("%d of %d titles held in the guild", held, #rows))
+  P.titles:SetEmptyText("No titles yet.")
+  P.titles:SetItems(rows)
+end
+
 local function Refresh()
   local view = P.view.value
-  P.tilesView:SetShown(view ~= "guild")
+  P.tilesView:SetShown(view ~= "guild" and view ~= "titles")
   P.guildView:SetShown(view == "guild")
-  if view == "guild" then RefreshGuild() else RefreshTiles(view) end
+  P.titlesView:SetShown(view == "titles")
+  if view == "guild" then RefreshGuild()
+  elseif view == "titles" then RefreshTitles()
+  else RefreshTiles(view) end
 end
 
 local function BuildTiles(page)
@@ -580,14 +605,68 @@ local function relayoutTiles(width)
   end
 end
 
+local function BuildTitles(page)
+  local f = CreateFrame("Frame", nil, page)
+  P.titlesView = f
+  f:SetPoint("TOPLEFT")
+  f:SetSize(740, 450)
+  f:Hide()
+  local card = UI.Box(f, 0, 0, 740, 440, "Titles in the guild")
+  P.titlesCard = card
+  P.titlesCount = UI.Label(card, "", "MutedSmall")
+  P.titlesCount:SetPoint("TOPRIGHT", -14, -14)
+  P.titles = UI.List(card, 740 - 24, 440 - 48, 44,
+    function(row)
+      row.title = UI.Label(row, "", "Subheading")
+      row.title:SetPoint("TOPLEFT", 12, -5)
+      row.title:SetWidth(260)
+      row.title:SetWordWrap(false)
+      row.from = UI.Label(row, "", "MutedSmall")
+      row.from:SetPoint("TOPLEFT", 12, -24)
+      row.from:SetWidth(260)
+      row.from:SetWordWrap(false)
+      row.count = UI.Label(row, "", "Small")
+      row.count:SetPoint("TOPLEFT", 290, -5)
+      row.count:SetWidth(400)
+      row.count:SetWordWrap(false)
+      row.who = UI.Label(row, "", "MutedSmall")
+      row.who:SetPoint("TOPLEFT", 290, -24)
+      row.who:SetWidth(400)
+      row.who:SetWordWrap(false)
+      UI.RowLine(row)
+    end,
+    function(row, r)
+      local n = #r.holders
+      row.title:SetText((n > 0 and UI.Code("accent") or UI.Code("faint")) .. ns.T(r.title) .. "|r")
+      row.from:SetText(ns.TF("From %s", ns.T(r.achievement.name)))
+      if n == 0 then
+        row.count:SetText(UI.Code("faint") .. ns.T("Nobody yet") .. "|r")
+      elseif n == 1 then
+        row.count:SetText(UI.Code("accent") .. ns.T("Only one in the guild") .. "|r")
+      else
+        row.count:SetText(ns.TP(n, "Earned by 1 member", "Earned by %d members", n))
+      end
+      local names = {}
+      for i = 1, math.min(#r.wearers, 6) do names[i] = r.wearers[i] end
+      local more = #r.wearers - #names
+      local list = table.concat(names, ", ") .. (more > 0 and (" " .. ns.TF("and %d more", more)) or "")
+      row.who:SetText(#r.wearers > 0 and ns.TF("Worn by %s", list) or "")
+    end, true)
+  P.titles.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -40)
+end
+
 local function Build(page)
   P.view = UI.Segmented(page.headerBar, { { "pvp", "PvP" }, { "hunt", "Hunts" }, { "raid", "Raids" },
-    { "loot", "Loot" }, { "social", "Social" }, { "guild", "Guild" } },
+    { "loot", "Loot" }, { "social", "Social" }, { "guild", "Guild" }, { "titles", "Titles" } },
     ns.RefreshPanel)
   P.view:SetPoint("RIGHT")
   TAB.view = P.view
   BuildTiles(page)
   BuildGuild(page)
+  BuildTitles(page)
+  UI.Grow(page, P.titlesView, 1, 1)
+  UI.Grow(page, P.titlesCard, 1, 1)
+  UI.Grow(page, P.titles, 1, 1)
   UI.Grow(page, P.guildView, 1, 1)
   UI.Grow(page, P.feedCard, 1, 1)
   UI.Grow(page, P.feed, 1, 1)
@@ -603,10 +682,13 @@ function ns.ShowAchievements(name)
   viewing = name and Ambiguate(name, "short") or nil
   if viewing and ns.Key(viewing) == ns.Key(UnitName("player")) then viewing = nil end
   local view = P.view and P.view.value
-  ns.OpenPanel("achievements", (view == nil or view == "guild") and "pvp" or view)
+  ns.OpenPanel("achievements", (view == nil or view == "guild" or view == "titles") and "pvp" or view)
 end
 
 local function Subtitle()
+  if P.view and P.view.value == "titles" then
+    return ns.T("Every title in the guild, the rarest first, and who wears it")
+  end
   if P.view and P.view.value == "guild" then
     local feed = ns.GuildAchievements()
     return #feed == 0 and ns.T("Achievements earned across the guild")

@@ -287,6 +287,7 @@ local ENVIRONMENT = { falling = "fell to their death", drowning = "drowned", fat
 
 function ns.DescribeDeath(e)
   local line
+  e = setmetatable({ who = ns.TitledName and e.who and ns.TitledName(e.who) or e.who }, { __index = e })
   if e.kind == "environment" then
     line = ns.TF("%s %s in %s", e.who, ns.T(ENVIRONMENT[e.sub] or "died"), e.zone)
   elseif e.killer and e.killer ~= "" then

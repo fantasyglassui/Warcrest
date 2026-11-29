@@ -11,6 +11,10 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.6.0", date = "Nov 29, 2026", items = {
+    "New ways to show off titles: on guildmates' tooltips, in death alerts and the weekly recap, a banner when a titled guildmate comes online, /wc flex, and a Titles view on Achievements listing every title in the guild, rarest first.",
+    "The Achievements button on a player card now shows their achievements (the card was covering them).",
+  } },
   { version = "4.5.6", date = "Nov 28, 2026", items = {
     "Fixed \"Blizzard_MapCanvas.lua: assertion failed!\" when deaths and wanted sightings were put on the world map.",
   } },

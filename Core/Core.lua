@@ -808,6 +808,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then
     if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end
+  elseif msg == "flex" or msg == "title" then
+    if ns.FlexTitle then ns.FlexTitle() end
   elseif msg == "inactive" then
     if ns.OpenPanel then ns.OpenPanel("officers", "inactive") end
   elseif msg == "discord" then

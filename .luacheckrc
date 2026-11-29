@@ -31,7 +31,7 @@ read_globals = {
   -- Bug reports
   "GetNumAddOns", "GetAddOnInfo", "IsAddOnLoaded", "GetBuildInfo", "UpdateAddOnMemoryUsage", "GetAddOnMemoryUsage",
   -- Lua helpers WoW adds
-  "date", "time", "strsplit", "strtrim", "tinsert", "wipe", "hooksecurefunc", "issecretvalue",
+  "date", "time", "strsplit", "strtrim", "tinsert", "wipe", "hooksecurefunc", "issecretvalue", "TooltipDataProcessor",
   -- Profiles and recruiting
   "GetChannelList", "GetInventoryItemLink", "GetItemInfo", "GuildInvite", "SendChatMessage", "UnitIsConnected",
   "LOCALIZED_CLASS_NAMES_MALE", "ChatFrame_AddMessageEventFilter",

@@ -36,9 +36,11 @@ function ns.TitledChatText(msg, author)
     return nil, "no author (" .. type(author) .. ")"
   end
   if msg:sub(1, #GOLD + 1) == GOLD .. "(" then return nil, "title already shown" end -- added once only
-  if not ns.Member or not ns.Member(author) then return nil, "not found in the roster" end -- guildmates only
-  local title = ns.TitleOf and ns.TitleOf(Ambiguate(author, "short"))
-  if not title then return nil, "no title chosen or earned" end
+  local m = ns.Member and ns.Member(author)
+  if not m then return nil, "not found in the roster" end -- guildmates only
+  -- The roster's own spelling of the name (chat can write it differently, e.g. with a surname).
+  local title = ns.TitleOf and (ns.TitleOf(m.name) or ns.TitleOf(Ambiguate(author, "short")))
+  if not title then return nil, "no title chosen or earned (" .. tostring(m.name) .. ")" end
   return GOLD .. "(" .. ns.T(title) .. ")|r " .. msg, "title shown"
 end
 
