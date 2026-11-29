@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.5.5", date = "Nov 28, 2026", items = {
+    "Fixed \"The game blocked Frame:SetPassThroughButtons()\" from Warcrest's world map marks in combat.",
+  } },
   { version = "4.5.4", date = "Nov 28, 2026", items = {
     "The Crafters profession button opens a list to pick from, and now lists every profession with shared recipes.",
   } },

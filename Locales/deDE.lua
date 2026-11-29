@@ -2713,4 +2713,5 @@ ns.LOCALES.deDE = {
   ["No professions shared yet"] = "Noch keine Berufe geteilt",
   ["Click to pick a profession and show only its recipes."] = "Klicke, um einen Beruf zu wählen und nur seine Rezepte zu zeigen.",
   ["The Crafters profession button opens a list to pick from, and now lists every profession with shared recipes."] = "Der Berufe-Knopf bei den Handwerkern öffnet eine Liste zum Auswählen und zeigt jetzt jeden Beruf mit geteilten Rezepten.",
+  ["Fixed \"The game blocked Frame:SetPassThroughButtons()\" from Warcrest's world map marks in combat."] = "„The game blocked Frame:SetPassThroughButtons()“ durch die Weltkarten-Markierungen von Warcrest im Kampf behoben.",
 }

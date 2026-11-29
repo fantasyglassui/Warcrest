@@ -78,6 +78,12 @@ function pinMethods:OnMouseLeave()
   GameTooltip:Hide()
 end
 
+-- The map sets which clicks go through each pin when it places it. The game
+-- only lets that happen outside combat, so for Warcrest's pins (which handle
+-- their own clicks) it's skipped: no "The game blocked SetPassThroughButtons()".
+function pinMethods:SetPassThroughButtons() end
+function pinMethods:SetPropagateMouseClicks() end
+
 function pinMethods:OnMouseUp(button)
   if button ~= "LeftButton" then return end
   local e = self.entry
@@ -136,9 +142,19 @@ local function setUp()
   WorldMapFrame:AddDataProvider(provider)
 end
 
+-- In combat the marks wait until it's over, so nothing on the map is touched mid-fight.
+local waiting = false
 function ns.RefreshMapPins()
-  if provider and WorldMapFrame and WorldMapFrame:IsShown() then provider:RefreshAllData() end
+  if not (provider and WorldMapFrame and WorldMapFrame:IsShown()) then return end
+  if InCombatLockdown() then waiting = true return end
+  provider:RefreshAllData()
 end
+ns.OnEvent("PLAYER_REGEN_ENABLED", function()
+  if waiting then
+    waiting = false
+    ns.RefreshMapPins()
+  end
+end)
 
 ns.OnLoad(setUp)
 ns.OnEvent("ADDON_LOADED", function(name)

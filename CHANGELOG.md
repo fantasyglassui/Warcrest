@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.5.5
+- **Fixed "The game blocked Frame:SetPassThroughButtons()".** Warcrest's world map marks (deaths and wanted sightings) no longer set which clicks pass through them, which the game blocks for add-ons in combat, and they wait until combat is over to update.
+
 ## 4.5.4
 - **Fixed the profession button on Crafters.** On WoW: Forever it could list no professions at all, so clicking it did nothing. It now lists every profession that has shared recipes.
 - The profession button **opens a list to pick from**, instead of stepping through the professions one click at a time.
