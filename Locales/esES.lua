@@ -2714,4 +2714,5 @@ ns.LOCALES.esES = {
   ["Click to pick a profession and show only its recipes."] = "Haz clic para elegir una profesión y mostrar solo sus recetas.",
   ["The Crafters profession button opens a list to pick from, and now lists every profession with shared recipes."] = "El botón de profesiones en Artesanos abre una lista para elegir y ahora muestra cada profesión con recetas compartidas.",
   ["Fixed \"The game blocked Frame:SetPassThroughButtons()\" from Warcrest's world map marks in combat."] = "Corregido «The game blocked Frame:SetPassThroughButtons()» causado por las marcas de Warcrest en el mapa del mundo en combate.",
+  ["Fixed \"Blizzard_MapCanvas.lua: assertion failed!\" when deaths and wanted sightings were put on the world map."] = "Corregido «Blizzard_MapCanvas.lua: assertion failed!» al poner muertes y avistamientos de buscados en el mapa del mundo.",
 }

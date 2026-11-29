@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.5.6
+- **Fixed "Blizzard_MapCanvas.lua: assertion failed!"** when a guildmate's death or a wanted sighting was put on the world map. Warcrest's map marks set their own hover handlers, which the game's map doesn't allow; it now sets them itself.
+- Out of combat, right-clicking a Warcrest map mark zooms the map out again, like other map icons.
+
 ## 4.5.5
 - **Fixed "The game blocked Frame:SetPassThroughButtons()".** Warcrest's world map marks (deaths and wanted sightings) no longer set which clicks pass through them, which the game blocks for add-ons in combat, and they wait until combat is over to update.
 

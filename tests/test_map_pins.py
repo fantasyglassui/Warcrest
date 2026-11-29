@@ -50,3 +50,12 @@ def test_map_marks_wait_for_combat_to_end_and_never_set_pass_through():
     a.fire("PLAYER_REGEN_ENABLED")
     assert a.lua.eval("refreshes") == before + 1
     assert not a.errors()
+
+
+def test_the_pin_template_has_no_hover_scripts_of_its_own():
+    # The game's map asserts a pin has no OnEnter or OnLeave when it makes one
+    # ("Blizzard_MapCanvas.lua: assertion failed!"); it sets them itself.
+    import os, re
+    xml = open(os.path.join(os.path.dirname(__file__), "..", "UI", "MapPins.xml")).read()
+    xml = re.sub(r"<!--.*?-->", "", xml, flags=re.S)
+    assert "<OnEnter" not in xml and "<OnLeave" not in xml

@@ -7,11 +7,8 @@
         <Texture parentKey="Icon" setAllPoints="true"/>
       </Layer>
     </Layers>
-    <Scripts>
-      <OnLoad method="OnLoad"/>
-      <OnEnter method="OnMouseEnter"/>
-      <OnLeave method="OnMouseLeave"/>
-      <OnMouseUp method="OnMouseUp"/>
-    </Scripts>
+    <!-- No scripts here: the map sets OnEnter, OnLeave and OnMouseUp from the
+         mixin's OnMouseEnter, OnMouseLeave and OnMouseUp, calls OnLoad itself, and
+         asserts that a pin template has no OnEnter or OnLeave of its own. -->
   </Frame>
 </Ui>
