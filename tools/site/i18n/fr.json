@@ -211,5 +211,7 @@
  "Warcrest is free and shares everything between the guildmates who have it: raid sign-ups, DKP and loot, PvP kills, polls and achievements. There's no website to log in to and nothing to host. The more of your guild installs it, the more it does.": "Warcrest est gratuit et partage tout entre les membres qui l'ont : inscriptions aux raids, DKP et butin, victoires JcJ, sondages et hauts faits. Aucun site où se connecter, rien à héberger. Plus ta guilde l'installe, plus il en fait.",
  "Warcrest's main window, moving through Home, PvP kills, Raids, Loot, Profiles and Crafters.": "La fenêtre principale de Warcrest : Accueil, victoires JcJ, Raids, Butin, Profils et Artisans.",
  "[Guild] Our guild uses Warcrest for raids, DKP and more. Get it free on CurseForge or at warcrest-addon.com": "[Guilde] Notre guilde utilise Warcrest pour les raids, les DKP et plus. Gratuit sur CurseForge ou sur warcrest-addon.com",
- "Guilds": "Guildes"
+ "Guilds": "Guildes",
+ "Roadmap": "Feuille de route",
+ "Coming next: <a href=\"/roadmap/#coming-5-0\">a first look at 5.0</a>, and everything else on <a href=\"/roadmap/\">the roadmap</a>.": "Et ensuite : <a href=\"/roadmap/#coming-5-0\">un premier aperçu de la 5.0</a>, et tout le reste sur <a href=\"/roadmap/\">la feuille de route</a>."
 }

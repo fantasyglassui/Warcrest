@@ -74,13 +74,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top nav { display: flex; gap: 22px; margin-left: auto; font-size: .92rem; }
 .top nav a { color: var(--muted); white-space: nowrap; }
 @media (max-width: 1240px) { .top nav { gap: 14px; font-size: .86rem; } }
+@media (max-width: 1720px) { .top nav a.opt { display: none; } } /* the in-page links that have a section further down */
 .top nav a:hover { color: var(--text); text-decoration: none; }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 2px; font-weight: 600; font-size: .95rem; border: 1px solid var(--edge); color: var(--text); background: #151a23; white-space: nowrap; }
 .btn:hover { text-decoration: none; background: #1c2230; }
 .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 .btn.gold:hover { background: #ebc75f; }
 .top .btn { height: 36px; padding: 0 14px; font-size: .88rem; }
-@media (max-width: 760px) { .top nav { display: none; } .top .btn { margin-left: auto; } }
+@media (max-width: 1000px) { .top nav { display: none; } .top .btn { margin-left: auto; } }
 
 /* Hero */
 .hero { padding-block: 72px 40px; }
@@ -303,15 +304,16 @@ mark { background: var(--gold-dim); color: var(--text); padding: 0 1px; border-r
       Warcrest
     </a>
     <nav aria-label="Abschnitte">
-      <a href="/de/#leaders">Gildenleiter</a>
+      <a class="opt" href="/de/#leaders">Gildenleiter</a>
       <a href="/de/#features">Funktionen</a>
       <a href="/de/#news">Neuigkeiten</a>
       <a href="/de/changelog/" aria-current="page">Änderungen</a>
+      <a href="/de/roadmap/">Roadmap</a>
       <a href="/guilds/">Gilden</a>
-      <a href="/de/#achievements">Erfolge</a>
+      <a class="opt" href="/de/#achievements">Erfolge</a>
       <a href="/de/#install">Installieren</a>
-      <a href="/de/#commands">Befehle</a>
-      <a href="/de/#contact">Kontakt</a>
+      <a class="opt" href="/de/#commands">Befehle</a>
+      <a class="opt" href="/de/#contact">Kontakt</a>
       <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Discord</a>
     </nav>
     <details class="lang-menu">

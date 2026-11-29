@@ -79,13 +79,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top nav { display: flex; gap: 22px; margin-left: auto; font-size: .92rem; }
 .top nav a { color: var(--muted); white-space: nowrap; }
 @media (max-width: 1240px) { .top nav { gap: 14px; font-size: .86rem; } }
+@media (max-width: 1720px) { .top nav a.opt { display: none; } } /* the in-page links that have a section further down */
 .top nav a:hover { color: var(--text); text-decoration: none; }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 2px; font-weight: 600; font-size: .95rem; border: 1px solid var(--edge); color: var(--text); background: #151a23; white-space: nowrap; }
 .btn:hover { text-decoration: none; background: #1c2230; }
 .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 .btn.gold:hover { background: #ebc75f; }
 .top .btn { height: 36px; padding: 0 14px; font-size: .88rem; }
-@media (max-width: 760px) { .top nav { display: none; } .top .btn { margin-left: auto; } }
+@media (max-width: 1000px) { .top nav { display: none; } .top .btn { margin-left: auto; } }
 
 /* Hero */
 .hero { padding-block: 72px 40px; }
@@ -267,15 +268,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: 
       Warcrest
     </a>
     <nav aria-label="Sections">
-      <a href="#leaders">Maîtres de guilde</a>
+      <a class="opt" href="#leaders">Maîtres de guilde</a>
       <a href="#features">Fonctionnalités</a>
       <a href="#news">Nouveautés</a>
       <a href="/fr/changelog/">Journal</a>
+      <a href="/fr/roadmap/">Feuille de route</a>
       <a href="/guilds/">Guildes</a>
-      <a href="#achievements">Hauts faits</a>
+      <a class="opt" href="#achievements">Hauts faits</a>
       <a href="#install">Installer</a>
-      <a href="#commands">Commandes</a>
-      <a href="#contact">Contact</a>
+      <a class="opt" href="#commands">Commandes</a>
+      <a class="opt" href="#contact">Contact</a>
       <a href="https://discord.gg/qeSMwQWyPR" target="_blank" rel="noopener">Discord</a>
     </nav>
     <details class="lang-menu">
@@ -437,6 +439,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: 
         <article class="release"><header><h3>4.5.5</h3><time datetime="2026-11-28">28 nov. 2026</time></header><ul><li>Correction de « The game blocked Frame:SetPassThroughButtons() » causé par les marques de Warcrest sur la carte du monde en combat.</li></ul></article>
         <article class="release"><header><h3>4.5.4</h3><time datetime="2026-11-28">28 nov. 2026</time></header><ul><li>Le bouton des métiers dans Artisans ouvre une liste où choisir, et affiche maintenant chaque métier ayant des recettes partagées.</li></ul></article><!--/news--></div>
       <p class="news-more">Tous les changements depuis la première version, avec une recherche : <a href="/fr/changelog/">le journal complet</a>.</p>
+      <p class="news-more">Et ensuite : <a href="/fr/roadmap/#coming-5-0">un premier aperçu de la 5.0</a>, et tout le reste sur <a href="/fr/roadmap/">la feuille de route</a>.</p>
     </div>
   </section>
 

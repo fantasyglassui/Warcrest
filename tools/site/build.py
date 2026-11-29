@@ -3,7 +3,8 @@
 Builds the website's language pages and its "What's new" section.
 
   python3 tools/site/build.py            fill docs/index.html's What's new, write docs/de, docs/fr, docs/es
-                                         and the changelog pages (docs/changelog, docs/<lang>/changelog)
+                                         the changelog pages (docs/changelog, docs/<lang>/changelog)
+                                         and the roadmap (docs/roadmap, docs/<lang>/roadmap, from roadmap.json)
   python3 tools/site/build.py --missing  list the English text that has no translation yet
 
 docs/index.html is the English page and the one to edit. The other pages are
@@ -22,6 +23,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import changelog  # noqa: E402
 import guilds  # noqa: E402
+import roadmap  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOCS = os.path.join(ROOT, "docs")
@@ -338,6 +340,8 @@ def main():
         page = page.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="%s">' % ogl, 1)
         page = page.replace('value="%s#thanks"' % SITE, 'value="%s%s/#thanks"' % (SITE, code), 1)
         page = page.replace('href="/changelog/"', 'href="/%s/changelog/"' % code)
+        page = page.replace('href="/roadmap/"', 'href="/%s/roadmap/"' % code)
+        page = page.replace('href="/roadmap/#', 'href="/%s/roadmap/#' % code)
         page = re.sub(r'(src|href)="img/', r'\1="../img/', page)
         page = page.replace('"img/"', '"../img/"')
         write(os.path.join(DOCS, code, "index.html"), page)
@@ -355,9 +359,11 @@ def main():
                 for m in sorted(missing):
                     print("   ", json.dumps(m, ensure_ascii=False))
     changelog_pages(pages)
+    roadmap.build(DOCS, pages, re.search(r"## Version: (\S+)", read(os.path.join(ROOT, "Warcrest.toc"))).group(1))
     guilds.build(DOCS, pages["en"], re.search(r"## Version: (\S+)", read(os.path.join(ROOT, "Warcrest.toc"))).group(1))
     urls = [SITE] + [SITE + c + "/" for c, *_ in LANGS[1:]]
     urls += [SITE + "changelog/"] + [SITE + c + "/changelog/" for c, *_ in LANGS[1:]]
+    urls += [SITE + "roadmap/"] + [SITE + c + "/roadmap/" for c, *_ in LANGS[1:]]
     urls += [SITE + "guilds/"]
     write(os.path.join(DOCS, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n")
