@@ -1,159 +1,928 @@
 {
  "_about": "The Roadmap page's data (tools/site/roadmap.py draws it; build.py calls it). To change the roadmap, change this file. Every text is {en, de, fr, es}; the build stops on one without all four. An idea's status is one of the statuses; a ready idea has the version it came out in (and shows in Ready at the top), an in-progress one the version it is expected in. An in-progress idea may have a preview (what it will do, in a player's words), a sketch (title + lines; kind steps or list) and an after (a closing line): it then shows in the 'Coming in <version>' section. No dates. Never a heat map.",
  "statuses": [
-  {"id": "ready", "name": {"en": "Ready", "de": "Fertig", "fr": "Disponible", "es": "Listo"},
-   "text": {"en": "Out now, in the version shown.", "de": "Jetzt da, in der angegebenen Version.", "fr": "Disponible, dans la version indiquée.", "es": "Ya disponible, en la versión indicada."}},
-  {"id": "progress", "name": {"en": "In progress", "de": "In Arbeit", "fr": "En cours", "es": "En marcha"},
-   "text": {"en": "Being built now, for the version shown.", "de": "Wird gerade gebaut, für die angegebene Version.", "fr": "En construction, pour la version indiquée.", "es": "Se está construyendo, para la versión indicada."}},
-  {"id": "next", "name": {"en": "Next", "de": "Als Nächstes", "fr": "Ensuite", "es": "Lo siguiente"},
-   "text": {"en": "Small, wanted, and first in line.", "de": "Klein, gewünscht und als Erstes dran.", "fr": "Petit, demandé, et le premier de la file.", "es": "Pequeño, pedido y el primero de la fila."}},
-  {"id": "planned", "name": {"en": "Planned", "de": "Geplant", "fr": "Prévu", "es": "Previsto"},
-   "text": {"en": "On the list, to be built.", "de": "Auf der Liste, wird gebaut.", "fr": "Sur la liste, à construire.", "es": "En la lista, por construir."}},
-  {"id": "thinking", "name": {"en": "Thinking about it", "de": "Wird überlegt", "fr": "À l'étude", "es": "Lo estamos pensando"},
-   "text": {"en": "An idea we like, not decided yet.", "de": "Eine Idee, die uns gefällt, noch nicht entschieden.", "fr": "Une idée qui nous plaît, pas encore décidée.", "es": "Una idea que nos gusta, aún sin decidir."}}
+  {
+   "id": "ready",
+   "name": {
+    "en": "Ready",
+    "de": "Fertig",
+    "fr": "Disponible",
+    "es": "Listo"
+   },
+   "text": {
+    "en": "Out now, in the version shown.",
+    "de": "Jetzt da, in der angegebenen Version.",
+    "fr": "Disponible, dans la version indiquée.",
+    "es": "Ya disponible, en la versión indicada."
+   }
+  },
+  {
+   "id": "progress",
+   "name": {
+    "en": "In progress",
+    "de": "In Arbeit",
+    "fr": "En cours",
+    "es": "En marcha"
+   },
+   "text": {
+    "en": "Being built now, for the version shown.",
+    "de": "Wird gerade gebaut, für die angegebene Version.",
+    "fr": "En construction, pour la version indiquée.",
+    "es": "Se está construyendo, para la versión indicada."
+   }
+  },
+  {
+   "id": "next",
+   "name": {
+    "en": "Next",
+    "de": "Als Nächstes",
+    "fr": "Ensuite",
+    "es": "Lo siguiente"
+   },
+   "text": {
+    "en": "Small, wanted, and first in line.",
+    "de": "Klein, gewünscht und als Erstes dran.",
+    "fr": "Petit, demandé, et le premier de la file.",
+    "es": "Pequeño, pedido y el primero de la fila."
+   }
+  },
+  {
+   "id": "planned",
+   "name": {
+    "en": "Planned",
+    "de": "Geplant",
+    "fr": "Prévu",
+    "es": "Previsto"
+   },
+   "text": {
+    "en": "On the list, to be built.",
+    "de": "Auf der Liste, wird gebaut.",
+    "fr": "Sur la liste, à construire.",
+    "es": "En la lista, por construir."
+   }
+  },
+  {
+   "id": "thinking",
+   "name": {
+    "en": "Thinking about it",
+    "de": "Wird überlegt",
+    "fr": "À l'étude",
+    "es": "Lo estamos pensando"
+   },
+   "text": {
+    "en": "An idea we like, not decided yet.",
+    "de": "Eine Idee, die uns gefällt, noch nicht entschieden.",
+    "fr": "Une idée qui nous plaît, pas encore décidée.",
+    "es": "Una idea que nos gusta, aún sin decidir."
+   }
+  }
  ],
  "groups": [
-  {"id": "pvp", "name": {"en": "World PvP", "de": "Open-World-PvP", "fr": "JcJ sauvage", "es": "JcJ en el mundo"},
-   "text": {"en": "Kills, rivals, the wanted list and fighting together.", "de": "Kills, Rivalen, die Fahndungsliste und gemeinsam kämpfen.", "fr": "Victoires, rivaux, la liste des recherchés et se battre ensemble.", "es": "Muertes, rivales, la lista de buscados y luchar juntos."}},
-  {"id": "guild", "name": {"en": "Guild life", "de": "Gildenleben", "fr": "Vie de guilde", "es": "Vida de hermandad"},
-   "text": {"en": "Finding each other, events, groups and new members.", "de": "Einander finden, Veranstaltungen, Gruppen und neue Mitglieder.", "fr": "Se retrouver, événements, groupes et nouveaux membres.", "es": "Encontrarse, eventos, grupos y nuevos miembros."}},
-  {"id": "raids", "name": {"en": "Raids and professions", "de": "Schlachtzüge und Berufe", "fr": "Raids et métiers", "es": "Bandas y profesiones"},
-   "text": {"en": "Raid nights, loot, DKP and crafting.", "de": "Schlachtzugsabende, Beute, DKP und Handwerk.", "fr": "Soirées de raid, butin, DKP et artisanat.", "es": "Noches de banda, botín, DKP y artesanía."}},
-  {"id": "rep", "name": {"en": "Achievements and rep", "de": "Erfolge und Ruf", "fr": "Hauts faits et réputation", "es": "Logros y reputación"},
-   "text": {"en": "Achievements, titles and guild rep.", "de": "Erfolge, Titel und Gildenruf.", "fr": "Hauts faits, titres et réputation de guilde.", "es": "Logros, títulos y reputación de hermandad."}},
-  {"id": "officers", "name": {"en": "For officers", "de": "Für Offiziere", "fr": "Pour les officiers", "es": "Para oficiales"},
-   "text": {"en": "Running the guild with less work.", "de": "Die Gilde mit weniger Arbeit führen.", "fr": "Gérer la guilde avec moins de travail.", "es": "Llevar la hermandad con menos trabajo."}},
-  {"id": "everyone", "name": {"en": "For everyone", "de": "Für alle", "fr": "Pour tout le monde", "es": "Para todos"},
-   "text": {"en": "The whole add-on, accessibility and the website.", "de": "Das ganze Addon, Barrierefreiheit und die Website.", "fr": "Tout l'add-on, l'accessibilité et le site.", "es": "Todo el accesorio, la accesibilidad y la web."}}
+  {
+   "id": "pvp",
+   "name": {
+    "en": "World PvP",
+    "de": "Open-World-PvP",
+    "fr": "JcJ sauvage",
+    "es": "JcJ en el mundo"
+   },
+   "text": {
+    "en": "Kills, rivals, the wanted list and fighting together.",
+    "de": "Kills, Rivalen, die Fahndungsliste und gemeinsam kämpfen.",
+    "fr": "Victoires, rivaux, la liste des recherchés et se battre ensemble.",
+    "es": "Muertes, rivales, la lista de buscados y luchar juntos."
+   }
+  },
+  {
+   "id": "guild",
+   "name": {
+    "en": "Guild life",
+    "de": "Gildenleben",
+    "fr": "Vie de guilde",
+    "es": "Vida de hermandad"
+   },
+   "text": {
+    "en": "Finding each other, events, groups and new members.",
+    "de": "Einander finden, Veranstaltungen, Gruppen und neue Mitglieder.",
+    "fr": "Se retrouver, événements, groupes et nouveaux membres.",
+    "es": "Encontrarse, eventos, grupos y nuevos miembros."
+   }
+  },
+  {
+   "id": "raids",
+   "name": {
+    "en": "Raids and professions",
+    "de": "Schlachtzüge und Berufe",
+    "fr": "Raids et métiers",
+    "es": "Bandas y profesiones"
+   },
+   "text": {
+    "en": "Raid nights, loot, DKP and crafting.",
+    "de": "Schlachtzugsabende, Beute, DKP und Handwerk.",
+    "fr": "Soirées de raid, butin, DKP et artisanat.",
+    "es": "Noches de banda, botín, DKP y artesanía."
+   }
+  },
+  {
+   "id": "rep",
+   "name": {
+    "en": "Achievements and rep",
+    "de": "Erfolge und Ruf",
+    "fr": "Hauts faits et réputation",
+    "es": "Logros y reputación"
+   },
+   "text": {
+    "en": "Achievements, titles and guild rep.",
+    "de": "Erfolge, Titel und Gildenruf.",
+    "fr": "Hauts faits, titres et réputation de guilde.",
+    "es": "Logros, títulos y reputación de hermandad."
+   }
+  },
+  {
+   "id": "officers",
+   "name": {
+    "en": "For officers",
+    "de": "Für Offiziere",
+    "fr": "Pour les officiers",
+    "es": "Para oficiales"
+   },
+   "text": {
+    "en": "Running the guild with less work.",
+    "de": "Die Gilde mit weniger Arbeit führen.",
+    "fr": "Gérer la guilde avec moins de travail.",
+    "es": "Llevar la hermandad con menos trabajo."
+   }
+  },
+  {
+   "id": "everyone",
+   "name": {
+    "en": "For everyone",
+    "de": "Für alle",
+    "fr": "Pour tout le monde",
+    "es": "Para todos"
+   },
+   "text": {
+    "en": "The whole add-on, accessibility and the website.",
+    "de": "Das ganze Addon, Barrierefreiheit und die Website.",
+    "fr": "Tout l'add-on, l'accessibilité et le site.",
+    "es": "Todo el accesorio, la accesibilidad y la web."
+   }
+  }
  ],
  "ideas": [
-  {"n": 1, "group": "rep", "status": "ready", "version": "4.5",
-   "title": {"en": "Guild rep", "de": "Gildenruf", "fr": "Réputation de guilde", "es": "Reputación de hermandad"},
-   "text": {"en": "Standing with the guild, earned only by playing together, from Neutral to Exalted.", "de": "Ansehen bei der Gilde, nur durch gemeinsames Spielen verdient, von Neutral bis Ehrfürchtig.", "fr": "Votre réputation auprès de la guilde, gagnée uniquement en jouant ensemble, de Neutre à Exalté.", "es": "Tu reputación en la hermandad, ganada solo jugando juntos, de Neutral a Exaltado."}},
-  {"n": 2, "group": "everyone", "status": "ready", "version": "4.5.1",
-   "title": {"en": "Your own banner colours", "de": "Eigene Bannerfarben", "fr": "Vos couleurs de bannière", "es": "Tus colores de aviso"},
-   "text": {"en": "Pick the colour of every kind of alert in Settings > Sounds.", "de": "Wähle die Farbe jeder Meldungsart unter Einstellungen > Töne.", "fr": "Choisissez la couleur de chaque type d'alerte dans Paramètres > Sons.", "es": "Elige el color de cada tipo de alerta en Ajustes > Sonidos."}},
-  {"n": 3, "group": "everyone", "status": "ready", "version": "4.4",
-   "title": {"en": "The guild website", "de": "Die Gilden-Website", "fr": "Le site des guildes", "es": "La web de hermandades"},
-   "text": {"en": "Boards for WoW: Forever guilds from Blizzard's armory, updated every hour.", "de": "Ranglisten für WoW: Forever-Gilden aus Blizzards Arsenal, stündlich aktualisiert.", "fr": "Des classements des guildes de WoW: Forever depuis l'armurerie de Blizzard, mis à jour toutes les heures.", "es": "Clasificaciones de hermandades de WoW: Forever desde la armería de Blizzard, actualizadas cada hora."}},
-  {"n": 4, "group": "guild", "status": "ready", "version": "4.3",
-   "title": {"en": "World buffs and groups", "de": "Weltbuffs und Gruppen", "fr": "Bénédictions mondiales et groupes", "es": "Beneficios de mundo y grupos"},
-   "text": {"en": "World buff drops, world boss sightings and a group finder inside the guild.", "de": "Weltbuffs, gesichtete Weltbosse und eine Gruppensuche innerhalb der Gilde.", "fr": "Bénédictions mondiales, boss du monde repérés et une recherche de groupe dans la guilde.", "es": "Beneficios de mundo, jefes de mundo avistados y un buscador de grupos dentro de la hermandad."}},
-  {"n": 5, "group": "raids", "status": "ready", "version": "4.3",
-   "title": {"en": "Raid check and cooldowns", "de": "Schlachtzugscheck und Abklingzeiten", "fr": "Vérification de raid et temps de recharge", "es": "Revisión de banda y reutilizaciones"},
-   "text": {"en": "Flasks, food and buffs for the whole raid, and every crafter's cooldowns.", "de": "Fläschchen, Essen und Buffs des ganzen Schlachtzugs und die Abklingzeiten aller Handwerker.", "fr": "Flacons, nourriture et améliorations de tout le raid, et les temps de recharge de chaque artisan.", "es": "Frascos, comida y beneficios de toda la banda, y las reutilizaciones de cada artesano."}},
-
-  {"n": 6, "group": "pvp", "status": "progress", "version": "5.0",
-   "title": {"en": "Call for help", "de": "Hilferuf", "fr": "Appel à l'aide", "es": "Pedir ayuda"},
-   "text": {"en": "One click tells online guildmates where you're under attack and how many enemies there are.", "de": "Ein Klick sagt Gildenmitgliedern online, wo du angegriffen wirst und von wie vielen.", "fr": "Un clic indique aux membres en ligne où vous êtes attaqué et par combien d'ennemis.", "es": "Un clic avisa a los miembros conectados de dónde te atacan y cuántos enemigos hay."},
-   "preview": {"en": "When you're jumped, press the Help button or type <code>/wc help</code>. Every guildmate online with Warcrest gets a banner with where you are and how many enemies, and a mark on the map. Those who answer and come earn rep.", "de": "Wenn du überfallen wirst, drück den Hilfe-Knopf oder gib <code>/wc help</code> ein. Jedes Gildenmitglied online mit Warcrest bekommt ein Banner mit deinem Ort und der Zahl der Feinde und eine Markierung auf der Karte. Wer antwortet und kommt, bekommt Ruf.", "fr": "Quand on vous tombe dessus, appuyez sur le bouton Aide ou tapez <code>/wc help</code>. Chaque membre en ligne avec Warcrest reçoit une bannière avec votre position et le nombre d'ennemis, et une marque sur la carte. Ceux qui répondent et viennent gagnent de la réputation.", "es": "Cuando te asalten, pulsa el botón Ayuda o escribe <code>/wc help</code>. Cada miembro conectado con Warcrest recibe un aviso con dónde estás y cuántos enemigos hay, y una marca en el mapa. Quien responde y acude gana reputación."},
-   "sketch": {"kind": "steps", "title": {"en": "How it goes", "de": "So läuft es", "fr": "Comment ça se passe", "es": "Cómo funciona"}, "lines": [
-     {"en": "You call: \"Help in Tarren Mill, 4 enemies\".", "de": "Du rufst: „Hilfe in Tarrens Mühle, 4 Feinde“.", "fr": "Vous appelez : « À l'aide à Moulin-de-Tarren, 4 ennemis ».", "es": "Llamas: «Ayuda en Molino Tarren, 4 enemigos»."},
-     {"en": "Guildmates see a banner and a mark on the map, and click I'm coming.", "de": "Gildenmitglieder sehen ein Banner und eine Kartenmarkierung und klicken Ich komme.", "fr": "Les membres voient une bannière et une marque sur la carte, et cliquent J'arrive.", "es": "Los miembros ven un aviso y una marca en el mapa, y pulsan Voy."},
-     {"en": "You see who's on the way; the call ends after 5 minutes or when you close it.", "de": "Du siehst, wer unterwegs ist; der Ruf endet nach 5 Minuten oder wenn du ihn schließt.", "fr": "Vous voyez qui arrive ; l'appel se termine après 5 minutes ou quand vous le fermez.", "es": "Ves quién va de camino; la llamada termina a los 5 minutos o cuando la cierras."}]},
-   "after": {"en": "Nothing goes in chat, and it never sounds in a raid or battleground.", "de": "Nichts geht in den Chat, und im Schlachtzug oder auf dem Schlachtfeld ertönt nichts.", "fr": "Rien ne passe dans le chat, et rien ne sonne en raid ou en champ de bataille.", "es": "Nada va al chat, y nunca suena en banda ni en campo de batalla."}},
-  {"n": 7, "group": "pvp", "status": "progress", "version": "5.0",
-   "title": {"en": "Battle reports", "de": "Kampfberichte", "fr": "Rapports de bataille", "es": "Partes de batalla"},
-   "text": {"en": "After a world PvP fight, one summary of who was there on both sides and how it went.", "de": "Nach einem Kampf in der offenen Welt eine Zusammenfassung, wer auf beiden Seiten dabei war und wie es lief.", "fr": "Après un combat en monde ouvert, un résumé de qui était là des deux côtés et de l'issue.", "es": "Tras una pelea en el mundo, un resumen de quién estuvo en cada bando y cómo fue."},
-   "preview": {"en": "Kills and deaths close together in one place become one battle. When it's over, everyone who was there gets a short report, and the battle is kept on the Wanted tab.", "de": "Kills und Tode, die nah beieinander an einem Ort passieren, werden zu einer Schlacht. Danach bekommt jeder, der dabei war, einen kurzen Bericht, und die Schlacht bleibt im Gesucht-Tab.", "fr": "Les victoires et morts proches dans un même lieu deviennent une bataille. À la fin, chaque participant reçoit un court rapport, et la bataille reste dans l'onglet Recherchés.", "es": "Las muertes cercanas en un mismo lugar se vuelven una batalla. Al terminar, cada participante recibe un parte breve, y la batalla queda en la pestaña Buscados."},
-   "sketch": {"kind": "list", "title": {"en": "A report shows", "de": "Ein Bericht zeigt", "fr": "Un rapport montre", "es": "Un parte muestra"}, "lines": [
-     {"en": "Where and when, and how long it lasted.", "de": "Wo und wann, und wie lange es dauerte.", "fr": "Où, quand, et combien de temps.", "es": "Dónde, cuándo y cuánto duró."},
-     {"en": "Our side and theirs, with their guilds.", "de": "Unsere Seite und ihre, mit ihren Gilden.", "fr": "Notre camp et le leur, avec leurs guildes.", "es": "Nuestro bando y el suyo, con sus hermandades."},
-     {"en": "Kills each way, the top killer, and who won.", "de": "Kills auf beiden Seiten, der beste Killer und wer gewann.", "fr": "Les victoires de chaque côté, le meilleur tueur et le vainqueur.", "es": "Muertes de cada lado, el que más mató y quién ganó."}]}},
-  {"n": 8, "group": "rep", "status": "progress", "version": "5.0",
-   "title": {"en": "Rep leaderboard and rank rewards", "de": "Ruf-Rangliste und Rangbelohnungen", "fr": "Classement de réputation et récompenses", "es": "Clasificación de reputación y recompensas"},
-   "text": {"en": "Most rep this month, and something to show for each rep rank.", "de": "Meister Ruf diesen Monat und etwas zum Zeigen für jeden Rufrang.", "fr": "La meilleure réputation du mois, et quelque chose à montrer à chaque rang.", "es": "Más reputación del mes y algo que lucir en cada rango."},
-   "preview": {"en": "Achievements > Guild gets a \"Most rep this month\" list. Each rep rank unlocks something small and visible: a badge on your player card, a border on your banners, a colour for your title.", "de": "Erfolge > Gilde bekommt eine Liste „Meister Ruf diesen Monat“. Jeder Rufrang schaltet etwas Kleines und Sichtbares frei: ein Abzeichen auf der Spielerkarte, einen Rahmen für deine Banner, eine Farbe für deinen Titel.", "fr": "Hauts faits > Guilde affiche une liste « Meilleure réputation du mois ». Chaque rang débloque quelque chose de petit et visible : un badge sur votre fiche, une bordure de bannière, une couleur de titre.", "es": "Logros > Hermandad tendrá una lista «Más reputación del mes». Cada rango desbloquea algo pequeño y visible: una insignia en tu ficha, un borde para tus avisos, un color para tu título."},
-   "sketch": {"kind": "list", "title": {"en": "Rewards by rank", "de": "Belohnungen nach Rang", "fr": "Récompenses par rang", "es": "Recompensas por rango"}, "lines": [
-     {"en": "Friendly: a rep badge on your player card.", "de": "Freundlich: ein Ruf-Abzeichen auf der Spielerkarte.", "fr": "Amical : un badge sur votre fiche de joueur.", "es": "Amistoso: una insignia en tu ficha de jugador."},
-     {"en": "Honored and Revered: banner borders.", "de": "Wohlwollend und Respektvoll: Bannerrahmen.", "fr": "Honoré et Révéré : des bordures de bannière.", "es": "Honorable y Reverenciado: bordes de aviso."},
-     {"en": "Exalted: a title colour of your own.", "de": "Ehrfürchtig: eine eigene Titelfarbe.", "fr": "Exalté : une couleur de titre à vous.", "es": "Exaltado: un color de título propio."}]},
-   "after": {"en": "Rep is still earned only by playing: nobody can hand it out.", "de": "Ruf gibt es weiterhin nur durch Spielen: niemand kann ihn vergeben.", "fr": "La réputation se gagne toujours uniquement en jouant : personne ne peut la donner.", "es": "La reputación se sigue ganando solo jugando: nadie puede regalarla."}},
-  {"n": 9, "group": "guild", "status": "progress", "version": "5.0",
-   "title": {"en": "The weekly recap as a page", "de": "Der Wochenrückblick als Seite", "fr": "Le récap de la semaine en page", "es": "El resumen semanal como página"},
-   "text": {"en": "The recap that posts in chat, as a page on Home with past weeks kept.", "de": "Der Rückblick aus dem Chat als Seite auf der Startseite, mit vergangenen Wochen.", "fr": "Le récap posté dans le chat, en page sur l'accueil avec les semaines passées.", "es": "El resumen del chat, como página en Inicio con las semanas anteriores."},
-   "preview": {"en": "After the Tuesday reset, Home shows last week at a glance: kills and deaths, the top hunters, bosses down, rep earned and new titles. Older weeks stay one click away, and \"Copy for Discord\" gives you text to paste.", "de": "Nach dem Reset am Dienstag zeigt die Startseite die letzte Woche auf einen Blick: Kills und Tode, die besten Jäger, besiegte Bosse, verdienter Ruf und neue Titel. Ältere Wochen sind einen Klick entfernt, und „Für Discord kopieren“ gibt dir Text zum Einfügen.", "fr": "Après la réinitialisation du mardi, l'accueil montre la semaine passée d'un coup d'œil : victoires et morts, meilleurs chasseurs, boss vaincus, réputation gagnée et nouveaux titres. Les semaines plus anciennes sont à un clic, et « Copier pour Discord » donne un texte à coller.", "es": "Tras el reinicio del martes, Inicio muestra la semana pasada de un vistazo: muertes, los mejores cazadores, jefes derrotados, reputación ganada y títulos nuevos. Las semanas anteriores quedan a un clic, y «Copiar para Discord» te da texto para pegar."}},
-  {"n": 10, "group": "guild", "status": "progress", "version": "5.0",
-   "title": {"en": "A buddy for new members", "de": "Ein Pate für neue Mitglieder", "fr": "Un parrain pour les nouveaux", "es": "Un padrino para los nuevos"},
-   "text": {"en": "New members get paired with a volunteer for their first two weeks.", "de": "Neue Mitglieder bekommen für die ersten zwei Wochen einen Freiwilligen an die Seite.", "fr": "Les nouveaux sont associés à un volontaire pendant leurs deux premières semaines.", "es": "Los nuevos tienen un voluntario a su lado durante sus dos primeras semanas."},
-   "preview": {"en": "Members who want to help tick \"I'll be a buddy\". When someone joins, Warcrest suggests a buddy online at similar times; both get a Home card, extra rep for grouping together, and a nudge if they haven't met yet.", "de": "Wer helfen will, hakt „Ich werde Pate“ an. Wenn jemand beitritt, schlägt Warcrest einen Paten vor, der zu ähnlichen Zeiten online ist; beide bekommen eine Karte auf der Startseite, zusätzlichen Ruf für gemeinsames Spielen und eine Erinnerung, falls sie sich noch nicht getroffen haben.", "fr": "Les membres qui veulent aider cochent « Je veux parrainer ». Quand quelqu'un arrive, Warcrest propose un parrain connecté aux mêmes heures ; tous deux ont une carte sur l'accueil, de la réputation en plus pour jouer ensemble, et un rappel s'ils ne se sont pas encore croisés.", "es": "Quien quiera ayudar marca «Seré padrino». Cuando alguien entra, Warcrest propone un padrino que se conecta a horas parecidas; ambos tienen una tarjeta en Inicio, reputación extra por jugar juntos y un aviso si aún no se han visto."}},
-  {"n": 11, "group": "everyone", "status": "progress", "version": "5.0",
-   "title": {"en": "Quiet hours", "de": "Ruhezeiten", "fr": "Heures calmes", "es": "Horas de silencio"},
-   "text": {"en": "No banners or sounds at set times or in dungeons, with a short summary afterwards.", "de": "Keine Banner oder Töne zu festen Zeiten oder in Dungeons, danach eine kurze Zusammenfassung.", "fr": "Pas de bannières ni de sons à certaines heures ou en donjon, avec un court résumé ensuite.", "es": "Sin avisos ni sonidos a ciertas horas o en mazmorras, con un breve resumen después."}},
-  {"n": 12, "group": "everyone", "status": "progress", "version": "5.0",
-   "title": {"en": "Alert digest", "de": "Meldungen gebündelt", "fr": "Alertes regroupées", "es": "Alertas agrupadas"},
-   "text": {"en": "In a big fight, one banner that counts up instead of one per kill.", "de": "In einem großen Kampf ein Banner, das hochzählt, statt eines pro Kill.", "fr": "Dans un gros combat, une bannière qui compte au lieu d'une par victoire.", "es": "En una gran pelea, un aviso que va contando en vez de uno por muerte."}},
-
-  {"n": 13, "group": "everyone", "status": "next",
-   "title": {"en": "Raid progress on the website", "de": "Schlachtzugsfortschritt auf der Website", "fr": "Progression de raid sur le site", "es": "Progreso de banda en la web"},
-   "text": {"en": "Raid bosses on the guild boards, once WoW: Forever's raid names are mapped.", "de": "Schlachtzugsbosse in den Gildenranglisten, sobald die Schlachtzugsnamen von WoW: Forever zugeordnet sind.", "fr": "Les boss de raid dans les classements, dès que les noms des raids de WoW: Forever sont connus.", "es": "Jefes de banda en las clasificaciones, en cuanto se conozcan los nombres de las bandas de WoW: Forever."}},
-  {"n": 14, "group": "everyone", "status": "next",
-   "title": {"en": "Guild pages in every language", "de": "Gildenseiten in jeder Sprache", "fr": "Pages de guilde dans toutes les langues", "es": "Páginas de hermandad en todos los idiomas"},
-   "text": {"en": "The guild boards in German, French and Spanish, like the rest of the site.", "de": "Die Gildenranglisten auf Deutsch, Französisch und Spanisch, wie der Rest der Seite.", "fr": "Les classements en allemand, français et espagnol, comme le reste du site.", "es": "Las clasificaciones en alemán, francés y español, como el resto de la web."}},
-  {"n": 15, "group": "raids", "status": "next",
-   "title": {"en": "Consumables shopping list", "de": "Einkaufsliste für Verbrauchsgüter", "fr": "Liste de consommables", "es": "Lista de consumibles"},
-   "text": {"en": "Before raid night, what you're missing for your role and which guild crafter makes it.", "de": "Vor dem Schlachtzugsabend, was dir für deine Rolle fehlt und welcher Gildenhandwerker es herstellt.", "fr": "Avant le raid, ce qui vous manque pour votre rôle et quel artisan de la guilde le fabrique.", "es": "Antes de la banda, lo que te falta para tu rol y qué artesano de la hermandad lo hace."}},
-  {"n": 16, "group": "officers", "status": "next",
-   "title": {"en": "Promotion suggestions", "de": "Beförderungsvorschläge", "fr": "Suggestions de promotion", "es": "Sugerencias de ascenso"},
-   "text": {"en": "Members who meet the guild's own rules, ready to promote with one click.", "de": "Mitglieder, die die Regeln der Gilde erfüllen, mit einem Klick beförderbar.", "fr": "Les membres qui remplissent les règles de la guilde, à promouvoir en un clic.", "es": "Los miembros que cumplen las reglas de la hermandad, para ascender con un clic."}},
-
-  {"n": 17, "group": "pvp", "status": "planned",
-   "title": {"en": "Escort requests", "de": "Geleitschutz anfordern", "fr": "Demandes d'escorte", "es": "Pedir escolta"},
-   "text": {"en": "A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click.", "de": "Ein niedrigstufiges Gildenmitglied in umkämpftem Gebiet bittet um Geleit; eine Stufe 60 nimmt mit einem Klick an.", "fr": "Un membre de bas niveau en zone contestée demande une escorte ; un niveau 60 accepte en un clic.", "es": "Un miembro de nivel bajo en zona en disputa pide escolta; un nivel 60 acepta con un clic."}},
-  {"n": 18, "group": "pvp", "status": "planned",
-   "title": {"en": "Weekly bounty contracts", "de": "Wöchentliche Kopfgeldaufträge", "fr": "Contrats de prime hebdomadaires", "es": "Contratos de recompensa semanales"},
-   "text": {"en": "Officers set a target for the week; progress shows on Home and the guild earns rep when it's met.", "de": "Offiziere setzen ein Wochenziel; der Fortschritt steht auf der Startseite, und die Gilde bekommt Ruf, wenn es erreicht ist.", "fr": "Les officiers fixent un objectif pour la semaine ; la progression est sur l'accueil et la guilde gagne de la réputation une fois atteint.", "es": "Los oficiales fijan un objetivo semanal; el progreso sale en Inicio y la hermandad gana reputación al cumplirlo."}},
-  {"n": 19, "group": "pvp", "status": "planned",
-   "title": {"en": "Ganker warning", "de": "Warnung vor Gankern", "fr": "Alerte aux tueurs de bas niveau", "es": "Aviso de asesinos de novatos"},
-   "text": {"en": "When an enemy known for killing low-level guildmates is spotted, members under level 40 nearby are warned.", "de": "Wird ein Feind gesichtet, der oft niedrigstufige Gildenmitglieder tötet, werden Mitglieder unter Stufe 40 in der Nähe gewarnt.", "fr": "Quand un ennemi connu pour tuer les membres de bas niveau est repéré, les membres de moins de niveau 40 à proximité sont prévenus.", "es": "Si se avista a un enemigo conocido por matar a miembros de nivel bajo, se avisa a los de menos de nivel 40 cercanos."}},
-  {"n": 20, "group": "guild", "status": "planned",
-   "title": {"en": "What I'm doing", "de": "Was ich gerade mache", "fr": "Ce que je fais", "es": "Qué estoy haciendo"},
-   "text": {"en": "An optional status line on the roster, like \"LF Strat UD\", cleared after an hour.", "de": "Eine freiwillige Statuszeile in der Mitgliederliste, etwa „LFG Strat UD“, nach einer Stunde gelöscht.", "fr": "Une ligne de statut facultative dans la liste, comme « LFG Strat UD », effacée après une heure.", "es": "Una línea de estado opcional en la lista, como «LFG Strat UD», que se borra tras una hora."}},
-  {"n": 21, "group": "guild", "status": "planned",
-   "title": {"en": "Shout-outs", "de": "Danke sagen", "fr": "Remerciements", "es": "Agradecimientos"},
-   "text": {"en": "Thank a guildmate for a carry or a craft; thanks show on their player card.", "de": "Danke einem Gildenmitglied für Hilfe oder ein Handwerksstück; der Dank steht auf seiner Spielerkarte.", "fr": "Remerciez un membre pour un coup de main ou un objet fabriqué ; les remerciements s'affichent sur sa fiche.", "es": "Da las gracias a un miembro por una ayuda o un encargo; se ven en su ficha."}},
-  {"n": 22, "group": "guild", "status": "planned",
-   "title": {"en": "Leveling partners", "de": "Levelpartner", "fr": "Partenaires de montée", "es": "Compañeros para subir"},
-   "text": {"en": "Guildmates online within three levels of you, one click to whisper.", "de": "Gildenmitglieder online, die bis zu drei Stufen von dir entfernt sind, ein Klick zum Flüstern.", "fr": "Les membres en ligne à trois niveaux de vous, un clic pour chuchoter.", "es": "Miembros conectados a tres niveles de ti, un clic para susurrar."}},
-  {"n": 23, "group": "raids", "status": "planned",
-   "title": {"en": "Fair bench rotation", "de": "Faire Bankrotation", "fr": "Rotation équitable du banc", "es": "Rotación justa del banquillo"},
-   "text": {"en": "Who has sat out, and who should sit next, so it's never the same people.", "de": "Wer schon aussetzen musste und wer als Nächstes dran ist, damit es nie dieselben trifft.", "fr": "Qui est resté sur le banc et qui devrait y aller, pour que ce ne soit jamais les mêmes.", "es": "Quién se ha quedado fuera y a quién le toca, para que nunca sean los mismos."}},
-  {"n": 24, "group": "raids", "status": "planned",
-   "title": {"en": "Resistance check", "de": "Widerstandscheck", "fr": "Vérification des résistances", "es": "Revisión de resistencias"},
-   "text": {"en": "Fire and nature resistance for the whole raid before the bosses that need it.", "de": "Feuer- und Naturwiderstand des ganzen Schlachtzugs vor den Bossen, die ihn brauchen.", "fr": "Résistance au feu et à la nature de tout le raid avant les boss qui l'exigent.", "es": "Resistencia al fuego y a la naturaleza de toda la banda antes de los jefes que la piden."}},
-  {"n": 25, "group": "raids", "status": "planned",
-   "title": {"en": "Loot history per item", "de": "Beuteverlauf pro Gegenstand", "fr": "Historique du butin par objet", "es": "Historial de botín por objeto"},
-   "text": {"en": "Who got each item, for how much DKP, and who else wanted it.", "de": "Wer jeden Gegenstand bekam, für wie viel DKP, und wer ihn noch wollte.", "fr": "Qui a eu chaque objet, pour combien de DKP, et qui d'autre le voulait.", "es": "Quién se llevó cada objeto, por cuánto DKP y quién más lo quería."}},
-  {"n": 26, "group": "rep", "status": "planned",
-   "title": {"en": "Guild-wide achievements", "de": "Gildenweite Erfolge", "fr": "Hauts faits de guilde", "es": "Logros de toda la hermandad"},
-   "text": {"en": "Goals the whole guild works toward together, with a bar on Home.", "de": "Ziele, auf die die ganze Gilde gemeinsam hinarbeitet, mit einem Balken auf der Startseite.", "fr": "Des objectifs que toute la guilde vise ensemble, avec une barre sur l'accueil.", "es": "Metas que toda la hermandad persigue junta, con una barra en Inicio."}},
-  {"n": 27, "group": "rep", "status": "planned",
-   "title": {"en": "Achievement showcase", "de": "Erfolgsvitrine", "fr": "Vitrine de hauts faits", "es": "Vitrina de logros"},
-   "text": {"en": "Pin three achievements to your player card.", "de": "Hefte drei Erfolge an deine Spielerkarte.", "fr": "Épinglez trois hauts faits sur votre fiche.", "es": "Fija tres logros en tu ficha."}},
-  {"n": 28, "group": "officers", "status": "planned",
-   "title": {"en": "Trial tracker", "de": "Probezeit im Blick", "fr": "Suivi des périodes d'essai", "es": "Seguimiento de pruebas"},
-   "text": {"en": "A start date, a checklist and a reminder when a trial ends.", "de": "Ein Startdatum, eine Checkliste und eine Erinnerung, wenn die Probezeit endet.", "fr": "Une date de début, une liste à cocher et un rappel à la fin de l'essai.", "es": "Una fecha de inicio, una lista y un aviso cuando acaba la prueba."}},
-  {"n": 29, "group": "officers", "status": "planned",
-   "title": {"en": "Guild health card", "de": "Gildenzustand auf einen Blick", "fr": "Santé de la guilde", "es": "Salud de la hermandad"},
-   "text": {"en": "Active members this week and last, joins, leaves and rep earned, in one card.", "de": "Aktive Mitglieder diese und letzte Woche, Beitritte, Austritte und verdienter Ruf auf einer Karte.", "fr": "Membres actifs cette semaine et la précédente, arrivées, départs et réputation gagnée, sur une carte.", "es": "Miembros activos esta semana y la anterior, altas, bajas y reputación ganada, en una tarjeta."}},
-  {"n": 30, "group": "everyone", "status": "planned",
-   "title": {"en": "Settings search", "de": "Einstellungen durchsuchen", "fr": "Recherche dans les paramètres", "es": "Buscar en los ajustes"},
-   "text": {"en": "Type a word, jump to the setting.", "de": "Ein Wort eingeben, zur Einstellung springen.", "fr": "Tapez un mot, allez au paramètre.", "es": "Escribe una palabra y ve al ajuste."}},
-  {"n": 31, "group": "everyone", "status": "planned",
-   "title": {"en": "Recruiting board", "de": "Rekrutierungsbrett", "fr": "Tableau de recrutement", "es": "Tablón de reclutamiento"},
-   "text": {"en": "Guilds that are recruiting listed on the website, with the classes they want.", "de": "Gilden, die rekrutieren, auf der Website mit den gesuchten Klassen.", "fr": "Les guildes qui recrutent listées sur le site, avec les classes recherchées.", "es": "Las hermandades que reclutan, en la web, con las clases que buscan."}},
-
-  {"n": 32, "group": "rep", "status": "thinking",
-   "title": {"en": "Seasons", "de": "Saisons", "fr": "Saisons", "es": "Temporadas"},
-   "text": {"en": "Three-month seasons with their own achievements and a title badge that stays.", "de": "Dreimonatige Saisons mit eigenen Erfolgen und einem Titelabzeichen, das bleibt.", "fr": "Des saisons de trois mois avec leurs hauts faits et un badge de titre qui reste.", "es": "Temporadas de tres meses con sus logros y una insignia de título que se queda."}},
-  {"n": 33, "group": "pvp", "status": "thinking",
-   "title": {"en": "Kill of the week", "de": "Kill der Woche", "fr": "Victoire de la semaine", "es": "Muerte de la semana"},
-   "text": {"en": "The best kill of the week put to a guild poll on Sunday.", "de": "Der beste Kill der Woche als Gildenumfrage am Sonntag.", "fr": "La meilleure victoire de la semaine soumise au vote le dimanche.", "es": "La mejor muerte de la semana, a votación el domingo."}},
-  {"n": 34, "group": "guild", "status": "thinking",
-   "title": {"en": "Guild quotes wall", "de": "Zitatwand der Gilde", "fr": "Mur des citations", "es": "Muro de frases"},
-   "text": {"en": "Officers pin memorable guild chat lines to a small board.", "de": "Offiziere heften denkwürdige Zeilen aus dem Gildenchat an eine kleine Wand.", "fr": "Les officiers épinglent des phrases mémorables du chat de guilde.", "es": "Los oficiales fijan frases memorables del chat de hermandad."}},
-  {"n": 35, "group": "everyone", "status": "thinking",
-   "title": {"en": "Compact mode", "de": "Kompaktmodus", "fr": "Mode compact", "es": "Modo compacto"},
-   "text": {"en": "A smaller window and a slim Home for laptops and small screens.", "de": "Ein kleineres Fenster und eine schlanke Startseite für Laptops und kleine Bildschirme.", "fr": "Une fenêtre plus petite et un accueil allégé pour les petits écrans.", "es": "Una ventana más pequeña y un Inicio ligero para pantallas pequeñas."}}
+  {
+   "n": 36,
+   "group": "rep",
+   "status": "ready",
+   "version": "4.6",
+   "title": {
+    "en": "Show off your title",
+    "de": "Zeig deinen Titel",
+    "fr": "Montrez votre titre",
+    "es": "Luce tu título"
+   },
+   "text": {
+    "en": "Titles on tooltips, in death alerts and the recap, a banner when titled guildmates log in, /wc flex and a Titles view.",
+    "de": "Titel in Tooltips, in Todesmeldungen und im Rückblick, ein Banner, wenn Gildenmitglieder mit Titel online kommen, /wc flex und eine Titel-Ansicht.",
+    "fr": "Les titres dans les infobulles, les alertes de mort et le récap, une bannière quand un membre titré se connecte, /wc flex et une vue Titres.",
+    "es": "Títulos en las descripciones, en los avisos de muerte y el resumen, un aviso cuando se conecta un miembro con título, /wc flex y una vista Títulos."
+   }
+  },
+  {
+   "n": 1,
+   "group": "rep",
+   "status": "ready",
+   "version": "4.5",
+   "title": {
+    "en": "Guild rep",
+    "de": "Gildenruf",
+    "fr": "Réputation de guilde",
+    "es": "Reputación de hermandad"
+   },
+   "text": {
+    "en": "Standing with the guild, earned only by playing together, from Neutral to Exalted.",
+    "de": "Ansehen bei der Gilde, nur durch gemeinsames Spielen verdient, von Neutral bis Ehrfürchtig.",
+    "fr": "Votre réputation auprès de la guilde, gagnée uniquement en jouant ensemble, de Neutre à Exalté.",
+    "es": "Tu reputación en la hermandad, ganada solo jugando juntos, de Neutral a Exaltado."
+   }
+  },
+  {
+   "n": 2,
+   "group": "everyone",
+   "status": "ready",
+   "version": "4.5.1",
+   "title": {
+    "en": "Your own banner colours",
+    "de": "Eigene Bannerfarben",
+    "fr": "Vos couleurs de bannière",
+    "es": "Tus colores de aviso"
+   },
+   "text": {
+    "en": "Pick the colour of every kind of alert in Settings > Sounds.",
+    "de": "Wähle die Farbe jeder Meldungsart unter Einstellungen > Töne.",
+    "fr": "Choisissez la couleur de chaque type d'alerte dans Paramètres > Sons.",
+    "es": "Elige el color de cada tipo de alerta en Ajustes > Sonidos."
+   }
+  },
+  {
+   "n": 3,
+   "group": "everyone",
+   "status": "ready",
+   "version": "4.4",
+   "title": {
+    "en": "The guild website",
+    "de": "Die Gilden-Website",
+    "fr": "Le site des guildes",
+    "es": "La web de hermandades"
+   },
+   "text": {
+    "en": "Boards for WoW: Forever guilds from Blizzard's armory, updated every hour.",
+    "de": "Ranglisten für WoW: Forever-Gilden aus Blizzards Arsenal, stündlich aktualisiert.",
+    "fr": "Des classements des guildes de WoW: Forever depuis l'armurerie de Blizzard, mis à jour toutes les heures.",
+    "es": "Clasificaciones de hermandades de WoW: Forever desde la armería de Blizzard, actualizadas cada hora."
+   }
+  },
+  {
+   "n": 4,
+   "group": "guild",
+   "status": "ready",
+   "version": "4.3",
+   "title": {
+    "en": "World buffs and groups",
+    "de": "Weltbuffs und Gruppen",
+    "fr": "Bénédictions mondiales et groupes",
+    "es": "Beneficios de mundo y grupos"
+   },
+   "text": {
+    "en": "World buff drops, world boss sightings and a group finder inside the guild.",
+    "de": "Weltbuffs, gesichtete Weltbosse und eine Gruppensuche innerhalb der Gilde.",
+    "fr": "Bénédictions mondiales, boss du monde repérés et une recherche de groupe dans la guilde.",
+    "es": "Beneficios de mundo, jefes de mundo avistados y un buscador de grupos dentro de la hermandad."
+   }
+  },
+  {
+   "n": 5,
+   "group": "raids",
+   "status": "ready",
+   "version": "4.3",
+   "title": {
+    "en": "Raid check and cooldowns",
+    "de": "Schlachtzugscheck und Abklingzeiten",
+    "fr": "Vérification de raid et temps de recharge",
+    "es": "Revisión de banda y reutilizaciones"
+   },
+   "text": {
+    "en": "Flasks, food and buffs for the whole raid, and every crafter's cooldowns.",
+    "de": "Fläschchen, Essen und Buffs des ganzen Schlachtzugs und die Abklingzeiten aller Handwerker.",
+    "fr": "Flacons, nourriture et améliorations de tout le raid, et les temps de recharge de chaque artisan.",
+    "es": "Frascos, comida y beneficios de toda la banda, y las reutilizaciones de cada artesano."
+   }
+  },
+  {
+   "n": 6,
+   "group": "pvp",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "Call for help",
+    "de": "Hilferuf",
+    "fr": "Appel à l'aide",
+    "es": "Pedir ayuda"
+   },
+   "text": {
+    "en": "One click tells online guildmates where you're under attack and how many enemies there are.",
+    "de": "Ein Klick sagt Gildenmitgliedern online, wo du angegriffen wirst und von wie vielen.",
+    "fr": "Un clic indique aux membres en ligne où vous êtes attaqué et par combien d'ennemis.",
+    "es": "Un clic avisa a los miembros conectados de dónde te atacan y cuántos enemigos hay."
+   },
+   "preview": {
+    "en": "When you're jumped, press the Help button or type <code>/wc help</code>. Every guildmate online with Warcrest gets a banner with where you are and how many enemies, and a mark on the map. Those who answer and come earn rep.",
+    "de": "Wenn du überfallen wirst, drück den Hilfe-Knopf oder gib <code>/wc help</code> ein. Jedes Gildenmitglied online mit Warcrest bekommt ein Banner mit deinem Ort und der Zahl der Feinde und eine Markierung auf der Karte. Wer antwortet und kommt, bekommt Ruf.",
+    "fr": "Quand on vous tombe dessus, appuyez sur le bouton Aide ou tapez <code>/wc help</code>. Chaque membre en ligne avec Warcrest reçoit une bannière avec votre position et le nombre d'ennemis, et une marque sur la carte. Ceux qui répondent et viennent gagnent de la réputation.",
+    "es": "Cuando te asalten, pulsa el botón Ayuda o escribe <code>/wc help</code>. Cada miembro conectado con Warcrest recibe un aviso con dónde estás y cuántos enemigos hay, y una marca en el mapa. Quien responde y acude gana reputación."
+   },
+   "sketch": {
+    "kind": "steps",
+    "title": {
+     "en": "How it goes",
+     "de": "So läuft es",
+     "fr": "Comment ça se passe",
+     "es": "Cómo funciona"
+    },
+    "lines": [
+     {
+      "en": "You call: \"Help in Tarren Mill, 4 enemies\".",
+      "de": "Du rufst: „Hilfe in Tarrens Mühle, 4 Feinde“.",
+      "fr": "Vous appelez : « À l'aide à Moulin-de-Tarren, 4 ennemis ».",
+      "es": "Llamas: «Ayuda en Molino Tarren, 4 enemigos»."
+     },
+     {
+      "en": "Guildmates see a banner and a mark on the map, and click I'm coming.",
+      "de": "Gildenmitglieder sehen ein Banner und eine Kartenmarkierung und klicken Ich komme.",
+      "fr": "Les membres voient une bannière et une marque sur la carte, et cliquent J'arrive.",
+      "es": "Los miembros ven un aviso y una marca en el mapa, y pulsan Voy."
+     },
+     {
+      "en": "You see who's on the way; the call ends after 5 minutes or when you close it.",
+      "de": "Du siehst, wer unterwegs ist; der Ruf endet nach 5 Minuten oder wenn du ihn schließt.",
+      "fr": "Vous voyez qui arrive ; l'appel se termine après 5 minutes ou quand vous le fermez.",
+      "es": "Ves quién va de camino; la llamada termina a los 5 minutos o cuando la cierras."
+     }
+    ]
+   },
+   "after": {
+    "en": "Nothing goes in chat, and it never sounds in a raid or battleground.",
+    "de": "Nichts geht in den Chat, und im Schlachtzug oder auf dem Schlachtfeld ertönt nichts.",
+    "fr": "Rien ne passe dans le chat, et rien ne sonne en raid ou en champ de bataille.",
+    "es": "Nada va al chat, y nunca suena en banda ni en campo de batalla."
+   }
+  },
+  {
+   "n": 7,
+   "group": "pvp",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "Battle reports",
+    "de": "Kampfberichte",
+    "fr": "Rapports de bataille",
+    "es": "Partes de batalla"
+   },
+   "text": {
+    "en": "After a world PvP fight, one summary of who was there on both sides and how it went.",
+    "de": "Nach einem Kampf in der offenen Welt eine Zusammenfassung, wer auf beiden Seiten dabei war und wie es lief.",
+    "fr": "Après un combat en monde ouvert, un résumé de qui était là des deux côtés et de l'issue.",
+    "es": "Tras una pelea en el mundo, un resumen de quién estuvo en cada bando y cómo fue."
+   },
+   "preview": {
+    "en": "Kills and deaths close together in one place become one battle. When it's over, everyone who was there gets a short report, and the battle is kept on the Wanted tab.",
+    "de": "Kills und Tode, die nah beieinander an einem Ort passieren, werden zu einer Schlacht. Danach bekommt jeder, der dabei war, einen kurzen Bericht, und die Schlacht bleibt im Gesucht-Tab.",
+    "fr": "Les victoires et morts proches dans un même lieu deviennent une bataille. À la fin, chaque participant reçoit un court rapport, et la bataille reste dans l'onglet Recherchés.",
+    "es": "Las muertes cercanas en un mismo lugar se vuelven una batalla. Al terminar, cada participante recibe un parte breve, y la batalla queda en la pestaña Buscados."
+   },
+   "sketch": {
+    "kind": "list",
+    "title": {
+     "en": "A report shows",
+     "de": "Ein Bericht zeigt",
+     "fr": "Un rapport montre",
+     "es": "Un parte muestra"
+    },
+    "lines": [
+     {
+      "en": "Where and when, and how long it lasted.",
+      "de": "Wo und wann, und wie lange es dauerte.",
+      "fr": "Où, quand, et combien de temps.",
+      "es": "Dónde, cuándo y cuánto duró."
+     },
+     {
+      "en": "Our side and theirs, with their guilds.",
+      "de": "Unsere Seite und ihre, mit ihren Gilden.",
+      "fr": "Notre camp et le leur, avec leurs guildes.",
+      "es": "Nuestro bando y el suyo, con sus hermandades."
+     },
+     {
+      "en": "Kills each way, the top killer, and who won.",
+      "de": "Kills auf beiden Seiten, der beste Killer und wer gewann.",
+      "fr": "Les victoires de chaque côté, le meilleur tueur et le vainqueur.",
+      "es": "Muertes de cada lado, el que más mató y quién ganó."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "group": "rep",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "Rep leaderboard and rank rewards",
+    "de": "Ruf-Rangliste und Rangbelohnungen",
+    "fr": "Classement de réputation et récompenses",
+    "es": "Clasificación de reputación y recompensas"
+   },
+   "text": {
+    "en": "Most rep this month, and something to show for each rep rank.",
+    "de": "Meister Ruf diesen Monat und etwas zum Zeigen für jeden Rufrang.",
+    "fr": "La meilleure réputation du mois, et quelque chose à montrer à chaque rang.",
+    "es": "Más reputación del mes y algo que lucir en cada rango."
+   },
+   "preview": {
+    "en": "Achievements > Guild gets a \"Most rep this month\" list. Each rep rank unlocks something small and visible: a badge on your player card, a border on your banners, a colour for your title.",
+    "de": "Erfolge > Gilde bekommt eine Liste „Meister Ruf diesen Monat“. Jeder Rufrang schaltet etwas Kleines und Sichtbares frei: ein Abzeichen auf der Spielerkarte, einen Rahmen für deine Banner, eine Farbe für deinen Titel.",
+    "fr": "Hauts faits > Guilde affiche une liste « Meilleure réputation du mois ». Chaque rang débloque quelque chose de petit et visible : un badge sur votre fiche, une bordure de bannière, une couleur de titre.",
+    "es": "Logros > Hermandad tendrá una lista «Más reputación del mes». Cada rango desbloquea algo pequeño y visible: una insignia en tu ficha, un borde para tus avisos, un color para tu título."
+   },
+   "sketch": {
+    "kind": "list",
+    "title": {
+     "en": "Rewards by rank",
+     "de": "Belohnungen nach Rang",
+     "fr": "Récompenses par rang",
+     "es": "Recompensas por rango"
+    },
+    "lines": [
+     {
+      "en": "Friendly: a rep badge on your player card.",
+      "de": "Freundlich: ein Ruf-Abzeichen auf der Spielerkarte.",
+      "fr": "Amical : un badge sur votre fiche de joueur.",
+      "es": "Amistoso: una insignia en tu ficha de jugador."
+     },
+     {
+      "en": "Honored and Revered: banner borders.",
+      "de": "Wohlwollend und Respektvoll: Bannerrahmen.",
+      "fr": "Honoré et Révéré : des bordures de bannière.",
+      "es": "Honorable y Reverenciado: bordes de aviso."
+     },
+     {
+      "en": "Exalted: a title colour of your own.",
+      "de": "Ehrfürchtig: eine eigene Titelfarbe.",
+      "fr": "Exalté : une couleur de titre à vous.",
+      "es": "Exaltado: un color de título propio."
+     }
+    ]
+   },
+   "after": {
+    "en": "Rep is still earned only by playing: nobody can hand it out.",
+    "de": "Ruf gibt es weiterhin nur durch Spielen: niemand kann ihn vergeben.",
+    "fr": "La réputation se gagne toujours uniquement en jouant : personne ne peut la donner.",
+    "es": "La reputación se sigue ganando solo jugando: nadie puede regalarla."
+   }
+  },
+  {
+   "n": 9,
+   "group": "guild",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "The weekly recap as a page",
+    "de": "Der Wochenrückblick als Seite",
+    "fr": "Le récap de la semaine en page",
+    "es": "El resumen semanal como página"
+   },
+   "text": {
+    "en": "The recap that posts in chat, as a page on Home with past weeks kept.",
+    "de": "Der Rückblick aus dem Chat als Seite auf der Startseite, mit vergangenen Wochen.",
+    "fr": "Le récap posté dans le chat, en page sur l'accueil avec les semaines passées.",
+    "es": "El resumen del chat, como página en Inicio con las semanas anteriores."
+   },
+   "preview": {
+    "en": "After the Tuesday reset, Home shows last week at a glance: kills and deaths, the top hunters, bosses down, rep earned and new titles. Older weeks stay one click away, and \"Copy for Discord\" gives you text to paste.",
+    "de": "Nach dem Reset am Dienstag zeigt die Startseite die letzte Woche auf einen Blick: Kills und Tode, die besten Jäger, besiegte Bosse, verdienter Ruf und neue Titel. Ältere Wochen sind einen Klick entfernt, und „Für Discord kopieren“ gibt dir Text zum Einfügen.",
+    "fr": "Après la réinitialisation du mardi, l'accueil montre la semaine passée d'un coup d'œil : victoires et morts, meilleurs chasseurs, boss vaincus, réputation gagnée et nouveaux titres. Les semaines plus anciennes sont à un clic, et « Copier pour Discord » donne un texte à coller.",
+    "es": "Tras el reinicio del martes, Inicio muestra la semana pasada de un vistazo: muertes, los mejores cazadores, jefes derrotados, reputación ganada y títulos nuevos. Las semanas anteriores quedan a un clic, y «Copiar para Discord» te da texto para pegar."
+   }
+  },
+  {
+   "n": 10,
+   "group": "guild",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "A buddy for new members",
+    "de": "Ein Pate für neue Mitglieder",
+    "fr": "Un parrain pour les nouveaux",
+    "es": "Un padrino para los nuevos"
+   },
+   "text": {
+    "en": "New members get paired with a volunteer for their first two weeks.",
+    "de": "Neue Mitglieder bekommen für die ersten zwei Wochen einen Freiwilligen an die Seite.",
+    "fr": "Les nouveaux sont associés à un volontaire pendant leurs deux premières semaines.",
+    "es": "Los nuevos tienen un voluntario a su lado durante sus dos primeras semanas."
+   },
+   "preview": {
+    "en": "Members who want to help tick \"I'll be a buddy\". When someone joins, Warcrest suggests a buddy online at similar times; both get a Home card, extra rep for grouping together, and a nudge if they haven't met yet.",
+    "de": "Wer helfen will, hakt „Ich werde Pate“ an. Wenn jemand beitritt, schlägt Warcrest einen Paten vor, der zu ähnlichen Zeiten online ist; beide bekommen eine Karte auf der Startseite, zusätzlichen Ruf für gemeinsames Spielen und eine Erinnerung, falls sie sich noch nicht getroffen haben.",
+    "fr": "Les membres qui veulent aider cochent « Je veux parrainer ». Quand quelqu'un arrive, Warcrest propose un parrain connecté aux mêmes heures ; tous deux ont une carte sur l'accueil, de la réputation en plus pour jouer ensemble, et un rappel s'ils ne se sont pas encore croisés.",
+    "es": "Quien quiera ayudar marca «Seré padrino». Cuando alguien entra, Warcrest propone un padrino que se conecta a horas parecidas; ambos tienen una tarjeta en Inicio, reputación extra por jugar juntos y un aviso si aún no se han visto."
+   }
+  },
+  {
+   "n": 11,
+   "group": "everyone",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "Quiet hours",
+    "de": "Ruhezeiten",
+    "fr": "Heures calmes",
+    "es": "Horas de silencio"
+   },
+   "text": {
+    "en": "No banners or sounds at set times or in dungeons, with a short summary afterwards.",
+    "de": "Keine Banner oder Töne zu festen Zeiten oder in Dungeons, danach eine kurze Zusammenfassung.",
+    "fr": "Pas de bannières ni de sons à certaines heures ou en donjon, avec un court résumé ensuite.",
+    "es": "Sin avisos ni sonidos a ciertas horas o en mazmorras, con un breve resumen después."
+   }
+  },
+  {
+   "n": 12,
+   "group": "everyone",
+   "status": "progress",
+   "version": "5.0",
+   "title": {
+    "en": "Alert digest",
+    "de": "Meldungen gebündelt",
+    "fr": "Alertes regroupées",
+    "es": "Alertas agrupadas"
+   },
+   "text": {
+    "en": "In a big fight, one banner that counts up instead of one per kill.",
+    "de": "In einem großen Kampf ein Banner, das hochzählt, statt eines pro Kill.",
+    "fr": "Dans un gros combat, une bannière qui compte au lieu d'une par victoire.",
+    "es": "En una gran pelea, un aviso que va contando en vez de uno por muerte."
+   }
+  },
+  {
+   "n": 13,
+   "group": "everyone",
+   "status": "next",
+   "title": {
+    "en": "Raid progress on the website",
+    "de": "Schlachtzugsfortschritt auf der Website",
+    "fr": "Progression de raid sur le site",
+    "es": "Progreso de banda en la web"
+   },
+   "text": {
+    "en": "Raid bosses on the guild boards, once WoW: Forever's raid names are mapped.",
+    "de": "Schlachtzugsbosse in den Gildenranglisten, sobald die Schlachtzugsnamen von WoW: Forever zugeordnet sind.",
+    "fr": "Les boss de raid dans les classements, dès que les noms des raids de WoW: Forever sont connus.",
+    "es": "Jefes de banda en las clasificaciones, en cuanto se conozcan los nombres de las bandas de WoW: Forever."
+   }
+  },
+  {
+   "n": 14,
+   "group": "everyone",
+   "status": "next",
+   "title": {
+    "en": "Guild pages in every language",
+    "de": "Gildenseiten in jeder Sprache",
+    "fr": "Pages de guilde dans toutes les langues",
+    "es": "Páginas de hermandad en todos los idiomas"
+   },
+   "text": {
+    "en": "The guild boards in German, French and Spanish, like the rest of the site.",
+    "de": "Die Gildenranglisten auf Deutsch, Französisch und Spanisch, wie der Rest der Seite.",
+    "fr": "Les classements en allemand, français et espagnol, comme le reste du site.",
+    "es": "Las clasificaciones en alemán, francés y español, como el resto de la web."
+   }
+  },
+  {
+   "n": 15,
+   "group": "raids",
+   "status": "next",
+   "title": {
+    "en": "Consumables shopping list",
+    "de": "Einkaufsliste für Verbrauchsgüter",
+    "fr": "Liste de consommables",
+    "es": "Lista de consumibles"
+   },
+   "text": {
+    "en": "Before raid night, what you're missing for your role and which guild crafter makes it.",
+    "de": "Vor dem Schlachtzugsabend, was dir für deine Rolle fehlt und welcher Gildenhandwerker es herstellt.",
+    "fr": "Avant le raid, ce qui vous manque pour votre rôle et quel artisan de la guilde le fabrique.",
+    "es": "Antes de la banda, lo que te falta para tu rol y qué artesano de la hermandad lo hace."
+   }
+  },
+  {
+   "n": 16,
+   "group": "officers",
+   "status": "next",
+   "title": {
+    "en": "Promotion suggestions",
+    "de": "Beförderungsvorschläge",
+    "fr": "Suggestions de promotion",
+    "es": "Sugerencias de ascenso"
+   },
+   "text": {
+    "en": "Members who meet the guild's own rules, ready to promote with one click.",
+    "de": "Mitglieder, die die Regeln der Gilde erfüllen, mit einem Klick beförderbar.",
+    "fr": "Les membres qui remplissent les règles de la guilde, à promouvoir en un clic.",
+    "es": "Los miembros que cumplen las reglas de la hermandad, para ascender con un clic."
+   }
+  },
+  {
+   "n": 17,
+   "group": "pvp",
+   "status": "planned",
+   "title": {
+    "en": "Escort requests",
+    "de": "Geleitschutz anfordern",
+    "fr": "Demandes d'escorte",
+    "es": "Pedir escolta"
+   },
+   "text": {
+    "en": "A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click.",
+    "de": "Ein niedrigstufiges Gildenmitglied in umkämpftem Gebiet bittet um Geleit; eine Stufe 60 nimmt mit einem Klick an.",
+    "fr": "Un membre de bas niveau en zone contestée demande une escorte ; un niveau 60 accepte en un clic.",
+    "es": "Un miembro de nivel bajo en zona en disputa pide escolta; un nivel 60 acepta con un clic."
+   }
+  },
+  {
+   "n": 18,
+   "group": "pvp",
+   "status": "planned",
+   "title": {
+    "en": "Weekly bounty contracts",
+    "de": "Wöchentliche Kopfgeldaufträge",
+    "fr": "Contrats de prime hebdomadaires",
+    "es": "Contratos de recompensa semanales"
+   },
+   "text": {
+    "en": "Officers set a target for the week; progress shows on Home and the guild earns rep when it's met.",
+    "de": "Offiziere setzen ein Wochenziel; der Fortschritt steht auf der Startseite, und die Gilde bekommt Ruf, wenn es erreicht ist.",
+    "fr": "Les officiers fixent un objectif pour la semaine ; la progression est sur l'accueil et la guilde gagne de la réputation une fois atteint.",
+    "es": "Los oficiales fijan un objetivo semanal; el progreso sale en Inicio y la hermandad gana reputación al cumplirlo."
+   }
+  },
+  {
+   "n": 19,
+   "group": "pvp",
+   "status": "planned",
+   "title": {
+    "en": "Ganker warning",
+    "de": "Warnung vor Gankern",
+    "fr": "Alerte aux tueurs de bas niveau",
+    "es": "Aviso de asesinos de novatos"
+   },
+   "text": {
+    "en": "When an enemy known for killing low-level guildmates is spotted, members under level 40 nearby are warned.",
+    "de": "Wird ein Feind gesichtet, der oft niedrigstufige Gildenmitglieder tötet, werden Mitglieder unter Stufe 40 in der Nähe gewarnt.",
+    "fr": "Quand un ennemi connu pour tuer les membres de bas niveau est repéré, les membres de moins de niveau 40 à proximité sont prévenus.",
+    "es": "Si se avista a un enemigo conocido por matar a miembros de nivel bajo, se avisa a los de menos de nivel 40 cercanos."
+   }
+  },
+  {
+   "n": 20,
+   "group": "guild",
+   "status": "planned",
+   "title": {
+    "en": "What I'm doing",
+    "de": "Was ich gerade mache",
+    "fr": "Ce que je fais",
+    "es": "Qué estoy haciendo"
+   },
+   "text": {
+    "en": "An optional status line on the roster, like \"LF Strat UD\", cleared after an hour.",
+    "de": "Eine freiwillige Statuszeile in der Mitgliederliste, etwa „LFG Strat UD“, nach einer Stunde gelöscht.",
+    "fr": "Une ligne de statut facultative dans la liste, comme « LFG Strat UD », effacée après une heure.",
+    "es": "Una línea de estado opcional en la lista, como «LFG Strat UD», que se borra tras una hora."
+   }
+  },
+  {
+   "n": 21,
+   "group": "guild",
+   "status": "planned",
+   "title": {
+    "en": "Shout-outs",
+    "de": "Danke sagen",
+    "fr": "Remerciements",
+    "es": "Agradecimientos"
+   },
+   "text": {
+    "en": "Thank a guildmate for a carry or a craft; thanks show on their player card.",
+    "de": "Danke einem Gildenmitglied für Hilfe oder ein Handwerksstück; der Dank steht auf seiner Spielerkarte.",
+    "fr": "Remerciez un membre pour un coup de main ou un objet fabriqué ; les remerciements s'affichent sur sa fiche.",
+    "es": "Da las gracias a un miembro por una ayuda o un encargo; se ven en su ficha."
+   }
+  },
+  {
+   "n": 22,
+   "group": "guild",
+   "status": "planned",
+   "title": {
+    "en": "Leveling partners",
+    "de": "Levelpartner",
+    "fr": "Partenaires de montée",
+    "es": "Compañeros para subir"
+   },
+   "text": {
+    "en": "Guildmates online within three levels of you, one click to whisper.",
+    "de": "Gildenmitglieder online, die bis zu drei Stufen von dir entfernt sind, ein Klick zum Flüstern.",
+    "fr": "Les membres en ligne à trois niveaux de vous, un clic pour chuchoter.",
+    "es": "Miembros conectados a tres niveles de ti, un clic para susurrar."
+   }
+  },
+  {
+   "n": 23,
+   "group": "raids",
+   "status": "planned",
+   "title": {
+    "en": "Fair bench rotation",
+    "de": "Faire Bankrotation",
+    "fr": "Rotation équitable du banc",
+    "es": "Rotación justa del banquillo"
+   },
+   "text": {
+    "en": "Who has sat out, and who should sit next, so it's never the same people.",
+    "de": "Wer schon aussetzen musste und wer als Nächstes dran ist, damit es nie dieselben trifft.",
+    "fr": "Qui est resté sur le banc et qui devrait y aller, pour que ce ne soit jamais les mêmes.",
+    "es": "Quién se ha quedado fuera y a quién le toca, para que nunca sean los mismos."
+   }
+  },
+  {
+   "n": 24,
+   "group": "raids",
+   "status": "planned",
+   "title": {
+    "en": "Resistance check",
+    "de": "Widerstandscheck",
+    "fr": "Vérification des résistances",
+    "es": "Revisión de resistencias"
+   },
+   "text": {
+    "en": "Fire and nature resistance for the whole raid before the bosses that need it.",
+    "de": "Feuer- und Naturwiderstand des ganzen Schlachtzugs vor den Bossen, die ihn brauchen.",
+    "fr": "Résistance au feu et à la nature de tout le raid avant les boss qui l'exigent.",
+    "es": "Resistencia al fuego y a la naturaleza de toda la banda antes de los jefes que la piden."
+   }
+  },
+  {
+   "n": 25,
+   "group": "raids",
+   "status": "planned",
+   "title": {
+    "en": "Loot history per item",
+    "de": "Beuteverlauf pro Gegenstand",
+    "fr": "Historique du butin par objet",
+    "es": "Historial de botín por objeto"
+   },
+   "text": {
+    "en": "Who got each item, for how much DKP, and who else wanted it.",
+    "de": "Wer jeden Gegenstand bekam, für wie viel DKP, und wer ihn noch wollte.",
+    "fr": "Qui a eu chaque objet, pour combien de DKP, et qui d'autre le voulait.",
+    "es": "Quién se llevó cada objeto, por cuánto DKP y quién más lo quería."
+   }
+  },
+  {
+   "n": 26,
+   "group": "rep",
+   "status": "planned",
+   "title": {
+    "en": "Guild-wide achievements",
+    "de": "Gildenweite Erfolge",
+    "fr": "Hauts faits de guilde",
+    "es": "Logros de toda la hermandad"
+   },
+   "text": {
+    "en": "Goals the whole guild works toward together, with a bar on Home.",
+    "de": "Ziele, auf die die ganze Gilde gemeinsam hinarbeitet, mit einem Balken auf der Startseite.",
+    "fr": "Des objectifs que toute la guilde vise ensemble, avec une barre sur l'accueil.",
+    "es": "Metas que toda la hermandad persigue junta, con una barra en Inicio."
+   }
+  },
+  {
+   "n": 27,
+   "group": "rep",
+   "status": "planned",
+   "title": {
+    "en": "Achievement showcase",
+    "de": "Erfolgsvitrine",
+    "fr": "Vitrine de hauts faits",
+    "es": "Vitrina de logros"
+   },
+   "text": {
+    "en": "Pin three achievements to your player card.",
+    "de": "Hefte drei Erfolge an deine Spielerkarte.",
+    "fr": "Épinglez trois hauts faits sur votre fiche.",
+    "es": "Fija tres logros en tu ficha."
+   }
+  },
+  {
+   "n": 28,
+   "group": "officers",
+   "status": "planned",
+   "title": {
+    "en": "Trial tracker",
+    "de": "Probezeit im Blick",
+    "fr": "Suivi des périodes d'essai",
+    "es": "Seguimiento de pruebas"
+   },
+   "text": {
+    "en": "A start date, a checklist and a reminder when a trial ends.",
+    "de": "Ein Startdatum, eine Checkliste und eine Erinnerung, wenn die Probezeit endet.",
+    "fr": "Une date de début, une liste à cocher et un rappel à la fin de l'essai.",
+    "es": "Una fecha de inicio, una lista y un aviso cuando acaba la prueba."
+   }
+  },
+  {
+   "n": 29,
+   "group": "officers",
+   "status": "planned",
+   "title": {
+    "en": "Guild health card",
+    "de": "Gildenzustand auf einen Blick",
+    "fr": "Santé de la guilde",
+    "es": "Salud de la hermandad"
+   },
+   "text": {
+    "en": "Active members this week and last, joins, leaves and rep earned, in one card.",
+    "de": "Aktive Mitglieder diese und letzte Woche, Beitritte, Austritte und verdienter Ruf auf einer Karte.",
+    "fr": "Membres actifs cette semaine et la précédente, arrivées, départs et réputation gagnée, sur une carte.",
+    "es": "Miembros activos esta semana y la anterior, altas, bajas y reputación ganada, en una tarjeta."
+   }
+  },
+  {
+   "n": 30,
+   "group": "everyone",
+   "status": "planned",
+   "title": {
+    "en": "Settings search",
+    "de": "Einstellungen durchsuchen",
+    "fr": "Recherche dans les paramètres",
+    "es": "Buscar en los ajustes"
+   },
+   "text": {
+    "en": "Type a word, jump to the setting.",
+    "de": "Ein Wort eingeben, zur Einstellung springen.",
+    "fr": "Tapez un mot, allez au paramètre.",
+    "es": "Escribe una palabra y ve al ajuste."
+   }
+  },
+  {
+   "n": 31,
+   "group": "everyone",
+   "status": "planned",
+   "title": {
+    "en": "Recruiting board",
+    "de": "Rekrutierungsbrett",
+    "fr": "Tableau de recrutement",
+    "es": "Tablón de reclutamiento"
+   },
+   "text": {
+    "en": "Guilds that are recruiting listed on the website, with the classes they want.",
+    "de": "Gilden, die rekrutieren, auf der Website mit den gesuchten Klassen.",
+    "fr": "Les guildes qui recrutent listées sur le site, avec les classes recherchées.",
+    "es": "Las hermandades que reclutan, en la web, con las clases que buscan."
+   }
+  },
+  {
+   "n": 32,
+   "group": "rep",
+   "status": "thinking",
+   "title": {
+    "en": "Seasons",
+    "de": "Saisons",
+    "fr": "Saisons",
+    "es": "Temporadas"
+   },
+   "text": {
+    "en": "Three-month seasons with their own achievements and a title badge that stays.",
+    "de": "Dreimonatige Saisons mit eigenen Erfolgen und einem Titelabzeichen, das bleibt.",
+    "fr": "Des saisons de trois mois avec leurs hauts faits et un badge de titre qui reste.",
+    "es": "Temporadas de tres meses con sus logros y una insignia de título que se queda."
+   }
+  },
+  {
+   "n": 33,
+   "group": "pvp",
+   "status": "thinking",
+   "title": {
+    "en": "Kill of the week",
+    "de": "Kill der Woche",
+    "fr": "Victoire de la semaine",
+    "es": "Muerte de la semana"
+   },
+   "text": {
+    "en": "The best kill of the week put to a guild poll on Sunday.",
+    "de": "Der beste Kill der Woche als Gildenumfrage am Sonntag.",
+    "fr": "La meilleure victoire de la semaine soumise au vote le dimanche.",
+    "es": "La mejor muerte de la semana, a votación el domingo."
+   }
+  },
+  {
+   "n": 34,
+   "group": "guild",
+   "status": "thinking",
+   "title": {
+    "en": "Guild quotes wall",
+    "de": "Zitatwand der Gilde",
+    "fr": "Mur des citations",
+    "es": "Muro de frases"
+   },
+   "text": {
+    "en": "Officers pin memorable guild chat lines to a small board.",
+    "de": "Offiziere heften denkwürdige Zeilen aus dem Gildenchat an eine kleine Wand.",
+    "fr": "Les officiers épinglent des phrases mémorables du chat de guilde.",
+    "es": "Los oficiales fijan frases memorables del chat de hermandad."
+   }
+  },
+  {
+   "n": 35,
+   "group": "everyone",
+   "status": "thinking",
+   "title": {
+    "en": "Compact mode",
+    "de": "Kompaktmodus",
+    "fr": "Mode compact",
+    "es": "Modo compacto"
+   },
+   "text": {
+    "en": "A smaller window and a slim Home for laptops and small screens.",
+    "de": "Ein kleineres Fenster und eine schlanke Startseite für Laptops und kleine Bildschirme.",
+    "fr": "Une fenêtre plus petite et un accueil allégé pour les petits écrans.",
+    "es": "Una ventana más pequeña y un Inicio ligero para pantallas pequeñas."
+   }
+  }
  ]
 }
