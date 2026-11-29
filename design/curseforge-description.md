@@ -68,9 +68,9 @@ Guild alerts drop in at the top of the screen as banners. Each kind has its own 
 - **Quiet mode** holds alerts during dungeons, raids or combat.
 - Choose which alerts you see, or switch the banners to the classic raid warning text or to chat only.
 
-## 87 alert sounds, and your own
+## 101 alert sounds, and your own
 Every kind of alert has its own sound, and you can change any of them in **Settings > Sounds**.
-- **87 sound effects made for Warcrest**, in eight kinds:
+- **101 sounds**, in nine kinds:
   - **Horns & fanfares:** war horn, battle horn, royal fanfare, rally cry.
   - **Bells & chimes:** church bells, wind chimes, music box, singing bowl, death toll.
   - **Drums:** war drums, taiko, timpani roll.
@@ -79,6 +79,7 @@ Every kind of alert has its own sound, and you can change any of them in **Setti
   - **Alerts:** siren, klaxon, countdown, radar ping.
   - **Nature:** thunder, rain, wind, wolf howl, raven.
   - **Music:** harp, lute, flute, organ, marimba.
+  - **Guild sounds:** enemy spotted, tango down, evil laugh, "are you kidding me" and more voice lines and clips.
 - The game's own sounds too, and sounds your other add-ons share (SharedMedia) if you turn them on.
 - **Add your own .ogg or .mp3 files:** drop them in a WarcrestSounds folder and add them by name. Updates never touch them.
 - Hear any sound with one click, search by name or kind, and pick which volume channel alerts play on.

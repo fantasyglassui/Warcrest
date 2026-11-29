@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.6.1", date = "Nov 29, 2026", items = {
+    "14 new alert sounds, 101 in all: a new Guild sounds kind with voice lines and clips like Enemy spotted, Tango down and Evil laugh (Settings > Sounds).",
+  } },
   { version = "4.6.0", date = "Nov 29, 2026", items = {
     "New ways to show off titles: on guildmates' tooltips, in death alerts and the weekly recap, a banner when a titled guildmate comes online, /wc flex, and a Titles view on Achievements listing every title in the guild, rarest first.",
     "The Achievements button on a player card now shows their achievements (the card was covering them).",

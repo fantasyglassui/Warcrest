@@ -12,7 +12,7 @@ The Sounds view lists each kind of alert: guild kill, guild member down, wanted 
 
 The picker has:
 
-- **Warcrest's sounds**: 87 effects made for Warcrest, in eight kinds: horns and fanfares, bells and chimes, drums, combat, magic, alerts, nature and music. The picker shows each sound's kind, and you can search by it (type "drums" or "magic").
+- **Warcrest's sounds**: 101 sounds, in nine kinds: horns and fanfares, bells and chimes, drums, combat, magic, alerts, nature, music and guild sounds (voice lines and clips). The picker shows each sound's kind, and you can search by it (type "drums" or "magic").
 - **Your own sounds** (see below).
 - **Sounds from other add-ons** (SharedMedia), only if you tick **Sounds from other add-ons** in Settings > Sounds. They're named by those add-ons' makers.
 - **The game's sounds**, such as the ready check, battleground ready and epic loot.

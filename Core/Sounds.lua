@@ -3,9 +3,9 @@
   Alert sounds. Every kind of alert (a guild kill, a wanted ganker spotted, a
   boss down...) has its own sound, and you can pick any sound for each one:
 
-    - Warcrest's own 87 sounds (Media/Sounds), made for these alerts, in
-      kinds: horns and fanfares, bells, drums, combat, magic, alerts,
-      nature and music,
+    - Warcrest's own 101 sounds (Media/Sounds), in kinds: horns and
+      fanfares, bells, drums, combat, magic, alerts, nature, music and
+      guild sounds (voice lines and clips from The Imperium),
     - the game's sounds,
     - sounds from SharedMedia add-ons (LibSharedMedia), if you turn on
       "Sounds from other add-ons" (they're named by those add-ons' makers),
@@ -63,6 +63,12 @@ local OWN_SOUNDS = {
   { "Nature", {
     { "Thunder", "Thunder" }, { "Thunderclap", "Thunderclap" }, { "RainBurst", "Rain" }, { "WindGust", "Wind" },
     { "WolfHowl", "Wolf howl" }, { "RavenCaw", "Raven" }, { "LowGrowl", "Low growl" },
+  } },
+  { "Guild sounds", {
+    { "EnemySpotted", "Enemy spotted" }, { "TangoDown", "Tango down" }, { "Gunshot", "Gunshot" },
+    { "EvilLaugh", "Evil laugh" }, { "AreYouKidding", "Are you kidding me" }, { "WipeYourselfOff", "Wipe yourself off" },
+    { "NutsOfSteel", "Nuts of steel" }, { "MGSAlert", "Alert!" }, { "Ocarina", "Ocarina" }, { "DarkIntro", "Dark intro" },
+    { "Cob", "Cob" }, { "Daysblade", "Daysblade" }, { "Smoking", "Smoking" }, { "MeatMenu", "Meat menu" },
   } },
   { "Music", {
     { "HarpGliss", "Harp" }, { "LutePluck", "Lute" }, { "Pizzicato", "Pizzicato" }, { "MarimbaDing", "Marimba" },
