@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.6.3
+- **Fixed "The game blocked UNKNOWN()"** when the world map showed Warcrest's marks (deaths and wanted sightings). Since 4.5.6 the marks set which clicks pass through them themselves, outside combat, which the game also blocks for add-ons. They no longer do, as in 4.5.5. Right-clicking a Warcrest mark no longer zooms the map out; hover and click still work.
+
 ## 4.6.2
 - **/warcrest report** says more about blocked actions: whether you were in combat and what Warcrest handled just before (the game's own report often says only UNKNOWN()).
 - **/warcrest report** keeps the last guild chat line apart from the last chat line, so it shows whether titles in chat work for guildmates even after a trade-channel message.

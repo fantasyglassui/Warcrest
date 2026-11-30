@@ -79,15 +79,10 @@ function pinMethods:OnMouseLeave()
 end
 
 -- The map sets which clicks go through each pin when it places it. The game
--- only lets that happen outside combat, so in combat it's skipped for
--- Warcrest's pins (they handle their own clicks): no "The game blocked
--- SetPassThroughButtons()".
-local frameMeta = getmetatable(CreateFrame("Frame"))
-local realSetPassThrough = frameMeta and type(frameMeta.__index) == "table" and frameMeta.__index.SetPassThroughButtons
-function pinMethods:SetPassThroughButtons(...)
-  if InCombatLockdown() or not realSetPassThrough then return end
-  realSetPassThrough(self, ...) -- out of combat, right-click on a pin still zooms the map out
-end
+-- doesn't let add-ons do that (in combat it reports SetPassThroughButtons(),
+-- out of combat UNKNOWN()), so Warcrest's pins never do: they handle their own
+-- clicks. The cost: right-clicking a Warcrest mark doesn't zoom the map out.
+function pinMethods:SetPassThroughButtons() end
 
 function pinMethods:OnMouseUp(button)
   if button ~= "LeftButton" then return end

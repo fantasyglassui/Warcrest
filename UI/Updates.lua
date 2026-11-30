@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.6.3", date = "Nov 30, 2026", items = {
+    "Fixed \"The game blocked UNKNOWN()\" from Warcrest's world map marks.",
+  } },
   { version = "4.6.2", date = "Nov 29, 2026", items = {
     "/warcrest report says more about blocked actions and titles in chat, to find what causes them.",
   } },

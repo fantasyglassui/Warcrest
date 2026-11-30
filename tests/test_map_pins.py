@@ -59,3 +59,17 @@ def test_the_pin_template_has_no_hover_scripts_of_its_own():
     xml = open(os.path.join(os.path.dirname(__file__), "..", "UI", "MapPins.xml")).read()
     xml = re.sub(r"<!--.*?-->", "", xml, flags=re.S)
     assert "<OnEnter" not in xml and "<OnLeave" not in xml
+
+
+
+def test_pins_never_set_pass_through_themselves_even_out_of_combat():
+    # Calling the real one from Warcrest's own code is blocked too, reported as UNKNOWN().
+    guild = Guild(M, setup=lambda c: c.run(MAP))
+    a = guild["Alice"]
+    a.login()
+    guild.run(2)
+    src = open(__import__("os").path.join(__import__("os").path.dirname(__file__), "..", "UI", "MapPins.lua")).read()
+    body = src.split("function pinMethods:SetPassThroughButtons(")[1].split("\n")[0]
+    assert body.strip() == ") end"
+    a.lua.eval('function() WarcrestDeathPinMixin.SetPassThroughButtons({}, "LeftButton") end')()
+    assert not a.errors()
