@@ -3,7 +3,7 @@
 ## 4.8.0
 ### Sturdier syncing and DKP
 - **Records from guildmates are checked more strictly:** a shared record must carry its author's own id and time, numbers must be real numbers, and times can't be in the future. Sign-ups must name a real event, answer and role, and can only come from the player signing up (or an officer).
-- **Two different records with the same id** are reported in /warcrest report instead of one silently replacing the other.
+- **Two different records with the same id** are reported in /warcrest report; the first one is kept, as before.
 - **Days that didn't match** when syncing with an officer are asked for again after 14 minutes instead of only once a session.
 - **Big catch-up replies** (history, ledger days) are fed into the send queue a little at a time, so they no longer fill it up and drop other messages.
 - **Leaving or changing guild** cancels anything still waiting to be sent to the old guild.
