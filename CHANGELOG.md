@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.7.0
+- **K/D on the PvP tab:** each name on Top head hunters shows its K/D (killing blows per PvP death) for the period picked, with their PvP deaths when you hover it. A new **Your K/D** line shows your own. Battleground deaths don't count.
+- **WoW Forever look:** an optional skin in the game's own style, with dark stone panels, gold edges and headings, red buttons with yellow text and the game's font. Turn it on in **Settings > Accessibility > Look**, then /reload. Warcrest's own look stays the default.
+
 ## 4.6.3
 - **Fixed "The game blocked UNKNOWN()"** when the world map showed Warcrest's marks (deaths and wanted sightings). Since 4.5.6 the marks set which clicks pass through them themselves, outside combat, which the game also blocks for add-ons. They no longer do, as in 4.5.5. Right-clicking a Warcrest mark no longer zooms the map out; hover and click still work.
 

@@ -11,6 +11,10 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.7.0", date = "Dec 2, 2026", items = {
+    "K/D on the PvP tab: every name on Top head hunters shows its kills per PvP death, and a new line shows your own.",
+    "A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look).",
+  } },
   { version = "4.6.3", date = "Nov 30, 2026", items = {
     "Fixed \"The game blocked UNKNOWN()\" from Warcrest's world map marks.",
   } },

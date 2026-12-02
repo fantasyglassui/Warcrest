@@ -2762,4 +2762,6 @@ ns.LOCALES.deDE = {
   ["Look"] = "Aussehen",
   ["WoW Forever"] = "WoW Forever",
   ["Warcrest's own dark look, or WoW Forever: the game's style, with gold edges and headings, red buttons and the game's font."] = "Das dunkle Warcrest-Aussehen oder WoW Forever: der Stil des Spiels, mit goldenen Rändern und Überschriften, roten Knöpfen und der Schrift des Spiels.",
+  ["K/D on the PvP tab: every name on Top head hunters shows its kills per PvP death, and a new line shows your own."] = "K/D im PvP-Tab: jeder Name bei den besten Kopfgeldjägern zeigt seine Kills pro PvP-Tod, und eine neue Zeile zeigt deine eigene.",
+  ["A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look)."] = "Ein WoW-Forever-Aussehen: der Stil des Spiels, mit goldenen Rändern, roten Knöpfen und der Schrift des Spiels (Einstellungen > Barrierefreiheit > Aussehen).",
 }
