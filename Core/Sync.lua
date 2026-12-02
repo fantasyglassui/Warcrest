@@ -22,7 +22,6 @@ local CLAIM_WINDOW = 30           -- seconds a claim to answer someone lasts
 local claimed = {}                -- requester -> time someone said they'd answer
 local refreshPending = false
 
-local function enqueue(target, ...) ns.QueueTo(target, ...) end
 
 ------------------------------------------------------------------------
 -- Asking for history
@@ -78,8 +77,11 @@ end
 ns.OnMessage("HQ", function(parts, sender)
   if ns.IsMe(sender) then return end
   local since = tonumber(parts[2])
-  if not since then return end
-  local entries = collect(since, parts[6] == "deep" and DEEP_MAX or MAX_ENTRIES)
+  if not ns.Finite(since) or ns.RankOf(sender) == nil then return end
+  since = math.max(since, time() - (parts[6] == "deep" and DEEP_WINDOW or WINDOW))
+  local limit = parts[6] == "deep" and DEEP_MAX or MAX_ENTRIES
+  local entries = collect(since, limit)
+  if #entries == limit then ns.RecordIssue("history response reached record limit") end
   -- Clears they missed (only an officer's word is trusted for these).
   local wipes = {}
   if ns.IsAddonOfficer() then
@@ -96,15 +98,17 @@ ns.OnMessage("HQ", function(parts, sender)
     local c = claimed[who]
     if c and GetTime() - c < CLAIM_WINDOW then return end
     ns.Send("HS", who)
-    for _, w in ipairs(wipes) do enqueue(sender, "HW", w[1], w[2]) end
-    for _, e in ipairs(entries) do enqueue(sender, unpack(e, 2)) end
-    enqueue(sender, "HE", #entries)
+    local rows = {}
+    for _, w in ipairs(wipes) do rows[#rows+1] = {"HW", w[1], w[2]} end
+    for _, e in ipairs(entries) do rows[#rows+1] = {unpack(e, 2)} end
+    rows[#rows+1] = {"HE", #entries}
+    ns.QueueBatch(sender, rows)
   end)
 end)
 
 -- Someone said they'll answer a request.
-ns.OnMessage("HS", function(parts)
-  if parts[2] then claimed[ns.fullName(parts[2])] = GetTime() end
+ns.OnMessage("HS", function(parts, sender)
+  if ns.RankOf(sender) ~= nil and parts[2] then claimed[ns.fullName(parts[2])] = GetTime() end
 end)
 
 ------------------------------------------------------------------------
@@ -129,7 +133,7 @@ end
 
 ns.OnMessage("HD", function(p)
   local t, kind = tonumber(p[2]), p[4]
-  if not t or not DEATH_KINDS[kind] or not p[3] or p[3] == "" then return end
+  if not ns.Finite(t) or t > time()+300 or ns.BeforeRelease(t) or not DEATH_KINDS[kind] or not p[3] or p[3] == "" then return end
   local mapID, x, y = tonumber(p[10]), tonumber(p[11]), tonumber(p[12])
   local valid = mapID and x and y and x >= 0 and x <= 1 and y >= 0 and y <= 1
   local kg = p[13] ~= "" and p[13] or nil
@@ -144,7 +148,7 @@ end)
 
 ns.OnMessage("HK", function(p)
   local t, kind = tonumber(p[2]), p[3]
-  if not t or (kind ~= "kill_world" and kind ~= "kill_bg") or not p[4] or p[4] == "" then return end
+  if not ns.Finite(t) or t > time()+300 or ns.BeforeRelease(t) or (kind ~= "kill_world" and kind ~= "kill_bg") or not p[4] or p[4] == "" then return end
   local killers = {}
   for name in (p[6] or ""):gmatch("[^,]+") do killers[#killers + 1] = name end
   if #killers == 0 then return end

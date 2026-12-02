@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.8.0
+### Sturdier syncing and DKP
+- **Records from guildmates are checked more strictly:** a shared record must carry its author's own id and time, numbers must be real numbers, and times can't be in the future. Sign-ups must name a real event, answer and role, and can only come from the player signing up (or an officer).
+- **Two different records with the same id** are reported in /warcrest report instead of one silently replacing the other.
+- **Days that didn't match** when syncing with an officer are asked for again after 14 minutes instead of only once a session.
+- **Big catch-up replies** (history, ledger days) are fed into the send queue a little at a time, so they no longer fill it up and drop other messages.
+- **Leaving or changing guild** cancels anything still waiting to be sent to the old guild.
+- **Loot auctions:** only the officer running an auction can update or end it, bids after the timer are ignored, and if the winner's DKP fell below the price before the end (or the officer lost their rank) the auction is cancelled instead of putting them in debt.
+- **DKP awards** give a name listed twice its DKP only once.
+- **Saved data:** broken parts of your saved records are set aside on load instead of stopping Warcrest, and anything the game can't save (or a loop) is removed before saving.
+- **/warcrest report** lists bulk replies still waiting and counts of sync problems (queue full, retries used up, records refused).
+
+### Fixes
+- **Your K/D** on the PvP tab counts your killing blows the same way as the board.
+
 ## 4.7.0
 - **K/D on the PvP tab:** each name on Top head hunters shows its K/D (killing blows per PvP death) for the period picked, with their PvP deaths when you hover it. A new **Your K/D** line shows your own. Battleground deaths don't count.
 - **WoW Forever look:** an optional skin in the game's own style, with dark stone panels, gold edges and headings, red buttons with yellow text and the game's font. Turn it on in **Settings > Accessibility > Look**, then /reload. Warcrest's own look stays the default.

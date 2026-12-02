@@ -32,9 +32,17 @@ local function sizes(db)
 end
 
 ns.OnLoad(function()
+  for _, key in ipairs({"ledger","killLog","deathLog","achievements","wipes","audit"}) do
+    if ns.db[key] ~= nil and type(ns.db[key]) ~= "table" then
+      ns.db.devDataQuarantine = type(ns.db.devDataQuarantine) == "table" and ns.db.devDataQuarantine or {}
+      ns.db.devDataQuarantine[key] = ns.db[key]; ns.db[key] = {}
+      ns.RecordIssue("invalid saved table quarantined")
+    end
+  end
   local last = type(WarcrestState) == "table" and WarcrestState or nil
   local now = sizes(ns.db)
-  local had = last and ((last.kills or 0) + (last.deaths or 0) + (last.ledger or 0)) or 0
+  local function prior(key) return last and tonumber(last[key]) or 0 end
+  local had = prior("kills") + prior("deaths") + prior("ledger")
   local has = now.kills + now.deaths + now.ledger
   if had > 0 and has == 0 then
     -- The saved data didn't come back.
@@ -46,27 +54,36 @@ ns.OnLoad(function()
       if ns.RequestHistory then ns.RequestHistory(false, true) end
       if ns.RequestLedger then ns.RequestLedger() end
     end)
+  elseif last and not ns.isNewInstall and (now.kills < prior("kills") or now.deaths < prior("deaths") or now.ledger < prior("ledger")) then
+    -- A wipe or season compaction can legitimately reduce counts. Report, do not restore automatically.
+    ns.RecordIssue("saved history count decreased; verify wipe or compaction")
   end
 end)
 
 -- Take out anything the game can't write (secret values, functions), so the save never fails.
-local function clean(t, depth, seen)
-  if depth > 12 or seen[t] then return end
-  seen[t] = true
-  for k, v in pairs(t) do
-    local bad = (issecretvalue and (issecretvalue(k) or issecretvalue(v)))
-      or type(v) == "function" or type(v) == "userdata" or type(v) == "thread"
-    if bad then
-      t[k] = nil
-    elseif type(v) == "table" then
-      clean(v, depth + 1, seen)
+local function clean(root)
+  local active, done = {}, {}
+  local function visit(t)
+    active[t] = true
+    for k,v in pairs(t) do
+      local kt, vt = type(k), type(v)
+      local bad = (issecretvalue and (issecretvalue(k) or issecretvalue(v)))
+        or (kt ~= "string" and kt ~= "number" and kt ~= "boolean")
+        or (vt ~= "string" and vt ~= "number" and vt ~= "boolean" and vt ~= "table")
+        or (vt == "number" and not ns.Finite(v))
+      if bad or (vt == "table" and active[v]) then
+        t[k]=nil; ns.RecordIssue("unsavable data removed")
+      elseif vt=="table" and not done[v] then visit(v) end
     end
+    active[t]=nil; done[t]=true
   end
+  visit(root)
 end
+ns.CleanSavedData = clean
 
 ns.OnEvent("PLAYER_LOGOUT", function()
   if not ns.db then return end
-  pcall(clean, ns.db, 0, {})
+  ns.SafeCall("saved data sanitation", clean, ns.db)
   local s = sizes(ns.db)
   s.savedAt, s.version = time(), ns.version
   WarcrestState = s

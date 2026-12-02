@@ -302,7 +302,9 @@ end
 -- Award (or with a negative amount, deduct) DKP. Big groups are split
 -- across several entries so each fits in one message.
 function ns.AwardDKP(names, amount, reason)
-  amount = math.floor(tonumber(amount) or 0)
+  amount = tonumber(amount)
+  if not ns.Finite(amount) or type(names) ~= "table" then return end
+  amount = math.floor(amount)
   if amount == 0 or #names == 0 then return end
   if not ns.IsAddonOfficer() then ns.Say("Only officers can change DKP.") return end
   reason = (reason and reason ~= "") and reason or "Officer adjustment"
@@ -311,10 +313,14 @@ function ns.AwardDKP(names, amount, reason)
     if #chunk > 0 then ns.LedgerAdd("DK", { amount = amount, names = table.concat(chunk, ","), reason = reason }) end
     chunk, len = {}, 0
   end
+  local seen = {}
   for _, name in ipairs(names) do
-    if len + #name > NAMES_PER_ENTRY_CHARS then flush() end
-    chunk[#chunk + 1] = name
-    len = len + #name + 1
+    if type(name) == "string" and name ~= "" and not seen[ns.Key(name)] then
+      seen[ns.Key(name)] = true
+      if len + #name > NAMES_PER_ENTRY_CHARS then flush() end
+      chunk[#chunk + 1] = name
+      len = len + #name + 1
+    end
   end
   flush()
   return true
@@ -627,6 +633,11 @@ local function finish()
       a.high = list[2] and math.min(list[1].amount, list[2].amount + 1) or a.min
     end
   end
+  if a.bidder and (not ns.IsAddonOfficer() or ns.Balance(a.bidder) < a.high) then
+    ns.RecordIssue("auction cancelled: winner balance or permissions changed")
+    ns.SendRaid("B4", a.id, "", 0, "cancelled")
+    return
+  end
   if a.bidder then
     ns.AwardDKP({ a.bidder }, -a.high, "Won " .. a.link)
     ns.SendRaid("B4", a.id, Ambiguate(a.bidder, "short"), a.high)
@@ -734,8 +745,10 @@ function ns.AuctionRunning() return auction ~= nil or roll ~= nil end
 -- A bid arrived. Only the officer running the auction acts on it.
 ns.OnMessage("B2", function(p, sender)
   local a = auction
-  if not a or p[2] ~= a.id then return end
-  local amount = math.floor(tonumber(p[3]) or 0)
+  if not a or p[2] ~= a.id or GetTime() >= a.ends then return end
+  local raw = tonumber(p[3])
+  if not ns.Finite(raw) then return end
+  local amount = math.floor(raw)
   local function reject(reason) ns.SendTo(sender, "B5", a.id, reason) end
   if ns.RankOf(sender) == nil then return reject("Only guild members can bid.") end
   if a.hidden then
@@ -764,27 +777,30 @@ ns.OnLoad(function() C_Timer.NewTicker(0.5, tick) end)
 ns.auction = nil -- what the bid window shows
 
 ns.OnMessage("B1", function(p, sender)
+  if not ns.IsOfficerName(sender) or not p[2] or p[2] == "" then return end
   local link = p[3]
   if not link or link == "" then return end
   local duration = tonumber(p[5]) or 30
+  if not ns.Finite(duration) or duration < 0 or duration > 86400 then return end
   ns.auction = { id = p[2], link = link, min = tonumber(p[4]) or 1, high = 0, leader = nil,
-    ends = GetTime() + duration, by = Ambiguate(sender, "short"), hidden = p[6] == "hidden" }
+    ends = GetTime() + duration, by = Ambiguate(sender, "short"), owner = ns.Key(sender), hidden = p[6] == "hidden" }
   if ns.ShowAuctionWindow then ns.ShowAuctionWindow() end
   ns.Notify(ns.TF("|cffffd200Loot auction: %s - minimum bid %d DKP.|r", link, ns.auction.min), nil, nil, true, "loot")
   if ns.OnAuctionStarted then ns.OnAuctionStarted(ns.auction) end
 end)
 
-ns.OnMessage("B3", function(p)
+ns.OnMessage("B3", function(p, sender)
   local a = ns.auction
-  if not a or a.id ~= p[2] then return end
+  if not a or a.id ~= p[2] or a.owner ~= ns.Key(sender) or not ns.IsOfficerName(sender) then return end
   a.high, a.leader = tonumber(p[3]) or a.high, (p[4] ~= "" and p[4]) or a.leader
   a.ends = GetTime() + (tonumber(p[5]) or 0)
   if ns.RefreshAuctionWindow then ns.RefreshAuctionWindow() end
 end)
 
-ns.OnMessage("B4", function(p)
+ns.OnMessage("B4", function(p, sender)
   local a = ns.auction
-  if not a or a.id ~= p[2] then return end
+  if not a or a.id ~= p[2] or a.owner ~= ns.Key(sender) or not ns.IsOfficerName(sender) then return end
+  if a.done then return end
   a.done = true
   local winner, amount = p[3], tonumber(p[4]) or 0
   if p[5] == "roll" then
@@ -806,17 +822,17 @@ ns.OnMessage("B4", function(p)
 end)
 
 -- A free roll opened (nobody bid).
-ns.OnMessage("B7", function(p)
+ns.OnMessage("B7", function(p, sender)
   local a = ns.auction
-  if not a or a.id ~= p[2] then return end
+  if not a or a.id ~= p[2] or a.owner ~= ns.Key(sender) or not ns.IsOfficerName(sender) then return end
   a.rolling, a.ends = true, GetTime() + (tonumber(p[3]) or 20)
   if ns.RefreshAuctionWindow then ns.RefreshAuctionWindow() end
 end)
 
 -- The free roll's result.
-ns.OnMessage("B8", function(p)
+ns.OnMessage("B8", function(p, sender)
   local a = ns.auction
-  if not a or a.id ~= p[2] then return end
+  if not a or a.id ~= p[2] or a.owner ~= ns.Key(sender) or not ns.IsOfficerName(sender) then return end
   a.rolling, a.done = false, true
   local winner, value = p[3], tonumber(p[4]) or 0
   a.result = (winner and winner ~= "") and ("%s won the roll (%d)."):format(winner, value) or "Nobody rolled."
@@ -833,22 +849,24 @@ function ns.RollForItem()
 end
 
 -- Hidden bids: the officer confirms yours privately.
-ns.OnMessage("B6", function(p)
+ns.OnMessage("B6", function(p, sender)
   local a = ns.auction
-  if not a or a.id ~= p[2] then return end
+  if not a or a.id ~= p[2] or a.owner ~= ns.Key(sender) or not ns.IsOfficerName(sender) then return end
   a.myBid = tonumber(p[3])
   if ns.RefreshAuctionWindow then ns.RefreshAuctionWindow() end
 end)
 
-ns.OnMessage("B5", function(p)
+ns.OnMessage("B5", function(p, sender)
   local a = ns.auction
-  if a and a.id == p[2] then ns.Say("|cffff6060Bid not accepted: " .. (p[3] or "") .. "|r") end
+  if a and a.id == p[2] and a.owner == ns.Key(sender) and ns.IsOfficerName(sender) then ns.Say("|cffff6060Bid not accepted: " .. (p[3] or "") .. "|r") end
 end)
 
 function ns.PlaceBid(amount)
   local a = ns.auction
   if not a or a.done then return end
-  amount = math.floor(tonumber(amount) or 0)
+  amount = tonumber(amount)
+  if not ns.Finite(amount) then return end
+  amount = math.floor(amount)
   if amount <= 0 then return end
   ns.SendRaid("B2", a.id, amount)
 end

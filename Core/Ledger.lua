@@ -24,7 +24,7 @@ local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, K
   GG = true, GQ = true, RA = true }
 -- Member entries that must come straight from the player who made them (or
 -- be passed along by an officer), so nobody can make one in someone else's name.
-local DIRECT_ONLY = { AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
+local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
   GE = true, GX = true, GS = true, GT = true, PF = true, AN = true,
   PO = true, PV = true, PC = true, CO = true, CU = true, BP = true, GR = true }
 -- Fields of each kind, in message order.
@@ -110,7 +110,7 @@ local function changed()
   changePending = true
   C_Timer.After(0.5, function()
     changePending = false
-    for _, fn in ipairs(listeners) do pcall(fn) end
+    for _, fn in ipairs(listeners) do ns.SafeCall("ledger listener", fn) end
     if ns.RefreshPanel then ns.RefreshPanel() end
   end)
 end
@@ -129,12 +129,20 @@ local function decode(p)
   local fields = FIELDS[kind]
   if not fields then return end
   local e = { id = p[2], t = tonumber(p[3]), a = p[4], k = kind }
-  if not e.id or e.id == "" or not e.t or not e.a or e.a == "" then return end
+  if not e.id or e.id == "" or #e.id > 160 or not ns.Finite(e.t) or e.t % 1 ~= 0
+      or e.t > GetServerTime() + 300 or not e.a or e.a == "" or #e.a > 100 then return end
+  local author, stamp = e.id:match("^(.+):(%d+):%d+$")
+  if not author or ns.Key(author) ~= ns.Key(e.a) or tonumber(stamp) ~= e.t then return end
   for i, f in ipairs(fields) do
     local v = p[5 + i] or ""
-    if NUMERIC[f] then v = tonumber(v) or 0 end
+    if NUMERIC[f] then
+      v = tonumber(v)
+      if not ns.Finite(v) then return end
+    end
     e[f] = v
   end
+  if kind == "SU" and (e.ref == "" or not ({accept=true,tentative=true,decline=true})[e.status]
+      or not ({tank=true,healer=true,dps=true})[e.role]) then return end
   return e
 end
 
@@ -226,7 +234,11 @@ local function prune()
 end
 
 local function store(e)
-  if ns.db.ledger[e.id] then return false end
+  local existing = ns.db.ledger[e.id]
+  if existing then
+    if table.concat(encode(existing), ns.SEP) ~= table.concat(encode(e), ns.SEP) then ns.RecordIssue("ledger ID conflict") end
+    return false
+  end
   if archived(e) then return false end -- history from before the season stays archived
   ns.db.ledger[e.id] = e
   version = version + 1
@@ -241,6 +253,7 @@ end
 
 -- Make a new entry as yourself, keep it and send it to the guild.
 function ns.LedgerAdd(kind, fields)
+  if not FIELDS[kind] or type(fields) ~= "table" then return end
   if OFFICER_KINDS[kind] and not ns.IsAddonOfficer() then
     ns.Say("Only officers can do that.")
     return
@@ -249,11 +262,14 @@ function ns.LedgerAdd(kind, fields)
   local me = UnitName("player")
   local t = GetServerTime()
   local e = { id = me .. ":" .. t .. ":" .. counter, t = t, a = me, k = kind }
-  for k, v in pairs(fields) do e[k] = v end
+  for _, k in ipairs(FIELDS[kind]) do e[k] = fields[k] end
+  while ns.db.ledger[e.id] do
+    counter = counter + 1; e.id = me .. ":" .. t .. ":" .. counter
+  end
   for _, f in ipairs(FIELDS[kind]) do
     if NUMERIC[f] then e[f] = tonumber(e[f]) or 0 else e[f] = ns.Clean(e[f] or "") end
   end
-  store(e)
+  if not store(e) then return end
   ns.Send(unpack(encode(e)))
   changed()
   return e
@@ -261,6 +277,15 @@ end
 
 ns.OnLoad(function()
   ns.db.ledger = ns.db.ledger or {}
+  -- Preserve malformed records separately; never let them break the active index.
+  for id, entry in pairs(ns.db.ledger) do
+    if type(entry) ~= "table" or type(entry.id) ~= "string" or entry.id ~= id
+        or not FIELDS[entry.k] or not ns.Finite(entry.t) or type(entry.a) ~= "string" then
+      ns.db.devLedgerQuarantine = type(ns.db.devLedgerQuarantine) == "table" and ns.db.devLedgerQuarantine or {}
+      ns.db.devLedgerQuarantine[id] = entry; ns.db.ledger[id] = nil
+      ns.RecordIssue("malformed ledger record quarantined")
+    end
+  end
   index()
   if season and prune() > 0 then index() end
 end)
@@ -283,11 +308,12 @@ local function receive(p, sender, retried)
     C_Timer.After(5, function() receive(p, sender, true) end)
     return
   end
+  if ns.RankOf(sender) == nil then return end
   if ns.Key(sender) ~= ns.Key(e.a) then
     -- Passed along by someone other than its author: officer entries only from officers.
     if (OFFICER_KINDS[e.k] or DIRECT_ONLY[e.k]) and not ns.IsOfficerName(sender) then return end
   end
-  if not authorAllowed(e) then return end
+  if not authorAllowed(e) then ns.RecordIssue("ledger author not currently authorized"); return end
   if store(e) then changed() end
 end
 
@@ -309,33 +335,36 @@ local function idHash(id)
 end
 
 -- day -> count, and day -> the sum of the day's id numbers.
+local digestVersion, digestCounts, digestSums, digestFull, digestN, digestNewest, digestDayContent
 local function digest()
-  local d, sums = {}, {}
+  if digestVersion == version then return digestCounts, digestSums, digestFull, digestN, digestNewest, digestDayContent end
+  local d, sums, full, n, newest, content = {}, {}, 0, 0, 0, {}
   for _, e in pairs(ns.db.ledger) do
     local day = dayOf(e.t)
     d[day] = (d[day] or 0) + 1
     sums[day] = ((sums[day] or 0) + idHash(e.id)) % 2147483647
+    local h = idHash(table.concat(encode(e), ns.SEP))
+    full = (full + h) % 2147483647
+    content[day] = ((content[day] or 0) + h) % 2147483647
+    n = n + 1; newest = math.max(newest, e.t)
   end
-  return d, sums
+  digestVersion, digestCounts, digestSums, digestFull, digestN, digestNewest, digestDayContent = version, d, sums, full, n, newest, content
+  return d, sums, full, n, newest, content
 end
 
 local function stats()
-  local n, newest = 0, 0
-  for _, e in pairs(ns.db.ledger) do
-    n = n + 1
-    if e.t > newest then newest = e.t end
-  end
-  return n, newest
+  local _, _, full, n, newest = digest()
+  return n, newest, full
 end
 
 function ns.RequestLedger()
-  local n, newest = stats()
-  ns.Send("LQ", n, newest)
+  local n, newest, full = stats()
+  ns.Send("LQ", n, newest, full, "content1")
 end
 
 table.insert(ns.OnGuildReady, function()
   C_Timer.After(20, ns.RequestLedger)
-  C_Timer.NewTicker(15 * 60, ns.RequestLedger)
+  if not ns.ledgerRetryTicker then ns.ledgerRetryTicker = C_Timer.NewTicker(15 * 60, ns.RequestLedger) end
 end)
 
 local claimed = {}
@@ -367,84 +396,98 @@ end
 -- Someone asked: if we have more, send them a summary of entries per day.
 -- Only officers answer (see the note at the top).
 ns.OnMessage("LQ", function(p, sender)
-  if ns.IsMe(sender) then return end
+  if ns.IsMe(sender) or ns.RankOf(sender) == nil then return end
   local theirCount, theirNewest = tonumber(p[2]) or 0, tonumber(p[3]) or 0
-  local n, newest = stats()
+  local n, newest, full = stats()
   -- Someone far behind may have lost their saved data: put back any achievements they're missing.
   if theirCount < n / 2 and ns.RestoreAchievementsLater then ns.RestoreAchievementsLater() end
   shareMineWith(sender)
   if not ns.IsAddonOfficer() then return end
   -- Answer whenever the records differ: a member with more entries than us
   -- (their own achievements, say) can still be missing some of ours.
-  if n == theirCount and newest == theirNewest then return end
+  if n == theirCount and newest == theirNewest then
+    if not p[4] or tonumber(p[4]) == full then return end
+    ns.RecordIssue("ledger content digest mismatch")
+  end
   local who = ns.fullName(sender)
   local delay = 0.5 + math.random() * 2
   C_Timer.After(delay, function()
     local c = claimed[who]
     if c and GetTime() - c < CLAIM_WINDOW then return end
     ns.Send("LS", who)
-    local chunk, len = {}, 0
-    local counts, sums = digest()
+    local chunk, len, rows = {}, 0, {}
+    local counts, sums, _, _, _, content = digest()
+    local modern = p[5] == "content1"
+    if modern then sums = content end
     for day, count in pairs(counts) do
       local item = day .. ":" .. count .. ":" .. sums[day]
       if len + #item > 200 then
-        ns.QueueTo(sender, "LG", table.concat(chunk, ","))
+        rows[#rows+1] = {"LG", table.concat(chunk, ","), modern and "content1" or ""}
         chunk, len = {}, 0
       end
       chunk[#chunk + 1] = item
       len = len + #item + 1
     end
-    if #chunk > 0 then ns.QueueTo(sender, "LG", table.concat(chunk, ",")) end
-    ns.QueueTo(sender, "LGE")
+    if #chunk > 0 then rows[#rows+1] = {"LG", table.concat(chunk, ","), modern and "content1" or ""} end
+    rows[#rows+1] = {"LGE"}
+    ns.QueueBatch(sender, rows)
   end)
 end)
 
-ns.OnMessage("LS", function(p)
-  if p[2] then claimed[ns.fullName(p[2])] = GetTime() end
+ns.OnMessage("LS", function(p, sender)
+  if p[2] and ns.IsOfficerName(sender) then claimed[ns.fullName(p[2])] = GetTime() end
 end)
 
 local incoming = {}
-local askedFor = {} -- "day:count:sum" -> true: days already asked for this session
+local askedFor = {} -- bounded retry cooldown, not permanent suppression
+local RETRY = 840
 
 ns.OnMessage("LG", function(p, sender)
+  if not ns.IsOfficerName(sender) then return end
   local d = incoming[sender] or {}
   incoming[sender] = d
   -- "day:count:sum" (or "day:count" from versions before 4.3.0)
   for item in (p[2] or ""):gmatch("[^,]+") do
     local day, count, sum = item:match("^(%d+):(%d+):?(%d*)$")
-    if day then d[tonumber(day)] = { tonumber(count), tonumber(sum) } end
+    if day then d[tonumber(day)] = { tonumber(count), tonumber(sum), p[3] == "content1" } end
   end
 end)
 
 -- Summary complete: ask for the days where they have more than us.
 ns.OnMessage("LGE", function(_, sender)
+  if not ns.IsOfficerName(sender) then return end
   local theirs = incoming[sender]
   incoming[sender] = nil
   if not theirs then return end
-  local mine, sums = digest()
+  local mine, sums, _, _, _, content = digest()
   local want = {}
+  for key, at in pairs(askedFor) do if GetTime()-at >= RETRY then askedFor[key]=nil end end
   for day, v in pairs(theirs) do
     local count, sum = v[1], v[2]
+    local localSum = v[3] and content[day] or sums[day]
     -- They have more that day, or not the same entries (they may have one we
     -- lack even with fewer in all).
-    -- (Once per session for the same day and contents: records that can't
-    -- match, like entries from people who've left, aren't asked for again.)
+    -- Retry after the cooldown; conflicts remain visible rather than overwritten.
     local seen = day .. ":" .. count .. ":" .. tostring(sum)
-    if (count > (mine[day] or 0) or (sum and sum ~= sums[day])) and not askedFor[seen] then
-      askedFor[seen] = true
+    if (count > (mine[day] or 0) or (sum and sum ~= localSum)) and not askedFor[seen] then
+      askedFor[seen] = GetTime()
       want[#want + 1] = day
     end
   end
   for i = 1, #want, 25 do
-    ns.QueueTo(sender, "LR", table.concat(want, ",", i, math.min(i + 24, #want)))
+    if not ns.QueueTo(sender, "LR", table.concat(want, ",", i, math.min(i + 24, #want))) then
+      askedFor = {}; break
+    end
   end
 end)
 
 -- Send every entry from the days asked for.
 ns.OnMessage("LR", function(p, sender)
-  local days = {}
+  if not ns.IsAddonOfficer() or ns.RankOf(sender) == nil then return end
+  local days, rows = {}, {}
   for d in (p[2] or ""):gmatch("%d+") do days[tonumber(d)] = true end
   for _, e in pairs(ns.db.ledger) do
-    if days[dayOf(e.t)] then ns.QueueTo(sender, unpack(encode(e))) end
+    if days[dayOf(e.t)] then rows[#rows+1] = encode(e) end
   end
+  ns.QueueBatch(sender, rows)
 end)

@@ -36,7 +36,7 @@ end
 
 local function apply(which, stamp)
   local info = LOGS[which]
-  if not info or stamp <= (ns.db.wipes[which] or 0) then return false end
+  if not info or not ns.Finite(stamp) or stamp > GetServerTime()+300 or stamp <= (ns.db.wipes[which] or 0) then return false end
   ns.db.wipes[which] = stamp
   local log = ns.db[info.db] or {}
   for i = #log, 1, -1 do

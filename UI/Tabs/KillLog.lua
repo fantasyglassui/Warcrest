@@ -126,7 +126,7 @@ local function Refresh()
   -- Your own K/D in this period.
   local me = UnitName("player")
   local myKills = 0
-  for _, k in ipairs(kills) do if ns.IsMe(k.killer) then myKills = myKills + 1 end end
+  for _, k in ipairs(kills) do if ns.IsMe(ns.KillingBlow(k)) then myKills = myKills + 1 end end
   local myDeaths = deaths[ns.Key(me)] or 0
   P.mine:SetText(ns.TF("Your K/D: %s · %d kills, %d deaths", UI.Code("text") .. ns.KDText(myKills, myDeaths) .. "|r",
     myKills, myDeaths))

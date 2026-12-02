@@ -65,6 +65,12 @@ function ns.BugReport()
   add(("History: %d shared records, %d kills, %d deaths, %d enemy guilds known, %d crafters"):format(
     count(ns.db.ledger), #(ns.db.killLog or {}), #(ns.db.deathLog or {}), count(ns.db.enemyGuilds), count(ns.db.crafters)))
   add(("Messages waiting to send: %d"):format(ns.QueueSize and ns.QueueSize() or 0))
+  if ns.ReliabilityStats then
+    local issues, jobs = ns.ReliabilityStats()
+    add(("Bulk jobs pending: %d"):format(jobs))
+    local keys = {}; for key in pairs(issues) do keys[#keys+1]=key end; table.sort(keys)
+    for _, key in ipairs(keys) do add(("Reliability: %s x%d"):format(key, issues[key])) end
+  end
   if UpdateAddOnMemoryUsage and GetAddOnMemoryUsage then
     pcall(UpdateAddOnMemoryUsage)
     local ok, kb = pcall(GetAddOnMemoryUsage, "Warcrest")

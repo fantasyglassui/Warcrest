@@ -503,7 +503,9 @@ function ns.RefreshPanel()
   if (ns.busy or 0) == 0 or now - lastRefresh >= REFRESH_GAP then return refreshNow() end
   if refreshQueued then return end
   refreshQueued = true
-  C_Timer.After(REFRESH_GAP - (now - lastRefresh), refreshNow)
+  C_Timer.After(REFRESH_GAP - (now - lastRefresh), function()
+    if refreshQueued then refreshNow() end
+  end)
 end
 
 function refreshNow()

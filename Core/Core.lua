@@ -151,6 +151,8 @@ local function safely(where, fn, ...)
   end
 end
 
+ns.SafeCall = safely
+
 ------------------------------------------------------------------------
 -- Helpers
 ------------------------------------------------------------------------
@@ -260,7 +262,7 @@ end
 -- has its own allowance and never holds up live alerts or loot bids.
 ns.PREFIX_BULK = "TheImperiumB"
 local BURST, REFILL = 8, 0.9            -- messages, and messages per second, per prefix
-local MAX_BULK = 600                    -- bulk messages waiting before new ones are dropped
+local MAX_BULK = 600                    -- bounded bulk queue; producers apply backpressure
 local URGENT = { B1 = true, B2 = true, B3 = true, B4 = true, B5 = true, K = true, D2 = true,
   S = true, L = true, W = true, L1 = true, L2 = true, L3 = true, L4 = true }
 local queues = { {}, {}, {} }           -- 1 urgent, 2 normal, 3 bulk
@@ -275,8 +277,24 @@ local function encode(...)
 end
 
 local function enqueue(level, prefix, channel, target, text)
-  if level == 3 and #queues[3] >= MAX_BULK then return end
-  table.insert(queues[level], { prefix = prefix, channel = channel, target = target, text = text, tries = 0 })
+  if level == 3 and #queues[3] >= MAX_BULK then
+    if ns.RecordIssue then ns.RecordIssue("bulk queue full") end
+    return false
+  end
+  table.insert(queues[level], { prefix = prefix, channel = channel, target = target, text = text, tries = 0, guild = GetGuildInfo("player") })
+  return true
+end
+
+function ns.BulkCapacity() return MAX_BULK - #queues[3] end
+
+-- True only when you've really left or changed guild since `queuedIn`. Right
+-- after logging in the game doesn't know your guild's name yet (nil); that
+-- isn't a change, so nothing queued then is thrown away.
+function ns.GuildChanged(queuedIn)
+  if not queuedIn then return false end
+  if not IsInGuild() then return true end
+  local now = GetGuildInfo("player")
+  return now ~= nil and now ~= queuedIn
 end
 
 local THROTTLED, LOCKDOWN = {}, 11
@@ -295,7 +313,7 @@ function ns.HandleAddonMessage(prefix, text, channel, sender)
   -- Private messages are only accepted from guild members.
   local member = sender and ns.RankOf and ns.RankOf(sender) ~= nil
   local trusted = channel == "GUILD" or ((channel == "WHISPER" or channel == "RAID") and member)
-  if (prefix == ns.PREFIX or prefix == ns.PREFIX_BULK) and trusted and sender and text then
+  if (prefix == ns.PREFIX or prefix == ns.PREFIX_BULK) and trusted and sender and type(text) == "string" and #text <= 255 then
     local parts = { strsplit(ns.SEP, text) }
     local handler = handlers[parts[1]]
     if handler then
@@ -327,15 +345,25 @@ function ns.WhisperName(target)
 end
 
 local function deliver(m)
+  if ns.GuildChanged(m.guild) then
+    if ns.RecordIssue then ns.RecordIssue("queued message cancelled after guild change") end
+    return true
+  end
   if m.channel == "GUILD" and not IsInGuild() then return true end
   if m.channel == "RAID" and not IsInRaid() then return true end
   if m.channel == "WHISPER" then
     m.target = ns.WhisperName(m.target)
-    if not m.target then return true end -- offline: drop it
+    if not m.target then
+      if ns.RecordIssue then ns.RecordIssue("whisper recipient offline") end
+      return true
+    end
   end
   if ns.ChatLocked() then return "held" end
   local ok, result = pcall(C_ChatInfo.SendAddonMessage, m.prefix, m.text, m.channel, m.target)
-  if not ok then return true end           -- a bad message: drop it
+  if not ok then
+    if ns.RecordIssue then ns.RecordIssue("transport API failure") end
+    return false
+  end
   if result == LOCKDOWN then lockedAt = GetTime() return "held" end
   if result == false or THROTTLED[result] then return false end
   -- Everyone in the guild (or raid) gets it, you included: handle your own
@@ -401,7 +429,10 @@ local function pump()
           -- The game held it back: wait a moment, then try again (a few times).
           tokens[m.prefix] = 0
           m.tries = m.tries + 1
-          if m.tries > 5 then table.remove(q, i) else i = i + 1 end
+          if m.tries > 5 then
+            if ns.RecordIssue then ns.RecordIssue("transport retries exhausted") end
+            table.remove(q, i)
+          else i = i + 1 end
         end
       else
         i = i + 1
@@ -441,7 +472,7 @@ end
 
 -- Bulk data for one guildmate (catch-up history), sent after everything else.
 function ns.QueueTo(target, ...)
-  enqueue(3, readsBulk(target) and ns.PREFIX_BULK or ns.PREFIX, "WHISPER", target, encode(...))
+  return enqueue(3, readsBulk(target) and ns.PREFIX_BULK or ns.PREFIX, "WHISPER", target, encode(...))
 end
 
 -- Send a message to every guildmate running the addon.
@@ -547,7 +578,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
       return
     end
     ns.isNewInstall = WarcrestDB == nil
-    WarcrestDB = WarcrestDB or {}
+    if type(WarcrestDB) ~= "table" then WarcrestDB = {} end
     ns.db = WarcrestDB
     ns.version = C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version") or "0"
     C_ChatInfo.RegisterAddonMessagePrefix(ns.PREFIX)
