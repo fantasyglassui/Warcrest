@@ -2754,4 +2754,12 @@ ns.LOCALES.esES = {
   ["14 new alert sounds, 101 in all: a new Guild sounds kind with voice lines and clips like Enemy spotted, Tango down and Evil laugh (Settings > Sounds)."] = "14 sonidos de alerta nuevos, 101 en total: un nuevo tipo «Sonidos de la hermandad» con frases y fragmentos como Enemigo avistado, Tango down y Risa malvada (Ajustes > Sonidos).",
   ["/warcrest report says more about blocked actions and titles in chat, to find what causes them."] = "/warcrest report dice más sobre las acciones bloqueadas y los títulos en el chat, para encontrar la causa.",
   ["Fixed \"The game blocked UNKNOWN()\" from Warcrest's world map marks."] = "Corregido «The game blocked UNKNOWN()» causado por las marcas de Warcrest en el mapa del mundo.",
+  ["K/D %s"] = "K/D %s",
+  ["%d PvP deaths · K/D %s"] = "%d muertes JcJ · K/D %s",
+  ["Your K/D: %s · %d kills, %d deaths"] = "Tu K/D: %s · %d muertes causadas, %d muertes",
+  ["K/D"] = "K/D",
+  ["Killing blows per death to an enemy player, in the period picked above. Battlegrounds don't count."] = "Golpes de gracia por cada muerte ante un jugador enemigo, en el periodo elegido arriba. Los campos de batalla no cuentan.",
+  ["Look"] = "Aspecto",
+  ["WoW Forever"] = "WoW Forever",
+  ["Warcrest's own dark look, or WoW Forever: the game's style, with gold edges and headings, red buttons and the game's font."] = "El aspecto oscuro de Warcrest, o WoW Forever: el estilo del juego, con bordes y títulos dorados, botones rojos y la fuente del juego.",
 }

@@ -38,6 +38,14 @@ UI.C = {
   good      = { hex("6fd08c") },
   warn      = { hex("ffad33") },
   bad       = { hex("ff6b6b") },
+  -- Set apart so a skin can change them on their own (UI/Access.lua, "WoW Forever").
+  heading   = { hex("f2f4f8") }, -- titles and section headings
+  label     = { hex("6b7587") }, -- small capitals over fields and columns
+  buttonText = { hex("f2f4f8") },
+  primary   = { hex("e0b94c") }, -- the main button on a screen
+  primaryEdge = { hex("e0b94c") },
+  onPrimary = { hex("14110a") },
+  field     = { hex("151a23") }, -- inside a checkbox
 }
 UI.GOLD = UI.C.accent
 
@@ -74,19 +82,19 @@ local function makeFont(key, weight, size, color)
   return f
 end
 
-makeFont("Title", "bold", 17, UI.C.text)        -- the header of the panel
+makeFont("Title", "bold", 17, UI.C.heading)        -- the header of the panel
 makeFont("Display", "bold", 22, UI.C.text)      -- big figures, like this month's leader
 makeFont("Brand", "bold", 13, UI.C.text)        -- the addon's name in the side menu
-makeFont("Heading", "bold", 13, UI.C.text)      -- section headings
+makeFont("Heading", "bold", 13, UI.C.heading)      -- section headings
 makeFont("Subheading", "semibold", 12, UI.C.text)
 makeFont("Body", "regular", 12, UI.C.textSoft)
 makeFont("Small", "regular", 11, UI.C.textSoft)
-makeFont("Label", "semibold", 10, UI.C.faint)   -- names of fields and columns
+makeFont("Label", "semibold", 10, UI.C.label)   -- names of fields and columns
 makeFont("Muted", "regular", 12, UI.C.muted)
 makeFont("MutedSmall", "regular", 10, UI.C.muted)
-makeFont("Button", "semibold", 11, UI.C.text)
+makeFont("Button", "semibold", 11, UI.C.buttonText)
 makeFont("ButtonDisabled", "semibold", 11, UI.C.faint)
-makeFont("ButtonAccent", "bold", 11, UI.C.onAccent)
+makeFont("ButtonAccent", "bold", 11, UI.C.onPrimary)
 makeFont("Nav", "semibold", 12, UI.C.navText)
 makeFont("NavActive", "semibold", 12, UI.C.accent)
 makeFont("Number", "bold", 12, UI.C.text)

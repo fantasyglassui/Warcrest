@@ -54,8 +54,8 @@ local function skinButton(b, text, width, style)
   function b:SetStyle(s)
     self.style = s
     local primary = s == "primary"
-    local bg = primary and C.accent or C.control
-    local edge = primary and C.accent or C.edge
+    local bg = primary and C.primary or C.control
+    local edge = primary and C.primaryEdge or C.edge
     self.bg:SetColorTexture(bg[1], bg[2], bg[3], 1)
     self.border:SetColor(edge[1], edge[2], edge[3], 1)
     local font = primary and UI.Fonts.ButtonAccent or UI.Fonts.Button
@@ -303,7 +303,7 @@ function UI.CheckBox(parent, size)
   size = size or 14
   local cb = CreateFrame("CheckButton", nil, parent)
   cb:SetSize(size, size)
-  UI.Fill(cb, C.control)
+  UI.Fill(cb, C.field)
   cb.border = UI.Border(cb, C.edge[1], C.edge[2], C.edge[3], 1)
   local mark = cb:CreateTexture(nil, "ARTWORK")
   mark:SetTexture(UI.IconPath("check"))

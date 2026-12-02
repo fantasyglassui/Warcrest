@@ -131,3 +131,25 @@ def test_a_key_binding_opens_the_window():
     assert 'name="WARCREST_TOGGLE"' in xml and "Warcrest_OnAddonCompartmentClick()" in xml
     _, bob = one()
     assert bob.lua.eval("BINDING_NAME_WARCREST_TOGGLE")
+
+
+def test_wow_forever_look():
+    _, bob = one()
+    C = bob.ns.UI.C
+    assert bob.ns.Access().skin == "warcrest"
+    accent = (C.primary[1], C.primary[2], C.primary[3])
+    assert accent == (C.accent[1], C.accent[2], C.accent[3])   # as shipped: the main button is gold
+    bob.ns.SetAccess("skin", "forever")
+    assert round(C.heading[2], 2) == round(0xd1 / 255, 2)       # gold headings
+    assert C.primary[1] > C.primary[2]                           # red main buttons
+    assert bob.said("/reload")
+    bob.ns.SetAccess("contrast", True)                           # still works on top
+    bob.ns.SetAccess("contrast", False)
+    bob.ns.SetAccess("skin", "warcrest")
+    assert (C.primary[1], C.primary[2], C.primary[3]) == accent
+
+
+def test_a_bad_saved_look_goes_back_to_warcrest():
+    guild = Guild([("Alice", 1), ("Bob", 3)],
+                  setup=lambda c: c.run('WarcrestDB = { access = { skin = "pink" } }'))
+    assert guild["Bob"].ns.Access().skin == "warcrest"

@@ -57,7 +57,7 @@ local function shownKills()
   elseif period == "week" then
     fromT = time() - 7 * 86400
   end
-  return ns.QueryKills("all", fromT, toT), period
+  return ns.QueryKills("all", fromT, toT), period, fromT, toT
 end
 
 -- The second line under a kill's zone.
@@ -69,7 +69,8 @@ local function detail(k)
 end
 
 local function Refresh()
-  local kills, period = shownKills()
+  local kills, period, fromT, toT = shownKills()
+  local deaths = ns.PvPDeathCounts(fromT, toT)
   P.clear:SetShown(ns.IsGuildMaster()) -- only the Guild Master can clear logs
   P.list:SetEmptyText(ns.EmptyHint(period == "all" and "No kills recorded yet." or "No kills in this period yet."))
   P.list:SetItems(kills)
@@ -108,6 +109,8 @@ local function Refresh()
       row.rank:SetText(i)
       row.name:SetText(e.name)
       row.count:SetText(e.count)
+      e.deaths = deaths[ns.Key(e.name)] or 0
+      row.kd:SetText(ns.TF("K/D %s", ns.KDText(e.count, e.deaths)))
       local c = i == 1 and C.accent or { 0.29, 0.33, 0.40 }
       row.fill:SetColorTexture(c[1], c[2], c[3], 1)
       row.fill:SetWidth(math.max(2, (SIDE_W - 62) * e.count / most))
@@ -116,13 +119,17 @@ local function Refresh()
   P.boardEmpty:SetShown(first == nil)
 
   -- The longest streak in this period.
-  local fromT, toT = ns.MonthRange(0)
-  if period == "lastmonth" then fromT, toT = ns.MonthRange(-1)
-  elseif period == "week" then fromT, toT = time() - 7 * 86400, nil
-  elseif period == "all" then fromT, toT = nil, nil end
   local best = ns.BestStreaks(fromT, toT, 1)[1]
   P.streak:SetText(best and ns.TF("Best streak: %s · %d kills in a row", UI.Code("text") .. best.name .. "|r", best.count)
     or ns.T("Best streak: none yet"))
+
+  -- Your own K/D in this period.
+  local me = UnitName("player")
+  local myKills = 0
+  for _, k in ipairs(kills) do if ns.IsMe(k.killer) then myKills = myKills + 1 end end
+  local myDeaths = deaths[ns.Key(me)] or 0
+  P.mine:SetText(ns.TF("Your K/D: %s · %d kills, %d deaths", UI.Code("text") .. ns.KDText(myKills, myDeaths) .. "|r",
+    myKills, myDeaths))
 
   -- Last month's winner.
   local lastFrom, lastTo, lastName = ns.MonthRange(-1)
@@ -415,11 +422,14 @@ local function BuildSide(page)
     row.rank:SetJustifyH("RIGHT")
     row.name = UI.Label(row, "", "Subheading")
     row.name:SetPoint("TOPLEFT", 36, -2)
-    row.name:SetWidth(SIDE_W - 100)
+    row.name:SetWidth(SIDE_W - 160)
     row.name:SetWordWrap(false)
     row.count = UI.Label(row, "", "Number")
     row.count:SetPoint("TOPRIGHT", -14, -2)
     row.count:SetJustifyH("RIGHT")
+    row.kd = UI.Label(row, "", "MutedSmall")
+    row.kd:SetPoint("TOPRIGHT", -44, -4)
+    row.kd:SetJustifyH("RIGHT")
     local track = row:CreateTexture(nil, "BORDER")
     track:SetPoint("TOPLEFT", 36, -19)
     track:SetPoint("TOPRIGHT", -14, -19)
@@ -437,6 +447,7 @@ local function BuildSide(page)
       GameTooltip:SetText(ns.TitledName(e.name))
       GameTooltip:AddLine(("%d killing blow%s, %d assist%s"):format(e.count, e.count == 1 and "" or "s",
         e.assists, e.assists == 1 and "" or "s"), 1, 1, 1)
+      GameTooltip:AddLine(ns.TF("%d PvP deaths · K/D %s", e.deaths or 0, ns.KDText(e.count, e.deaths or 0)), 1, 1, 1)
       GameTooltip:AddLine("Click for their player card.", 0.6, 0.6, 0.6)
       GameTooltip:Show()
     end)
@@ -450,10 +461,18 @@ local function BuildSide(page)
   P.boardEmpty:SetPoint("TOPLEFT", 14, -38)
 
   local rule = board:CreateTexture(nil, "BORDER")
-  rule:SetPoint("BOTTOMLEFT", 14, 58)
-  rule:SetPoint("BOTTOMRIGHT", -14, 58)
+  rule:SetPoint("BOTTOMLEFT", 14, 80)
+  rule:SetPoint("BOTTOMRIGHT", -14, 80)
   rule:SetHeight(1)
   rule:SetColorTexture(C.cardEdge[1], C.cardEdge[2], C.cardEdge[3], 1)
+  P.mine = UI.Label(board, "", "MutedSmall")
+  P.mine:SetPoint("BOTTOMLEFT", 14, 58)
+  P.mine:SetWidth(SIDE_W - 30)
+  P.mine:SetWordWrap(false)
+  local mineHover = CreateFrame("Frame", nil, board)
+  mineHover:SetPoint("BOTTOMLEFT", 10, 54)
+  mineHover:SetSize(SIDE_W - 22, 18)
+  UI.Tooltip(mineHover, "K/D", "Killing blows per death to an enemy player, in the period picked above. Battlegrounds don't count.")
   P.streak = UI.Label(board, "", "MutedSmall")
   P.streak:SetPoint("BOTTOMLEFT", 14, 36)
   P.streak:SetWidth(SIDE_W - 30)

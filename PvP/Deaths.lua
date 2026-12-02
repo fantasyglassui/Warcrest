@@ -362,6 +362,23 @@ for _, t in ipairs(ns.TYPES) do
   if t.group == "death" then VALID[t.key] = true end
 end
 
+-- PvP deaths per member (name key -> count) between two times (nil = no limit).
+function ns.PvPDeathCounts(fromT, toT)
+  local out = {}
+  for _, e in ipairs(ns.db.deathLog or {}) do
+    if e.kind == "pvp" and (not fromT or e.t >= fromT) and (not toT or e.t < toT) then
+      local k = ns.Key(e.who)
+      out[k] = (out[k] or 0) + 1
+    end
+  end
+  return out
+end
+
+-- Kills per death, as text: "2.5". With no deaths, the kills themselves.
+function ns.KDText(kills, deaths)
+  return ("%.1f"):format(kills / math.max(1, deaths))
+end
+
 ns.OnMessage("D2", function(parts, sender)
   local kind = parts[2]
   if not VALID[kind] then return end

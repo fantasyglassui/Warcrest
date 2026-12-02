@@ -36,7 +36,21 @@ local FACES = {
   plain = "Fonts\\ARIALN.TTF",
 }
 local DEFAULTS = { textSize = 100, colorblind = false, contrast = false, bannerHold = "normal", reduceMotion = false,
-  font = "warcrest", outline = false, spacing = false, bannerSize = 100, speak = false, flash = false }
+  font = "warcrest", outline = false, spacing = false, bannerSize = 100, speak = false, flash = false, skin = "warcrest" }
+
+-- Skins: the whole look. "warcrest" is the theme as shipped; "forever" is
+-- the game's own style: near-black stone, gold edges and headings, red
+-- buttons with yellow text, and the game's font.
+ns.SKINS = { "warcrest", "forever" }
+local SKIN_COLORS = {
+  forever = {
+    window = "120e0b", sidebar = "0c0907", card = "1a1410", cardEdge = "6b5023",
+    control = "6e140e", controlHi = "8e1d14", edge = "8a6a2c", line = "3a2c18",
+    text = "f4efe2", textSoft = "ddd5c4", muted = "ab9f88", faint = "8c806a", navText = "f0d98c",
+    accent = "ffd100", onAccent = "1a0f00", heading = "ffd100", label = "c9a24a",
+    buttonText = "ffd100", primary = "a31d14", primaryEdge = "e0b94c", onPrimary = "ffe680", field = "0c0907",
+  },
+}
 
 -- Okabe-Ito colours, lightened a little where they'd be too dark on Warcrest's near-black.
 local CB = {
@@ -69,7 +83,7 @@ end
 function UI.ApplyFonts()
   local a = ns.Access()
   local pct = a.textSize or 100
-  local face = FACES[a.font]
+  local face = FACES[a.font] or (a.skin == "forever" and FACES.game) or nil
   local flags = a.outline and "OUTLINE" or ""
   for key, base in pairs(UI.FontBase) do
     local f = UI.Fonts[key]
@@ -87,6 +101,7 @@ end
 function UI.ApplyColors()
   local a = ns.Access()
   for k, c in pairs(original) do C[k][1], C[k][2], C[k][3] = c[1], c[2], c[3] end
+  for k, h in pairs(SKIN_COLORS[a.skin] or {}) do C[k][1], C[k][2], C[k][3] = hex(h) end
   if a.contrast then
     for k, h in pairs(CONTRAST_THEME) do C[k][1], C[k][2], C[k][3] = hex(h) end
   end
@@ -167,7 +182,7 @@ function ns.SetAccess(key, value)
   a[key] = value
   if key == "textSize" or key == "font" or key == "outline" or key == "spacing" then
     UI.ApplyFonts()
-  elseif key == "colorblind" or key == "contrast" then
+  elseif key == "colorblind" or key == "contrast" or key == "skin" then
     UI.ApplyColors()
     ns.Say("Colours changed. Type /reload to see them in every window.")
   end
@@ -180,9 +195,10 @@ ns.OnLoad(function()
   if not has(ns.BANNER_HOLDS, a.bannerHold) then a.bannerHold = "normal" end
   if not has(ns.BANNER_SIZES, a.bannerSize) then a.bannerSize = 100 end
   if not has(ns.FONT_FACES, a.font) then a.font = "warcrest" end
+  if not has(ns.SKINS, a.skin) then a.skin = "warcrest" end
   a.colorblind, a.contrast, a.reduceMotion = a.colorblind == true, a.contrast == true, a.reduceMotion == true
   a.outline, a.spacing, a.speak, a.flash = a.outline == true, a.spacing == true, a.speak == true, a.flash == true
-  if a.colorblind or a.contrast or a.textSize ~= 100 or a.font ~= "warcrest" or a.outline or a.spacing then
+  if a.colorblind or a.contrast or a.textSize ~= 100 or a.font ~= "warcrest" or a.outline or a.spacing or a.skin ~= "warcrest" then
     UI.ApplyColors()
   end
 end)
