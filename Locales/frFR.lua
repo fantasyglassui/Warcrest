@@ -2764,4 +2764,6 @@ ns.LOCALES.frFR = {
   ["Warcrest's own dark look, or WoW Forever: the game's style, with gold edges and headings, red buttons and the game's font."] = "L'apparence sombre de Warcrest, ou WoW Forever : le style du jeu, avec bordures et titres dorés, boutons rouges et la police du jeu.",
   ["K/D on the PvP tab: every name on Top head hunters shows its kills per PvP death, and a new line shows your own."] = "K/D dans l'onglet JcJ : chaque nom des meilleurs chasseurs de têtes affiche ses victimes par mort en JcJ, et une nouvelle ligne montre le tien.",
   ["A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look)."] = "Une apparence WoW Forever : le style du jeu, avec bordures dorées, boutons rouges et la police du jeu (Paramètres > Accessibilité > Apparence).",
+  ["Sturdier syncing: shared records and loot auction messages are checked more strictly, and big catch-up replies no longer overfill the send queue."] = "Synchronisation plus solide : les données partagées et les messages des enchères de butin sont vérifiés plus strictement, et les grosses réponses de rattrapage ne saturent plus la file d'envoi.",
+  ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Ton K/D dans l'onglet JcJ compte tes coups fatals de la même façon que le classement.",
 }

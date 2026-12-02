@@ -2764,4 +2764,6 @@ ns.LOCALES.deDE = {
   ["Warcrest's own dark look, or WoW Forever: the game's style, with gold edges and headings, red buttons and the game's font."] = "Das dunkle Warcrest-Aussehen oder WoW Forever: der Stil des Spiels, mit goldenen Rändern und Überschriften, roten Knöpfen und der Schrift des Spiels.",
   ["K/D on the PvP tab: every name on Top head hunters shows its kills per PvP death, and a new line shows your own."] = "K/D im PvP-Tab: jeder Name bei den besten Kopfgeldjägern zeigt seine Kills pro PvP-Tod, und eine neue Zeile zeigt deine eigene.",
   ["A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look)."] = "Ein WoW-Forever-Aussehen: der Stil des Spiels, mit goldenen Rändern, roten Knöpfen und der Schrift des Spiels (Einstellungen > Barrierefreiheit > Aussehen).",
+  ["Sturdier syncing: shared records and loot auction messages are checked more strictly, and big catch-up replies no longer overfill the send queue."] = "Zuverlässigerer Abgleich: geteilte Einträge und Nachrichten von Beuteauktionen werden strenger geprüft, und große Nachhol-Antworten füllen die Sende-Warteschlange nicht mehr über.",
+  ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Deine K/D im PvP-Tab zählt deine Todesstöße genauso wie die Bestenliste.",
 }
