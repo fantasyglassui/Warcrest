@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.8.2
+### Funny titles
+- **Max Level** now gives the title **Really Did**. The level 60 alert reads "Bob Really Did it! Level 60! The Imperium salutes you!", and kill alerts read "Bob Really Did kill Grak in the Wastelands".
+- **14 more titles to earn**, some with their own joke alerts:
+  - **Should Be Asleep** (Night Owl): "Bob Should Be Asleep but killed Grak in Duskwood"
+  - **Holds a Grudge** (Personal Vendetta): "Bob Holds a Grudge, and Grak just found out in Duskwood"
+  - **the Aerodynamic** (Gravity Wins): "Bob the Aerodynamic lost to gravity again in Thousand Needles"
+  - **Forgot to Breathe** (Sleeps with the Fishes): "Bob Forgot to Breathe in Stranglethorn Vale"
+  - **Spirit Healer's Regular** (Frequent Flyer): "...was killed by Grak in Duskwood. Back for another visit."
+  - **the Chew Toy** (Marked): "...was killed by Grak in Duskwood. Again."
+  - **Up Before the Roosters** (Early Bird), **Touches No Grass** (Weekend Legend), **Knows the Corpse Run by Heart** (Spirit Healer's Pal), **the Lost at Sea** (Too Far Out), **Says Yes to Everything** (Count Me In), **Warms the Bench** (On the Bench), **Rolled Better Than You** (Lucky Roll) and **Broke Again** (Investor).
+- Anyone who already has one of these achievements can pick the title right away in **Achievements > Titles**.
+
 ## 4.8.1
 ### Fixes
 - **Asked to set up the guild again and again:** someone who doesn't have the guild's settings yet (a new install, another computer, the Guild Master included) now takes them from any officer online. Before, if the Guild Master had changed which ranks are officers, those settings were turned down unless the Guild Master sent them, so the defaults stayed and guild records from officers outside them were ignored too.

@@ -2790,4 +2790,6 @@ ns.LOCALES.deDE = {
   ["%s in %s"] = "%s in %s",
   ["%s was killed by %s in %s. Back for another visit."] = "%s wurde von %s in %s getötet. Mal wieder zu Besuch.",
   ["%s was killed by %s in %s. Again."] = "%s wurde von %s in %s getötet. Schon wieder.",
+  ["Max Level now gives the title Really Did, and the level 60 and kill alerts play along with it."] = "Höchststufe gibt jetzt den Titel Hat's Echt Geschafft, und die Meldungen zu Stufe 60 und zu Kills spielen damit.",
+  ["14 more funny titles to earn, like Should Be Asleep, the Aerodynamic and the Chew Toy, some with their own joke alerts."] = "14 weitere lustige Titel, wie Sollte Längst Schlafen, der Aerodynamische und das Kauspielzeug, manche mit eigenen Scherz-Meldungen.",
 }

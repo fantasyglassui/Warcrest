@@ -11,6 +11,10 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.8.2", date = "Dec 3, 2026", items = {
+    "Max Level now gives the title Really Did, and the level 60 and kill alerts play along with it.",
+    "14 more funny titles to earn, like Should Be Asleep, the Aerodynamic and the Chew Toy, some with their own joke alerts.",
+  } },
   { version = "4.8.1", date = "Dec 2, 2026", items = {
     "Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included.",
     "An alt in another guild no longer wipes your main guild's settings.",
