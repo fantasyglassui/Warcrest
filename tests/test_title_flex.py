@@ -62,10 +62,12 @@ def test_the_title_wall_lists_every_title_rarest_first():
     guild = titled_bob()
     cara = guild["Cara"]
     rows = list(cara.ns.TitleWall().values())
-    first = rows[0]
-    assert first.title == TITLE and len(list(first.holders.values())) == 1
+    # Rarest first: the titles someone holds (Bob's, and any Bob earned by the way) come before the rest.
+    held = [r for r in rows if len(list(r.holders.values())) > 0]
+    assert rows[:len(held)] == held
+    first = next(r for r in rows if r.title == TITLE)
+    assert len(list(first.holders.values())) == 1
     assert list(first.wearers.values()) == ["Bob"]
-    assert all(len(list(r.holders.values())) == 0 for r in rows[1:]) or len(list(rows[1].holders.values())) >= 1
     assert not any(r.id == "blades" for r in rows)   # secret until someone has it
     cara.ns.OpenPanel("achievements", "titles")
     cara.ns.RefreshPanel()

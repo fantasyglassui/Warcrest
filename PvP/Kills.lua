@@ -373,14 +373,21 @@ end
 function ns.KillHidden(k) return ns.IsGreyKill(k) or ns.IsBattlegroundKill(k) end
 
 -- titled: the killer with their title ("Lyra the Avenger killed ..."), for alerts.
+local KILL_JOKES = {
+  level = "%s Really Did kill %s in %s",
+  night = "%s Should Be Asleep but killed %s in %s",
+  vendetta = "%s Holds a Grudge, and %s just found out in %s",
+}
+
 function ns.DescribeKill(k, titled)
   local kb = ns.KillingBlow(k)
   local line
   local titleId
   if titled and ns.TitleOf then titleId = select(2, ns.TitleOf(Ambiguate(kb, "short"))) end
-  if titleId == "level" then
-    -- A joke on the Max Level title: "Bob Really Did kill Grak in the Wastelands".
-    line = ns.TF("%s Really Did kill %s in %s", Ambiguate(kb, "short"), k.victim, k.zone)
+  -- Some titles make a sentence of the alert: "Bob Really Did kill Grak in the Wastelands".
+  local joke = titleId and KILL_JOKES[titleId]
+  if joke then
+    line = ns.TF(joke, Ambiguate(kb, "short"), k.victim, k.zone)
   else
     if titled and ns.TitledName then kb = ns.TitledName(kb) end
     line = ns.TF("%s killed %s in %s", kb, k.victim, k.zone)

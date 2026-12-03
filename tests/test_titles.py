@@ -288,3 +288,34 @@ def test_really_did_kill():
     cara.said()
     live_kill(guild, "Bob", "Grak")
     assert cara.said("Bob Really Did kill Grak in")
+
+
+def test_joke_titles_in_alerts():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    pick = bob.lua.eval('''function(ns, id)
+      ns.TitleOf = function(name) if name == "Bob" then return ns.TitleById(id), id end end
+    end''')
+    title = bob.lua.eval('''function(ns, id) for _, a in ipairs(ns.ACHIEVEMENTS) do if a.id == id then return a.title end end end''')
+    bob.lua.eval('''function(ns) ns.TitleById = function(id) for _, a in ipairs(ns.ACHIEVEMENTS) do if a.id == id then return a.title end end end end''')(bob.ns)
+    kill = bob.lua.table_from({"kind": "kill_world", "killer": "Bob", "killers": bob.lua.table_from(["Bob"]),
+                               "victim": "Grak", "zone": "the Wastelands"})
+    cases = [
+        ("night", lambda: bob.ns.DescribeKill(kill, True), "Bob Should Be Asleep but killed Grak in the Wastelands"),
+        ("vendetta", lambda: bob.ns.DescribeKill(kill, True), "Bob Holds a Grudge, and Grak just found out in the Wastelands"),
+        ("fall", lambda: bob.ns.DescribeDeath(bob.lua.table_from({"who": "Bob", "kind": "environment", "sub": "falling", "zone": "Thousand Needles"})),
+         "Bob the Aerodynamic lost to gravity again in Thousand Needles"),
+        ("drown", lambda: bob.ns.DescribeDeath(bob.lua.table_from({"who": "Bob", "kind": "environment", "sub": "drowning", "zone": "Stranglethorn Vale"})),
+         "Bob Forgot to Breathe in Stranglethorn Vale"),
+        ("deaths250", lambda: bob.ns.DescribeDeath(bob.lua.table_from({"who": "Bob", "kind": "pvp", "killer": "Grak", "zone": "Duskwood"})),
+         "Bob Spirit Healer's Regular was killed by Grak in Duskwood. Back for another visit."),
+        ("hunted", lambda: bob.ns.DescribeDeath(bob.lua.table_from({"who": "Bob", "kind": "pvp", "killer": "Grak", "zone": "Duskwood"})),
+         "Bob the Chew Toy was killed by Grak in Duskwood. Again."),
+        ("fall", lambda: bob.ns.DescribeDeath(bob.lua.table_from({"who": "Bob", "kind": "pvp", "killer": "Grak", "zone": "Duskwood"})),
+         "Bob the Aerodynamic was killed by Grak in Duskwood"),       # the joke is only for falls
+    ]
+    for id_, describe, want in cases:
+        pick(bob.ns, id_)
+        assert describe() == want, (id_, describe())
+    for id_ in ["morning", "weekend1000", "deaths500", "fatigue", "signups1", "standby1", "roll", "spent1000"]:
+        assert title(bob.ns, id_), id_

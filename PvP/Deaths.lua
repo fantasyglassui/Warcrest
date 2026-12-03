@@ -287,8 +287,19 @@ local ENVIRONMENT = { falling = "fell to their death", drowning = "drowned", fat
 
 function ns.DescribeDeath(e)
   local line
+  local titleId
+  if ns.TitleOf and e.who then titleId = select(2, ns.TitleOf(Ambiguate(e.who, "short"))) end
   e = setmetatable({ who = ns.TitledName and e.who and ns.TitledName(e.who) or e.who }, { __index = e })
-  if e.kind == "environment" then
+  -- Some titles make a joke of the alert.
+  if e.kind == "environment" and titleId == "fall" and e.sub == "falling" then
+    line = ns.TF("%s lost to gravity again in %s", e.who, e.zone)       -- "Bob the Aerodynamic lost to..."
+  elseif e.kind == "environment" and titleId == "drown" and e.sub == "drowning" then
+    line = ns.TF("%s in %s", e.who, e.zone)                             -- "Bob Forgot to Breathe in..."
+  elseif e.killer and e.killer ~= "" and titleId == "deaths250" then
+    line = ns.TF("%s was killed by %s in %s. Back for another visit.", e.who, e.killer, e.zone)
+  elseif e.killer and e.killer ~= "" and titleId == "hunted" then
+    line = ns.TF("%s was killed by %s in %s. Again.", e.who, e.killer, e.zone)
+  elseif e.kind == "environment" then
     line = ns.TF("%s %s in %s", e.who, ns.T(ENVIRONMENT[e.sub] or "died"), e.zone)
   elseif e.killer and e.killer ~= "" then
     line = ns.TF("%s was killed by %s in %s", e.who, e.killer, e.zone)
