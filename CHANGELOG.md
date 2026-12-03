@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.8.1
+### Fixes
+- **Asked to set up the guild again and again:** someone who doesn't have the guild's settings yet (a new install, another computer, the Guild Master included) now takes them from any officer online. Before, if the Guild Master had changed which ranks are officers, those settings were turned down unless the Guild Master sent them, so the defaults stayed and guild records from officers outside them were ignored too.
+- **An alt in another guild** (a bank guild, say) no longer wipes your main guild's settings: each guild's settings are kept separately.
+- When someone asks for the guild's settings, the Guild Master answers first, then officers by rank.
+- **/warcrest report** shows who the guild settings came from, which ranks count as officers, and how many guild records or settings were turned away because the sender wasn't counted as an officer.
+
 ## 4.8.0
 ### Sturdier syncing and DKP
 - **Records from guildmates are checked more strictly:** a shared record must carry its author's own id and time, numbers must be real numbers, and times can't be in the future. Sign-ups must name a real event, answer and role, and can only come from the player signing up (or an officer).

@@ -2766,4 +2766,6 @@ ns.LOCALES.frFR = {
   ["A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look)."] = "Une apparence WoW Forever : le style du jeu, avec bordures dorées, boutons rouges et la police du jeu (Paramètres > Accessibilité > Apparence).",
   ["Sturdier syncing: shared records and loot auction messages are checked more strictly, and big catch-up replies no longer overfill the send queue."] = "Synchronisation plus solide : les données partagées et les messages des enchères de butin sont vérifiés plus strictement, et les grosses réponses de rattrapage ne saturent plus la file d'envoi.",
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Ton K/D dans l'onglet JcJ compte tes coups fatals de la même façon que le classement.",
+  ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Corrigé : la demande répétée de configurer la guilde. Les réglages de la guilde parviennent maintenant à tous ceux qui ne les ont pas encore, maître de guilde compris.",
+  ["An alt in another guild no longer wipes your main guild's settings."] = "Un personnage secondaire dans une autre guilde n'efface plus les réglages de ta guilde principale.",
 }

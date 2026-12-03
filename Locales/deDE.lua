@@ -2766,4 +2766,6 @@ ns.LOCALES.deDE = {
   ["A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look)."] = "Ein WoW-Forever-Aussehen: der Stil des Spiels, mit goldenen Rändern, roten Knöpfen und der Schrift des Spiels (Einstellungen > Barrierefreiheit > Aussehen).",
   ["Sturdier syncing: shared records and loot auction messages are checked more strictly, and big catch-up replies no longer overfill the send queue."] = "Zuverlässigerer Abgleich: geteilte Einträge und Nachrichten von Beuteauktionen werden strenger geprüft, und große Nachhol-Antworten füllen die Sende-Warteschlange nicht mehr über.",
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Deine K/D im PvP-Tab zählt deine Todesstöße genauso wie die Bestenliste.",
+  ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Behoben: die ständige Aufforderung, die Gilde einzurichten. Die Gildeneinstellungen erreichen jetzt jeden, der sie noch nicht hat, auch den Gildenmeister.",
+  ["An alt in another guild no longer wipes your main guild's settings."] = "Ein Twink in einer anderen Gilde löscht nicht mehr die Einstellungen deiner Hauptgilde.",
 }

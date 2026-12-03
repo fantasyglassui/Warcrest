@@ -11,6 +11,10 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "4.8.1", date = "Dec 2, 2026", items = {
+    "Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included.",
+    "An alt in another guild no longer wipes your main guild's settings.",
+  } },
   { version = "4.8.0", date = "Dec 2, 2026", items = {
     "Sturdier syncing: shared records and loot auction messages are checked more strictly, and big catch-up replies no longer overfill the send queue.",
     "Your K/D on the PvP tab counts your killing blows the same way as the board.",

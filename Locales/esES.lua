@@ -2766,4 +2766,6 @@ ns.LOCALES.esES = {
   ["A WoW Forever look: the game's own style, with gold edges, red buttons and the game's font (Settings > Accessibility > Look)."] = "Un aspecto WoW Forever: el estilo del juego, con bordes dorados, botones rojos y la fuente del juego (Ajustes > Accesibilidad > Aspecto).",
   ["Sturdier syncing: shared records and loot auction messages are checked more strictly, and big catch-up replies no longer overfill the send queue."] = "Sincronización más sólida: los registros compartidos y los mensajes de las subastas de botín se comprueban con más rigor, y las respuestas grandes de puesta al día ya no saturan la cola de envío.",
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Tu K/D en la pestaña JcJ cuenta tus golpes de gracia igual que la clasificación.",
+  ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Corregido: la petición constante de configurar la hermandad. Los ajustes de la hermandad llegan ahora a quien aún no los tiene, incluido el maestro de la hermandad.",
+  ["An alt in another guild no longer wipes your main guild's settings."] = "Un personaje alternativo en otra hermandad ya no borra los ajustes de tu hermandad principal.",
 }
