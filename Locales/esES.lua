@@ -2769,4 +2769,5 @@ ns.LOCALES.esES = {
   ["An alt in another guild no longer wipes your main guild's settings."] = "Un personaje alternativo en otra hermandad ya no borra los ajustes de tu hermandad principal.",
   ["Really Did"] = "Lo Logró de Verdad",
   ["%s Really Did it! Level %d! %s salutes you!"] = "¡%s lo logró de verdad! ¡Nivel %d! ¡%s te saluda!",
+  ["%s Really Did kill %s in %s"] = "%s de verdad mató a %s en %s",
 }

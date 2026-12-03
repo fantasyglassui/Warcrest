@@ -274,3 +274,17 @@ def test_the_report_keeps_the_last_guild_line_and_what_ran_before_a_block():
     last = list(cara.ns.recentErrors.values())[-1].text
     assert last.startswith("blocked: UNKNOWN() (in combat: false) after ")
     assert "titles in chat on" in last
+
+
+def test_really_did_kill():
+    """The Max Level title is "Really Did": kill alerts make a joke of it."""
+    from test_streaks import live_kill
+    guild = Guild([("Alice", 1), ("Bob", 3, "WARRIOR", 60), ("Cara", 3)])
+    guild.run(3)
+    bob, cara = guild["Bob"], guild["Cara"]
+    assert bob.ns.SetTitle("level")
+    guild.run(3)
+    assert cara.ns.TitledName("Bob") == "Bob Really Did"
+    cara.said()
+    live_kill(guild, "Bob", "Grak")
+    assert cara.said("Bob Really Did kill Grak in")

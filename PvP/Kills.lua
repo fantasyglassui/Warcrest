@@ -375,8 +375,16 @@ function ns.KillHidden(k) return ns.IsGreyKill(k) or ns.IsBattlegroundKill(k) en
 -- titled: the killer with their title ("Lyra the Avenger killed ..."), for alerts.
 function ns.DescribeKill(k, titled)
   local kb = ns.KillingBlow(k)
-  if titled and ns.TitledName then kb = ns.TitledName(kb) end
-  local line = ns.TF("%s killed %s in %s", kb, k.victim, k.zone)
+  local line
+  local titleId
+  if titled and ns.TitleOf then titleId = select(2, ns.TitleOf(Ambiguate(kb, "short"))) end
+  if titleId == "level" then
+    -- A joke on the Max Level title: "Bob Really Did kill Grak in the Wastelands".
+    line = ns.TF("%s Really Did kill %s in %s", Ambiguate(kb, "short"), k.victim, k.zone)
+  else
+    if titled and ns.TitledName then kb = ns.TitledName(kb) end
+    line = ns.TF("%s killed %s in %s", kb, k.victim, k.zone)
+  end
   local assists = ns.Assists(k)
   if #assists > 0 then line = line .. " (assist: " .. joinNames(assists) .. ")" end
   if k.bounty then line = line .. " - Wanted bounty claimed!" end

@@ -2769,4 +2769,5 @@ ns.LOCALES.frFR = {
   ["An alt in another guild no longer wipes your main guild's settings."] = "Un personnage secondaire dans une autre guilde n'efface plus les réglages de ta guilde principale.",
   ["Really Did"] = "L'a Vraiment Fait",
   ["%s Really Did it! Level %d! %s salutes you!"] = "%s l'a vraiment fait ! Niveau %d ! %s te salue !",
+  ["%s Really Did kill %s in %s"] = "%s a vraiment tué %s à %s",
 }

@@ -2769,4 +2769,5 @@ ns.LOCALES.deDE = {
   ["An alt in another guild no longer wipes your main guild's settings."] = "Ein Twink in einer anderen Gilde löscht nicht mehr die Einstellungen deiner Hauptgilde.",
   ["Really Did"] = "Hat's Echt Geschafft",
   ["%s Really Did it! Level %d! %s salutes you!"] = "%s hat's echt geschafft! Stufe %d! %s salutiert dir!",
+  ["%s Really Did kill %s in %s"] = "%s hat %s in %s echt erledigt",
 }
