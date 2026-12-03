@@ -57,8 +57,9 @@ function ns.BugReport()
     add("Guild: not in a guild")
   end
   local cfg = ns.cfg or {}
-  add(("Guild settings: saved %s, DKP %s, bounties %s, alerts %s"):format(
-    (cfg.stamp or 0) > 0 and "yes" or "never", yes(ns.UsesDKP and ns.UsesDKP()),
+  add(("Guild settings: saved %s (by %s), officers are ranks 0-%s%s, DKP %s, bounties %s, alerts %s"):format(
+    (cfg.stamp or 0) > 0 and "yes" or "never", cfg.by ~= "" and cfg.by or "nobody", tostring(cfg.officerRank),
+    cfg.chatOfficers ~= false and " and ranks with officer chat" or "", yes(ns.UsesDKP and ns.UsesDKP()),
     yes(ns.BountiesOn and ns.BountiesOn()), yes(cfg.enabled)))
   add(("Your settings: quiet in dungeons %s, quiet in combat %s, debug %s"):format(
     yes(ns.db.quietInstances), yes(ns.db.quietCombat), yes(ns.db.debug)))

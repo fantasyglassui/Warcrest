@@ -354,13 +354,19 @@ local function handleConfig(parts, sender, retried, groups)
     return
   end
   local newOfficerRank = tonumber(parts[5]) or ns.cfg.officerRank
-  if not ns.IsOfficerRank(rank) then return end
+  if not ns.IsOfficerRank(rank) then
+    if ns.RecordIssue then ns.RecordIssue("guild settings from someone not counted as an officer ignored") end
+    return
+  end
   -- Only the Guild Master changes who counts as an officer. Someone who has
   -- never had the guild's setup (a new install, another computer, the Guild
   -- Master included) takes it as it is from any officer; otherwise they'd keep
   -- the defaults and be asked to set the guild up again and again.
   local fresh = (ns.cfg.stamp or 0) == 0
-  if newOfficerRank ~= ns.cfg.officerRank and rank ~= 0 and not fresh then return end
+  if newOfficerRank ~= ns.cfg.officerRank and rank ~= 0 and not fresh then
+    if ns.RecordIssue then ns.RecordIssue("guild settings changing officer ranks, not from the Guild Master, ignored") end
+    return
+  end
   local features = {}
   if groups.raid then -- C8 and later: guild features
     for f in (parts[7] or ""):gmatch("[^,]+") do features[f] = true end

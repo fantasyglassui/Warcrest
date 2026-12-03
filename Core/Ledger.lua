@@ -443,7 +443,7 @@ local askedFor = {} -- bounded retry cooldown, not permanent suppression
 local RETRY = 840
 
 ns.OnMessage("LG", function(p, sender)
-  if not ns.IsOfficerName(sender) then return end
+  if not ns.IsOfficerName(sender) then ns.RecordIssue("guild records from someone not counted as an officer ignored") return end
   local d = incoming[sender] or {}
   incoming[sender] = d
   -- "day:count:sum" (or "day:count" from versions before 4.3.0)
