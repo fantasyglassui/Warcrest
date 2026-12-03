@@ -233,13 +233,22 @@ local function fillConfig(c)
   c.types.kill_honor = true -- grey kills never count
 end
 
+-- Saved data is shared by all your characters, so each guild's settings are
+-- kept separately: an alt in another guild (a bank guild, say) no longer
+-- wipes your main guild's setup when you log it in.
 local function syncGuildConfig()
   local db = ns.db
   local guild = GetGuildInfo("player")
+  db.cfgByGuild = type(db.cfgByGuild) == "table" and db.cfgByGuild or {}
   if guild and db.cfgGuild ~= guild then
-    db.cfg, db.cfgGuild = nil, guild -- new guild: start from defaults
+    if db.cfgGuild and db.cfg then db.cfgByGuild[db.cfgGuild] = db.cfg end
+    -- Before 4.8.1 only one guild's settings were kept, without saying whose:
+    -- they're this guild's.
+    db.cfg = db.cfgByGuild[guild] or (not db.cfgGuild and db.cfg) or nil
+    db.cfgGuild = guild
   end
   db.cfg = db.cfg or {}
+  if db.cfgGuild then db.cfgByGuild[db.cfgGuild] = db.cfg end
   fillConfig(db.cfg)
   ns.cfg = db.cfg
 end
@@ -346,12 +355,17 @@ local function handleConfig(parts, sender, retried, groups)
   end
   local newOfficerRank = tonumber(parts[5]) or ns.cfg.officerRank
   if not ns.IsOfficerRank(rank) then return end
-  if newOfficerRank ~= ns.cfg.officerRank and rank ~= 0 then return end
+  -- Only the Guild Master changes who counts as an officer. Someone who has
+  -- never had the guild's setup (a new install, another computer, the Guild
+  -- Master included) takes it as it is from any officer; otherwise they'd keep
+  -- the defaults and be asked to set the guild up again and again.
+  local fresh = (ns.cfg.stamp or 0) == 0
+  if newOfficerRank ~= ns.cfg.officerRank and rank ~= 0 and not fresh then return end
   local features = {}
   if groups.raid then -- C8 and later: guild features
     for f in (parts[7] or ""):gmatch("[^,]+") do features[f] = true end
     -- Only the Guild Master changes who counts as an officer.
-    if (not features.nochatofficers) ~= (ns.cfg.chatOfficers ~= false) and rank ~= 0 then return end
+    if (not features.nochatofficers) ~= (ns.cfg.chatOfficers ~= false) and rank ~= 0 and not fresh then return end
   end
 
   local on = {}
@@ -385,7 +399,9 @@ ns.OnMessage("R", function(_, sender)
   if ns.OnGuildmateHello then ns.OnGuildmateHello(sender) end
   if ns.IsMe(sender) or not ns.IsAddonOfficer() or ns.cfg.stamp == 0 then return end
   local askedAt = GetTime()
-  C_Timer.After(1 + math.random() * 4, function()
+  -- The Guild Master answers first, then officers by rank: someone who has
+  -- never had the setup can always check the Guild Master's answer.
+  C_Timer.After(1 + math.min(ns.MyRank() or 3, 3) * 1.5 + math.random() * 1.5, function()
     if heardCfgAt > askedAt then return end -- another officer already answered
     sendConfig()
   end)
