@@ -1288,7 +1288,6 @@ ns.LOCALES.esES = {
   ["%s cleared the guild's %s."] = "%s vació %s de la hermandad.",
   ["%s and %s"] = "%s y %s",
   ["[%s] %s earned %s!"] = "[%s] ¡%s ha conseguido %s!",
-  ["%s has reached level %d! %s salutes you!"] = "¡%s ha alcanzado el nivel %d! ¡%s te saluda!",
   ["%s reached level %d!"] = "¡%s ha alcanzado el nivel %d!",
   ["going to %s"] = "que van a %s",
   ["Attendance taken for %s: %d guild member."] = "Asistencia tomada para %s: %d miembro.",
@@ -2768,5 +2767,6 @@ ns.LOCALES.esES = {
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Tu K/D en la pestaña JcJ cuenta tus golpes de gracia igual que la clasificación.",
   ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Corregido: la petición constante de configurar la hermandad. Los ajustes de la hermandad llegan ahora a quien aún no los tiene, incluido el maestro de la hermandad.",
   ["An alt in another guild no longer wipes your main guild's settings."] = "Un personaje alternativo en otra hermandad ya no borra los ajustes de tu hermandad principal.",
-  ["Really did it"] = "Lo logró de verdad",
+  ["Really Did"] = "Lo Logró de Verdad",
+  ["%s Really Did it! Level %d! %s salutes you!"] = "¡%s lo logró de verdad! ¡Nivel %d! ¡%s te saluda!",
 }

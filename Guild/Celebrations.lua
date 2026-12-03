@@ -34,7 +34,8 @@ end)
 
 function ns.DescribeLevel(who, level)
   if level == maxLevel() then
-    return ns.TF("%s has reached level %d! %s salutes you!", who, level, ns.GuildName() or ns.T("The guild"))
+    -- A joke on the Max Level title, "Really Did".
+    return ns.TF("%s Really Did it! Level %d! %s salutes you!", who, level, ns.GuildName() or ns.T("The guild"))
   end
   return ns.TF("%s reached level %d!", who, level)
 end

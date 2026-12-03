@@ -1288,7 +1288,6 @@ ns.LOCALES.deDE = {
   ["%s cleared the guild's %s."] = "%s hat %s der Gilde geleert.",
   ["%s and %s"] = "%s und %s",
   ["[%s] %s earned %s!"] = "[%s] %s hat %s verdient!",
-  ["%s has reached level %d! %s salutes you!"] = "%s hat Stufe %d erreicht! %s gratuliert!",
   ["%s reached level %d!"] = "%s hat Stufe %d erreicht!",
   ["going to %s"] = "mit Zusage für %s",
   ["Attendance taken for %s: %d guild member."] = "Anwesenheit für %s erfasst: %d Gildenmitglied.",
@@ -2768,5 +2767,6 @@ ns.LOCALES.deDE = {
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Deine K/D im PvP-Tab zählt deine Todesstöße genauso wie die Bestenliste.",
   ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Behoben: die ständige Aufforderung, die Gilde einzurichten. Die Gildeneinstellungen erreichen jetzt jeden, der sie noch nicht hat, auch den Gildenmeister.",
   ["An alt in another guild no longer wipes your main guild's settings."] = "Ein Twink in einer anderen Gilde löscht nicht mehr die Einstellungen deiner Hauptgilde.",
-  ["Really did it"] = "Hat es wirklich geschafft",
+  ["Really Did"] = "Hat's Echt Geschafft",
+  ["%s Really Did it! Level %d! %s salutes you!"] = "%s hat's echt geschafft! Stufe %d! %s salutiert dir!",
 }

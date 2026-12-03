@@ -1288,7 +1288,6 @@ ns.LOCALES.frFR = {
   ["%s cleared the guild's %s."] = "%s a vidé %s de la guilde.",
   ["%s and %s"] = "%s et %s",
   ["[%s] %s earned %s!"] = "[%s] %s a obtenu %s !",
-  ["%s has reached level %d! %s salutes you!"] = "%s a atteint le niveau %d ! %s te salue !",
   ["%s reached level %d!"] = "%s a atteint le niveau %d !",
   ["going to %s"] = "inscrits à %s",
   ["Attendance taken for %s: %d guild member."] = "Présences relevées pour %s : %d membre.",
@@ -2768,5 +2767,6 @@ ns.LOCALES.frFR = {
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Ton K/D dans l'onglet JcJ compte tes coups fatals de la même façon que le classement.",
   ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Corrigé : la demande répétée de configurer la guilde. Les réglages de la guilde parviennent maintenant à tous ceux qui ne les ont pas encore, maître de guilde compris.",
   ["An alt in another guild no longer wipes your main guild's settings."] = "Un personnage secondaire dans une autre guilde n'efface plus les réglages de ta guilde principale.",
-  ["Really did it"] = "L'a vraiment fait",
+  ["Really Did"] = "L'a Vraiment Fait",
+  ["%s Really Did it! Level %d! %s salutes you!"] = "%s l'a vraiment fait ! Niveau %d ! %s te salue !",
 }
