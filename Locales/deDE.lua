@@ -2768,4 +2768,5 @@ ns.LOCALES.deDE = {
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Deine K/D im PvP-Tab zählt deine Todesstöße genauso wie die Bestenliste.",
   ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Behoben: die ständige Aufforderung, die Gilde einzurichten. Die Gildeneinstellungen erreichen jetzt jeden, der sie noch nicht hat, auch den Gildenmeister.",
   ["An alt in another guild no longer wipes your main guild's settings."] = "Ein Twink in einer anderen Gilde löscht nicht mehr die Einstellungen deiner Hauptgilde.",
+  ["Really did it"] = "Hat es wirklich geschafft",
 }

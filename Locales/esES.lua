@@ -2768,4 +2768,5 @@ ns.LOCALES.esES = {
   ["Your K/D on the PvP tab counts your killing blows the same way as the board."] = "Tu K/D en la pestaña JcJ cuenta tus golpes de gracia igual que la clasificación.",
   ["Fixed being asked to set up the guild again and again: the guild's settings now reach anyone who doesn't have them yet, the Guild Master included."] = "Corregido: la petición constante de configurar la hermandad. Los ajustes de la hermandad llegan ahora a quien aún no los tiene, incluido el maestro de la hermandad.",
   ["An alt in another guild no longer wipes your main guild's settings."] = "Un personaje alternativo en otra hermandad ya no borra los ajustes de tu hermandad principal.",
+  ["Really did it"] = "Lo logró de verdad",
 }

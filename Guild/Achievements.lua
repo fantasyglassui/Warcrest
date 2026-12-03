@@ -339,7 +339,7 @@ local LIST = {
   { id = "level30", cat = "social", name = "Seasoned", desc = "Reach level 30.", stat = "level30", goal = 1 },
   { id = "level40", cat = "social", name = "Mounted Up", desc = "Reach level 40.", stat = "level40", goal = 1 },
   { id = "level50", cat = "social", name = "Almost There", desc = "Reach level 50.", stat = "level50", goal = 1 },
-  { id = "level", cat = "social", name = "Max Level", desc = "Reach level " .. MAX_LEVEL .. ".", stat = "maxLevel", goal = 1 },
+  { id = "level", cat = "social", name = "Max Level", desc = "Reach level " .. MAX_LEVEL .. ".", stat = "maxLevel", goal = 1, title = "Really did it" },
   { id = "prof1", cat = "social", name = "Apprentice Crafter", desc = "Share a profession's recipes with the guild.", stat = "profs", goal = 1 },
   { id = "prof2", cat = "social", name = "Two Trades", desc = "Share two professions with the guild.", stat = "profs", goal = 2 },
   { id = "rank300", cat = "social", name = "Master Crafter", desc = "Reach 300 in a profession.", stat = "rank300", goal = 1, title = "the Artisan" },
