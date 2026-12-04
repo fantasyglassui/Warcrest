@@ -2898,4 +2898,10 @@ ns.LOCALES.deDE = {
   ["quiet hours until %02d:00"] = "Ruhezeit bis %02d:00",
   ["Ctrl-click: on the way to %s"] = "Strg-Klick: unterwegs zu %s",
   ["Ctrl-click: call for help"] = "Strg-Klick: Hilfe rufen",
+  ["Call for help: /wc sos (or the button on the PvP tab) shows guildmates where you're under attack. Those who come earn rep."] = "Hilferuf: /wc sos (oder der Knopf im PvP-Tab) zeigt Gildenmitgliedern, wo du angegriffen wirst. Wer kommt, bekommt Ruf.",
+  ["Battle reports: kills and deaths close together become one battle, with a report for everyone in it (PvP > Battles)."] = "Schlachtberichte: Kills und Tode kurz nacheinander werden eine Schlacht, mit Bericht für alle Beteiligten (PvP > Schlachten).",
+  ["Guild rep: most rep this month in Achievements > Guild, and rewards for each rank: a badge, banner borders and an Exalted title colour."] = "Gildenruf: meister Ruf diesen Monat unter Erfolge > Gilde, und Belohnungen je Rang: ein Abzeichen, Bannerrahmen und eine Ehrfürchtig-Titelfarbe.",
+  ["The weekly recap as a page: last week on Home after the reset, older weeks, and Copy for Discord."] = "Der Wochenrückblick als Seite: die letzte Woche auf der Startseite nach dem Reset, ältere Wochen und Für Discord kopieren.",
+  ["Buddies: volunteers look after new members for their first two weeks, with twice the rep for grouping together."] = "Paten: Freiwillige kümmern sich in den ersten zwei Wochen um neue Mitglieder, mit doppeltem Ruf fürs gemeinsame Spielen.",
+  ["Quiet hours, and one banner that counts up in a big fight instead of one per kill."] = "Ruhezeiten, und ein Banner, das in großen Kämpfen hochzählt, statt eines pro Kill.",
 }

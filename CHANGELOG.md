@@ -1,5 +1,32 @@
 # Changelog
 
+## 5.0.0
+### Call for help
+- **Jumped in the open world?** Type `/wc sos`, press **Call for help** on the PvP tab, Ctrl-click the minimap button, or bind a key (Key Bindings > AddOns). Guildmates online with Warcrest get a banner and a mark on the world map with where you are and how many enemies are around you.
+- They click the banner (or type `/wc coming`) to say they're on the way. You see who's coming and who's arrived. The call ends after 5 minutes or when you close it, and those who came earn **25 guild rep**.
+- Nothing goes in guild chat, you can't call from a dungeon, raid or battleground, and a call never shows or sounds for someone inside one.
+
+### Battle reports
+- Kills and guild deaths close together in one zone become **one battle**. When it's over, everyone who was in it gets a short report: where, how long, both sides with their guilds, kills each way, the top killer and who won.
+- Every battle is kept on **PvP > Battles**, with **Copy for Discord**.
+
+### Guild rep
+- **Most rep this month** in Achievements > Guild (click the heading to switch).
+- **Rewards for each rank:** Friendly, a rep badge on your player card; Honored, a silver border on banners about you; Revered, gold; Exalted, your title in Exalted orange. Hover your rep to see them all and what's next.
+
+### Weekly recap as a page
+- For three days after the Tuesday reset, **Home shows last week** at a glance: kills and deaths, top hunters, bosses, rep earned, new titles.
+- The **Weekly recap** window pages back through older weeks and has **Copy for Discord**. The recap now includes rep, new titles and battles.
+
+### Buddies for new members
+- Tick **I'll be a buddy** in Settings > General. When someone new joins, the volunteers who play at the most similar times are asked on Home, and the first to say yes is their buddy for two weeks.
+- Grouped time together earns **twice the guild rep**, Home nudges you both if you haven't played together after three days, and the player card shows who's whose buddy.
+
+### Quieter alerts
+- **Quiet hours** (Settings > General): no banners or sounds at set times, then a short summary in chat. Home says when they're on.
+- **One banner that counts up** in a big fight, instead of one banner (and sound) per kill. Turn it off in Settings > Alerts.
+- Calls for help and battle reports have their own sounds and colours in Settings > Sounds.
+
 ## 4.8.2
 ### Funny titles
 - **Max Level** now gives the title **Really Did**. The level 60 alert reads "Bob Really Did it! Level 60! The Imperium salutes you!", and kill alerts read "Bob Really Did kill Grak in the Wastelands".

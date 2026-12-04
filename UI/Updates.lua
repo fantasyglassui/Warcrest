@@ -11,6 +11,14 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "5.0.0", date = "Dec 4, 2026", items = {
+    "Call for help: /wc sos (or the button on the PvP tab) shows guildmates where you're under attack. Those who come earn rep.",
+    "Battle reports: kills and deaths close together become one battle, with a report for everyone in it (PvP > Battles).",
+    "Guild rep: most rep this month in Achievements > Guild, and rewards for each rank: a badge, banner borders and an Exalted title colour.",
+    "The weekly recap as a page: last week on Home after the reset, older weeks, and Copy for Discord.",
+    "Buddies: volunteers look after new members for their first two weeks, with twice the rep for grouping together.",
+    "Quiet hours, and one banner that counts up in a big fight instead of one per kill.",
+  } },
   { version = "4.8.2", date = "Dec 3, 2026", items = {
     "Max Level now gives the title Really Did, and the level 60 and kill alerts play along with it.",
     "14 more funny titles to earn, like Should Be Asleep, the Aerodynamic and the Chew Toy, some with their own joke alerts.",
