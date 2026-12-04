@@ -2889,4 +2889,13 @@ ns.LOCALES.deDE = {
   ["Click to go, or type /wc coming."] = "Klicke zum Hingehen oder tippe /wc coming.",
   ["%s is on the way."] = "%s ist unterwegs.",
   ["%s is here."] = "%s ist da.",
+  ["Battles: %d, won %d."] = "Schlachten: %d, %d gewonnen.",
+  ["This battle's report as text you can copy and paste in Discord."] = "Der Bericht dieser Schlacht als Text zum Kopieren und Einfügen in Discord.",
+  ["Yours:"] = "Deins:",
+  ["Next:"] = "Als Nächstes:",
+  ["Rep is earned only by playing together. Each rank gives you something to show:"] = "Ruf verdient man nur durch gemeinsames Spielen. Jeder Rang gibt dir etwas zum Zeigen:",
+  ["Buddy: %s, %d days left"] = "Pate: %s, noch %d Tage",
+  ["quiet hours until %02d:00"] = "Ruhezeit bis %02d:00",
+  ["Ctrl-click: on the way to %s"] = "Strg-Klick: unterwegs zu %s",
+  ["Ctrl-click: call for help"] = "Strg-Klick: Hilfe rufen",
 }

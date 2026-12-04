@@ -71,6 +71,21 @@ ns.REP_REWARDS = {
   [5] = "Your title in Exalted orange.",
 }
 local SILVER, GOLD = { 0.80, 0.83, 0.88 }, { 0.90, 0.74, 0.30 }
+
+-- What each rank gives, as tooltip lines: earned ones ticked, the next one picked out.
+function ns.RepRewardsText(name)
+  local _, _, rank = ns.Rep(name)
+  local lines = {}
+  for i = 2, #ns.REP_RANKS do
+    local r = ns.REP_RANKS[i]
+    local line = ("%s (%s): %s"):format(ns.T(r.name), ns.Number(r.at), ns.T(ns.REP_REWARDS[i]))
+    if i <= rank then line = "|cff6fd08c" .. ns.T("Yours:") .. " " .. line .. "|r"
+    elseif i == rank + 1 then line = "|cffe0b94c" .. ns.T("Next:") .. " " .. line .. "|r"
+    else line = "|cff8b95a7" .. line .. "|r" end
+    lines[#lines + 1] = line
+  end
+  return ns.T("Rep is earned only by playing together. Each rank gives you something to show:") .. "\n\n" .. table.concat(lines, "\n")
+end
 ns.EXALTED_TITLE_COLOR = "ff8c1a"
 
 local function rankOf(name) return select(3, ns.Rep(name)) or 1 end

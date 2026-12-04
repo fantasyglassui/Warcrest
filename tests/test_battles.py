@@ -58,3 +58,16 @@ def test_a_single_gank_is_not_a_battle_and_gaps_split_battles():
     for i in range(4):
         kill(bob, t + 2000 + i * 30, "Foe%d" % (i + 10), ["Bob", "Cara"])
     assert len(list(bob.ns.Battles().values())) == 2
+
+
+def test_battles_in_the_weekly_recap_and_as_text():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    for i in range(4):
+        kill(bob, t + i * 30, "Foe%d" % i, ["Bob", "Alice"])
+    b = list(bob.ns.Battles().values())[0]
+    text = bob.ns.BattleDiscordText(b)
+    assert text.startswith("**") and "We won." in text and "|c" not in text
+    lines = list(bob.ns.RecapLines(bob.ns.WeeklyRecap(0)).values())
+    assert any(line.startswith("Battles: 1, won 1.") for line in lines)

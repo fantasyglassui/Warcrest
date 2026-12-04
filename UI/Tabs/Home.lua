@@ -124,6 +124,13 @@ local function BuildDKP(page)
   c.repFill:SetPoint("BOTTOMLEFT")
   local rc = ns.BANNER_KINDS.rep.color
   c.repFill:SetColorTexture(rc[1], rc[2], rc[3], 1)
+  -- Hover the rep for what each rank gives.
+  c.repHover = CreateFrame("Frame", nil, c)
+  c.repHover:SetPoint("BOTTOMLEFT", 10, 8)
+  c.repHover:SetPoint("BOTTOMRIGHT", -10, 8)
+  c.repHover:SetHeight(56)
+  c.repHover:EnableMouse(true)
+  UI.Tooltip(c.repHover, "Guild rep", function() return ns.RepRewardsText(me()) end)
   P.dkp = c
 end
 
@@ -595,6 +602,10 @@ local function Subtitle()
   else
     local e = nextRaid()
     if e and date("%Y-%m-%d", e.start) == date("%Y-%m-%d") then text = text .. "  ·  " .. ns.T("raid tonight") end
+  end
+  -- Quiet hours on: say so, so missing banners don't look broken.
+  if ns.InQuietHours and ns.InQuietHours() then
+    text = text .. "  ·  " .. UI.Code("accent") .. ns.TF("quiet hours until %02d:00", tonumber(ns.db.quietTo) or 7) .. "|r"
   end
   return text
 end

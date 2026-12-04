@@ -73,6 +73,11 @@ local function Build()
   f.rep:SetPoint("TOPLEFT", 16, -102)
   f.rep:SetWidth(inner)
   f.rep:SetWordWrap(false)
+  f.repHover = CreateFrame("Frame", nil, f)
+  f.repHover:SetPoint("TOPLEFT", 12, -98)
+  f.repHover:SetSize(inner + 8, 28)
+  f.repHover:EnableMouse(true)
+  UI.Tooltip(f.repHover, "Guild rep", function() return shownName and ns.RepRewardsText(shownName) or "" end)
   f.repBar = CreateFrame("Frame", nil, f)
   f.repBar:SetPoint("TOPLEFT", 16, -120)
   f.repBar:SetSize(inner, 4)
@@ -203,6 +208,12 @@ local function fill(p)
     f.status:SetText(f.status:GetText() .. "  ·  alt of " .. p.main)
   elseif #p.alts > 0 then
     f.status:SetText(f.status:GetText() .. "  ·  alts: " .. table.concat(p.alts, ", "))
+  end
+  -- A new member's buddy (or the new member a buddy looks after).
+  local pair = ns.BuddyOf and ns.BuddyOf(p.name)
+  if pair then
+    local left = math.max(1, math.ceil((pair.from + ns.BUDDY_WINDOW - GetServerTime()) / 86400))
+    f.status:SetText(f.status:GetText() .. "  ·  " .. ns.TF("Buddy: %s, %d days left", pair.partner, left))
   end
 
   -- Their guild rep.

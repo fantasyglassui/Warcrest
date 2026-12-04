@@ -18,7 +18,7 @@ local TABLE_W = 460
 local SIDE_X = TABLE_W + 14
 local SIDE_W = W - SIDE_X
 local INNER = SIDE_W - 30
-local ROW = 26 -- 16 alert kinds fit in the box
+local ROW -- every alert kind fits in the box (set once the kinds are known)
 local SOUND_X, SOUND_W = 186, 176
 local COLOUR_X = SOUND_X + SOUND_W + 36 -- after the play button
 
@@ -130,6 +130,7 @@ local function BuildTable(f)
   M.table = box
   local y = UI.TableHeads(box, { { "ALERT", 14 }, { "SOUND", SOUND_X }, { "COLOUR", COLOUR_X - 8 } })
   M.rows = {}
+  ROW = math.min(26, math.floor((H + y - 8) / #ns.SOUND_KINDS))
   for i, k in ipairs(ns.SOUND_KINDS) do
     local row = CreateFrame("Frame", nil, box)
     row:SetPoint("TOPLEFT", 0, y - 4 - (i - 1) * ROW)
@@ -140,17 +141,17 @@ local function BuildTable(f)
     label:SetWidth(SOUND_X - 22)
     label:SetWordWrap(false)
     row.pick = UI.Button(row, "", SOUND_W)
-    row.pick:SetHeight(24)
+    row.pick:SetHeight(math.min(24, ROW - 2))
     row.pick:SetPoint("LEFT", SOUND_X, 0)
     row.pick:SetScript("OnClick", function() ns.ShowSoundPicker(k.key) end)
     UI.Tooltip(row.pick, "Choose a sound", "Pick from Warcrest's sounds, your own, SharedMedia's and the game's.")
-    row.play = PlayButton(row, 24)
+    row.play = PlayButton(row, math.min(24, ROW - 2))
     row.play:SetPoint("LEFT", row.pick, "RIGHT", 6, 0)
     row.play:SetScript("OnClick", function() ns.PlaySoundID(ns.AlertSound(k.key)) end)
     UI.Tooltip(row.play, "Play", "Hear this sound.")
     -- The banner's colour: click to pick, right-click for Warcrest's again.
     row.colour = CreateFrame("Button", nil, row)
-    row.colour:SetSize(24, 24)
+    row.colour:SetSize(math.min(24, ROW - 2), math.min(24, ROW - 2))
     row.colour:SetPoint("LEFT", COLOUR_X, 0)
     row.colour:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     UI.Fill(row.colour, C.edge)

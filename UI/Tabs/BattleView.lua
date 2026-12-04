@@ -72,6 +72,15 @@ function M.Build(page)
   d.lines:SetPoint("TOPLEFT", 14, -62)
   d.lines:SetWidth(INNER)
   d.lines:SetSpacing(3)
+  d.copy = UI.Button(d, "Copy for Discord", INNER, "primary")
+  d.copy:SetHeight(26)
+  d.copy:SetPoint("BOTTOMLEFT", 14, 88)
+  d.copy:SetScript("OnClick", function()
+    for _, b in ipairs(ns.Battles()) do
+      if b.id == selected then ns.ShowRecapCopy(ns.BattleDiscordText(b)) end
+    end
+  end)
+  UI.Tooltip(d.copy, "Copy for Discord", "This battle's report as text you can copy and paste in Discord.")
   d.how = UI.Label(d, "Kills and guild deaths close together in one zone make a battle. Everyone who was in it gets a short report when it's over. Next to each name: kills/deaths.", "MutedSmall")
   d.how:SetPoint("BOTTOMLEFT", 14, 14)
   d.how:SetWidth(INNER)
@@ -106,6 +115,7 @@ function M.Refresh()
   M.list:SetEmptyText(ns.EmptyHint("No battles yet. A few kills and deaths close together in one zone make one."))
   M.list:SetItems(list)
   local d = M.detail
+  d.copy:SetShown(found ~= nil)
   if not found then
     d.label:SetText("")
     d.name:SetText(ns.T("No battle selected"))

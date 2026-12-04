@@ -85,3 +85,22 @@ def test_slash_commands_and_the_kills_tab():
     assert bob.ns.MyHelpCall() is None
     for client in (alice, bob):
         assert not client.errors()
+
+
+def test_ctrl_click_on_the_minimap_button_calls_and_answers():
+    guild = Guild(M)
+    bob, alice = guild["Bob"], guild["Alice"]
+    for c in (bob, alice):
+        c.run("controlDown = true")
+
+    def click(c):
+        b = c.lua.eval("WarcrestMinimapButton")
+        b.GetScript(b, "OnClick")(b, "LeftButton")
+    click(bob)
+    guild.run(3)
+    assert bob.ns.MyHelpCall() is not None
+    click(alice)
+    guild.run(3)
+    assert list(bob.ns.MyHelpCall().coming.values()) == ["Alice"]
+    for c in (alice, bob):
+        assert not c.errors()

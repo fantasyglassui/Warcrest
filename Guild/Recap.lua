@@ -94,6 +94,15 @@ function ns.WeeklyRecap(offset)
     if a.t < toT and def and def.title then r.titles[#r.titles + 1] = { name = a.name, title = def.title } end
   end
 
+  -- World PvP battles
+  r.battles, r.battlesWon = 0, 0
+  for _, b in ipairs(ns.Battles and ns.Battles() or {}) do
+    if inRange(b.from, fromT, toT) then
+      r.battles = r.battles + 1
+      if ns.BattleResult(b) == "won" then r.battlesWon = r.battlesWon + 1 end
+    end
+  end
+
   r.wars = ns.WarRecapLines and ns.WarRecapLines(fromT, toT) or {}
   r.empty = r.kills == 0 and r.deaths == 0 and r.raidNights == 0 and r.items == 0 and r.rep == 0 and #r.titles == 0
   return r
@@ -115,6 +124,9 @@ function ns.RecapLines(r)
     local line = ns.TF("Guild members killed by enemy players: %d.", r.deaths)
     if r.nemesis then line = line .. "  " .. ns.TF("Most kills on us: %s (%d).", r.nemesis.name, r.nemesis.count) end
     lines[#lines + 1] = line
+  end
+  if (r.battles or 0) > 0 then
+    lines[#lines + 1] = ns.TF("Battles: %d, won %d.", r.battles, r.battlesWon)
   end
   for _, w in ipairs(r.wars or {}) do lines[#lines + 1] = w end
   if r.raidNights > 0 then

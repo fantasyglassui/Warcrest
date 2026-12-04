@@ -250,6 +250,7 @@ function RaidNotice_AddMessage() end
 RaidWarningFrame = NewWidget()
 function InCombatLockdown() return false end
 function IsShiftKeyDown() return false end
+function IsControlKeyDown() return controlDown or false end
 function GetCursorPosition() return 0, 0 end
 
 ------------------------------------------------------------------------

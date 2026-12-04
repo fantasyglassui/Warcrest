@@ -116,6 +116,8 @@ ns.SOUND_KINDS = {
   { key = "celebrate",   label = "Guild news",            default = "wc:LevelUp" },
   { key = "worldbuff",   label = "World buffs and bosses", default = "wc:WarHorn" },
   { key = "rep",         label = "Guild rep",             default = "wc:LevelUp" },
+  { key = "help",        label = "Call for help",         default = "wc:AlarmPulse" },
+  { key = "battle",      label = "Battle report",         default = "wc:BattleHorn" },
 }
 local DEFAULTS = {}
 for _, k in ipairs(ns.SOUND_KINDS) do DEFAULTS[k.key] = k.default end

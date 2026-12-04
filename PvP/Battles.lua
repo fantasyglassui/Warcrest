@@ -145,6 +145,13 @@ function ns.BattleReportLines(b)
   return lines
 end
 
+-- The report as plain text to paste in Discord.
+function ns.BattleDiscordText(b)
+  local out = { ("**%s** - %s"):format(ns.GuildName() or "Warcrest", ns.T("Battle report")) }
+  for _, l in ipairs(ns.BattleReportLines(b)) do out[#out + 1] = "- " .. l end
+  return (table.concat(out, "\n"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
+
 -- Once a battle is over, a report for each guild member who was in it.
 local function check()
   if not ns.db then return end

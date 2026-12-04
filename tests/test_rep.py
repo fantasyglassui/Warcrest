@@ -163,3 +163,18 @@ def test_most_rep_this_month():
     a.ns.OpenPanel("achievements", "guild")
     a.ns.RefreshPanel()
     assert not a.errors()
+
+
+def test_what_each_rank_gives_and_buddies_on_the_card():
+    guild = Guild(M)
+    a = guild["Alice"]
+    a.login()
+    guild.run(5)
+    set_peak(a, "Alice", 3500)
+    text = a.ns.RepRewardsText("Alice")
+    assert "Yours: Friendly" in text and "Next: Honored" in text
+    a.ns.BecomeBuddy("Bob")
+    a.ns.ShowPlayerCard("Bob")
+    card = a.lua.eval("WarcrestPlayerCard")
+    assert "Buddy: Alice, 14 days left" in card.status.GetText(card.status)
+    assert not a.errors()

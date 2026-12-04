@@ -54,6 +54,12 @@ local function showTooltip(self)
   GameTooltip:AddLine("Left-click: guild tools", 1, 1, 1)
   GameTooltip:AddLine("Right-click: alert settings", 1, 1, 1)
   GameTooltip:AddLine("Shift-click: kills", 1, 1, 1)
+  local open = ns.HelpCalls and ns.HelpCalls()[1]
+  if open and not ns.IsMe(open.who) then
+    GameTooltip:AddLine(ns.TF("Ctrl-click: on the way to %s", open.who), 1, 0.45, 0.4)
+  else
+    GameTooltip:AddLine(ns.T("Ctrl-click: call for help"), 1, 0.45, 0.4)
+  end
   GameTooltip:AddLine("Drag to move", 0.6, 0.6, 0.6)
   GameTooltip:Show()
 end
@@ -86,7 +92,13 @@ local function create()
   border:SetPoint("TOPLEFT")
 
   button:SetScript("OnClick", function(_, mouseButton)
-    if mouseButton == "RightButton" then
+    if mouseButton == "LeftButton" and IsControlKeyDown() then
+      -- Call for help, or answer the newest call.
+      local open = ns.HelpCalls()[1]
+      if ns.MyHelpCall() then ns.ShowHelpWindow()
+      elseif open and not ns.IsMe(open.who) then ns.AnswerHelpCall(open.id)
+      else ns.CallForHelp() end
+    elseif mouseButton == "RightButton" then
       ns.OpenPanel(SETTINGS_TAB)
     elseif IsShiftKeyDown() then
       ns.OpenPanel(KILLS_TAB)
