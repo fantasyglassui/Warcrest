@@ -112,3 +112,54 @@ def test_a_finished_crafting_order_gives_the_crafter_rep():
     assert rep(cara, "Bob")[0] == 25
     assert rep(bob, "Bob")[0] == 25
     assert rep(bob, "Cara")[0] == 0
+
+
+def set_peak(client, name, total):
+    client.lua.eval("""function(ns, name, total)
+      ns.db.repPeak[ns.Key(name)] = total
+      ns.ReindexLedger()
+    end""")(client.ns, name, total)
+
+
+def test_rank_rewards():
+    guild = Guild(M)
+    a = guild["Alice"]
+    a.login()
+    guild.run(5)
+    assert a.ns.RepBadge("Bob") is None and a.ns.RepBorder("Bob") is None
+    set_peak(a, "Bob", 3000)
+    assert a.ns.RepBadge("Bob")[0] == "Friendly" and a.ns.RepBorder("Bob") is None
+    set_peak(a, "Bob", 9000)
+    silver = a.ns.RepBorder("Bob")
+    set_peak(a, "Bob", 21000)
+    gold = a.ns.RepBorder("Bob")
+    assert silver[1] != gold[1]
+    # Banners about Bob get his border.
+    b = a.ns.ShowBanner("kill", "Bob killed Grak", None, "Bob")
+    assert b.repEdge
+    b2 = a.ns.ShowBanner("death", "Cara died", None, "Cara")
+    assert not b2.repEdge
+    # Exalted: the title in Exalted orange (in the window; chat keeps the plain name).
+    a.lua.eval('function(ns) ns.TitleOf = function(n) if n == "Bob" then return "the Bold", "x" end end end')(a.ns)
+    assert a.ns.TitledNameShown("Bob") == "Bob the Bold"
+    set_peak(a, "Bob", 42000)
+    assert a.ns.TitledNameShown("Bob") == "Bob |cff%sthe Bold|r" % a.ns.EXALTED_TITLE_COLOR
+    assert a.ns.TitledName("Bob") == "Bob the Bold"
+    a.ns.ShowPlayerCard("Bob")
+    assert not a.errors()
+
+
+def test_most_rep_this_month():
+    guild = Guild(M)
+    a = guild["Alice"]
+    a.login()
+    guild.run(5)
+    now = int(guild.clock)
+    fake_raid_nights(a, [now - 60 * i for i in range(3)])
+    start, end = a.ns.MonthRange(0)[:2]
+    top = a.ns.RepLeaders(start, end, 4)
+    assert top[1].name == "Alice" and top[1].rep == 300
+    assert a.ns.RepEarned("Alice", now - DAY, now + 60) == 300
+    a.ns.OpenPanel("achievements", "guild")
+    a.ns.RefreshPanel()
+    assert not a.errors()

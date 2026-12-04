@@ -1181,7 +1181,7 @@ local function recheck()
             if wanted() then
               local text = ns.TF("%s earned %s!", short, ns.T(a.name))
               if a.title then text = text .. " " .. ns.TF("New title: %s %s.", short, ns.T(a.title)) end
-              ns.Notify(ns.COLOR .. text .. "|r", ns.COLOR .. text .. "|r", nil, nil, "achievement")
+              ns.Notify(ns.COLOR .. text .. "|r", ns.COLOR .. text .. "|r", nil, nil, "achievement", nil, short)
             end
             if ns.IsMe(short) then postLater(a) end
           end

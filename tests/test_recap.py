@@ -92,3 +92,32 @@ def test_recap_can_be_turned_off_and_quiet_weeks_say_nothing():
     gm.login()
     guild.run(200, step=1)
     assert gm.said("Last week") == []
+
+
+def test_recap_page_rep_and_discord_text():
+    guild = busy_week()
+    cara = guild["Cara"]
+    guild.jump(5 * DAY)
+    cara.login()
+    guild.run(200, step=1)
+    r = cara.ns.WeeklyRecap(-1)
+    assert r.rep >= 100                          # the raid night and the boss
+    names = [r.repTop[i].name for i in range(1, len(r.repTop) + 1)]
+    assert "Bob" in names and "Cara" in names
+    text = cara.ns.RecapDiscordText(-1)
+    assert text.startswith("**")
+    assert "\n- PvP: 3 enemy players killed." in text
+    assert "Guild rep:" in text and "|c" not in text
+    page = cara.ns.ShowRecapPage(-1)
+    assert page.stats[1].n.GetText(page.stats[1].n) == "3"
+    assert page.IsShown(page)
+    cara.ns.ShowRecapPage(-2)
+    assert page.offset == -2
+    cara.ns.ShowRecapPage(5)                     # never past this week
+    assert page.offset == 0
+    copy = cara.ns.ShowRecapCopy(text)
+    assert copy.box.copyText == text
+    # Home shows last week for three days after the reset.
+    cara.ns.OpenPanel("home")
+    cara.ns.RefreshPanel()
+    assert cara.errors() == []

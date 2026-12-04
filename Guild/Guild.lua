@@ -303,6 +303,7 @@ local function sendConfig()
   -- versions, which don't know about them, leave them on.
   if not c.types.raid_recap then features[#features + 1] = "norecap" end
   if not c.types.achievement_chat then features[#features + 1] = "noachchat" end
+  if not c.types.help then features[#features + 1] = "nohelp" end
   if c.memberPolls then features[#features + 1] = "memberpolls" end
   if not c.chatOfficers then features[#features + 1] = "nochatofficers" end
   ns.Send("C8", c.stamp, on, typesCSV(c.types, CONFIG_GROUPS.C8), c.officerRank, c.by, table.concat(features, ","))
@@ -391,6 +392,7 @@ local function handleConfig(parts, sender, retried, groups)
     c.bounties = features.bounties or false
     c.types.raid_recap = not features.norecap
     c.types.achievement_chat = not features.noachchat
+    c.types.help = not features.nohelp
     c.memberPolls = features.memberpolls or false
   end
   heardCfgAt = GetTime()

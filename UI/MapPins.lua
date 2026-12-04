@@ -17,6 +17,7 @@ local SIGHTING_AGE = 30 * 60 -- wanted sightings stay on the map for 30 minutes
 local X_ICON = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_7"
 local SKULL_ICON = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_8"
 local SIGHTING_ICON = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_3"
+local HELP_ICON = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1"
 
 -- The pin template (UI\MapPins.xml) names this mixin. Blizzard's base pin
 -- code is mixed in once the world map has loaded.
@@ -49,7 +50,9 @@ end
 
 function pinMethods:OnAcquired(entry, x, y)
   self.entry = entry
-  if entry.by then
+  if entry.coming then
+    self.Icon:SetTexture(HELP_ICON) -- a call for help
+  elseif entry.by then
     self.Icon:SetTexture(SIGHTING_ICON) -- a wanted player sighting
   else
     self.Icon:SetTexture(ns.PVP_TYPES[entry.kind] and SKULL_ICON or X_ICON)
@@ -62,7 +65,10 @@ function pinMethods:OnMouseEnter()
   if not e then return end
   GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
   GameTooltip:SetText(ns.ICON_TEXT .. " " .. ns.COLOR .. ns.BRAND .. "|r")
-  if e.by then
+  if e.coming then
+    GameTooltip:AddLine(ns.DescribeHelpCall(e), 1, 0.35, 0.3, true)
+    if not ns.IsMe(e.who) then GameTooltip:AddLine(ns.T("Click to say you're on the way."), 0.5, 0.8, 1) end
+  elseif e.by then
     GameTooltip:AddLine(ns.DescribeSighting(e), 1, 0.4, 1, true)
   else
     GameTooltip:AddLine(ns.DeathIcon(e) .. ns.DescribeDeath(e), 1, 1, 1, true)
@@ -87,6 +93,10 @@ function pinMethods:SetPassThroughButtons() end
 function pinMethods:OnMouseUp(button)
   if button ~= "LeftButton" then return end
   local e = self.entry
+  if e and e.coming then
+    if not ns.IsMe(e.who) then ns.AnswerHelpCall(e.id) end
+    return
+  end
   if e and TomTom and TomTom.AddWaypoint then
     local title = e.by and ns.DescribeSighting(e) or ns.DescribeDeath(e)
     pcall(TomTom.AddWaypoint, TomTom, e.mapID, e.x, e.y, {
@@ -122,6 +132,13 @@ local function setUp()
           self:GetMap():AcquirePin(TEMPLATE, e, x, y)
           count = count + 1
         end
+      end
+    end
+    -- Open calls for help.
+    for _, c in ipairs(ns.HelpCalls and ns.HelpCalls() or {}) do
+      if c.mapID and c.x then
+        local x, y = positionOn(c, mapID)
+        if x then self:GetMap():AcquirePin(TEMPLATE, c, x, y) end
       end
     end
     -- Recent wanted sightings, newest first, one mark per player.

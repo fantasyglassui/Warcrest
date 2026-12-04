@@ -282,7 +282,7 @@ local function RefreshTiles(cat)
 
   -- The strip at the top.
   local m = ns.Member(name)
-  P.who:SetText(ns.TitledName(name))
+  P.who:SetText(ns.TitledNameShown and ns.TitledNameShown(name) or ns.TitledName(name))
   P.who:SetTextColor(UI.ClassColor(m and m.classFile))
   local count, total = ns.AchievementCount(name), ns.ACHIEVEMENT_TOTAL
   P.summary:SetText(ns.TF("%s of %d earned", UI.Code("accent") .. count .. "|r", total))
@@ -298,7 +298,14 @@ local function RefreshGuild()
   local feed = ns.GuildAchievements()
   P.feed:SetEmptyText("Nobody in the guild has earned an achievement yet.")
   P.feed:SetItems(feed)
-  local leaders = ns.AchievementLeaders(LEADERS)
+  local byRep = P.leadMode.value == "rep"
+  local leaders
+  if byRep then
+    local fromT, toT = ns.MonthRange(0)
+    leaders = ns.RepLeaders(fromT, toT, LEADERS)
+  else
+    leaders = ns.AchievementLeaders(LEADERS)
+  end
   RefreshGoals()
   for i, row in ipairs(P.leaders) do
     local e = leaders[i]
@@ -308,7 +315,7 @@ local function RefreshGuild()
       row.rank:SetText(i)
       row.name:SetText(ns.TitledName(e.name))
       row.name:SetTextColor(UI.ClassColor(e.classFile))
-      row.count:SetText(e.count)
+      row.count:SetText(byRep and ns.Number(e.rep) or e.count)
     end
   end
   P.leadersEmpty:SetShown(#leaders == 0)
@@ -564,7 +571,12 @@ local function BuildGuild(page)
 
   local lead = UI.Box(f, FEED_W + 14, -(GOALS_H + 14), LEAD_W, 450 - GOALS_H - 14)
   P.leadCard = lead
-  UI.Label(lead, "MOST ACHIEVEMENTS", "Label"):SetPoint("TOPLEFT", 14, -13)
+  -- Most achievements, or most guild rep this month.
+  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" } },
+    function() ns.RefreshPanel() end)
+  P.leadMode:SetHeight(22)
+  P.leadMode:SetPoint("TOPLEFT", 14, -6)
+  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements and most guild rep earned this month.")
   P.leaders = {}
   for i = 1, LEADERS do
     local row = CreateFrame("Button", nil, lead)

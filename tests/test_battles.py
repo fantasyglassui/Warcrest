@@ -1,0 +1,60 @@
+"""Battle reports: kills and deaths close together in one zone make one battle."""
+from harness import Guild
+
+M = [("Alice", 1), ("Bob", 3), ("Cara", 3)]
+
+
+def kill(c, t, victim, killers, zone="Hillsbrad Foothills", vg="Horde Raiders"):
+    c.ns.MergeKill(c.lua.eval('{ t = %d, kind = "kill_world", victim = "%s", zone = "%s", vg = "%s", killers = { %s } }'
+                              % (t, victim, zone, vg, ",".join('"%s"' % k for k in killers))))
+
+
+def death(c, t, who, killer, zone="Hillsbrad Foothills"):
+    c.ns.MergeDeath(c.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "%s", killer = "%s", kg = "Horde Raiders" }'
+                               % (t, who, zone, killer)))
+
+
+def test_a_fight_becomes_one_battle_with_a_report():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    bob.login()
+    guild.run(15)
+    t = int(guild.clock)
+    kill(bob, t, "Grak", ["Bob", "Alice"])
+    kill(bob, t + 30, "Zug", ["Bob"])
+    death(bob, t + 60, "Alice", "Morg")
+    kill(bob, t + 90, "Morg", ["Alice", "Bob"])
+    kill(bob, t + 120, "Thok", ["Cara"], zone="Arathi Highlands")   # elsewhere: not this battle
+    bob.said()
+    battles = list(bob.ns.Battles().values())
+    assert len(battles) == 1
+    b = battles[0]
+    assert (b.zone, b.ourKills, b.theirKills) == ("Hillsbrad Foothills", 3, 1)
+    assert b.top.kills == 2
+    assert bob.ns.BattleResult(b) == "won"
+    assert "Horde Raiders (3)" in bob.ns.BattleGuilds(b)
+    assert not bob.ns.BattleOver(b)
+    # Over after a few quiet minutes: Bob was in it, so he gets a report.
+    guild.run(7 * 60, step=1)
+    out = "\n".join(bob.said())
+    assert "Battle in Hillsbrad Foothills: we got 3, they got 1. We won." in out
+    assert "Us: 2 guild members. Them: 3" in out
+    guild.run(60, step=1)
+    assert bob.said("Battle in") == []           # once
+    bob.ns.OpenPanel("wanted")
+    bob.run("WarcrestPanel = WarcrestPanel")
+    assert not bob.errors()
+
+
+def test_a_single_gank_is_not_a_battle_and_gaps_split_battles():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    kill(bob, t, "Grak", ["Bob"])
+    death(bob, t + 20, "Bob", "Grak")
+    assert len(list(bob.ns.Battles().values())) == 0
+    for i in range(4):
+        kill(bob, t + 1000 + i * 30, "Foe%d" % i, ["Bob", "Alice"])
+    for i in range(4):
+        kill(bob, t + 2000 + i * 30, "Foe%d" % (i + 10), ["Bob", "Cara"])
+    assert len(list(bob.ns.Battles().values())) == 2

@@ -72,6 +72,8 @@ local function Refresh()
   local kills, period, fromT, toT = shownKills()
   local deaths = ns.PvPDeathCounts(fromT, toT)
   P.clear:SetShown(ns.IsGuildMaster()) -- only the Guild Master can clear logs
+  local open = ns.HelpCalls()[1]
+  P.sos:SetText(ns.T(ns.MyHelpCall() and "Your call" or (open and not ns.IsMe(open.who) and "I'm coming" or "Call for help")))
   P.list:SetEmptyText(ns.EmptyHint(period == "all" and "No kills recorded yet." or "No kills in this period yet."))
   P.list:SetItems(kills)
 
@@ -492,6 +494,21 @@ local function BuildHeader(bar)
     { "month", "This month" }, { "lastmonth", "Last month" }, { "week", "7 days" }, { "all", "All time" },
   }, ns.RefreshPanel)
   P.period:SetPoint("RIGHT")
+  -- Call for help, or answer the newest open call.
+  P.sos = UI.Button(bar, "Call for help", 120, "primary")
+  P.sos:SetHeight(26)
+  P.sos:SetPoint("RIGHT", P.period, "LEFT", -10, 0)
+  P.sos:SetScript("OnClick", function()
+    local open = ns.HelpCalls()[1]
+    if ns.MyHelpCall() then ns.ShowHelpWindow()
+    elseif open and not ns.IsMe(open.who) then ns.AnswerHelpCall(open.id)
+    else ns.CallForHelp() end
+  end)
+  UI.Tooltip(P.sos, "Call for help", function()
+    local open = ns.HelpCalls()[1]
+    if open and not ns.IsMe(open.who) then return ns.DescribeHelpCall(open) .. ". " .. ns.T("Click to say you're on the way.") end
+    return ns.T("Tells guildmates online with Warcrest where you are and how many enemies are around you. Also /wc sos, or a key in Key Bindings > AddOns.")
+  end)
 end
 
 local function Build(page)

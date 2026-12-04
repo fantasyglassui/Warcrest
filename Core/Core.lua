@@ -92,6 +92,8 @@ end
 -- Alert types members can announce and filter. Order is the display order.
 ns.TYPES = {
   { key = "pvp",          group = "death", label = "World PvP" },
+  -- (A guild feature since 5.0: older versions' settings messages leave it alone.)
+  { key = "help",         group = "death", label = "Calls for help", feature = true },
   { key = "environment",  group = "death", label = "Falling, drowning & fatigue" },
   { key = "kill_world",   group = "kill",  label = "World PvP kills" },
   -- Battleground and arena kills don't count since 4.3.0. Kept hidden for older versions.
@@ -612,12 +614,27 @@ end)
 -- Alerts and quiet mode
 ------------------------------------------------------------------------
 -- Every alert goes through ns.Notify. In quiet mode, alerts are held and
--- shown together once you're out of the dungeon, raid or combat.
+-- shown together once you're out of the dungeon, raid or combat, or your
+-- quiet hours are over: a count of each kind, then the latest few.
 local held = {}
-local MAX_HELD = 50
+local MAX_HELD = 200
+local SHOW_HELD = 6
+
+-- Quiet hours (Settings > General): from quietFrom to quietTo o'clock, your
+-- computer's time. 23 to 7 runs over midnight.
+function ns.InQuietHours(hour)
+  local db = ns.db
+  if not db.quietHours then return false end
+  local from, to = tonumber(db.quietFrom) or 23, tonumber(db.quietTo) or 7
+  hour = hour or tonumber(date("%H"))
+  if from == to then return false end
+  if from < to then return hour >= from and hour < to end
+  return hour >= from or hour < to
+end
 
 function ns.IsQuiet()
   local db = ns.db
+  if ns.InQuietHours() then return true end
   if db.quietInstances then
     local inInstance, instanceType = IsInInstance()
     if inInstance and (instanceType == "party" or instanceType == "raid" or instanceType == "scenario") then
@@ -645,9 +662,10 @@ end
 -- kind has a sound you can choose in Settings > Sounds, Core/Sounds.lua).
 -- kind: what it is, for the banner's colour, icon and heading (UI/Banner.lua)
 -- and the sound; title overrides the heading.
-function ns.Notify(chat, warning, sound, force, kind, title)
+-- who: the guildmate it's about, for their rep border on the banner.
+function ns.Notify(chat, warning, sound, force, kind, title, who)
   if not force and ns.IsQuiet() then
-    if #held < MAX_HELD then held[#held + 1] = chat end
+    if #held < MAX_HELD then held[#held + 1] = { chat = chat, kind = kind } end
     return
   end
   ns.Say(chat)
@@ -658,7 +676,8 @@ function ns.Notify(chat, warning, sound, force, kind, title)
     -- One colour around everything: the banner's own white reads better under its coloured heading.
     local inner = text:match("^|c%x%x%x%x%x%x%x%x(.*)|r$")
     if inner and not inner:find("|c", 1, true) then text = inner end
-    ns.ShowBanner(kind, text, title)
+    local _, merged = ns.ShowBanner(kind, text, title, who)
+    if merged then return end -- counted into the banner already showing: no second sound
   elseif style ~= "off" then
     pcall(RaidWarningUtil.AddMessage, warning or chat, ChatTypeInfo["RAID_WARNING"])
   end
@@ -669,13 +688,35 @@ function ns.Notify(chat, warning, sound, force, kind, title)
   end
 end
 
+-- "5 guild kills, 2 members down": what came in while you were quiet, by kind.
+function ns.HeldSummary(list)
+  local counts, order = {}, {}
+  for _, h in ipairs(list) do
+    local k = h.kind or "other"
+    if not counts[k] then order[#order + 1] = k end
+    counts[k] = (counts[k] or 0) + 1
+  end
+  table.sort(order, function(a, b) return counts[a] > counts[b] end)
+  local parts = {}
+  for _, k in ipairs(order) do
+    local kd = ns.BANNER_KINDS and ns.BANNER_KINDS[k]
+    parts[#parts + 1] = ("%d %s"):format(counts[k], ns.T(kd and kd.title or "Guild alert"))
+  end
+  return table.concat(parts, ", ")
+end
+
 local function flushHeld()
   if #held == 0 or ns.IsQuiet() then return end
-  ns.Say(ns.TP(#held, "While you were busy, %d alert came in:", "While you were busy, %d alerts came in:", #held))
-  for _, line in ipairs(held) do print("   " .. line) end
+  ns.Say(ns.TP(#held, "While you were busy, %d alert came in:", "While you were busy, %d alerts came in:", #held)
+    .. " " .. ns.HeldSummary(held))
+  local from = math.max(1, #held - SHOW_HELD + 1)
+  for i = from, #held do print("   " .. held[i].chat) end
+  if from > 1 then print("   " .. ns.TF("...and %d more on the Kills and other tabs.", from - 1)) end
   wipe(held)
   if ns.db.sound and ns.PlaySoundID then ns.PlaySoundID("wc:NotifyDing") end
 end
+-- Quiet hours end on their own: look once a minute.
+ns.OnLoad(function() C_Timer.NewTicker(60, flushHeld) end)
 
 -- Where the player is on the map: mapID, x, y (x and y from 0 to 1).
 -- Returns nothing where the game hides your position, such as in instances.
@@ -856,6 +897,12 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then
     if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end
+  elseif msg == "sos" then
+    if ns.CallForHelp then ns.CallForHelp() end
+  elseif msg == "sos end" then
+    if ns.EndHelpCall and not ns.EndHelpCall() then ns.Say(ns.T("You haven't called for help.")) end
+  elseif msg == "coming" then
+    if ns.AnswerHelpCall then ns.AnswerHelpCall() end
   elseif msg == "flex" or msg == "title" then
     if ns.FlexTitle then ns.FlexTitle() end
   elseif msg == "inactive" then
@@ -875,6 +922,7 @@ SlashCmdList.WARCREST = function(input)
     if ns.ShowUpdates then ns.ShowUpdates(nil) end
   elseif msg == "recap" or msg == "recap now" or msg == "recap week" then
     if ns.ShowRecap then ns.ShowRecap(msg == "recap" and -1 or 0) end
+    if ns.ShowRecapPage then ns.ShowRecapPage(msg == "recap" and -1 or 0) end
   elseif msg == "achievements" or msg == "ach" then
     ns.ShowAchievements()
   elseif msg == "wishlist" or msg == "wish" then
@@ -907,7 +955,15 @@ end
 -- Key Bindings > AddOns > Warcrest (Bindings.xml): a key to open or close the window.
 BINDING_HEADER_WARCREST = "Warcrest"
 BINDING_NAME_WARCREST_TOGGLE = "Open or close Warcrest"
-ns.OnLoad(function() BINDING_NAME_WARCREST_TOGGLE = ns.T("Open or close Warcrest") end)
+BINDING_NAME_WARCREST_HELP = "Call the guild for help"
+ns.OnLoad(function()
+  BINDING_NAME_WARCREST_TOGGLE = ns.T("Open or close Warcrest")
+  BINDING_NAME_WARCREST_HELP = ns.T("Call the guild for help")
+end)
+
+function Warcrest_CallForHelp()
+  if ns.CallForHelp then ns.CallForHelp() end
+end
 
 function Warcrest_OnAddonCompartmentClick()
   if ns.TogglePanel then ns.TogglePanel() end

@@ -2,4 +2,7 @@
   <Binding name="WARCREST_TOGGLE" header="WARCREST" category="ADDONS">
     Warcrest_OnAddonCompartmentClick()
   </Binding>
+  <Binding name="WARCREST_HELP" category="ADDONS">
+    Warcrest_CallForHelp()
+  </Binding>
 </Bindings>

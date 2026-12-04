@@ -9,6 +9,7 @@
     Helping a guildmate with a kill       +5
     A revenge kill                        +15
     A crafting order done for a guildmate +25  (to the crafter)
+    Answering a call for help and coming  +25
 
   At most 1,000 a day. Ranks: Neutral, Friendly 3,000, Honored 9,000,
   Revered 21,000, Exalted 42,000.
@@ -27,7 +28,7 @@
 local _, ns = ...
 local Ambiguate = ns.Ambiguate
 
-local VALUES = { raids = 100, bosses = 25, events = 50, assists = 5, revenge = 15 }
+local VALUES = { raids = 100, bosses = 25, events = 50, assists = 5, revenge = 15, help = 25 }
 local CRAFT = 25
 local GROUP_STEP, GROUP_REP = 600, 10 -- seconds, rep
 local DAILY_CAP = 1000
@@ -57,6 +58,42 @@ function ns.RepRank(total)
   for j, r in ipairs(ns.REP_RANKS) do if total >= r.at then i = j end end
   local nxt = ns.REP_RANKS[i + 1]
   return i, ns.REP_RANKS[i].name, ns.REP_RANKS[i].at, nxt and nxt.at
+end
+
+------------------------------------------------------------------------
+-- Rank rewards: something small to show for each rank. Every addon works out
+-- the same rep, so everyone sees the same rewards without anything new sent.
+------------------------------------------------------------------------
+ns.REP_REWARDS = {
+  [2] = "A rep badge on your player card.",
+  [3] = "A silver border on banners about you.",
+  [4] = "A gold border on banners about you.",
+  [5] = "Your title in Exalted orange.",
+}
+local SILVER, GOLD = { 0.80, 0.83, 0.88 }, { 0.90, 0.74, 0.30 }
+ns.EXALTED_TITLE_COLOR = "ff8c1a"
+
+local function rankOf(name) return select(3, ns.Rep(name)) or 1 end
+
+-- Friendly and up: the rank name for their badge.
+function ns.RepBadge(name)
+  local i = rankOf(name)
+  if i >= 2 then return ns.REP_RANKS[i].name, i end
+end
+
+-- Honored: silver; Revered and Exalted: gold. nil below Honored.
+function ns.RepBorder(name)
+  local i = rankOf(name)
+  if i >= 4 then return GOLD elseif i == 3 then return SILVER end
+end
+
+-- Their name and title, the title in Exalted orange for Exalted members (for the window, not chat).
+function ns.TitledNameShown(name)
+  local short = ns.Ambiguate(name, "short")
+  local title = ns.TitleOf and ns.TitleOf(short)
+  if not title then return short end
+  if rankOf(short) >= 5 then return short .. " |cff" .. ns.EXALTED_TITLE_COLOR .. title .. "|r" end
+  return short .. " " .. title
 end
 
 ------------------------------------------------------------------------
@@ -120,6 +157,20 @@ local function confirmed(by, me, g)
   return total
 end
 
+-- Seconds two members grouped together between two times (nil: no limit), confirmed by both.
+function ns.GroupedTogether(a, b, since, untilT)
+  local by = groupIndex()
+  local ka, kb = ns.Key(Ambiguate(a, "short")), ns.Key(Ambiguate(b, "short"))
+  local total = 0
+  for _, g in ipairs(by[ka] or {}) do
+    if g.to > (since or 0) and g.mates[kb] then
+      local one = { from = math.max(g.from, since or 0), to = math.min(g.to, untilT or math.huge), mates = { [kb] = true } }
+      if one.to > one.from then total = total + confirmed(by, ka, one) end
+    end
+  end
+  return total
+end
+
 ------------------------------------------------------------------------
 -- Counting
 ------------------------------------------------------------------------
@@ -144,6 +195,7 @@ local function count(name)
   end
   crafts = crafts or (ns.CraftOrdersDone and ns.CraftOrdersDone() or {})
   add(crafts[k], CRAFT)
+  add(ns.HelpAnsweredTimes and ns.HelpAnsweredTimes(name), VALUES.help)
   -- Grouped time: whole 10 minutes, the leftover carried to the next record.
   groups = groups or groupIndex()
   local carry = 0
@@ -153,6 +205,12 @@ local function count(name)
       gains[#gains + 1] = { g.from, GROUP_REP }
       carry = carry - GROUP_STEP
     end
+  end
+  -- New members and their buddies: grouped time together counts twice for the first two weeks.
+  local pair = ns.BuddyOf and ns.BuddyOf(name)
+  if pair then
+    local secs = ns.GroupedTogether(name, pair.partner, pair.from, pair.from + 14 * 86400)
+    for i = 1, math.floor(secs / GROUP_STEP) do gains[#gains + 1] = { pair.from + i * GROUP_STEP, GROUP_REP } end
   end
   -- At most DAILY_CAP a day, by the day each thing happened.
   table.sort(gains, function(a, b) return a[1] < b[1] end)
@@ -165,7 +223,7 @@ local function count(name)
       total = total + got
     end
   end
-  return total, perDay[date("%Y-%m-%d", GetServerTime())] or 0
+  return total, perDay[date("%Y-%m-%d", GetServerTime())] or 0, perDay
 end
 
 -- A member's guild rep: total, earned today, rank index, rank name, rank floor, next rank's floor.
@@ -175,14 +233,41 @@ function ns.Rep(name)
   local k = ns.Key(Ambiguate(name, "short"))
   local m = memo[k]
   if not m then
-    local total, today = count(Ambiguate(name, "short"))
+    local total, today, perDay = count(Ambiguate(name, "short"))
     local peak = tonumber(ns.db.repPeak[k]) or 0
     if peak > total then total = peak elseif total > 0 then ns.db.repPeak[k] = total end
-    m = { total, today }
+    m = { total, today, perDay }
     memo[k] = m
   end
   return m[1], m[2], ns.RepRank(m[1])
 end
+
+-- Rep a member earned between two times (by the day each thing happened).
+function ns.RepEarned(name, fromT, toT)
+  if not name or name == "" then return 0 end
+  ns.Rep(name)
+  local m = memo[ns.Key(Ambiguate(name, "short"))]
+  local sum = 0
+  local fromDay, toDay = date("%Y-%m-%d", fromT), date("%Y-%m-%d", toT - 1)
+  for day, n in pairs(m and m[3] or {}) do
+    if day >= fromDay and day <= toDay then sum = sum + n end
+  end
+  return sum
+end
+
+-- Who earned the most rep between two times: { { name, rep, classFile }, ... }, most first.
+function ns.RepLeaders(fromT, toT, n)
+  local out = {}
+  for _, mem in ipairs(ns.GetRoster()) do
+    local short = Ambiguate(mem.name, "short")
+    local rep = ns.RepEarned(short, fromT, toT)
+    if rep > 0 then out[#out + 1] = { name = short, rep = rep, classFile = mem.classFile } end
+  end
+  table.sort(out, function(a, b) if a.rep ~= b.rep then return a.rep > b.rep end return a.name < b.name end)
+  if n then for i = #out, n + 1, -1 do out[i] = nil end end
+  return out
+end
+
 
 ------------------------------------------------------------------------
 -- Noting grouped time

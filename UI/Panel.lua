@@ -81,6 +81,7 @@ local SECTIONS = {
   { id = "pvp", title = "PvP", icon = "kills", items = {
     { tab = "kills", label = "Kills" }, { tab = "wanted", view = "wanted", label = "Wanted" },
     { tab = "wanted", view = "guilds", label = "Guild wars" },
+    { tab = "wanted", view = "battles", label = "Battles" },
     { tab = "wanted", view = "bounties", label = "Bounties", visible = function() return ns.BountiesOn() end } } },
   { id = "achievements", title = "Achievements", icon = "trophy", items = { { tab = "achievements" } } },
   { group = "Officers" },

@@ -178,6 +178,11 @@ end
 local function BuildNews(page)
   local c = Card(page, nil)
   Lines(c, 5, -34, "Small")
+  c.recap = UI.Button(c, "Weekly recap", 110)
+  c.recap:SetHeight(22)
+  c.recap:SetPoint("TOPRIGHT", -12, -10)
+  c.recap:SetScript("OnClick", function() ns.ShowRecapPage(-1) end)
+  UI.Tooltip(c.recap, "Weekly recap", "Last week at a glance, older weeks, and the recap as text for Discord.")
   P.news = c
 end
 
@@ -261,6 +266,40 @@ local function laterButton(label, tip, onClick)
   P.strip.later.tip = tip
 end
 
+-- Buddies: your buddy (and a nudge if you haven't grouped yet), or a new member to look after.
+local function whisper(name)
+  if ChatFrame_OpenChat then ChatFrame_OpenChat("/w " .. name .. " ") end
+end
+
+local function RefreshBuddyStrip(s)
+  if P.buddyLater then return false end
+  local pair = ns.MyBuddy and ns.MyBuddy()
+  local ask = not pair and ns.BuddyRequestForMe and ns.BuddyRequestForMe()
+  if not pair and not ask then return false end
+  s:Show()
+  s.label:SetText(ns.T("Buddy"))
+  if pair then
+    local text
+    if pair.nudge then
+      text = ns.TF("You and %s haven't grouped yet. Say hello and play together!", pair.partner)
+    elseif pair.new then
+      text = ns.TF("%s is your buddy for %d more days: ask them anything.", pair.partner, pair.daysLeft)
+    else
+      text = ns.TF("You're %s's buddy for %d more days.", pair.partner, pair.daysLeft)
+    end
+    if pair.minutes > 0 then text = text .. UI.Code("muted") .. "  ·  " .. ns.TF("%d min together, twice the rep", pair.minutes) .. "|r" end
+    s.text:SetText(text)
+    s.go:SetText(ns.T("Whisper"))
+    s.go:SetScript("OnClick", function() whisper(pair.partner) end)
+  else
+    s.text:SetText(ns.TF("%s just joined the guild. Will you be their buddy for two weeks?", ask.name))
+    s.go:SetText(ns.T("Be their buddy"))
+    s.go:SetScript("OnClick", function() ns.BecomeBuddy(ask.name) end)
+  end
+  laterButton("Later", "later", function() P.buddyLater = true; ns.RefreshPanel() end)
+  return true
+end
+
 local function RefreshStrip()
   local s = P.strip
   if ns.ShouldNudge() then
@@ -275,6 +314,7 @@ local function RefreshStrip()
     return
   end
   P.nudging = false
+  if RefreshBuddyStrip(s) then return end
   local step = ns.NextStartedStep and ns.NextStartedStep()
   local show = step and not P.later and not ns.db.started.dismissed
   s:SetShown(show and true or false)
@@ -471,8 +511,38 @@ local function RefreshPvP()
   end
 end
 
+-- For three days after the Tuesday reset the card shows last week at a glance.
+local RECAP_DAYS = 3
+local function RefreshLastWeek(c)
+  local fromT = ns.WeekRange(0)
+  if GetServerTime() - fromT > RECAP_DAYS * 86400 then return false end
+  local r = ns.WeeklyRecap(-1)
+  if r.empty then return false end
+  c.kicker:SetText(ns.Upper(ns.T("Last week")))
+  c:SetScript("OnClick", function() ns.ShowRecapPage(-1) end)
+  local top = {}
+  for _, e in ipairs(r.hunters or {}) do
+    if e.count > 0 then top[#top + 1] = ("%s %d"):format(ns.Ambiguate(e.name, "short"), e.count) end
+  end
+  local titles = {}
+  for i, t in ipairs(r.titles or {}) do if i <= 2 then titles[#titles + 1] = t.name .. " " .. t.title end end
+  local rows = {
+    ns.TF("Kills %d  ·  Deaths %d", r.kills, r.deaths),
+    #top > 0 and ns.TF("Top: %s", table.concat(top, ", ")) or nil,
+    #r.bosses > 0 and ns.TF("Bosses down: %d", #r.bosses) or nil,
+    (r.rep or 0) > 0 and ns.TF("Rep earned: %s", ns.Number(r.rep)) or nil,
+    #titles > 0 and ns.TF("New titles: %s", table.concat(titles, ", ")) or nil,
+  }
+  local shown = {}
+  for i = 1, 5 do if rows[i] then shown[#shown + 1] = rows[i] end end
+  for i, l in ipairs(c.lines) do l:SetText(shown[i] or "") end
+  return true
+end
+
 local function RefreshNews()
   local c = P.news
+  if RefreshLastWeek(c) then return end
+  c:SetScript("OnClick", nil)
   c.kicker:SetText(ns.Upper(ns.T("Guild news")))
   local since = GetServerTime() - 7 * 86400
   local items = {}

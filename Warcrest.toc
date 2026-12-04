@@ -35,6 +35,8 @@ PvP\Kills.lua
 PvP\Wanted.lua
 PvP\Streaks.lua
 PvP\Bounties.lua
+PvP\Help.lua
+PvP\Battles.lua
 PvP\EnemyGuilds.lua
 Guild\Celebrations.lua
 
@@ -72,6 +74,7 @@ Guild\Polls.lua
 Guild\WorldBuffs.lua
 Guild\Groups.lua
 Guild\Rep.lua
+Guild\Buddies.lua
 Guild\Cooldowns.lua
 Raids\RaidCheck.lua
 
@@ -85,6 +88,8 @@ UI\Panel.lua
 
 # 7. The panel's tabs
 UI\Tabs\Home.lua
+UI\RecapPage.lua
+UI\HelpCall.lua
 UI\Tabs\Roster.lua
 UI\Tabs\RaidPlanView.lua
 UI\Tabs\RaidCalendar.lua
@@ -99,6 +104,7 @@ UI\Tabs\Wishlist.lua
 UI\Tabs\KillLog.lua
 UI\Tabs\BountyView.lua
 UI\Tabs\WarView.lua
+UI\Tabs\BattleView.lua
 UI\Tabs\Wanted.lua
 UI\Tabs\Achievements.lua
 UI\Tabs\InactiveView.lua

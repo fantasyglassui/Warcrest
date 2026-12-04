@@ -43,6 +43,8 @@ ns.BANNER_KINDS = {
   celebrate   = { title = "Guild news",         color = rgb("7fe0ff"),        icon = "roster",   tab = "roster" },
   worldbuff   = { title = "World buff",         color = rgb("ff6bea"), icon = "events",   tab = "worldbuffs", hold = 8 },
   rep         = { title = "Guild rep",          color = rgb("98b050"), icon = "trophy",   tab = "home", hold = 7 },
+  battle      = { title = "Battle report",      color = rgb("c9a0ff"), icon = "wanted",   tab = "wanted", hold = 9 },
+  help        = { title = "Call for help",      color = rgb("ff3b30"), icon = "warning",  tab = "kills", hold = 15 },
 }
 local DEFAULT_KIND = { title = "Guild alert", color = rgb("9aa3b2"), icon = "warning", tab = "roster" }
 
@@ -128,7 +130,8 @@ local function makeBanner()
   b.timer:SetPoint("BOTTOMLEFT", 3, 0)
   b.timer:SetHeight(2)
   b:SetScript("OnClick", function(self, button)
-    if button == "LeftButton" and self.kind.tab and ns.OpenPanel then ns.OpenPanel(self.kind.tab) end
+    if button == "LeftButton" and self.onClick then self.onClick()
+    elseif button == "LeftButton" and self.kind.tab and ns.OpenPanel then ns.OpenPanel(self.kind.tab) end
     self.ends = math.min(self.ends, GetTime())
   end)
   b:SetMovable(true)
@@ -186,8 +189,38 @@ local function tick()
   if #shown == 0 and ticker then ticker:Cancel(); ticker = nil end
 end
 
+-- The alert digest: in a big fight, kills (or deaths) that come in within
+-- DIGEST_GAP seconds of each other share one banner, which counts them up and
+-- shows the latest, instead of one banner each pushing the others away.
+local DIGEST_KINDS = { kill = true, death = true }
+local DIGEST_GAP = 20
+
+local function digestInto(kind, text, title)
+  if ns.db and ns.db.alertDigest == false or not DIGEST_KINDS[kind] or title then return end
+  local now = GetTime()
+  for _, b in ipairs(shown) do
+    if b.kindKey == kind and not b.title and now - (b.updated or b.started) <= DIGEST_GAP and now < b.ends then
+      b.count = (b.count or 1) + 1
+      b.updated = now
+      b.kicker:SetText(ns.Upper(ns.T(b.kind.title)) .. "  ×" .. b.count)
+      b.text:SetText(text)
+      b:SetHeight(math.max(H, math.floor(b.text:GetStringHeight() + 0.5) + 44))
+      if not b.sticky then b.ends = now + b.hold end
+      layout()
+      -- Read aloud and flash (Settings > Accessibility) still happen; the sound doesn't repeat.
+      ns.SpeakAlert(ns.T(b.kind.title), text)
+      ns.FlashForAlert()
+      return b
+    end
+  end
+end
+
 -- Show a banner. kind: a key of ns.BANNER_KINDS. text: the news (colour codes are fine).
-function ns.ShowBanner(kind, text, title)
+-- who: the guildmate it's about; Honored and Revered guild rep give their banners a border.
+-- Returns the banner, and true when it was counted into one already showing.
+function ns.ShowBanner(kind, text, title, who)
+  local merged = anchor and digestInto(kind, text, title)
+  if merged then return merged, true end
   if not anchor then
     anchor = CreateFrame("Frame", "WarcrestBanners", UIParent)
     anchor:SetSize(W, H)
@@ -198,7 +231,7 @@ function ns.ShowBanner(kind, text, title)
   anchor:SetScale(ns.BannerScale())
   local k = ns.BANNER_KINDS[kind] or DEFAULT_KIND
   local b = table.remove(pool) or makeBanner()
-  b.kind = k
+  b.kind, b.kindKey, b.title, b.count, b.updated, b.onClick = k, kind, title, 1, nil, nil
   local c = ns.BannerColor(kind)
   b.bar:SetColorTexture(c[1], c[2], c[3], 1)
   b.iconBg:SetColorTexture(c[1], c[2], c[3], 0.14)
@@ -213,6 +246,11 @@ function ns.ShowBanner(kind, text, title)
   b.kicker:SetTextColor(c[1], c[2], c[3])
   b.text:SetText(text)
   b.text:SetTextColor(C.text[1], C.text[2], C.text[3])
+  local edge = who and ns.RepBorder and ns.RepBorder(who)
+  b.border:SetColor(edge and edge[1] or C.edge[1], edge and edge[2] or C.edge[2], edge and edge[3] or C.edge[3])
+  local px = edge and 2 or 1
+  for i, side in ipairs(b.border.sides) do if i <= 2 then side:SetHeight(px) else side:SetWidth(px) end end
+  b.repEdge = edge and true or nil
   b:SetHeight(math.max(H, math.floor(b.text:GetStringHeight() + 0.5) + 44))
   -- Settings > Accessibility: longer, or until dismissed (no end, no timer line).
   local hold = ns.BannerHold(k.hold or 5)

@@ -84,13 +84,26 @@ local function RefreshAlerts()
 
   P.sound:SetChecked(db.sound)
   P.warn:Sync()
+  P.digest:SetChecked(db.alertDigest ~= false)
+end
+
+local function SyncCycle(cycle, value)
+  for i, o in ipairs(cycle.options) do
+    if o[1] == value then cycle.index, cycle.value = i, o[1]; cycle:SetText(o[2]) end
+  end
 end
 
 local function RefreshGeneral()
   local db = ns.db
   P.quietInstances:SetChecked(db.quietInstances)
   P.quietCombat:SetChecked(db.quietCombat)
+  P.quietHours:SetChecked(db.quietHours)
+  SyncCycle(P.quietFrom, db.quietFrom)
+  SyncCycle(P.quietTo, db.quietTo)
+  UI.SetEnabled(P.quietFrom, db.quietHours)
+  UI.SetEnabled(P.quietTo, db.quietHours)
   P.recap:SetChecked(db.weeklyRecap)
+  P.buddy:SetChecked(ns.IsBuddyVolunteer(UnitName("player")))
   P.lang:Sync()
   local pct = math.floor((db.panelScale or 1) * 100 + 0.5)
   P.scaleSlider:SetQuietly(pct)
@@ -101,12 +114,6 @@ local function RefreshGeneral()
   UI.SetEnabled(P.pinSlider, db.mapPins)
   P.pinLabel:SetAlpha(db.mapPins and 1 or 0.5)
   P.pinValue:SetAlpha(db.mapPins and 1 or 0.5)
-end
-
-local function SyncCycle(cycle, value)
-  for i, o in ipairs(cycle.options) do
-    if o[1] == value then cycle.index, cycle.value = i, o[1]; cycle:SetText(o[2]) end
-  end
 end
 
 local function RefreshAccess()
@@ -295,8 +302,9 @@ local function BuildAppearCard(parent)
   UI.Tooltip(P.warn, "On screen", "Banner: a card at the top of the screen with an icon and colour for each kind of alert. "
     .. "Click it to open what it's about, right-click to dismiss, Shift-drag to move. Raid warning text: the game's "
     .. "big text in the middle of the screen. Chat only: nothing on screen.")
-  local chat = UI.Label(a, "Alerts always go to chat too.", "MutedSmall")
-  chat:SetPoint("TOPLEFT", 14, -98)
+  P.digest = UI.Check(a, "Count up in a big fight", 10, -94)
+  P.digest:SetScript("OnClick", function(self) ns.db.alertDigest = self:GetChecked() and true or false end)
+  UI.Tooltip(P.digest, "One banner that counts up", "When kills or deaths come in quickly, one banner counts them up and shows the latest, instead of one banner (and sound) each. Alerts always go to chat too.")
 
   local test = UI.Button(a, "Show test alert", INNER)
   test:SetHeight(26)
@@ -335,8 +343,19 @@ local function BuildGeneral(page)
   P.quietInstances:SetScript("OnClick", function(self) ns.db.quietInstances = self:GetChecked() and true or false end)
   P.quietCombat = UI.Check(q, "Hold alerts during combat", 10, -62)
   P.quietCombat:SetScript("OnClick", function(self) ns.db.quietCombat = self:GetChecked() and true or false end)
-  local qhint = UI.Label(q, "Held alerts are listed in chat once you're out.", "MutedSmall")
-  qhint:SetPoint("TOPLEFT", 14, -100)
+  P.quietHours = UI.Check(q, "Quiet hours", 10, -88)
+  P.quietHours:SetScript("OnClick", function(self) ns.db.quietHours = self:GetChecked() and true or false; ns.RefreshPanel() end)
+  UI.Tooltip(P.quietHours, "Quiet hours", "No banners or sounds between these times each day, by your computer's clock. What came in is summed up in chat afterwards.")
+  local hours = {}
+  for h = 0, 23 do hours[#hours + 1] = { h, ("%02d:00"):format(h) } end
+  P.quietTo = UI.Dropdown(q, 70, hours, function(v) ns.db.quietTo = v end)
+  P.quietTo:SetPoint("TOPRIGHT", -14, -88)
+  local toLabel = UI.Label(q, "to", "MutedSmall")
+  toLabel:SetPoint("RIGHT", P.quietTo, "LEFT", -6, 0)
+  P.quietFrom = UI.Dropdown(q, 70, hours, function(v) ns.db.quietFrom = v end)
+  P.quietFrom:SetPoint("RIGHT", toLabel, "LEFT", -6, 0)
+  local qhint = UI.Label(q, "Held alerts are summed up in chat once you're out.", "MutedSmall")
+  qhint:SetPoint("TOPLEFT", 14, -116)
   qhint:SetWidth(inner)
 
   -- World map
@@ -362,18 +381,18 @@ local function BuildGeneral(page)
   local r = UI.Box(f, 0, -296, COL_W, 154, "Weekly recap")
   P.recap = UI.Check(r, "Show it after the Tuesday reset", 10, -36)
   P.recap:SetScript("OnClick", function(self) ns.db.weeklyRecap = self:GetChecked() and true or false end)
-  local rhint = UI.Label(r, "Kills, top head hunters, raids, bosses and loot from the guild's week, in chat.", "MutedSmall")
+  local rhint = UI.Label(r, "Kills, top head hunters, raids, bosses, loot, rep and new titles from the guild's week, in chat and on Home.", "MutedSmall")
   rhint:SetPoint("TOPLEFT", 14, -68)
   rhint:SetWidth(inner)
   local half = (inner - 6) / 2
   local last = UI.Button(r, "Show last week", half)
   last:SetHeight(26)
   last:SetPoint("BOTTOMLEFT", 14, 14)
-  last:SetScript("OnClick", function() ns.ShowRecap(-1) end)
+  last:SetScript("OnClick", function() ns.ShowRecapPage(-1) end)
   local this = UI.Button(r, "This week so far", half)
   this:SetHeight(26)
   this:SetPoint("LEFT", last, "RIGHT", 6, 0)
-  this:SetScript("OnClick", function() ns.ShowRecap(0) end)
+  this:SetScript("OnClick", function() ns.ShowRecapPage(0) end)
 
   -- Guild window
   local w = UI.Box(f, x2, 0, COL_W, 130, "Guild window")
@@ -415,7 +434,15 @@ local function BuildGeneral(page)
   UI.Tooltip(reset, "Reset size and position", "Puts the window back to its normal size, in the middle of the screen.")
 
   -- Commands
-  local h = UI.Box(f, x2, -144, COL_W, 306, "Good to know")
+  local h = UI.Box(f, x2, -144, COL_W, 196, "Good to know")
+  -- Buddies for new members
+  local bd = UI.Box(f, x2, -354, COL_W, 96, "Buddies")
+  P.buddy = UI.Check(bd, "I'll be a buddy for new members", 10, -36)
+  P.buddy:SetScript("OnClick", function(self) ns.SetBuddyVolunteer(self:GetChecked() and true or false) end)
+  UI.Tooltip(P.buddy, "Buddies", "When someone new joins, volunteers who play at similar times are asked on Home to look after them for two weeks. Grouped time together earns twice the guild rep.")
+  local bhint = UI.Label(bd, "Asked on Home when someone new joins.", "MutedSmall")
+  bhint:SetPoint("TOPLEFT", 14, -66)
+  bhint:SetWidth(inner)
   local tips = UI.Label(h, "/warcrest card Name opens a guild member's player card, and /warcrest profile "
     .. "your own profile. /warcrest check explains an achievement that hasn't shown up, and /warcrest updates "
     .. "shows what's new. /warcrest help lists every command in chat.", "Small")

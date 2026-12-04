@@ -14,7 +14,7 @@ globals = {
   "Warcrest_OnAddonCompartmentClick", "Warcrest_OnAddonCompartmentEnter",
   "Warcrest_OnAddonCompartmentLeave",
   "WarcrestDeathPinMixin",            -- named by UI/MapPins.xml
-  "BINDING_HEADER_WARCREST", "BINDING_NAME_WARCREST_TOGGLE", -- Bindings.xml
+  "BINDING_HEADER_WARCREST", "BINDING_NAME_WARCREST_TOGGLE", "BINDING_NAME_WARCREST_HELP", "Warcrest_CallForHelp", -- Bindings.xml
 }
 
 -- The game's own functions and tables the addon uses. A name missing here
@@ -49,7 +49,7 @@ read_globals = {
   "UnitIsUnit", "UnitLevel", "UnitName", "UnitReaction",
   -- Game state
   "GetAddOnMetadata", "GetCursorPosition", "GetItemIcon", "GetItemInfoInstant", "GetMaxPlayerLevel",
-  "GetMinimapShape", "GetPVPLifetimeStats", "GetRealZoneText", "GetServerTime", "GetTime", "GetZoneText",
+  "GetMinimapShape", "GetPVPLifetimeStats", "GetRealZoneText", "GetServerTime", "GetTime", "GetZoneText", "GetSubZoneText",
   "InCombatLockdown", "IsFalling", "IsHarmfulSpell", "IsShiftKeyDown", "PlaySound", "PlaySoundFile", "LibStub", "RandomRoll",
   -- Interface
   "ChatEdit_InsertLink", "ChatFontNormal", "ChatFrameUtil", "ChatFrame_SendTell", "ChatTypeInfo", "CreateFont", "CreateFrame", "CreateFromMixins", "STANDARD_TEXT_FONT",

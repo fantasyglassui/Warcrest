@@ -281,7 +281,7 @@
   {
    "n": 6,
    "group": "pvp",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "Call for help",
@@ -296,10 +296,10 @@
     "es": "Un clic avisa a los miembros conectados de dónde te atacan y cuántos enemigos hay."
    },
    "preview": {
-    "en": "When you're jumped, press the Help button or type <code>/wc help</code>. Every guildmate online with Warcrest gets a banner with where you are and how many enemies, and a mark on the map. Those who answer and come earn rep.",
-    "de": "Wenn du überfallen wirst, drück den Hilfe-Knopf oder gib <code>/wc help</code> ein. Jedes Gildenmitglied online mit Warcrest bekommt ein Banner mit deinem Ort und der Zahl der Feinde und eine Markierung auf der Karte. Wer antwortet und kommt, bekommt Ruf.",
-    "fr": "Quand on vous tombe dessus, appuyez sur le bouton Aide ou tapez <code>/wc help</code>. Chaque membre en ligne avec Warcrest reçoit une bannière avec votre position et le nombre d'ennemis, et une marque sur la carte. Ceux qui répondent et viennent gagnent de la réputation.",
-    "es": "Cuando te asalten, pulsa el botón Ayuda o escribe <code>/wc help</code>. Cada miembro conectado con Warcrest recibe un aviso con dónde estás y cuántos enemigos hay, y una marca en el mapa. Quien responde y acude gana reputación."
+    "en": "When you're jumped, press Call for help on the PvP tab (or your key) or type <code>/wc sos</code>. Every guildmate online with Warcrest gets a banner with where you are and how many enemies, and a mark on the map. Those who answer and come earn rep.",
+    "de": "Wenn du überfallen wirst, drück „Hilferuf“ im PvP-Tab (oder deine Taste) oder gib <code>/wc sos</code> ein. Jedes Gildenmitglied online mit Warcrest bekommt ein Banner mit deinem Ort und der Zahl der Feinde und eine Markierung auf der Karte. Wer antwortet und kommt, bekommt Ruf.",
+    "fr": "Quand on vous tombe dessus, appuyez sur Appel à l'aide dans l'onglet JcJ (ou votre touche) ou tapez <code>/wc sos</code>. Chaque membre en ligne avec Warcrest reçoit une bannière avec votre position et le nombre d'ennemis, et une marque sur la carte. Ceux qui répondent et viennent gagnent de la réputation.",
+    "es": "Cuando te asalten, pulsa Pedir ayuda en la pestaña JcJ (o tu tecla) o escribe <code>/wc sos</code>. Cada miembro conectado con Warcrest recibe un aviso con dónde estás y cuántos enemigos hay, y una marca en el mapa. Quien responde y acude gana reputación."
    },
    "sketch": {
     "kind": "steps",
@@ -340,7 +340,7 @@
   {
    "n": 7,
    "group": "pvp",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "Battle reports",
@@ -393,7 +393,7 @@
   {
    "n": 8,
    "group": "rep",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "Rep leaderboard and rank rewards",
@@ -408,10 +408,10 @@
     "es": "Más reputación del mes y algo que lucir en cada rango."
    },
    "preview": {
-    "en": "Achievements > Guild gets a \"Most rep this month\" list. Each rep rank unlocks something small and visible: a badge on your player card, a border on your banners, a colour for your title.",
-    "de": "Erfolge > Gilde bekommt eine Liste „Meister Ruf diesen Monat“. Jeder Rufrang schaltet etwas Kleines und Sichtbares frei: ein Abzeichen auf der Spielerkarte, einen Rahmen für deine Banner, eine Farbe für deinen Titel.",
-    "fr": "Hauts faits > Guilde affiche une liste « Meilleure réputation du mois ». Chaque rang débloque quelque chose de petit et visible : un badge sur votre fiche, une bordure de bannière, une couleur de titre.",
-    "es": "Logros > Hermandad tendrá una lista «Más reputación del mes». Cada rango desbloquea algo pequeño y visible: una insignia en tu ficha, un borde para tus avisos, un color para tu título."
+    "en": "Achievements > Guild gets a \"Most rep this month\" list. Each rep rank unlocks something small and visible: a badge on your player card, a border on banners about you, your title in Exalted orange.",
+    "de": "Erfolge > Gilde bekommt eine Liste „Meister Ruf diesen Monat“. Jeder Rufrang schaltet etwas Kleines und Sichtbares frei: ein Abzeichen auf der Spielerkarte, einen Rahmen um Banner über dich, deinen Titel in Ehrfürchtig-Orange.",
+    "fr": "Hauts faits > Guilde affiche une liste « Meilleure réputation du mois ». Chaque rang débloque quelque chose de petit et visible : un badge sur votre fiche, une bordure sur les bannières qui vous concernent, votre titre en orange Exalté.",
+    "es": "Logros > Hermandad tendrá una lista «Más reputación del mes». Cada rango desbloquea algo pequeño y visible: una insignia en tu ficha, un borde en los avisos sobre ti, tu título en naranja Exaltado."
    },
    "sketch": {
     "kind": "list",
@@ -429,16 +429,16 @@
       "es": "Amistoso: una insignia en tu ficha de jugador."
      },
      {
-      "en": "Honored and Revered: banner borders.",
-      "de": "Wohlwollend und Respektvoll: Bannerrahmen.",
-      "fr": "Honoré et Révéré : des bordures de bannière.",
-      "es": "Honorable y Reverenciado: bordes de aviso."
+      "en": "Honored: a silver border on banners about you; Revered: gold.",
+      "de": "Wohlwollend: ein silberner Rahmen um Banner über dich; Respektvoll: Gold.",
+      "fr": "Honoré : une bordure argentée sur les bannières qui vous concernent ; Révéré : dorée.",
+      "es": "Honorable: un borde plateado en los avisos sobre ti; Reverenciado: dorado."
      },
      {
-      "en": "Exalted: a title colour of your own.",
-      "de": "Ehrfürchtig: eine eigene Titelfarbe.",
-      "fr": "Exalté : une couleur de titre à vous.",
-      "es": "Exaltado: un color de título propio."
+      "en": "Exalted: your title in Exalted orange.",
+      "de": "Ehrfürchtig: dein Titel in Ehrfürchtig-Orange.",
+      "fr": "Exalté : votre titre en orange Exalté.",
+      "es": "Exaltado: tu título en naranja Exaltado."
      }
     ]
    },
@@ -452,7 +452,7 @@
   {
    "n": 9,
    "group": "guild",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "The weekly recap as a page",
@@ -476,7 +476,7 @@
   {
    "n": 10,
    "group": "guild",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "A buddy for new members",
@@ -500,7 +500,7 @@
   {
    "n": 11,
    "group": "everyone",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "Quiet hours",
@@ -518,7 +518,7 @@
   {
    "n": 12,
    "group": "everyone",
-   "status": "progress",
+   "status": "ready",
    "version": "5.0",
    "title": {
     "en": "Alert digest",

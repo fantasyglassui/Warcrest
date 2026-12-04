@@ -80,8 +80,22 @@ function ns.WeeklyRecap(offset)
     end
   end
 
+  -- Rep earned, and titles earned
+  r.rep, r.repTop = 0, {}
+  if ns.RepLeaders then
+    r.repTop = ns.RepLeaders(fromT, toT)
+    for _, e in ipairs(r.repTop) do r.rep = r.rep + e.rep end
+    for i = #r.repTop, 4, -1 do r.repTop[i] = nil end
+  end
+  r.titles = {}
+  for _, a in ipairs(ns.GuildAchievements and ns.GuildAchievements() or {}) do
+    if a.t < fromT then break end
+    local def = ns.Achievement(a.id)
+    if a.t < toT and def and def.title then r.titles[#r.titles + 1] = { name = a.name, title = def.title } end
+  end
+
   r.wars = ns.WarRecapLines and ns.WarRecapLines(fromT, toT) or {}
-  r.empty = r.kills == 0 and r.deaths == 0 and r.raidNights == 0 and r.items == 0
+  r.empty = r.kills == 0 and r.deaths == 0 and r.raidNights == 0 and r.items == 0 and r.rep == 0 and #r.titles == 0
   return r
 end
 
@@ -118,18 +132,49 @@ function ns.RecapLines(r)
     end
     lines[#lines + 1] = line
   end
+  if (r.rep or 0) > 0 then
+    local line = ns.TF("Guild rep: %s earned.", ns.Number(r.rep))
+    local top = {}
+    for _, e in ipairs(r.repTop or {}) do top[#top + 1] = ("%s (%s)"):format(e.name, ns.Number(e.rep)) end
+    if #top > 0 then line = line .. "  " .. ns.TF("Most: %s", table.concat(top, ", ")) end
+    lines[#lines + 1] = line
+  end
+  if r.titles and #r.titles > 0 then
+    local names = {}
+    for i, t in ipairs(r.titles) do
+      if i > 3 then names[#names + 1] = ns.TF("and %d more", #r.titles - 3) break end
+      names[#names + 1] = t.name .. " " .. t.title
+    end
+    lines[#lines + 1] = ns.TF("New titles: %s.", table.concat(names, ", "))
+  end
   return lines
+end
+
+-- The week's dates: "Nov 24 - Nov 30" (this week: up to today).
+function ns.RecapSpan(r, offset)
+  return ns.Date("%b %d", r.from) .. " - " .. ns.Date("%b %d", (offset or -1) == 0 and GetServerTime() or (r.to - 1))
+end
+
+-- The recap as plain text to paste in Discord.
+function ns.RecapDiscordText(offset)
+  local r = ns.WeeklyRecap(offset)
+  local out = { ("**%s** - %s (%s)"):format(ns.GuildName() or "Warcrest",
+    ns.T((offset or -1) == 0 and "This week so far" or "Last week in the guild"), ns.RecapSpan(r, offset)) }
+  local lines = ns.RecapLines(r)
+  if #lines == 0 then lines = { ns.T("A quiet week: no kills, raids or loot.") } end
+  for _, l in ipairs(lines) do out[#out + 1] = "- " .. l end
+  return (table.concat(out, "\n"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", ""))
 end
 
 -- Show a week's recap in chat. offset -1 = last week, 0 = this week so far.
 function ns.ShowRecap(offset, quietIfEmpty)
   local r = ns.WeeklyRecap(offset)
   if r.empty and quietIfEmpty then return false end
-  local span = ns.Date("%b %d", r.from) .. " - " .. ns.Date("%b %d", (offset or -1) == 0 and GetServerTime() or (r.to - 1))
+  local span = ns.RecapSpan(r, offset)
   ns.Say(HEADER .. ((offset or -1) == 0 and "This week so far" or "Last week in the guild") .. "|r  (" .. span .. ")")
   local lines = ns.RecapLines(r)
   if #lines == 0 then
-    print("  A quiet week: no kills, raids or loot.")
+    print("  " .. ns.T("A quiet week: no kills, raids or loot."))
   else
     for _, line in ipairs(lines) do print("  " .. line) end
   end

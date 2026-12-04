@@ -188,7 +188,7 @@ function ns.OnLiveKill(k)
         text = ns.TF("Revenge! %s killed %s, who killed %s %s.", titled(killer), k.victim,
           Ambiguate(avenged.who, "short"), ago(k.t - avenged.t))
       end
-      ns.Notify(ns.KILL_ICON .. " " .. REVENGE_COLOR .. text .. "|r", REVENGE_COLOR .. text .. "|r", nil, nil, "revenge")
+      ns.Notify(ns.KILL_ICON .. " " .. REVENGE_COLOR .. text .. "|r", REVENGE_COLOR .. text .. "|r", nil, nil, "revenge", nil, killer)
     end
   end
 
@@ -196,7 +196,7 @@ function ns.OnLiveKill(k)
   local n = ns.CurrentStreak(killer, k.t)
   if MILESTONE[n] and wanted("kill_streak") then
     local text = ns.TF(MILESTONE[n], titled(killer), n)
-    ns.Notify(ns.KILL_ICON .. " " .. STREAK_COLOR .. text .. "|r", STREAK_COLOR .. text .. "|r", nil, nil, "streak")
+    ns.Notify(ns.KILL_ICON .. " " .. STREAK_COLOR .. text .. "|r", STREAK_COLOR .. text .. "|r", nil, nil, "streak", nil, killer)
   end
 end
 

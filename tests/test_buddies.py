@@ -1,0 +1,77 @@
+"""Buddies for new members: volunteers are asked, the first to say yes is the buddy."""
+from harness import Guild
+
+M = [("Alice", 1), ("Bob", 3), ("Cara", 3), ("Dan", 3)]
+DAY = 86400
+
+
+def setup():
+    guild = Guild(M)
+    for c in guild.clients.values():
+        c.login()
+    guild.run(15)
+    now = int(guild.clock)
+    for c in guild.clients.values():
+        c.lua.eval("""function(ns, now)
+          ns.db.buddiesFrom = now - 10 * 86400
+          for _, n in ipairs({ "Alice", "Bob", "Cara" }) do ns.db.firstSeen[ns.Key(n)] = now - 30 * 86400 end
+          ns.db.firstSeen[ns.Key("Dan")] = now - 86400
+          ns.ReindexLedger()
+        end""")(c.ns, now)
+    return guild
+
+
+def test_volunteers_are_asked_and_the_first_yes_wins():
+    guild = setup()
+    alice, bob, cara, dan = guild["Alice"], guild["Bob"], guild["Cara"], guild["Dan"]
+    assert alice.ns.SetBuddyVolunteer(True)
+    assert bob.ns.SetBuddyVolunteer(True)
+    guild.run(5)
+    assert sorted(cara.ns.BuddyVolunteers().values()) == ["Alice", "Bob"]
+    news = list(cara.ns.NewMembersWithoutBuddy().values())
+    assert [n.name for n in news] == ["Dan"]
+    assert bob.ns.BuddyRequestForMe().name == "Dan"
+    assert cara.ns.BuddyRequestForMe() is None          # not a volunteer
+    assert bob.ns.BecomeBuddy("Dan")
+    guild.run(5)
+    assert not alice.ns.BecomeBuddy("Dan")              # already has one
+    pair = dan.ns.MyBuddy()
+    assert pair.partner == "Bob" and pair.new
+    assert bob.ns.MyBuddy().partner == "Dan"
+    assert alice.ns.BuddyRequestForMe() is None
+    assert len(list(cara.ns.NewMembersWithoutBuddy().values())) == 0
+    # A few days without grouping: a nudge.
+    guild.jump(4 * DAY)
+    assert dan.ns.MyBuddy().nudge
+    dan.ns.OpenPanel("home")
+    dan.ns.RefreshPanel()
+    # After two weeks it's over.
+    guild.jump(11 * DAY)
+    assert dan.ns.MyBuddy() is None
+    for c in (alice, bob, cara, dan):
+        assert not c.errors()
+
+
+def test_volunteering_can_be_turned_off():
+    guild = setup()
+    alice = guild["Alice"]
+    alice.ns.SetBuddyVolunteer(True)
+    assert alice.ns.IsBuddyVolunteer("Alice")
+    alice.ns.SetBuddyVolunteer(False)
+    assert not alice.ns.IsBuddyVolunteer("Alice")
+    assert not alice.ns.SetBuddyVolunteer(False)        # no change, nothing sent
+
+
+def test_buddies_grouping_earns_twice_the_rep():
+    guild = Guild(M, raid=["Bob", "Dan"])
+    for n in ("Bob", "Dan"):
+        guild[n].login()
+    guild.run(15)
+    guild["Bob"].ns.BecomeBuddy("Dan")
+    guild.run(5)
+    guild.run(35 * 60, step=1)
+    guild.set_raid([])
+    guild.run(120, step=1)
+    total = guild["Dan"].ns.Rep("Dan")[0]
+    assert total == 2 * 30
+    assert guild["Dan"].ns.Rep("Bob")[0] == guild["Bob"].ns.Rep("Bob")[0] == 2 * 30   # both of them, same everywhere

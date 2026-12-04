@@ -27,10 +27,11 @@ local mirrorTimers = {}
 local lastDeathSent = 0
 
 local personalDefaults = { sound = true, warning = true, mapPins = true, pinHours = 24,
-  quietInstances = true, quietCombat = false, wantedThreshold = 3 }
+  quietInstances = true, quietCombat = false, wantedThreshold = 3,
+  quietHours = false, quietFrom = 23, quietTo = 7 }
 local showDefaults = { pvp = true, environment = true, kill_world = true, kill_bg = false, kill_honor = true,
   wanted = true, level_ten = true, level_all = false, kill_streak = true, kill_revenge = true,
-  achievement = true, boss_first = true, bounty = true, raid_recap = true, achievement_chat = true }
+  achievement = true, boss_first = true, bounty = true, raid_recap = true, achievement_chat = true, help = true }
 
 ns.OnLoad(function()
   local db = ns.db
@@ -331,7 +332,7 @@ function ns.ShowAlert(e, force)
   local text = ns.DeathColor(e) .. ns.DescribeDeath(e) .. "|r"
   local warning = text
   if ns.PVP_TYPES[e.kind] then warning = ns.SKULL .. " " .. text .. " " .. ns.SKULL end
-  ns.Notify(ns.DeathIcon(e) .. text, warning, nil, force, "death")
+  ns.Notify(ns.DeathIcon(e) .. text, warning, nil, force, "death", nil, e.who)
 end
 
 -- Insert into a newest-first log, keeping it in time order.

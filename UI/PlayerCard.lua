@@ -48,6 +48,17 @@ local function Build()
   f.name:SetPoint("TOPLEFT", 16, -42)
   f.name:SetWidth(inner - 130)
   f.name:SetWordWrap(false)
+  f.badge = CreateFrame("Frame", nil, f)
+  f.badge:SetHeight(18)
+  local rc0 = ns.BANNER_KINDS and ns.BANNER_KINDS.rep and ns.BANNER_KINDS.rep.color or C.accent
+  UI.Fill(f.badge, rc0, 0.16)
+  UI.Border(f.badge, rc0[1], rc0[2], rc0[3], 0.8)
+  f.badge.text = UI.Label(f.badge, "", "Label")
+  f.badge.text:SetPoint("CENTER")
+  f.badge.text:SetTextColor(rc0[1], rc0[2], rc0[3])
+  UI.Tooltip(f.badge, "Guild rep", "A rep badge, for Friendly or better with the guild.")
+  f.badge:EnableMouse(true)
+  f.badge:Hide()
   f.info = UI.Label(f, "", "Small")
   f.info:SetPoint("TOPLEFT", 16, -64)
   f.info:SetWidth(inner - 130)
@@ -158,7 +169,19 @@ local function fill(p)
   local f = card
   local m = p.member
   local title = ns.TitleOf and ns.TitleOf(p.name)
-  f.name:SetText(Ambiguate(p.name, "short") .. (title and (" " .. UI.Code("accent") .. title .. "|r") or ""))
+  -- Exalted with the guild: the title in Exalted orange.
+  local exalted = title and ns.RepBadge and select(2, ns.RepBadge(p.name)) == 5
+  local titleCode = exalted and ("|cff" .. ns.EXALTED_TITLE_COLOR) or UI.Code("accent")
+  f.name:SetText(Ambiguate(p.name, "short") .. (title and (" " .. titleCode .. title .. "|r") or ""))
+  -- Friendly and up: a rep badge after the name.
+  local badge = ns.RepBadge and ns.RepBadge(p.name)
+  f.badge:SetShown(badge ~= nil)
+  if badge then
+    f.badge.text:SetText(ns.Upper(ns.T(badge)))
+    f.badge:SetWidth(f.badge.text:GetStringWidth() + 16)
+    f.badge:ClearAllPoints()
+    f.badge:SetPoint("LEFT", f.name, "LEFT", math.min(f.name:GetStringWidth(), f.name:GetWidth()) + 8, 0)
+  end
   if ns.AchievementCount then
     local n = ns.AchievementCount(p.name)
     f.achievements:SetText(ns.TP(n, "1 achievement", "%d achievements", n))

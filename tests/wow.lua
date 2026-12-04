@@ -363,6 +363,7 @@ function UnitIsPVP() return pvpFlagged end
 function IsFalling() return falling end
 function GetRealZoneText() return "Stranglethorn Vale" end
 function GetZoneText() return "Stranglethorn Vale" end
+function GetSubZoneText() return subZone or "" end
 function GetPVPLifetimeStats() return 0 end
 
 -- Other units the player can see: units[unitToken] = { name, player, hostile, dead, level, targetingMe }
