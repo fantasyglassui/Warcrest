@@ -155,7 +155,7 @@ end
 
 -- A guildmate's name with their title ("Lyra the Avenger"), as kill alerts show it.
 local function titled(name)
-  return ns.TitledName and ns.TitledName(name) or Ambiguate(name, "short")
+  return ns.PvPTitledName and ns.PvPTitledName(name) or Ambiguate(name, "short")
 end
 
 local function ago(seconds)

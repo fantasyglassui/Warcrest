@@ -386,13 +386,15 @@ function ns.DescribeKill(k, titled)
   if titled and ns.TitleOf then titleId = select(2, ns.TitleOf(Ambiguate(kb, "short"))) end
   -- Some titles make a sentence of the alert: "Bob Really Did kill Grak in the Wastelands".
   local joke = titleId and KILL_JOKES[titleId]
+  local victim = ns.PvPName(k.victim)
   if joke then
-    line = ns.TF(joke, Ambiguate(kb, "short"), k.victim, k.zone)
+    line = ns.TF(joke, ns.PvPName(kb), victim, k.zone)
   else
-    if titled and ns.TitledName then kb = ns.TitledName(kb) end
-    line = ns.TF("%s killed %s in %s", kb, k.victim, k.zone)
+    kb = titled and ns.PvPTitledName(kb) or ns.PvPName(kb)
+    line = ns.TF("%s killed %s in %s", kb, victim, k.zone)
   end
-  local assists = ns.Assists(k)
+  local assists = {}
+  for i, n in ipairs(ns.Assists(k)) do assists[i] = ns.PvPName(n) end
   if #assists > 0 then line = line .. " (assist: " .. joinNames(assists) .. ")" end
   if k.bounty then line = line .. " - Wanted bounty claimed!" end
   return line

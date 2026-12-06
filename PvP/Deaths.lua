@@ -290,7 +290,8 @@ function ns.DescribeDeath(e)
   local line
   local titleId
   if ns.TitleOf and e.who then titleId = select(2, ns.TitleOf(Ambiguate(e.who, "short"))) end
-  e = setmetatable({ who = ns.TitledName and e.who and ns.TitledName(e.who) or e.who }, { __index = e })
+  e = setmetatable({ who = e.who and ns.PvPTitledName(e.who) or e.who,
+    killer = e.killer and e.killer ~= "" and ns.PvPName(e.killer) or e.killer }, { __index = e })
   -- Some titles make a joke of the alert.
   if e.kind == "environment" and titleId == "fall" and e.sub == "falling" then
     line = ns.TF("%s lost to gravity again in %s", e.who, e.zone)       -- "Bob the Aerodynamic lost to..."

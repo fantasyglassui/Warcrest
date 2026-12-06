@@ -285,7 +285,7 @@ function GetNormalizedRealmName() return "Realm" end
 function Ambiguate(name) return (tostring(name):gsub("%-.*", "")) end
 function UnitName(unit)
   if unit == nil or unit == "player" then return PLAYER end
-  return units[unit] and units[unit].name
+  return units[unit] and units[unit].name, units[unit] and units[unit].realm
 end
 function GetGuildInfo(unit)
   if unit and unit ~= "player" then return units[unit] and units[unit].guild end

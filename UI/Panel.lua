@@ -89,6 +89,7 @@ local SECTIONS = {
     { tab = "officers", label = "Officer log" }, { tab = "recruit", label = "Recruit" } } },
 }
 local SETTINGS = { id = "settings", title = "Settings", items = { { tab = "settings" } } }
+local CREDITS = { id = "credits", title = "Credits", items = { { tab = "credits" } } }
 UI.SECTIONS = SECTIONS
 
 local section, item = SECTIONS[1], 1 -- what's showing
@@ -113,7 +114,7 @@ end
 
 -- The section an item's tab (and view) is in.
 local function find(tab, view)
-  for _, s in ipairs({ SETTINGS, unpack(SECTIONS) }) do
+  for _, s in ipairs({ SETTINGS, CREDITS, unpack(SECTIONS) }) do
     for i, it in ipairs(s.items or {}) do
       if it.tab == tab and (not view or not it.view or it.view == view) then return s, i end
     end
@@ -130,12 +131,13 @@ local function paintNav()
     local c = active and C.accent or C.navText
     b.icon:SetVertexColor(c[1], c[2], c[3])
   end
-  local on = section == SETTINGS
-  local sb = panel.settingsButton
-  sb.active:SetShown(on)
-  sb.text:SetFontObject(on and UI.Fonts.NavActive or UI.Fonts.Nav)
-  local c = on and C.accent or C.navText
-  sb.icon:SetVertexColor(c[1], c[2], c[3])
+  for sb, s in pairs({ [panel.settingsButton] = SETTINGS, [panel.creditsButton] = CREDITS }) do
+    local on = section == s
+    sb.active:SetShown(on)
+    sb.text:SetFontObject(on and UI.Fonts.NavActive or UI.Fonts.Nav)
+    local c = on and C.accent or C.navText
+    sb.icon:SetVertexColor(c[1], c[2], c[3])
+  end
 end
 
 local function currentTab()
@@ -257,7 +259,7 @@ end
 local function MakeStartCard(side)
   local card = CreateFrame("Button", nil, side)
   card:SetSize(SIDEBAR - 20, 44)
-  card:SetPoint("BOTTOMLEFT", 10, 90)
+  card:SetPoint("BOTTOMLEFT", 10, 116)
   UI.Fill(card, C.accent, 0.08)
   UI.Border(card, C.accent[1], C.accent[2], C.accent[3], 0.45)
   local hover = card:CreateTexture(nil, "HIGHLIGHT")
@@ -384,8 +386,10 @@ local function CreatePanel()
     end
   end
 
-  -- At the bottom: Getting started, then Settings and Help, and the version.
+  -- At the bottom: Getting started, then Credits, Settings and Help, and the version.
   panel.startCard = MakeStartCard(side)
+  panel.creditsButton = SideButton(side, "Credits", "trophy", function() ShowSection(CREDITS, 1) end)
+  panel.creditsButton:SetPoint("BOTTOMLEFT", 10, 82)
   panel.settingsButton = SideButton(side, "Settings", "settings", function() ShowSection(SETTINGS, 1) end)
   panel.settingsButton:SetPoint("BOTTOMLEFT", 10, 56)
   local help = SideButton(side, "Help", nil, function() if ns.ShowHelp then ns.ShowHelp() end end)
@@ -463,7 +467,7 @@ local function CreatePanel()
 
   -- Open where you were last time (or Home).
   local s, i
-  for _, x in ipairs({ SETTINGS, unpack(SECTIONS) }) do
+  for _, x in ipairs({ SETTINGS, CREDITS, unpack(SECTIONS) }) do
     if x.id and x.id == ns.db.lastSection then s, i = x, ns.db.lastItem end
   end
   if not s and ns.db.lastTab then s, i = find(ns.db.lastTab) end

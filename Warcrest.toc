@@ -30,6 +30,7 @@ Guild\Guild.lua
 Guild\Spread.lua
 
 # 2. Alerts: PvP kills, deaths (for the Wanted list), the Wanted list, streaks and revenge, level-ups
+PvP\Names.lua
 PvP\Deaths.lua
 PvP\Kills.lua
 PvP\Wanted.lua
@@ -117,6 +118,7 @@ UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
 UI\Tabs\SoundsView.lua
 UI\Tabs\Settings.lua
+UI\Tabs\Credits.lua
 
 # 8. Map pins, minimap button, loot auction window, updates panel
 UI\MapPins.lua

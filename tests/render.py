@@ -521,7 +521,7 @@ if __name__ == "__main__":
         panel = me.lua.eval("WarcrestPanel")
         print(rd.render(panel, os.path.join(out, "panel-%s.png" % tab)))
     for tab, view in (("settings", "sounds"), ("settings", "general"), ("settings", "access"), ("achievements", "hunt"), ("achievements", "raid"), ("achievements", "loot"), ("achievements", "social"), ("achievements", "guild"), ("achievements", "titles"),
-                      ("raids", "plan"), ("raids", "progress"), ("wanted", "guilds"), ("wanted", "battles"),
+                      ("raids", "plan"), ("raids", "progress"), ("wanted", "guilds"), ("wanted", "battles"), ("credits", None),
                       ("events", "polls"), ("officers", "inactive")):
         me.ns.OpenPanel(tab, view)
         print(rd.render(panel, os.path.join(out, "panel-%s-%s.png" % (tab, view))))
