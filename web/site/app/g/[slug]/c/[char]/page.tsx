@@ -27,7 +27,10 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
   const deaths = ex ? ex.data.deaths.filter((d) => d.who === short && d.kind === "pvp") : [];
   const achievements = ex ? ex.data.achievements.filter((a) => a.name === short).slice(-10).reverse() : [];
   const cls = member?.class || classToken(s?.character_class?.name) || known?.class || "";
-  const name = s?.name ? displayName(s.name) : known?.name || displayName(cslug);
+  const name = known?.name || displayName(cslug);
+  const levels = gear.map((g) => g.level?.value ?? 0).filter((n) => n > 0);
+  const ilvl = s?.equipped_item_level ?? known?.item_level ?? (levels.length ? Math.round(levels.reduce((a, b) => a + b, 0) / levels.length) : null);
+  const title = member?.title || s?.active_title?.display_string?.replace("{name}", "").replace(/\s+/g, " ").trim();
   if (!s && !member && !known) {
     return (<div className="card"><h2>Character not found</h2><p className="muted">Neither the add-on nor Blizzard's armory knows {displayName(cslug)}. <Link href={`/g/${slug}/roster`}>Back to the roster</Link></p></div>);
   }
@@ -36,13 +39,14 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
       <div className="head">
         <div>
           <div className="label"><Link href={`/g/${slug}/roster`}>Roster</Link></div>
-          <h1><Name name={name} cls={cls} title={member?.title || s?.active_title?.display_string?.replace("{name}", "").trim()} /></h1>
+          <h1><Name name={name} cls={cls} title={title} /></h1>
           <div className="muted">Level {s?.level ?? member?.level ?? known?.level} {s?.race?.name ?? known?.race ?? ""} {className(cls)}{(s?.guild?.name ?? known?.guild_name) ? ` · <${s?.guild?.name ?? known?.guild_name}>` : ""}</div>
         </div>
         {s && <a className="btn small" target="_blank" rel="noopener" href={`https://worldofwarcraft.blizzard.com/en-${guild.region === "eu" ? "gb" : "us"}/forever/${guild.region}/armory/character/${cslug}`}>Armory</a>}
       </div>
       <div className="grid cols-3" style={{ marginBottom: 14 }}>
-        <div className="card"><div className="label">Item level</div><div style={{ fontSize: 26, fontWeight: 700 }}>{s?.equipped_item_level ?? known?.item_level ?? "–"}</div></div>
+        {ilvl ? <div className="card"><div className="label">Item level</div><div style={{ fontSize: 26, fontWeight: 700 }}>{ilvl}</div></div>
+          : <div className="card"><div className="label">Gear</div><div style={{ fontSize: 26, fontWeight: 700 }}>{gear.filter((g) => g.slot?.type !== "SHIRT" && g.slot?.type !== "TABARD").length}</div><div className="muted small">pieces worn</div></div>}
         <div className="card"><div className="label">DKP</div><div style={{ fontSize: 26, fontWeight: 700 }}>{member ? num(member.dkp) : "–"}</div><div className="muted small">{member ? `${member.rank} · ${member.repRank}` : "Not in the last upload"}</div></div>
         <div className="card"><div className="label">PvP</div><div style={{ fontSize: 26, fontWeight: 700 }}>{kills.length} / {deaths.length}</div><div className="muted small">killing blows / deaths (last upload)</div></div>
       </div>
