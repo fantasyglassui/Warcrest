@@ -8,7 +8,8 @@ from render import Renderer, demo_guild  # noqa: E402
 
 TABS = ("roster", "events", "recruit", "raids", "raids:plan", "raids:group", "calendar", "raids:progress", "dkp", "wishlist", "kills", "wanted",
         "achievements", "achievements:hunt", "achievements:raid", "achievements:loot", "achievements:guild", "settings", "settings:sounds", "settings:general", "officers", "addon",
-        "profiles", "crafters", "crafters:orders", "crafters:cooldowns", "worldbuffs", "groups", "partners", "settings:access")
+        "profiles", "crafters", "crafters:orders", "crafters:cooldowns", "worldbuffs", "groups", "partners", "settings:access",
+        "wanted:battles", "officers:inactive", "dkp:loot")
 
 
 def walk_text(rd, node):
@@ -160,4 +161,22 @@ def test_tab_fits_translated(tab, locale, tmp_path):
     assert found == [], found
     # One-line text cut short with "...": only item names may be.
     assert [t for t in rd.truncated if "Thunderfury" not in t] == []
+    assert me.errors() == []
+
+
+@pytest.mark.parametrize("locale", (None, "deDE", "frFR", "esES"))
+def test_new_windows_fit(locale, tmp_path):
+    """The windows new in 5.5: recent alerts and promotion rules."""
+    guild, me = demo_guild(locale=locale)
+    for i in range(5):
+        me.ns.Notify("Lyra killed Grak in Stranglethorn Vale %d" % i, None, None, True, "kill")
+    rd = Renderer(me)
+    for show, name in (("ShowAlertLog", "WarcrestAlertLog"), ("ShowPromoRules", "WarcrestPromoRules")):
+        me.ns[show]()
+        win = me.lua.eval(name)
+        rd.render(win, os.path.join(tmp_path, name + ".png"))
+        found = []
+        sticking_out(rd, win, rd.rect(win), found)
+        assert found == [], (name, found)
+    assert [t for t in rd.truncated if "Stranglethorn" not in t] == []
     assert me.errors() == []

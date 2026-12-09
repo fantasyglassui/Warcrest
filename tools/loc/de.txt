@@ -3043,63 +3043,90 @@
 3043	Schlachtzugsabende (30 Tage)
 3044	Wer alle drei erfüllt, steht in der Mitgliederliste unter „Zu befördern“. Nur für dich.
 3045	Zu befördern
-3046	Alle zeigen oder nur Mitglieder mit oder ohne Warcrest, auf Stufe 60, Offiziere oder bereit zur Beförderung (nach deinen Beförderungsregeln). Klicke auf eine Spaltenüberschrift, um danach zu sortieren; noch einmal klicken dreht die Reihenfolge um.
-3047	Noch erfüllt niemand deine Regeln: %s.
-3048	Bereit zur Beförderung: %d Tage in der Gilde, %d Schlachtzugsabende in 30 Tagen.
-3049	Sucht %d: %s
-3050	Gilde > Gruppen
-3051	Getötete Feinde in deiner Zone
-3052	Töte %d feindlichen Spieler in %s
-3053	Töte %d feindliche Spieler in %s
-3054	Ziel %d/%d
-3055	Die besten Killer der Gilde diese Woche, und deine. Klicken für das Kill-Protokoll.
-3056	Gildenziel: %s (bisher %d).
-3057	Klicken, um zu ändern, was das neue Ziel für die ganze Gilde zählt. In deiner Zone: Kills in der Zone, in der du beim Hinzufügen bist (ein Kopfgeldauftrag: „50 Kills im Hügelland diese Woche“). Es steht auf der Startseite aller.
-3058	Letzte Alarme
-3059	Die letzten 50 Alarme, die neuesten zuerst. Sie bleiben auch im Chat. /warcrest last zeigt die letzten dort.
-3060	Letzte
-3061	Die letzten 50 Alarme mit Uhrzeit, falls ein Banner zu schnell vorbei war.
-3062	Gilden-K/D: %s.
-3063	Am meisten bekämpft: <%s>, wir töteten %d, sie töteten %d.
-3064	Beantwortete Hilferufe: %d, von %d Gildenmitglied.
-3065	Beantwortete Hilferufe: %d, von %d Gildenmitgliedern.
-3066	hat einen Hilferuf beantwortet
-3067	hat %d Hilferufe beantwortet
-3068	Er hat dich %s getötet.
-3069	heute schon
-3070	gestern
-3071	vor %d Tagen
-3072	Alle Zonen
-3073	Zone
-3074	Nur die Kills in einer Zone zeigen. Die Bestenliste rechts folgt.
-3075	Nach Kills
-3076	Zuletzt gesehen
-3077	Reihenfolge
-3078	Die mit den meisten Kills an der Gilde zuerst, oder die zuletzt gesichteten zuerst.
-3079	Aus den Toden der Gilde. Ausblenden ändert nur deine Liste.
-3080	wir haben gewonnen
-3081	sie haben gewonnen
-3082	unentschieden
-3083	Schlacht in %s: %d zu %d, %s.
-3084	Bester: %s (%d).
-3085	Eine Zeile
-3086	Eine kurze Zeile zu dieser Schlacht für den Gildenchat.
-3087	Etwa %d Meter von dir.
-3088	gesichtet
-3089	in deiner Nähe
-3090	Spielt an deinen Tagen: %s
-3091	Hilferufe von
-3092	Unter Stufe 60
-3093	Unter Stufe 50
-3094	Unter Stufe 40
-3095	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.
-3096	1 Auftrag wartet
-3097	%d Aufträge warten
-3098	Dabei (%d): %s
-3099	Vielleicht: %s
-3100	die nächsten %d Tage
-3101	Noch nichts geplant.
-3102	Noch niemand dabei.
-3103	Die gewählte Veranstaltung mit allen, die dabei sind, als Text für Discord.
-3104	2 Wochen für Discord
-3105	Die Schlachtzüge und Gildenveranstaltungen der nächsten zwei Wochen als Text für Discord.
+3046	Noch erfüllt niemand deine Regeln: %s.
+3047	Bereit zur Beförderung: %d Tage in der Gilde, %d Schlachtzugsabende in 30 Tagen.
+3048	Sucht %d: %s
+3049	Gilde > Gruppen
+3050	Getötete Feinde in deiner Zone
+3051	Töte %d feindlichen Spieler in %s
+3052	Töte %d feindliche Spieler in %s
+3053	Ziel %d/%d
+3054	Die besten Killer der Gilde diese Woche, und deine. Klicken für das Kill-Protokoll.
+3055	Gildenziel: %s (bisher %d).
+3056	Klicken, um zu ändern, was das neue Ziel für die ganze Gilde zählt. In deiner Zone: Kills in der Zone, in der du beim Hinzufügen bist (ein Kopfgeldauftrag: „50 Kills im Hügelland diese Woche“). Es steht auf der Startseite aller.
+3057	Letzte Alarme
+3058	Die letzten 50 Alarme, die neuesten zuerst. Sie bleiben auch im Chat. /warcrest last zeigt die letzten dort.
+3059	Letzte
+3060	Die letzten 50 Alarme mit Uhrzeit, falls ein Banner zu schnell vorbei war.
+3061	Gilden-K/D: %s.
+3062	Am meisten bekämpft: <%s>, wir töteten %d, sie töteten %d.
+3063	Beantwortete Hilferufe: %d, von %d Gildenmitglied.
+3064	Beantwortete Hilferufe: %d, von %d Gildenmitgliedern.
+3065	hat einen Hilferuf beantwortet
+3066	hat %d Hilferufe beantwortet
+3067	Er hat dich %s getötet.
+3068	heute schon
+3069	gestern
+3070	vor %d Tagen
+3071	Alle Zonen
+3072	Zone
+3073	Nur die Kills in einer Zone zeigen. Die Bestenliste rechts folgt.
+3074	Nach Kills
+3075	Zuletzt gesehen
+3076	Reihenfolge
+3077	Die mit den meisten Kills an der Gilde zuerst, oder die zuletzt gesichteten zuerst.
+3078	Aus den Toden der Gilde. Ausblenden ändert nur deine Liste.
+3079	wir haben gewonnen
+3080	sie haben gewonnen
+3081	unentschieden
+3082	Schlacht in %s: %d zu %d, %s.
+3083	Bester: %s (%d).
+3084	Eine Zeile
+3085	Eine kurze Zeile zu dieser Schlacht für den Gildenchat.
+3086	Etwa %d Meter von dir.
+3087	gesichtet
+3088	in deiner Nähe
+3089	Spielt an deinen Tagen: %s
+3090	Hilferufe von
+3091	Unter Stufe 60
+3092	Unter Stufe 50
+3093	Unter Stufe 40
+3094	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.
+3095	1 Auftrag wartet
+3096	%d Aufträge warten
+3097	Dabei (%d): %s
+3098	Vielleicht: %s
+3099	die nächsten %d Tage
+3100	Noch nichts geplant.
+3101	Noch niemand dabei.
+3102	Die gewählte Veranstaltung mit allen, die dabei sind, als Text für Discord.
+3103	2 Wochen für Discord
+3104	Die Schlachtzüge und Gildenveranstaltungen der nächsten zwei Wochen als Text für Discord.
+3105	Bank
+3106	Die Bank wartet, falls jemand nicht kann.
+3107	Reserve bekommt die DKP des Schlachtzugs: %d pünktlich, %d pro Stunde, %d pro Boss. Ein Offizier trägt sie unter Schlachtzüge > Schlachtzugsabend ein.
+3108	Reserve bekommt die DKP des Schlachtzugs (pünktlich, jede Stunde und pro Boss), sobald ein Offizier sie unter Schlachtzüge > Schlachtzugsabend einträgt.
+3109	Wipes: %s.
+3110	Nur meine
+3111	Nur die Beute zeigen, die du (oder deine Twinks) gewonnen hast.
+3112	Du hast noch keine Beute gewonnen.
+3113	Spielt auch: %s
+3114	%d angezeigt
+3115	%d von %d online haben das Addon
+3116	%d veraltet
+3117	Stufe 60 nach Klasse
+3118	Noch niemand auf Stufe 60.
+3119	|cffff9900%s beginnt gleich. Zugesagt, aber nicht online:|r %s.
+3120	Prüfen
+3121	Noch aktuell? Spezialisierung, Rolle, Spielzeiten.
+3122	%s: %s, vor %d Min.
+3123	Drachentöter
+3124	Zandalar
+3125	In meiner Zone
+3126	Alle zeigen oder nur Mitglieder mit oder ohne Warcrest, auf Stufe 60, Offiziere, bereit zur Beförderung (nach deinen Beförderungsregeln) oder online in deiner Zone. Klicke auf eine Spaltenüberschrift, um danach zu sortieren; noch einmal klicken dreht die Reihenfolge um.
+3127	Danke sagen: /wc thanks Name oder Danke sagen auf einer Spielerkarte. Danksagungen stehen auf der Karte und im Wochenrückblick.
+3128	Startseite: neue Mitglieder, Geburtstage, Weltbuffs, der Wochenreset, wartende Aufträge und deine eigene PvP-Woche.
+3129	PvP: Notizen zu Feinden, ein Zonenfilter bei Kills, Kopfgeldaufträge, der Kill der Woche und Hilferufe, die sagen, wie weit weg du bist.
+3130	Schlachtzüge und Beute: Beuteverlauf pro Gegenstand, faire Bankrotation, was mitzubringen ist, und deine DKP nach einem gewonnenen Gebot.
+3131	Offiziere: Gildenzustand, Beförderungsvorschläge und Für Discord kopieren bei Mitgliederliste und Inaktiven.
+3132	Einstellungssuche, letzte Alarme, /wc stats und Rechtsklick auf ein Banner, um ein Gildenmitglied für heute stummzuschalten.

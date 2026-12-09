@@ -3043,63 +3043,90 @@
 3043	Soirées de raid (30 jours)
 3044	Les membres qui remplissent les trois apparaissent sous « À promouvoir » dans la liste. Rien que pour toi.
 3045	À promouvoir
-3046	Afficher tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, les officiers, ou prêts pour une promotion (selon tes règles). Clique sur un en-tête pour trier ; reclique pour inverser l'ordre.
-3047	Personne ne remplit encore tes règles : %s.
-3048	Prêt pour une promotion : %d jours dans la guilde, %d soirées de raid en 30 jours.
-3049	Cherche %d : %s
-3050	Guilde > Groupes
-3051	Ennemis tués dans ta zone
-3052	Tuer %d joueur ennemi en %s
-3053	Tuer %d joueurs ennemis en %s
-3054	objectif %d/%d
-3055	Les meilleurs tueurs de la guilde cette semaine, et les tiens. Clique pour le journal des éliminations.
-3056	Objectif de guilde : %s (%d pour l'instant).
-3057	Clique pour changer ce que compte le nouvel objectif, pour toute la guilde. Dans ta zone : les éliminations dans la zone où tu es en l'ajoutant (un contrat de primes : « 50 éliminations à Hillsbrad cette semaine »). Il s'affiche sur l'accueil de chacun.
-3058	Alertes récentes
-3059	Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.
-3060	Récentes
-3061	Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.
-3062	K/D de la guilde : %s.
-3063	Les plus combattus : <%s>, nous en avons tué %d, ils en ont tué %d.
-3064	Appels à l'aide répondus : %d, par %d membre.
-3065	Appels à l'aide répondus : %d, par %d membres.
-3066	a répondu à un appel à l'aide
-3067	a répondu à %d appels à l'aide
-3068	Il t'a tué %s.
-3069	plus tôt aujourd'hui
-3070	hier
-3071	il y a %d jours
-3072	Toutes les zones
-3073	Zone
-3074	N'afficher que les éliminations d'une zone. Le classement à droite suit.
-3075	Par éliminations
-3076	Vus récemment
-3077	Ordre
-3078	Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.
-3079	D'après les morts de la guilde. Masquer ne change que ta liste.
-3080	nous avons gagné
-3081	ils ont gagné
-3082	à égalité
-3083	Bataille à %s : %d à %d, %s.
-3084	Meilleur : %s (%d).
-3085	Une ligne
-3086	Une courte ligne sur cette bataille à coller dans le canal de guilde.
-3087	À environ %d mètres de toi.
-3088	repéré
-3089	près de toi
-3090	Joue les mêmes jours : %s
-3091	Appels à l'aide de
-3092	Sous le niveau 60
-3093	Sous le niveau 50
-3094	Sous le niveau 40
-3095	N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.
-3096	1 commande en attente
-3097	%d commandes en attente
-3098	Présents (%d) : %s
-3099	Peut-être : %s
-3100	les %d prochains jours
-3101	Rien de prévu pour l'instant.
-3102	Personne n'y va encore.
-3103	L'événement choisi, avec qui vient, en texte à coller sur Discord.
-3104	2 semaines pour Discord
-3105	Les raids et événements de guilde des deux prochaines semaines, en texte à coller sur Discord.
+3046	Personne ne remplit encore tes règles : %s.
+3047	Prêt pour une promotion : %d jours dans la guilde, %d soirées de raid en 30 jours.
+3048	Cherche %d : %s
+3049	Guilde > Groupes
+3050	Ennemis tués dans ta zone
+3051	Tuer %d joueur ennemi en %s
+3052	Tuer %d joueurs ennemis en %s
+3053	objectif %d/%d
+3054	Les meilleurs tueurs de la guilde cette semaine, et les tiens. Clique pour le journal des éliminations.
+3055	Objectif de guilde : %s (%d pour l'instant).
+3056	Clique pour changer ce que compte le nouvel objectif, pour toute la guilde. Dans ta zone : les éliminations dans la zone où tu es en l'ajoutant (un contrat de primes : « 50 éliminations à Hillsbrad cette semaine »). Il s'affiche sur l'accueil de chacun.
+3057	Alertes récentes
+3058	Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.
+3059	Récentes
+3060	Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.
+3061	K/D de la guilde : %s.
+3062	Les plus combattus : <%s>, nous en avons tué %d, ils en ont tué %d.
+3063	Appels à l'aide répondus : %d, par %d membre.
+3064	Appels à l'aide répondus : %d, par %d membres.
+3065	a répondu à un appel à l'aide
+3066	a répondu à %d appels à l'aide
+3067	Il t'a tué %s.
+3068	plus tôt aujourd'hui
+3069	hier
+3070	il y a %d jours
+3071	Toutes les zones
+3072	Zone
+3073	N'afficher que les éliminations d'une zone. Le classement à droite suit.
+3074	Par éliminations
+3075	Vus récemment
+3076	Ordre
+3077	Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.
+3078	D'après les morts de la guilde. Masquer ne change que ta liste.
+3079	nous avons gagné
+3080	ils ont gagné
+3081	à égalité
+3082	Bataille à %s : %d à %d, %s.
+3083	Meilleur : %s (%d).
+3084	Une ligne
+3085	Une courte ligne sur cette bataille à coller dans le canal de guilde.
+3086	À environ %d mètres de toi.
+3087	repéré
+3088	près de toi
+3089	Joue les mêmes jours : %s
+3090	Appels à l'aide de
+3091	Sous le niveau 60
+3092	Sous le niveau 50
+3093	Sous le niveau 40
+3094	N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.
+3095	1 commande en attente
+3096	%d commandes en attente
+3097	Présents (%d) : %s
+3098	Peut-être : %s
+3099	les %d prochains jours
+3100	Rien de prévu pour l'instant.
+3101	Personne n'y va encore.
+3102	L'événement choisi, avec qui vient, en texte à coller sur Discord.
+3103	2 semaines pour Discord
+3104	Les raids et événements de guilde des deux prochaines semaines, en texte à coller sur Discord.
+3105	Banc
+3106	Le banc attend au cas où quelqu'un ne pourrait pas venir.
+3107	Les remplaçants reçoivent les DKP du raid : %d à l'heure, %d par heure, %d par boss. Un officier les ajoute dans Raids > Soirée de raid.
+3108	Les remplaçants reçoivent les DKP du raid (à l'heure, chaque heure et par boss) dès qu'un officier les ajoute dans Raids > Soirée de raid.
+3109	Wipes : %s.
+3110	Seulement les miens
+3111	N'afficher que le butin gagné par toi (ou tes rerolls).
+3112	Tu n'as encore rien gagné.
+3113	Joue aussi : %s
+3114	%d affichés
+3115	%d sur %d en ligne ont l'addon
+3116	%d pas à jour
+3117	Niveaux 60 par classe
+3118	Personne au niveau 60 pour l'instant.
+3119	|cffff9900%s commence bientôt. Ont accepté mais pas en ligne :|r %s.
+3120	Vérifier
+3121	Toujours à jour ? Spé, rôle, horaires.
+3122	%s : %s, il y a %d min
+3123	Tueur de dragon
+3124	Zandalar
+3125	Dans ma zone
+3126	Afficher tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, les officiers, à promouvoir (selon tes règles) ou en ligne dans ta zone. Clique sur un en-tête pour trier ; reclique pour inverser l'ordre.
+3127	Remercier : /wc thanks Nom, ou Remercier sur une fiche de joueur. Les remerciements s'affichent sur la fiche et dans le récap de la semaine.
+3128	Accueil : nouveaux membres, anniversaires, améliorations mondiales, la réinitialisation, les commandes en attente et ta semaine JcJ.
+3129	JcJ : notes sur les ennemis, un filtre par zone sur les éliminations, des contrats de primes, l'élimination de la semaine et des appels à l'aide qui disent à quelle distance tu es.
+3130	Raids et butin : historique par objet, rotation équitable du banc, quoi apporter, et tes DKP après une enchère gagnée.
+3131	Officiers : santé de la guilde, suggestions de promotion, et Copier pour Discord sur la liste et les inactifs.
+3132	Recherche dans les réglages, alertes récentes, /wc stats, et clic droit sur une bannière pour couper un membre pour la journée.

@@ -179,3 +179,18 @@ def test_shared_play_days_and_profile_note_on_the_roster():
     assert '"Loves Strat"' in alice.ns.RosterTooltip(m)
     alice.ns.ShowPlayerCard("Bob")
     assert not alice.errors()
+
+
+def test_an_old_profile_is_flagged_on_home():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    assert not bob.ns.ProfileIsOld()
+    profile(bob)
+    guild.run(2)
+    assert not bob.ns.ProfileIsOld()
+    now = int(bob.lua.eval("GetServerTime()"))
+    assert bob.ns.ProfileIsOld(now + 61 * 86400)
+    bob.ns.db.started.dismissed = True
+    guild.jump(61 * 86400)
+    bob.ns.OpenPanel("home")
+    assert not bob.errors()

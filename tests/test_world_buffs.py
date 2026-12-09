@@ -88,3 +88,18 @@ def test_the_view_shows_without_errors():
     bob.ns.OpenPanel("worldbuffs")
     guild.run(1)
     assert not bob.errors()
+
+
+def test_a_drop_shows_in_home_news_for_an_hour():
+    guild = setup()
+    alice, bob = guild["Alice"], guild["Bob"]
+    give_buff(alice, 16609, 3595, 3600)
+    guild.run(3)
+    news = bob.ns.HomeNews()
+    texts = [news[i].text for i in range(1, len(news) + 1)]
+    assert any("Rend's head: Stranglethorn Vale" in t for t in texts)
+    guild.jump(3700)
+    news = bob.ns.HomeNews()
+    assert not any("Rend's head" in news[i].text for i in range(1, len(news) + 1))
+    bob.ns.OpenPanel("home")
+    assert not bob.errors()

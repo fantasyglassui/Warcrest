@@ -3043,63 +3043,90 @@
 3043	Noches de banda (30 días)
 3044	Los miembros que cumplen las tres salen en «Para ascender» en la lista. Solo para ti.
 3045	Para ascender
-3046	Mostrar a todos, o solo a miembros con o sin Warcrest, de nivel 60, oficiales o listos para ascender (según tus reglas). Haz clic en un encabezado para ordenar; otra vez para invertir el orden.
-3047	Nadie cumple todavía tus reglas: %s.
-3048	Listo para ascender: %d días en la hermandad, %d noches de banda en 30 días.
-3049	Busca %d: %s
-3050	Hermandad > Grupos
-3051	Enemigos muertos en tu zona
-3052	Mata a %d jugador enemigo en %s
-3053	Mata a %d jugadores enemigos en %s
-3054	objetivo %d/%d
-3055	Los que más matan de la hermandad esta semana, y los tuyos. Haz clic para ver el registro de muertes.
-3056	Objetivo de la hermandad: %s (%d por ahora).
-3057	Haz clic para cambiar lo que cuenta el nuevo objetivo, para toda la hermandad. En tu zona: muertes en la zona donde estás al añadirlo (un contrato de recompensas: «50 muertes en Trabalomas esta semana»). Sale en el Inicio de todos.
-3058	Alertas recientes
-3059	Las últimas 50 alertas, las más recientes primero. También quedan en el chat. /warcrest last muestra allí las últimas.
-3060	Recientes
-3061	Las últimas 50 alertas con la hora, por si un aviso pasó demasiado rápido.
-3062	K/D de la hermandad: %s.
-3063	Los más combatidos: <%s>, matamos a %d, nos mataron a %d.
-3064	Llamadas de ayuda atendidas: %d, por %d compañero.
-3065	Llamadas de ayuda atendidas: %d, por %d compañeros.
-3066	atendió una llamada de ayuda
-3067	atendió %d llamadas de ayuda
-3068	Te mató %s.
-3069	hoy mismo
-3070	ayer
-3071	hace %d días
-3072	Todas las zonas
-3073	Zona
-3074	Mostrar solo las muertes de una zona. La clasificación de la derecha la sigue.
-3075	Por muertes
-3076	Vistos hace poco
-3077	Orden
-3078	Los que más han matado a la hermandad primero, o los avistados más recientemente primero.
-3079	Según las muertes de la hermandad. Ocultar solo cambia tu lista.
-3080	ganamos
-3081	ganaron ellos
-3082	empate
-3083	Batalla en %s: %d a %d, %s.
-3084	Mejor: %s (%d).
-3085	Una línea
-3086	Una línea corta sobre esta batalla para pegar en el chat de hermandad.
-3087	A unos %d metros de ti.
-3088	avistado
-3089	cerca de ti
-3090	Juega tus mismos días: %s
-3091	Llamadas de ayuda de
-3092	Bajo nivel 60
-3093	Bajo nivel 50
-3094	Bajo nivel 40
-3095	Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.
-3096	1 encargo pendiente
-3097	%d encargos pendientes
-3098	Van (%d): %s
-3099	Quizá: %s
-3100	los próximos %d días
-3101	Todavía no hay nada previsto.
-3102	Todavía no va nadie.
-3103	El evento elegido, con quién va, como texto para pegar en Discord.
-3104	2 semanas para Discord
-3105	Las bandas y eventos de la hermandad de las próximas dos semanas, como texto para pegar en Discord.
+3046	Nadie cumple todavía tus reglas: %s.
+3047	Listo para ascender: %d días en la hermandad, %d noches de banda en 30 días.
+3048	Busca %d: %s
+3049	Hermandad > Grupos
+3050	Enemigos muertos en tu zona
+3051	Mata a %d jugador enemigo en %s
+3052	Mata a %d jugadores enemigos en %s
+3053	objetivo %d/%d
+3054	Los que más matan de la hermandad esta semana, y los tuyos. Haz clic para ver el registro de muertes.
+3055	Objetivo de la hermandad: %s (%d por ahora).
+3056	Haz clic para cambiar lo que cuenta el nuevo objetivo, para toda la hermandad. En tu zona: muertes en la zona donde estás al añadirlo (un contrato de recompensas: «50 muertes en Trabalomas esta semana»). Sale en el Inicio de todos.
+3057	Alertas recientes
+3058	Las últimas 50 alertas, las más recientes primero. También quedan en el chat. /warcrest last muestra allí las últimas.
+3059	Recientes
+3060	Las últimas 50 alertas con la hora, por si un aviso pasó demasiado rápido.
+3061	K/D de la hermandad: %s.
+3062	Los más combatidos: <%s>, matamos a %d, nos mataron a %d.
+3063	Llamadas de ayuda atendidas: %d, por %d compañero.
+3064	Llamadas de ayuda atendidas: %d, por %d compañeros.
+3065	atendió una llamada de ayuda
+3066	atendió %d llamadas de ayuda
+3067	Te mató %s.
+3068	hoy mismo
+3069	ayer
+3070	hace %d días
+3071	Todas las zonas
+3072	Zona
+3073	Mostrar solo las muertes de una zona. La clasificación de la derecha la sigue.
+3074	Por muertes
+3075	Vistos hace poco
+3076	Orden
+3077	Los que más han matado a la hermandad primero, o los avistados más recientemente primero.
+3078	Según las muertes de la hermandad. Ocultar solo cambia tu lista.
+3079	ganamos
+3080	ganaron ellos
+3081	empate
+3082	Batalla en %s: %d a %d, %s.
+3083	Mejor: %s (%d).
+3084	Una línea
+3085	Una línea corta sobre esta batalla para pegar en el chat de hermandad.
+3086	A unos %d metros de ti.
+3087	avistado
+3088	cerca de ti
+3089	Juega tus mismos días: %s
+3090	Llamadas de ayuda de
+3091	Bajo nivel 60
+3092	Bajo nivel 50
+3093	Bajo nivel 40
+3094	Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.
+3095	1 encargo pendiente
+3096	%d encargos pendientes
+3097	Van (%d): %s
+3098	Quizá: %s
+3099	los próximos %d días
+3100	Todavía no hay nada previsto.
+3101	Todavía no va nadie.
+3102	El evento elegido, con quién va, como texto para pegar en Discord.
+3103	2 semanas para Discord
+3104	Las bandas y eventos de la hermandad de las próximas dos semanas, como texto para pegar en Discord.
+3105	Banquillo
+3106	El banquillo espera por si alguien no puede venir.
+3107	Los suplentes reciben los DKP de la banda: %d por puntualidad, %d por hora, %d por jefe. Un oficial los añade en Bandas > Noche de banda.
+3108	Los suplentes reciben los DKP de la banda (puntualidad, cada hora y por jefe) cuando un oficial los añade en Bandas > Noche de banda.
+3109	Wipes: %s.
+3110	Solo los míos
+3111	Mostrar solo el botín que ganaste tú (o tus alters).
+3112	Todavía no has ganado botín.
+3113	También juega: %s
+3114	%d mostrados
+3115	%d de %d conectados tienen el addon
+3116	%d desactualizados
+3117	Nivel 60 por clase
+3118	Todavía nadie en nivel 60.
+3119	|cffff9900%s empieza pronto. Aceptaron pero no están conectados:|r %s.
+3120	Revisar
+3121	¿Sigue al día? Especialización, rol, horario.
+3122	%s: %s, hace %d min
+3123	Matadragones
+3124	Zandalar
+3125	En mi zona
+3126	Mostrar a todos, o solo a miembros con o sin Warcrest, de nivel 60, oficiales, para ascender (según tus reglas) o conectados en tu zona. Haz clic en un encabezado para ordenar; otra vez para invertir el orden.
+3127	Dar las gracias: /wc thanks Nombre, o Dar las gracias en una ficha. Salen en la ficha y en el resumen semanal.
+3128	Inicio: miembros nuevos, cumpleaños, beneficios de mundo, el reinicio semanal, encargos pendientes y tu semana JcJ.
+3129	JcJ: notas sobre enemigos, un filtro por zona en Muertes, contratos de recompensas, la muerte de la semana y llamadas de ayuda que dicen a qué distancia estás.
+3130	Bandas y botín: historial por objeto, rotación justa del banquillo, qué llevar y tus DKP tras una puja ganada.
+3131	Oficiales: salud de la hermandad, sugerencias de ascenso y Copiar para Discord en la lista y los inactivos.
+3132	Búsqueda de ajustes, alertas recientes, /wc stats y clic derecho en un aviso para silenciar a un compañero ese día.

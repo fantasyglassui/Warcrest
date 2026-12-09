@@ -65,12 +65,12 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · **Done**
 75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *Skipped: already there (Warcrest celebrates guild anniversaries when the member is online)*
 76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · *To do*
-77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *To do*
+77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *Skipped: already there (reminders for events you're going to play their own sound, set in Settings > Sounds)*
 78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · **Done**
 79. [S] **Who's going in the event tooltip.** Hover an event to see who's going and who's maybe. · **Done**
 80. [S] **Crafter online dot.** In Guild > Crafters, a green dot next to crafters who are online now. · *Skipped: already there (online crafters show in green, listed first)*
 81. [S] **Orders waiting on Home.** Crafters see "2 orders waiting" on Home. · **Done**
-82. [S] **World buff timers on Home.** When a world buff drop is announced, Home shows it for the next hour. · *To do*
+82. [S] **World buff timers on Home.** When a world buff drop is announced, Home shows it for the next hour. · **Done**
 83. [S] **Poll ends soon.** Polls you haven't voted in show on Home in their last day. · *Skipped: Home's poll card already shows the open poll and its days left*
 84. [M] **Guild trivia.** Fun facts on Home: most kills in one night, longest raid night, most-won item. · *To do*
 85. [M] **Dungeon run log.** Grouped runs with guildmates in dungeons are listed on the player card (from grouped time). · *To do*
@@ -82,16 +82,16 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · *To do*
 92. [M] **Event templates.** Save an event (PvP night, Onyxia run) as a template to repeat it. · *To do*
 93. [M] **Repeating events.** Make a guild event repeat weekly. · *To do*
-94. [M] **Who's in my zone.** Guild > Roster filter: guildmates in the same zone as you. · *To do*
-95. [M] **Same zone, same level.** Guild > Groups marks guildmates in your zone within five levels, for questing together. · *To do*
+94. [M] **Who's in my zone.** Guild > Roster filter: guildmates in the same zone as you. · **Done**
+95. [M] **Same zone, same level.** Guild > Groups marks guildmates in your zone within five levels, for questing together. · *Skipped: Guild > Levelling already lists guildmates near your level, the ones in your zone first*
 96. [M] **Main-change requests.** A member asks officers to swap which character counts as main for DKP. · *To do*
 97. [L] **Guild bank wishlist.** Members list mats they need, crafters see them. · *To do*
 98. [L] **Guild stories.** A tab of short posts by officers (news, plans), kept in the ledger. · *To do*
-99. [S] **Last online for alts.** The roster shows when someone's main or any alt was last on. · *To do*
-100. [S] **Class counts.** The roster header shows how many of each class the guild has at max level. · *To do*
+99. [S] **Last online for alts.** The roster shows when someone's main or any alt was last on. · **Done**
+100. [S] **Class counts.** The roster header shows how many of each class the guild has at max level. · **Done**
 101. [S] **Level-up in the recap.** The weekly recap lists who reached 60. · *Skipped: the game gives no date for reaching 60, so the recap can't tell which week it was*
 102. [S] **Hello wave.** One click on a new member's row on Home waves at them in guild chat. · *To do*
-103. [S] **Profile reminders.** If your profile is older than 60 days, Home gently asks you to check it. · *To do*
+103. [S] **Profile reminders.** If your profile is older than 60 days, Home gently asks you to check it. · **Done**
 164. [S] **Online count by level.** The Guild section badge hover splits who's online into max level and levelling. · *To do*
 165. [S] **Profiles: who plays now.** Guild > Profiles filter: people who usually play at this hour. · *To do*
 166. [M] **Crafting order reminders.** Crafters are reminded once a day of orders they accepted but haven't finished. · *To do*
@@ -107,16 +107,16 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · **Done**
 32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · *To do*
 39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · *To do*
-104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · *To do*
-105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *To do*
+104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · **Done**
+105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *Skipped: Warcrest already shows every raid time in your own computer's time*
 106. [S] **Sign-up counts by class.** The raid card shows how many of each class accepted. · *Skipped: already there (the class chips on the raid's page)*
 107. [S] **Items won this season.** The player card shows items won this DKP season. · *Skipped: already on the player card (Items won)*
-108. [S] **Bench DKP shown.** The raid plan shows what standby DKP the bench gets. · *To do*
-109. [S] **Boss order.** Raid progress shows bosses in their usual kill order. · *To do*
-110. [S] **Wipe count tonight.** The raid recap says how many wipes there were on each boss. · *To do*
+108. [S] **Bench DKP shown.** The raid plan shows what standby DKP the bench gets. · **Done**
+109. [S] **Boss order.** Raid progress shows bosses in their usual kill order. · **Done**
+110. [S] **Wipe count tonight.** The raid recap says how many wipes there were on each boss. · **Done**
 111. [S] **Best kill times to Discord.** A copy button for the guild's best kill times. · *To do*
-112. [S] **Wishlist need count.** The wishlist shows how many people need each item. · *To do*
-113. [S] **Loot I won.** A "Mine" filter on Loot history. · *To do*
+112. [S] **Wishlist need count.** The wishlist shows how many people need each item. · *Skipped: already there (the Need column on the guild wishlist)*
+113. [S] **Loot I won.** A "Mine" filter on Loot history. · **Done**
 114. [M] **Attendance streaks.** The player card shows how many raid nights in a row someone has made. · *To do*
 115. [M] **DKP projection.** Standings show what everyone will have after this week's decay. · *To do*
 116. [M] **Loot spread.** Officers see who hasn't won anything in the last four raid nights. · *To do*
@@ -263,15 +263,15 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 179. [S] **Help call tests everywhere.** Tests cover calls for help with guildmates in raids, dungeons and battlegrounds. · *To do*
 180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · *To do*
-235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · *To do*
+235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · **Done**
 236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *To do*
 237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *To do*
 238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · *To do*
 239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · *To do*
 240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · *To do*
-241. [M] **Render checks for every new screen.** Each changed screen is drawn by the render test so layout breaks are caught. · *To do*
+241. [M] **Render checks for every new screen.** Each changed screen is drawn by the render test so layout breaks are caught. · **Done**
 242. [S] **Memory for new caches.** New lists build once per change, not on every redraw. · *To do*
-243. [S] **Updates panel for 5.5.** What's new in 5.5 on the Updates page, in all four languages. · *To do*
+243. [S] **Updates panel for 5.5.** What's new in 5.5 on the Updates page, in all four languages. · **Done**
 244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · *To do*
 245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · *To do*
 246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · *To do*

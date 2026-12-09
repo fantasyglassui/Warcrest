@@ -101,7 +101,7 @@ end
 ------------------------------------------------------------------------
 local MAX_LEVEL = 60
 ns.ROSTER_SORTS = { "rank", "name", "level", "rep", "where" }
-ns.ROSTER_SHOWS = { "all", "warcrest", "nowarcrest", "max", "officers", "ready" }
+ns.ROSTER_SHOWS = { "all", "warcrest", "nowarcrest", "max", "officers", "ready", "zone" }
 
 local function view()
   local v = ns.db.rosterView
@@ -134,6 +134,10 @@ local function wanted(m, show)
   if show == "max" then return (m.level or 0) >= MAX_LEVEL end
   if show == "officers" then return ns.IsOfficerRank(m.rankIndex) end
   if show == "ready" then return ns.ReadyForPromotion(m) end
+  if show == "zone" then
+    local here = GetRealZoneText and GetRealZoneText() or ""
+    return m.online and here ~= "" and m.zone == here and not ns.IsMe(m.name)
+  end
   return true
 end
 
@@ -196,6 +200,21 @@ local function awayText(m)
   return ns.TP(math.floor(d / 30), "1 month", "%d months", math.floor(d / 30))
 end
 
+-- Level 60s by class, most first: "Warrior 8, Priest 5, ...".
+function ns.MaxLevelClasses(roster)
+  local counts, order = {}, {}
+  for _, m in ipairs(roster or ns.GetRoster()) do
+    if (m.level or 0) >= MAX_LEVEL and m.className ~= "" then
+      if not counts[m.className] then order[#order + 1] = m.className end
+      counts[m.className] = (counts[m.className] or 0) + 1
+    end
+  end
+  table.sort(order, function(a, b) if counts[a] ~= counts[b] then return counts[a] > counts[b] end return a < b end)
+  local parts = {}
+  for _, c in ipairs(order) do parts[#parts + 1] = ("%s %d"):format(c, counts[c]) end
+  return table.concat(parts, ", "), counts
+end
+
 -- A roster row's tooltip: rep rank, today's rep, and how to open the card.
 function ns.RosterTooltip(m)
   local total, today, _, rankName, _, nextAt = ns.Rep(m.name)
@@ -205,6 +224,21 @@ function ns.RosterTooltip(m)
   lines[#lines + 1] = rep
   lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
   if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  -- Their other characters (linked alts), and when each was last on.
+  local main = ns.MainOf and ns.MainOf(Ambiguate(m.name, "short"))
+  local family = {}
+  if main and ns.Key(main) ~= ns.Key(Ambiguate(m.name, "short")) then family[#family + 1] = main end
+  for _, alt in ipairs(main and ns.AltsOf(main) or {}) do
+    if ns.Key(alt) ~= ns.Key(Ambiguate(m.name, "short")) then family[#family + 1] = alt end
+  end
+  if #family > 0 then
+    local parts = {}
+    for _, name in ipairs(family) do
+      local r = ns.Member(name)
+      parts[#parts + 1] = Ambiguate(name, "short") .. (r and (" (" .. awayText(r) .. ")") or "")
+    end
+    lines[#lines + 1] = ns.TF("Also plays: %s", table.concat(parts, ", "))
+  end
   -- What they wrote about themselves in their profile.
   local pf = ns.MemberProfile and ns.MemberProfile(m.name)
   if pf and pf.note and pf.note ~= "" then lines[#lines + 1] = UI.Code("muted") .. "\"" .. pf.note .. "\"|r" end
@@ -265,8 +299,8 @@ local function Refresh()
   P.list:SetItems(shown)
 
   local online, with, outdated = ns.VersionSummary(roster)
-  local summary = ("%d shown  ·  %d of %d online have the addon"):format(#shown, with, online)
-  if outdated > 0 then summary = summary .. ("  ·  %s%d out of date|r"):format(UI.Code("bad"), outdated) end
+  local summary = ns.TF("%d shown", #shown) .. "  ·  " .. ns.TF("%d of %d online have the addon", with, online)
+  if outdated > 0 then summary = summary .. "  ·  " .. UI.Code("bad") .. ns.TF("%d out of date", outdated) .. "|r" end
   P.count:SetText(summary)
 
   UpdateDetail()
@@ -319,10 +353,10 @@ local function BuildTable(page)
   P.offline = UI.Check(page, "Show offline", 158, 0)
   P.offline:SetScript("OnClick", ns.RefreshPanel)
   P.show = UI.Cycle(page, 150, { { "all", "Everyone" }, { "warcrest", "With Warcrest" }, { "nowarcrest", "Without Warcrest" },
-    { "max", "Level 60" }, { "officers", "Officers" }, { "ready", "Ready for promotion" } }, ns.ShowRoster)
+    { "max", "Level 60" }, { "officers", "Officers" }, { "ready", "Ready for promotion" }, { "zone", "In my zone" } }, ns.ShowRoster)
   P.show:SetHeight(26)
   P.show:SetPoint("TOPLEFT", LEFT_W - 150, -1)
-  UI.Tooltip(P.show, "Show", "Show everyone, or only members with or without Warcrest, at level 60, officers, or ready for promotion (by your promotion rules). "
+  UI.Tooltip(P.show, "Show", "Show everyone, or only members with or without Warcrest, at level 60, officers, ready for promotion (by your promotion rules), or online in the zone you're in. "
     .. "Click a column's heading to sort by it; click it again to turn the order around.")
 
   local card = Card(page, 0, -36, LEFT_W, 390)
@@ -422,6 +456,13 @@ local function BuildTable(page)
 
   P.count = UI.Label(page, "", "MutedSmall")
   P.count:SetPoint("TOPLEFT", 4, -436)
+  local countHover = CreateFrame("Frame", nil, page)
+  countHover:SetPoint("TOPLEFT", P.count, "TOPLEFT", -2, 4)
+  countHover:SetSize(300, 18)
+  UI.Tooltip(countHover, "Level 60s by class", function()
+    local text = ns.MaxLevelClasses()
+    return text ~= "" and text or ns.T("Nobody at level 60 yet.")
+  end)
   P.rules = UI.Button(page, "Promotion rules", 130)
   P.rules:SetHeight(20)
   P.rules:SetPoint("TOPRIGHT", page, "TOPLEFT", LEFT_W, -432)

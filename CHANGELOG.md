@@ -1,5 +1,42 @@
 # Changelog
 
+## 5.5.0 (not released yet)
+### Guild life
+- **Say thanks.** `/wc thanks Name [what for]`, or **Say thanks** on a guildmate's player card. They hear about it, their card shows how many thanks they've had, and the weekly recap lists them.
+- **Levelling partners** (Guild > Levelling): guildmates online near your level, with Whisper and Invite.
+- Player cards show **time grouped with you**, the days you both usually play, and calls for help they answered.
+- Home's news lists **new members** and **birthdays** coming up, and **world buffs** dropped in the last hour. Home also counts down to the **weekly reset**, shows crafting **orders waiting** for you, and asks once in a while whether your profile is still right.
+- The Roster: hover a member for their **rep**, today's rep, their other characters and their profile note; an open group post shows as their status; **In my zone** and **Copy roster** (for a spreadsheet or Discord); hover the count line for level 60s by class.
+- Events: **Copy for Discord**, who's going on hover, and the **next two weeks** of raids and events from the Calendar.
+
+### PvP
+- **Ganker warning:** under level 40, a Wanted player spotted in your zone always shows on screen.
+- **Your own kills and deaths** on Home's PvP card, and **bounty contracts**: officers can set a guild goal for kills in one zone, with progress on Home.
+- **Enemy notes:** a private note on a Wanted player, shown on their row and when they're spotted. Sightings also say when that enemy last killed you.
+- PvP > Kills: pick a **zone** to see only the kills there. Wanted: sort by **last seen**. The PvP menu says when a Wanted player was just spotted.
+- Kill alerts in your zone say **near you**. Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
+- Battles: this week's wins and losses at the top, and **One line** to paste in guild chat.
+- The weekly recap adds the **kill of the week**, the guild's K/D, the enemy guild fought most and calls for help answered.
+
+### Raids and loot
+- **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.
+- **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least. Hover the bench for what standby earns.
+- Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
+- The auction window shows **what your DKP will be** if your bid wins.
+- The raid night recap lists **wipes per boss**; Progress lists bosses in their usual order.
+- Officers hear, 15 minutes before a raid, **who accepted but isn't online**.
+
+### Officers
+- **Guild health** on Officers > Officer log: who logged in this week, who earned rep, and rep earned, this week and last.
+- **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and pick **Ready for promotion** on the Roster.
+- **Copy for Discord** on Officers > Inactive.
+
+### Alerts and settings
+- **Settings search:** type a word to find the settings about it.
+- **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
+- **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).
+- Rep tooltips show today's rep by source and roughly how many days to your next rank.
+
 ## 5.0.0
 ### Call for help
 - **Jumped in the open world?** Type `/wc sos`, press **Call for help** on the PvP tab, Ctrl-click the minimap button, or bind a key (Key Bindings > AddOns). Guildmates online with Warcrest get a banner and a mark on the world map with where you are and how many enemies are around you.
