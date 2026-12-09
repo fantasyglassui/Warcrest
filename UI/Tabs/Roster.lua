@@ -205,6 +205,9 @@ function ns.RosterTooltip(m)
   lines[#lines + 1] = rep
   lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
   if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  -- What they wrote about themselves in their profile.
+  local pf = ns.MemberProfile and ns.MemberProfile(m.name)
+  if pf and pf.note and pf.note ~= "" then lines[#lines + 1] = UI.Code("muted") .. "\"" .. pf.note .. "\"|r" end
   local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
   if post then
     lines[#lines + 1] = UI.Code("accent") .. ns.TF("Looking for %d: %s", post.need, post.what) .. "|r"

@@ -3081,3 +3081,6 @@
 3081	Una línea
 3082	Una línea corta sobre esta batalla para pegar en el chat de hermandad.
 3083	A unos %d metros de ti.
+3084	avistado
+3085	cerca de ti
+3086	Juega tus mismos días: %s

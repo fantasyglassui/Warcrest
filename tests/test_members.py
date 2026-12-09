@@ -163,3 +163,19 @@ def test_new_members_and_birthdays_this_week_on_home():
     assert len(bdays) == 1 and bdays[1].name == "Bob" and bdays[1].inDays == 2
     alice.ns.OpenPanel("home")
     assert alice.errors() == []
+
+
+def test_shared_play_days_and_profile_note_on_the_roster():
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    profile(alice, days=[False, False, True, True, False, False, True])
+    profile(bob, days=[False, False, True, True, True, False, False], note="Loves Strat")
+    guild.run(3)
+    assert alice.ns.SharedPlayDays("Alice", "Bob") == "Wed, Thu"
+    profile(bob, days=[True, False, False, False, False, False, False], note="Loves Strat")
+    guild.run(3)
+    assert alice.ns.SharedPlayDays("Alice", "Bob") is None
+    m = [x for x in alice.ns.GetRoster().values() if x.name.startswith("Bob")][0]
+    assert '"Loves Strat"' in alice.ns.RosterTooltip(m)
+    alice.ns.ShowPlayerCard("Bob")
+    assert not alice.errors()

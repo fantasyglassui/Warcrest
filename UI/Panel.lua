@@ -62,6 +62,14 @@ local function raidBadge()
   end
 end
 
+-- A Wanted player spotted in the last 10 minutes.
+local function wantedBadge()
+  local now = GetServerTime()
+  for _, s in ipairs(ns.db and ns.db.spotted or {}) do
+    if s.t and now - s.t <= 600 then return ns.T("spotted"), "bad" end
+  end
+end
+
 local SECTIONS = {
   { id = "home", title = "Home", icon = "home", items = { { tab = "home" } } },
   { group = "Guild" },
@@ -79,7 +87,7 @@ local SECTIONS = {
     { tab = "dkp", view = "standings", label = "Standings" }, { tab = "dkp", view = "loot", label = "Loot history" },
     { tab = "dkp", view = "changes", label = "All changes" }, { tab = "wishlist", label = "Wishlist" } } },
   { group = "PvP & glory" },
-  { id = "pvp", title = "PvP", icon = "kills", items = {
+  { id = "pvp", title = "PvP", icon = "kills", badge = wantedBadge, items = {
     { tab = "kills", label = "Kills" }, { tab = "wanted", view = "wanted", label = "Wanted" },
     { tab = "wanted", view = "guilds", label = "Guild wars" },
     { tab = "wanted", view = "battles", label = "Battles" },

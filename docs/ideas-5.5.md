@@ -44,8 +44,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 67. [S] **K/D in the recap.** The recap shows the guild's K/D for the week. · **Done**
 68. [S] **Help calls in the recap.** How many calls for help there were and how many were answered. · **Done**
 69. [S] **Quiet help calls at max level.** Option to only hear calls for help from guildmates below a level you pick. · *To do*
-70. [S] **Wanted count on the sidebar.** The PvP section shows a badge when a Wanted player was seen in the last 10 minutes. · *To do*
-71. [S] **Kill alert with your zone.** When a guildmate gets a kill in the zone you're in, the banner says "near you". · *To do*
+70. [S] **Wanted count on the sidebar.** The PvP section shows a badge when a Wanted player was seen in the last 10 minutes. · **Done**
+71. [S] **Kill alert with your zone.** When a guildmate gets a kill in the zone you're in, the banner says "near you". · **Done**
 161. [S] **Deaths by enemy guild.** PvP > Guild wars shows, for each enemy guild, which of their players killed guildmates most. · *To do*
 162. [S] **Wanted player's guild.** The Wanted list shows the enemy's guild when a guildmate has seen it. · *To do*
 163. [M] **Kill alerts with assists.** "Bob killed Grak with Lyra and Tom" when guildmates helped. · *To do*
@@ -60,10 +60,10 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 23. [S] **Birthdays this week on Home.** Guildmates whose birthday (from profiles) falls in the next seven days. · **Done**
 30. [M] **What I'm doing.** An optional status line ("LF Strat UD") that shows next to your name on the roster and clears itself after an hour. · **Done** (as Guild > Groups posts: an open post shows on the Roster in place of the zone, so no new message kind)
 36. [M] **Guild quotes wall.** Officers pin memorable guild chat lines to a small board on Home. · *To do*
-72. [S] **Profile note on the roster tooltip.** The short note from someone's profile shows when you hover them on the roster. · *To do*
+72. [S] **Profile note on the roster tooltip.** The short note from someone's profile shows when you hover them on the roster. · **Done**
 73. [S] **Main and alts on the card.** The player card lists a member's alts and main. · *Skipped: already on the player card (alt of / alts)*
-74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · *To do*
-75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *To do*
+74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · **Done**
+75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *Skipped: already there (Warcrest celebrates guild anniversaries when the member is online)*
 76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · *To do*
 77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *To do*
 78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · *To do*

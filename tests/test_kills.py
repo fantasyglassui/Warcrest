@@ -123,3 +123,18 @@ def test_kill_log_zone_filter():
     bob.ns.SetKillZone("")
     assert bob.ns.ShownKillCount() == 3
     assert not bob.errors()
+
+
+def test_kill_alert_near_you_and_spotted_badge():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    bob.said()
+    bob.ns.ShowKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc", zone = "Stranglethorn Vale", killers = { "Alice" } }' % t), True)
+    assert bob.said("(near you)")
+    bob.ns.ShowKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc2", zone = "Duskwood", killers = { "Alice" } }' % t), True)
+    assert bob.said("near you") == []
+    bob.lua.eval('function(ns, t) table.insert(ns.db.spotted, 1, { name = "Ganker", zone = "Duskwood", by = "Alice", t = t }) end')(bob.ns, t)
+    bob.ns.OpenPanel("kills")
+    assert not bob.errors()

@@ -3081,3 +3081,6 @@
 3081	Eine Zeile
 3082	Eine kurze Zeile zu dieser Schlacht für den Gildenchat.
 3083	Etwa %d Meter von dir.
+3084	gesichtet
+3085	in deiner Nähe
+3086	Spielt an deinen Tagen: %s

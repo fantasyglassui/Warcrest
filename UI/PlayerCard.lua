@@ -296,6 +296,9 @@ local function fill(p)
       or "No profile shared yet.") .. "|r"
   end
   local extra = {}
+  -- The days you both usually play.
+  local shared = not me and ns.SharedPlayDays and ns.SharedPlayDays(UnitName("player"), p.name)
+  if shared then extra[#extra + 1] = ns.TF("Plays on your days: %s", shared) end
   -- Time grouped with you, this month and in all.
   if not me and ns.PlayedTogether then
     local month, all = ns.PlayedTogether(p.name)

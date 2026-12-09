@@ -3090,4 +3090,7 @@ ns.LOCALES.frFR = {
   ["One line"] = "Une ligne",
   ["A short line about this battle to paste in guild chat."] = "Une courte ligne sur cette bataille à coller dans le canal de guilde.",
   ["About %d yards from you."] = "À environ %d mètres de toi.",
+  ["spotted"] = "repéré",
+  ["near you"] = "près de toi",
+  ["Plays on your days: %s"] = "Joue les mêmes jours : %s",
 }

@@ -91,6 +91,17 @@ function ns.DaysText(days)
   return table.concat(runs, ", ")
 end
 
+-- When two members both usually play, from their profiles: the days in common
+-- as words ("Wed, Thu"), or nil when they share none.
+function ns.SharedPlayDays(a, b)
+  local pa, pb = ns.MemberProfile(a), ns.MemberProfile(b)
+  if not (pa and pb) then return nil end
+  local both = {}
+  for d = 1, 7 do both[d] = pa.days[d] and pb.days[d] or nil end
+  local text = ns.DaysText(both)
+  return text ~= "" and text or nil
+end
+
 -- "Mon-Fri, 19:00-23:00"
 function ns.AvailabilityText(p)
   if not p then return "" end

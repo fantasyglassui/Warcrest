@@ -3090,4 +3090,7 @@ ns.LOCALES.deDE = {
   ["One line"] = "Eine Zeile",
   ["A short line about this battle to paste in guild chat."] = "Eine kurze Zeile zu dieser Schlacht für den Gildenchat.",
   ["About %d yards from you."] = "Etwa %d Meter von dir.",
+  ["spotted"] = "gesichtet",
+  ["near you"] = "in deiner Nähe",
+  ["Plays on your days: %s"] = "Spielt an deinen Tagen: %s",
 }

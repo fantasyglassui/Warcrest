@@ -3090,4 +3090,7 @@ ns.LOCALES.esES = {
   ["One line"] = "Una línea",
   ["A short line about this battle to paste in guild chat."] = "Una línea corta sobre esta batalla para pegar en el chat de hermandad.",
   ["About %d yards from you."] = "A unos %d metros de ti.",
+  ["spotted"] = "avistado",
+  ["near you"] = "cerca de ti",
+  ["Plays on your days: %s"] = "Juega tus mismos días: %s",
 }
