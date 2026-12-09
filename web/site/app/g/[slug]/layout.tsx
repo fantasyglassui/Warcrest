@@ -18,6 +18,8 @@ export default async function GuildLayout({ children, params }: { children: Reac
           <NavLink href={`${base}/roster`}>Roster</NavLink>
           <NavLink href={`${base}/events`}>Events</NavLink>
           <NavLink href={`${base}/absences`}>Absences</NavLink>
+          <NavLink href={`${base}/bank`}>Guild bank</NavLink>
+          {role && atLeast(role, "officer") && <NavLink href={`${base}/recruit`}>Recruiting</NavLink>}
           <div className="group label">Raids &amp; loot</div>
           <NavLink href={`${base}/schedule`}>Raid schedule</NavLink>
           {role && atLeast(role, "officer") && <NavLink href={`${base}/split`}>Auto split</NavLink>}
@@ -34,6 +36,8 @@ export default async function GuildLayout({ children, params }: { children: Reac
           <NavLink href={`${base}/upload`}>Upload</NavLink>
           {role && atLeast(role, "officer") && <NavLink href={`${base}/settings`}>Settings</NavLink>}
           <NavLink href="/me" exact>Your characters</NavLink>
+          <NavLink href="/pugs">PUG raids</NavLink>
+          <NavLink href="/finder">Guild finder</NavLink>
           <NavLink href="/guilds" exact>All guilds</NavLink>
         </nav>
         <div className="foot">{role ? `You: ${role}` : "Public page"}</div>

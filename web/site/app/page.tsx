@@ -14,7 +14,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
       </p>
       {error && <p className="notice error">Signing in didn't work. Try again.</p>}
       <p style={{ marginTop: 28 }}>
-        <a className="btn primary" href="/login">Sign in with Discord</a>
+        <a className="btn primary" href="/login">Sign in with Discord</a> <a className="btn" href="/finder">Guild finder</a> <a className="btn" href="/pugs">PUG raids</a>
       </p>
       <div className="grid cols-3" style={{ marginTop: 48 }}>
         <div className="card"><h3>From the add-on</h3><p className="muted small">Type <code>/wc export</code> in game and paste it on the site, or let the companion app upload it for you after you log out.</p></div>
