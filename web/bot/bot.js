@@ -6,6 +6,7 @@ import {
 } from "discord.js";
 import { createClient } from "@supabase/supabase-js";
 import { ROLE_LABEL, STATUS_LABEL, signupId, parseSignupId, raidSummary, upcoming } from "./lib.js";
+import { parseRaidButton, raidEmbed, raidButtons, contentHash, postKey, signupFromButton } from "./siteRaids.js";
 
 const { DISCORD_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "");
@@ -16,6 +17,9 @@ if (!DISCORD_TOKEN || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
 const db = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 const POLL_MS = 5 * 60 * 1000;
+const LIVE_MS = 60 * 1000;
+const CRON_MS = 10 * 60 * 1000;
+const AHEAD_DAYS = 14;
 
 const commands = [
   new SlashCommandBuilder().setName("warcrest").setDescription("Warcrest guild tools")
@@ -70,6 +74,16 @@ client.on("interactionCreate", async (i) => {
       const linked = await linkedGuild(i.guildId);
       if (!linked) return i.reply({ content: notLinked, flags: MessageFlags.Ephemeral });
       const { guild, data } = linked;
+      if (i.commandName === "raids") {
+        const site = await siteRaidsAhead(guild.id, 3);
+        if (site.length) {
+          const all = await siteSignups(site.map((r) => r.id));
+          const one = (r) => ({ embeds: [raidEmbed(r, all.filter((s) => s.raid_id === r.id), SITE, guild.slug)], components: raidButtons(r, SITE, guild.slug) });
+          await i.reply(one(site[0]));
+          for (const r of site.slice(1)) await i.followUp(one(r));
+          return;
+        }
+      }
       if (!data) return i.reply({ content: "Nobody has uploaded from the add-on yet (/wc export in game, then the site's Upload page).", flags: MessageFlags.Ephemeral });
       if (i.commandName === "raids") {
         const raids = upcoming(data.raids).slice(0, 3);
@@ -97,6 +111,7 @@ client.on("interactionCreate", async (i) => {
         return i.reply(top.length ? ["**Top head hunters, 7 days**", ...top.map(([n, c], k) => `${k + 1}. ${n}: ${c}`)].join("\n") : "No kills this week.");
       }
     }
+    if (i.isButton() && parseRaidButton(i.customId)) return siteRaidButton(i, parseRaidButton(i.customId));
     if (i.isButton()) {
       const su = parseSignupId(i.customId);
       if (!su) return;
@@ -144,11 +159,106 @@ async function postNewRaids() {
   }
 }
 
+// ---- Raids planned on the site ----
+
+async function siteRaidsAhead(guildId, limit = 50) {
+  const now = Date.now();
+  const { data } = await db.from("site_raids").select("*").eq("guild_id", guildId).neq("status", "cancelled")
+    .gte("starts_at", new Date(now - 3 * 3600_000).toISOString()).lte("starts_at", new Date(now + AHEAD_DAYS * 86400_000).toISOString())
+    .order("starts_at").limit(limit);
+  return data ?? [];
+}
+
+async function siteSignups(raidIds) {
+  if (!raidIds.length) return [];
+  const { data } = await db.from("raid_signups").select("*").in("raid_id", raidIds);
+  return data ?? [];
+}
+
+async function siteRaidButton(i, { raidId, action }) {
+  const { data: raid } = await db.from("site_raids").select("*").eq("id", raidId).maybeSingle();
+  if (!raid) return i.reply({ content: "That raid is gone.", flags: MessageFlags.Ephemeral });
+  const { data: guild } = await db.from("guilds").select("id, slug").eq("id", raid.guild_id).maybeSingle();
+  if (raid.status !== "open") return i.reply({ content: raid.status === "locked" ? "Sign-ups are closed for this raid." : "This raid is cancelled.", flags: MessageFlags.Ephemeral });
+  const { data: profile } = await db.from("profiles").select("id").eq("discord_id", i.user.id).maybeSingle();
+  const { data: member } = profile
+    ? await db.from("guild_members").select("character").eq("guild_id", raid.guild_id).eq("user_id", profile.id).maybeSingle()
+    : { data: null };
+  if (!member) return i.reply({ content: `Sign in on the Warcrest site with Discord and join the guild first${SITE ? `: ${SITE}` : ""}.`, flags: MessageFlags.Ephemeral });
+  const { data: prev } = await db.from("raid_signups").select("role").eq("raid_id", raidId).eq("character", member.character).maybeSingle();
+  const { data: ch } = await db.from("characters").select("class").eq("user_id", profile.id).ilike("name", `${member.character}%`).limit(1).maybeSingle();
+  const cls = (ch?.class || "").toUpperCase();
+  const guess = cls === "PRIEST" ? "healer" : cls === "WARRIOR" || cls === "ROGUE" ? "melee" : "ranged";
+  const next = signupFromButton(action, prev, guess);
+  await db.from("raid_signups").upsert({
+    raid_id: raidId, guild_id: raid.guild_id, user_id: profile.id, character: member.character, class: cls,
+    role: next.role, status: next.status, source: "discord", updated_at: new Date().toISOString(),
+  }, { onConflict: "raid_id,character" });
+  const signups = await siteSignups([raidId]);
+  await i.update({ embeds: [raidEmbed(raid, signups, SITE, guild?.slug)], components: raidButtons(raid, SITE, guild?.slug) });
+  await db.from("bot_posts").update({ content_hash: contentHash(raid, signups) }).eq("guild_id", raid.guild_id).eq("raid_id", postKey(raidId));
+  return i.followUp({ content: `${member.character}: ${next.status === "signed" ? `signed up as ${next.role}` : next.status}.`, flags: MessageFlags.Ephemeral });
+}
+
+// Post new site raids, update changed posts, and send reminders.
+async function syncSiteRaids() {
+  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes").not("discord_channel_id", "is", null);
+  for (const g of guilds ?? []) {
+    const raids = await siteRaidsAhead(g.id);
+    const { data: cancelled } = await db.from("site_raids").select("*").eq("guild_id", g.id).eq("status", "cancelled")
+      .gte("starts_at", new Date().toISOString()).lte("starts_at", new Date(Date.now() + AHEAD_DAYS * 86400_000).toISOString());
+    const all = [...raids, ...(cancelled ?? [])];
+    if (!all.length) continue;
+    const signups = await siteSignups(all.map((r) => r.id));
+    const { data: posts } = await db.from("bot_posts").select("*").eq("guild_id", g.id).in("raid_id", all.map((r) => postKey(r.id)));
+    const byKey = new Map((posts ?? []).map((p) => [p.raid_id, p]));
+    const channel = await client.channels.fetch(g.discord_channel_id).catch(() => null);
+    if (!channel?.isTextBased()) continue;
+    for (const r of all) {
+      const mine = signups.filter((s) => s.raid_id === r.id);
+      const hash = contentHash(r, mine);
+      const post = byKey.get(postKey(r.id));
+      const body = { embeds: [raidEmbed(r, mine, SITE, g.slug)], components: raidButtons(r, SITE, g.slug) };
+      if (!post) {
+        if (r.status === "cancelled") continue;
+        const msg = await channel.send(body).catch((e) => console.error(e.message));
+        if (msg) await db.from("bot_posts").insert({ guild_id: g.id, raid_id: postKey(r.id), message_id: msg.id, channel_id: channel.id, content_hash: hash });
+        continue;
+      }
+      if (post.content_hash !== hash) {
+        const where = post.channel_id ? await client.channels.fetch(post.channel_id).catch(() => null) : channel;
+        const msg = await where?.messages?.fetch(post.message_id).catch(() => null);
+        if (msg) await msg.edit(body).catch((e) => console.error(e.message));
+        await db.from("bot_posts").update({ content_hash: hash }).eq("guild_id", g.id).eq("raid_id", post.raid_id);
+      }
+      const start = Date.parse(r.starts_at);
+      const remind = (g.remind_minutes ?? 60) * 60_000;
+      if (remind > 0 && !post.reminded && r.status === "open" && Date.now() >= start - remind && Date.now() < start) {
+        const ids = mine.filter((s) => s.status === "signed" && s.user_id).map((s) => s.user_id);
+        const { data: people } = ids.length ? await db.from("profiles").select("discord_id").in("id", ids) : { data: [] };
+        const pings = (people ?? []).map((p) => p.discord_id).filter(Boolean).map((d) => `<@${d}>`).join(" ");
+        await channel.send({ content: `**${r.title}${r.split ? ` · ${r.split}` : ""}** starts <t:${Math.floor(start / 1000)}:R>. ${pings || "Nobody has signed up yet."}`.slice(0, 1900), allowedMentions: { users: (people ?? []).map((p) => p.discord_id).filter(Boolean) } }).catch((e) => console.error(e.message));
+        await db.from("bot_posts").update({ reminded: true }).eq("guild_id", g.id).eq("raid_id", post.raid_id);
+      }
+    }
+  }
+}
+
+// Ask the site to plan weekly raids ahead and refresh Blizzard rosters.
+async function siteCron() {
+  if (!SITE || !process.env.CRON_SECRET) return;
+  await fetch(`${SITE}/api/cron`, { method: "POST", headers: { "x-cron-secret": process.env.CRON_SECRET }, signal: AbortSignal.timeout(60_000) })
+    .catch((e) => console.error("cron", e.message));
+}
+
 client.once("clientReady", async () => {
   console.log(`Warcrest bot signed in as ${client.user.tag}`);
   await client.application.commands.set(commands.map((c) => c.toJSON()));
   setInterval(() => postNewRaids().catch(console.error), POLL_MS);
   postNewRaids().catch(console.error);
+  setInterval(() => syncSiteRaids().catch(console.error), LIVE_MS);
+  setInterval(() => siteCron().then(() => syncSiteRaids()).catch(console.error), CRON_MS);
+  siteCron().then(() => syncSiteRaids()).catch(console.error);
 });
 
 client.login(DISCORD_TOKEN);

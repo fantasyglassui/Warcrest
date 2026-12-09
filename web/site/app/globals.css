@@ -66,6 +66,21 @@ form.row > input, form.row > select { width: auto; flex: 1 1 160px; }
 .hero h1 { font-size: 44px; }
 code { font-family: ui-monospace, Menlo, monospace; background: var(--control); padding: 1px 6px; border-radius: 3px; font-size: 13px; }
 
+
+/* Raid schedule and absence calendars */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-head { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 2px 6px; }
+.cal-day { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); min-height: 96px; padding: 6px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cal-day.today { border-color: var(--accent); }
+.cal-day.past { opacity: .55; }
+.cal-day.away { background: #1e1517; }
+.cal-day.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cal-date { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+.cal-raid { display: block; background: var(--control); border-left: 3px solid var(--accent); border-radius: 3px; padding: 3px 6px; font-size: 12px; color: var(--text); overflow: hidden; }
+.cal-raid:hover { background: var(--control-hi); text-decoration: none; }
+.cal-raid.locked { border-left-color: var(--warn); } .cal-raid.cancelled { border-left-color: var(--bad); text-decoration: line-through; opacity: .7; }
+.cal-pick { cursor: pointer; user-select: none; }
+
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
   .side { flex-direction: row; flex-wrap: wrap; padding: 10px; gap: 2px; }
@@ -73,4 +88,5 @@ code { font-family: ui-monospace, Menlo, monospace; background: var(--control); 
   .nav { display: contents; }
   .main { padding: 20px 16px 40px; }
   .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+  .cal-day { min-height: 64px; padding: 4px; } .cal-raid { font-size: 11px; padding: 2px 4px; }
 }

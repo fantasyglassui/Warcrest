@@ -19,7 +19,8 @@ export default async function GuildLayout({ children, params }: { children: Reac
           <NavLink href={`${base}/events`}>Events</NavLink>
           <NavLink href={`${base}/absences`}>Absences</NavLink>
           <div className="group label">Raids &amp; loot</div>
-          <NavLink href={`${base}/raids`}>Raids</NavLink>
+          <NavLink href={`${base}/schedule`}>Raid schedule</NavLink>
+          <NavLink href={`${base}/raids`}>In-game raids</NavLink>
           <NavLink href={`${base}/dkp`}>DKP</NavLink>
           <div className="group label">PvP &amp; glory</div>
           <NavLink href={`${base}/pvp`}>PvP</NavLink>
