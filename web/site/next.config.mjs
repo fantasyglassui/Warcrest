@@ -10,8 +10,9 @@ const nextConfig = {
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async redirects() {
     return [
-      // Old address → the one site.
-      { source: "/:path*", has: [{ type: "host", value: "app.warcrest-addon.com" }], destination: "https://www.warcrest-addon.com/:path*", permanent: true },
+      // Old address → the one site. Not /api/: companion apps set up with the
+      // old address keep uploading there (not every client follows a redirect on a POST).
+      { source: "/:path((?!api/).*)", has: [{ type: "host", value: "app.warcrest-addon.com" }], destination: "https://www.warcrest-addon.com/:path", permanent: true },
     ];
   },
   async rewrites() {

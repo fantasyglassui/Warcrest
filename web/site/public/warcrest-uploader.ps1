@@ -11,7 +11,8 @@ New-Item -ItemType Directory -Force -Path $configDir | Out-Null
 function Read-Config {
   if (Test-Path $configFile) { return Get-Content $configFile -Raw | ConvertFrom-Json }
   Write-Host "Warcrest uploader: first-time setup" -ForegroundColor Yellow
-  $site = (Read-Host "Website address (for example https://warcrest.up.railway.app)").TrimEnd("/")
+  $site = (Read-Host "Website address [https://www.warcrest-addon.com]").TrimEnd("/")
+  if (-not $site) { $site = "https://www.warcrest-addon.com" }
   $key = Read-Host "Upload key (from the site's Upload page, starts with wck_)"
   $default = "C:\Program Files (x86)\World of Warcraft"
   $wow = Read-Host "Your World of Warcraft folder [$default]"
@@ -22,6 +23,8 @@ function Read-Config {
 }
 
 $cfg = Read-Config
+# The site moved from app.warcrest-addon.com to www.warcrest-addon.com.
+$cfg.site = $cfg.site -replace "//app\.warcrest-addon\.com", "//www.warcrest-addon.com"
 Write-Host "Watching $($cfg.wow) for Warcrest exports. Uploads to $($cfg.site). Close this window to stop." -ForegroundColor Green
 
 while ($true) {
