@@ -3073,3 +3073,11 @@
 3073	Reihenfolge
 3074	Die mit den meisten Kills an der Gilde zuerst, oder die zuletzt gesichteten zuerst.
 3075	Aus den Toden der Gilde. Ausblenden ändert nur deine Liste.
+3076	wir haben gewonnen
+3077	sie haben gewonnen
+3078	unentschieden
+3079	Schlacht in %s: %d zu %d, %s.
+3080	Bester: %s (%d).
+3081	Eine Zeile
+3082	Eine kurze Zeile zu dieser Schlacht für den Gildenchat.
+3083	Etwa %d Meter von dir.

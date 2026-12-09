@@ -146,6 +146,15 @@ function ns.BattleReportLines(b)
 end
 
 -- The report as plain text to paste in Discord.
+-- One short line for guild chat: "Battle in Hillsbrad: 8 to 3, we won. Top: Bob (4)."
+function ns.BattleOneLine(b)
+  local result = ns.BattleResult(b)
+  local verdict = ns.T(result == "won" and "we won" or (result == "lost" and "they won" or "dead even"))
+  local line = ns.TF("Battle in %s: %d to %d, %s.", b.zone, b.ourKills, b.theirKills, verdict)
+  if b.top then line = line .. " " .. ns.TF("Top: %s (%d).", b.top.name, b.top.kills) end
+  return line
+end
+
 function ns.BattleDiscordText(b)
   local out = { ("**%s** - %s"):format(ns.GuildName() or "Warcrest", ns.T("Battle report")) }
   for _, l in ipairs(ns.BattleReportLines(b)) do out[#out + 1] = "- " .. l end

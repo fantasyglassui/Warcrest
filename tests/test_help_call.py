@@ -109,3 +109,22 @@ def test_ctrl_click_on_the_minimap_button_calls_and_answers():
     assert list(bob.ns.MyHelpCall().coming.values()) == ["Alice"]
     for c in (alice, bob):
         assert not c.errors()
+
+
+def test_how_far_you_are_from_a_call():
+    guild = Guild(M)
+    bob, alice = guild["Bob"], guild["Alice"]
+    for c in (bob, alice):
+        # A zone 1000 yards across: map units to yards.
+        c.run("""
+          CreateVector2D = function(x, y) return { GetXY = function() return x, y end } end
+          C_Map = C_Map or {}
+          C_Map.GetWorldPosFromMapPos = function(mapID, v) local x, y = v:GetXY(); return 0, CreateVector2D(x * 1000, y * 1000) end
+        """)
+    put(bob, 0.50, 0.50)
+    put(alice, 0.80, 0.90)
+    bob.ns.CallForHelp()
+    guild.run(3)
+    shown = list(alice.ns.ShownBanners().values())
+    assert "About 500 yards from you." in shown[0].text.GetText(shown[0].text)
+    assert not alice.errors()

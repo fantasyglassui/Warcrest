@@ -22,10 +22,10 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 45. [S] **Most killed enemy.** The player card shows the enemy you've killed most. · *Skipped: already on the player card (Most killed)*
 46. [S] **Nemesis.** The player card shows the enemy who has killed you most. · *Skipped: already on the player card (Nemesis)*
 47. [S] **Wanted sort by last seen.** Sort the Wanted list by when they were last spotted. · **Done**
-48. [S] **Help call distance.** The call-for-help banner says how far you are from the caller when you're in the same zone. · *To do*
+48. [S] **Help call distance.** The call-for-help banner says how far you are from the caller when you're in the same zone. · **Done**
 49. [S] **Help call count on the card.** The player card shows how many calls for help someone answered. · **Done**
 50. [S] **Rival guild of the week.** The recap names the enemy guild the guild fought most. · **Done**
-51. [S] **Battles: copy one line.** A short one-line summary of a battle to paste in guild chat. · *To do*
+51. [S] **Battles: copy one line.** A short one-line summary of a battle to paste in guild chat. · **Done**
 52. [M] **Kill milestones.** A banner at the guild's 100th, 500th and 1,000th kill of the month. · *To do*
 53. [M] **Guild war score this week.** Each rival on PvP > Guild wars shows this week's score next to the all-time one. · *To do*
 54. [M] **PvP partners.** The player card shows who someone has killed most enemies alongside. · *To do*

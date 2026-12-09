@@ -3073,3 +3073,11 @@
 3073	Ordre
 3074	Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.
 3075	D'après les morts de la guilde. Masquer ne change que ta liste.
+3076	nous avons gagné
+3077	ils ont gagné
+3078	à égalité
+3079	Bataille à %s : %d à %d, %s.
+3080	Meilleur : %s (%d).
+3081	Une ligne
+3082	Une courte ligne sur cette bataille à coller dans le canal de guilde.
+3083	À environ %d mètres de toi.

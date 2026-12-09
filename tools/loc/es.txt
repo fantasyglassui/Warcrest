@@ -3073,3 +3073,11 @@
 3073	Orden
 3074	Los que más han matado a la hermandad primero, o los avistados más recientemente primero.
 3075	Según las muertes de la hermandad. Ocultar solo cambia tu lista.
+3076	ganamos
+3077	ganaron ellos
+3078	empate
+3079	Batalla en %s: %d a %d, %s.
+3080	Mejor: %s (%d).
+3081	Una línea
+3082	Una línea corta sobre esta batalla para pegar en el chat de hermandad.
+3083	A unos %d metros de ti.

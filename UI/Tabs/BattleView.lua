@@ -72,9 +72,18 @@ function M.Build(page)
   d.lines:SetPoint("TOPLEFT", 14, -62)
   d.lines:SetWidth(INNER)
   d.lines:SetSpacing(3)
-  d.copy = UI.Button(d, "Copy for Discord", INNER, "primary")
+  d.copy = UI.Button(d, "Copy for Discord", INNER - 98, "primary")
   d.copy:SetHeight(26)
   d.copy:SetPoint("BOTTOMLEFT", 14, 88)
+  d.line = UI.Button(d, "One line", 92)
+  d.line:SetHeight(26)
+  d.line:SetPoint("LEFT", d.copy, "RIGHT", 6, 0)
+  d.line:SetScript("OnClick", function()
+    for _, b in ipairs(ns.Battles()) do
+      if b.id == selected then ns.ShowRecapCopy(ns.BattleOneLine(b)) end
+    end
+  end)
+  UI.Tooltip(d.line, "One line", "A short line about this battle to paste in guild chat.")
   d.copy:SetScript("OnClick", function()
     for _, b in ipairs(ns.Battles()) do
       if b.id == selected then ns.ShowRecapCopy(ns.BattleDiscordText(b)) end
@@ -116,6 +125,7 @@ function M.Refresh()
   M.list:SetItems(list)
   local d = M.detail
   d.copy:SetShown(found ~= nil)
+  d.line:SetShown(found ~= nil)
   if not found then
     d.label:SetText("")
     d.name:SetText(ns.T("No battle selected"))

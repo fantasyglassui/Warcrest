@@ -3082,4 +3082,12 @@ ns.LOCALES.frFR = {
   ["Order"] = "Ordre",
   ["Most kills on the guild first, or the most recently spotted first."] = "Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.",
   ["From the guild's deaths. Hiding only changes your list."] = "D'après les morts de la guilde. Masquer ne change que ta liste.",
+  ["we won"] = "nous avons gagné",
+  ["they won"] = "ils ont gagné",
+  ["dead even"] = "à égalité",
+  ["Battle in %s: %d to %d, %s."] = "Bataille à %s : %d à %d, %s.",
+  ["Top: %s (%d)."] = "Meilleur : %s (%d).",
+  ["One line"] = "Une ligne",
+  ["A short line about this battle to paste in guild chat."] = "Une courte ligne sur cette bataille à coller dans le canal de guilde.",
+  ["About %d yards from you."] = "À environ %d mètres de toi.",
 }

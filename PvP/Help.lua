@@ -90,6 +90,26 @@ function ns.DescribeHelpCall(c)
   return ns.TF("%s needs help in %s", who, c.zone)
 end
 
+-- Roughly how far you are from a call, in yards, when you're near (the same
+-- continent, under 2,000 yards). nil when the game can't tell.
+local function worldPos(mapID, x, y)
+  if not (mapID and x and y and C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then return end
+  local ok, continent, pos = pcall(C_Map.GetWorldPosFromMapPos, mapID, CreateVector2D(x, y))
+  if not (ok and continent and pos) then return end
+  local ok2, wx, wy = pcall(pos.GetXY, pos)
+  if ok2 and ns.Finite(wx) and ns.Finite(wy) then return continent, wx, wy end
+end
+
+function ns.HelpCallYards(c)
+  local myMap, myX, myY = ns.PlayerPosition()
+  local c1, x1, y1 = worldPos(myMap, myX, myY)
+  local c2, x2, y2 = worldPos(c.mapID, c.x, c.y)
+  if not (c1 and c2) or c1 ~= c2 then return end
+  local yards = math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2)
+  if yards >= 2000 then return end
+  return math.max(50, math.floor(yards / 50 + 0.5) * 50)
+end
+
 local function refresh()
   if ns.RefreshHelpWindow then ns.RefreshHelpWindow() end
   if ns.RefreshMapPins then ns.RefreshMapPins() end
@@ -211,7 +231,10 @@ ns.OnMessage("HC", function(p, sender)
   refresh()
   -- Never in a dungeon, raid or battleground: no banner, no sound.
   if inInstance() or not wanted() then return end
-  local text = ns.DescribeHelpCall(c) .. ". " .. ns.T("Click to go, or type /wc coming.")
+  local text = ns.DescribeHelpCall(c) .. ". "
+  local yards = ns.HelpCallYards(c)
+  if yards then text = text .. ns.TF("About %d yards from you.", yards) .. " " end
+  text = text .. ns.T("Click to go, or type /wc coming.")
   ns.Notify("|cffff5a50" .. text .. "|r", nil, nil, nil, "help", nil, sender)
   local b = ns.ShownBanners and ns.ShownBanners()[1]
   if b and b.kindKey == "help" then b.onClick = function() ns.AnswerHelpCall(id) end end
