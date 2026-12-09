@@ -91,7 +91,6 @@ ns.LOCALES.frFR = {
   ["Bounties placed and claimed"] = "Primes posées et réclamées",
   ["Bounty Hunter"] = "Chasseur de primes",
   ["Bounty claimed"] = "Prime réclamée",
-  ["Built from the guild's shared death history. Hiding someone only changes your own list."] = "D'après les morts de la guilde. Masquer ne change que votre liste.",
   ["Calendar"] = "Calendrier",
   ["Cancel"] = "Annuler",
   ["Cancel auction"] = "Annuler l'enchère",
@@ -3078,4 +3077,9 @@ ns.LOCALES.frFR = {
   ["All zones"] = "Toutes les zones",
   ["Zone"] = "Zone",
   ["Show only the kills in one zone. The leaderboard on the right follows."] = "N'afficher que les éliminations d'une zone. Le classement à droite suit.",
+  ["Most kills first"] = "Par éliminations",
+  ["Last seen first"] = "Vus récemment",
+  ["Order"] = "Ordre",
+  ["Most kills on the guild first, or the most recently spotted first."] = "Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.",
+  ["From the guild's deaths. Hiding only changes your list."] = "D'après les morts de la guilde. Masquer ne change que ta liste.",
 }

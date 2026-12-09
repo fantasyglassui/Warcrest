@@ -75,7 +75,7 @@ local function Refresh()
   if P.view.value == "bounties" and not bounties then P.view:SetValue("wanted") end
   local view = P.view.value
   local showBounties, showWar, showBattles = view == "bounties", view == "guilds", view == "battles"
-  for _, w in ipairs({ P.card, P.note, P.side }) do w:SetShown(view == "wanted") end
+  for _, w in ipairs({ P.card, P.note, P.side, P.sort }) do w:SetShown(view == "wanted") end
   UI.BountyView.frame:SetShown(showBounties)
   UI.WarView.frame:SetShown(showWar)
   UI.BattleView.frame:SetShown(showBattles)
@@ -88,7 +88,10 @@ local function Refresh()
     if showBounties then UI.BountyView.Refresh() elseif showBattles then UI.BattleView.Refresh() else UI.WarView.Refresh() end
     return
   end
-  local list = ns.WantedList()
+  local list = ns.WantedListSorted()
+  P.sort.index = ns.db.wantedSort == "seen" and 2 or 1
+  P.sort.value = P.sort.options[P.sort.index][1]
+  P.sort:SetText(ns.T(P.sort.options[P.sort.index][2]))
   P.list:SetEmptyText(ns.EmptyHint(ns.TF("Nobody has killed guild members %d or more times in world PvP in the last 30 days.",
     ns.db.wantedThreshold or 3)))
   local current = selectedEntry(list)
@@ -162,9 +165,13 @@ local function BuildTable(page)
     end, true)
   P.list.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, y - 1)
 
-  P.note = UI.Label(page, "Built from the guild's shared death history. Hiding someone only changes your own list.", "MutedSmall")
-  P.note:SetPoint("TOPLEFT", 4, -428)
-  P.note:SetWidth(TABLE_W)
+  P.sort = UI.Cycle(page, 150, { { "kills", "Most kills first" }, { "seen", "Last seen first" } }, ns.SetWantedSort)
+  P.sort:SetHeight(22)
+  P.sort:SetPoint("TOPLEFT", 1, -424)
+  UI.Tooltip(P.sort, "Order", "Most kills on the guild first, or the most recently spotted first.")
+  P.note = UI.Label(page, "From the guild's deaths. Hiding only changes your list.", "MutedSmall")
+  P.note:SetPoint("TOPLEFT", 160, -428)
+  P.note:SetWidth(TABLE_W - 160)
   P.note:SetWordWrap(false)
 end
 
@@ -313,6 +320,7 @@ local function Build(page)
   UI.Grow(page, P.card, 1, 1)
   UI.Grow(page, P.list, 1, 1)
   UI.Follow(page, P.note, 0, 1)
+  UI.Follow(page, P.sort, 0, 1)
   UI.Follow(page, P.side, 1, 0)
   UI.Grow(page, P.side, 0, 1)
 end

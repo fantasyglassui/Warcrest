@@ -91,7 +91,6 @@ ns.LOCALES.deDE = {
   ["Bounties placed and claimed"] = "Kopfgelder ausgesetzt und eingelöst",
   ["Bounty Hunter"] = "Kopfgeldjäger",
   ["Bounty claimed"] = "Kopfgeld eingelöst",
-  ["Built from the guild's shared death history. Hiding someone only changes your own list."] = "Aus dem Todesverlauf der Gilde. Ausblenden ändert nur deine Liste.",
   ["Calendar"] = "Kalender",
   ["Cancel"] = "Abbrechen",
   ["Cancel auction"] = "Auktion abbrechen",
@@ -3078,4 +3077,9 @@ ns.LOCALES.deDE = {
   ["All zones"] = "Alle Zonen",
   ["Zone"] = "Zone",
   ["Show only the kills in one zone. The leaderboard on the right follows."] = "Nur die Kills in einer Zone zeigen. Die Bestenliste rechts folgt.",
+  ["Most kills first"] = "Nach Kills",
+  ["Last seen first"] = "Zuletzt gesehen",
+  ["Order"] = "Reihenfolge",
+  ["Most kills on the guild first, or the most recently spotted first."] = "Die mit den meisten Kills an der Gilde zuerst, oder die zuletzt gesichteten zuerst.",
+  ["From the guild's deaths. Hiding only changes your list."] = "Aus den Toden der Gilde. Ausblenden ändert nur deine Liste.",
 }

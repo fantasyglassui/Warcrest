@@ -91,7 +91,6 @@ ns.LOCALES.esES = {
   ["Bounties placed and claimed"] = "Recompensas puestas y cobradas",
   ["Bounty Hunter"] = "Cazarrecompensas",
   ["Bounty claimed"] = "Recompensa cobrada",
-  ["Built from the guild's shared death history. Hiding someone only changes your own list."] = "Según las muertes de la hermandad. Ocultar solo cambia tu lista.",
   ["Calendar"] = "Calendario",
   ["Cancel"] = "Cancelar",
   ["Cancel auction"] = "Cancelar subasta",
@@ -3078,4 +3077,9 @@ ns.LOCALES.esES = {
   ["All zones"] = "Todas las zonas",
   ["Zone"] = "Zona",
   ["Show only the kills in one zone. The leaderboard on the right follows."] = "Mostrar solo las muertes de una zona. La clasificación de la derecha la sigue.",
+  ["Most kills first"] = "Por muertes",
+  ["Last seen first"] = "Vistos hace poco",
+  ["Order"] = "Orden",
+  ["Most kills on the guild first, or the most recently spotted first."] = "Los que más han matado a la hermandad primero, o los avistados más recientemente primero.",
+  ["From the guild's deaths. Hiding only changes your list."] = "Según las muertes de la hermandad. Ocultar solo cambia tu lista.",
 }

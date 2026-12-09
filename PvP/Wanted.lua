@@ -116,6 +116,27 @@ function ns.WantedList()
   return (cache or build()).list
 end
 
+-- The list as shown: by kills (the most wanted first), or by when they were
+-- last seen (the most recent sighting first, never-seen last). Your choice is kept.
+function ns.WantedListSorted()
+  local list = ns.WantedList()
+  if ns.db.wantedSort ~= "seen" then return list end
+  local out = {}
+  for i, w in ipairs(list) do out[i] = w end
+  table.sort(out, function(a, b)
+    local sa, sb = a.seen and a.seen.t or 0, b.seen and b.seen.t or 0
+    if sa ~= sb then return sa > sb end
+    if a.count ~= b.count then return a.count > b.count end
+    return a.key < b.key
+  end)
+  return out
+end
+
+function ns.SetWantedSort(by)
+  ns.db.wantedSort = by == "seen" and "seen" or "kills"
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end
+
 function ns.WantedInfo(name)
   return (cache or build()).byKey[ns.Key(name)]
 end
