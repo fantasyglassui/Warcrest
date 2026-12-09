@@ -326,9 +326,17 @@ local function fill(p)
   -- Their showcase: the rarest achievements they've earned in the guild.
   local rare = ns.RarestAchievements and ns.RarestAchievements(p.name, 3) or {}
   if #rare > 0 and #plines < 5 then
-    local names = {}
-    for _, a in ipairs(rare) do names[#names + 1] = UI.Code("text") .. ns.T(a.name) .. "|r" end
-    plines[#plines + 1] = ns.TF("Rarest: %s", table.concat(names, UI.Code("muted") .. ", |r"))
+    -- As many as fit on the line (longer languages may fit fewer).
+    local probe, line = f.profile[5], nil
+    for n = #rare, 1, -1 do
+      local names = {}
+      for i = 1, n do names[i] = UI.Code("text") .. ns.T(rare[i].name) .. "|r" end
+      line = ns.TF("Rarest: %s", table.concat(names, UI.Code("muted") .. ", |r"))
+      probe:SetText(line)
+      local w = (probe.GetUnboundedStringWidth and tonumber(probe:GetUnboundedStringWidth())) or probe:GetStringWidth()
+      if w <= WIDTH - 32 then break end
+    end
+    plines[#plines + 1] = line
   end
   if #extra > 0 and #plines < 5 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
   for i, fs in ipairs(f.profile) do fs:SetText(plines[i] or "") end

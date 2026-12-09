@@ -3209,3 +3209,5 @@
 3209	Petits niveaux vengés : une fois, un membre au niveau maximum a eu l'ennemi qui venait de tuer quelqu'un sous le niveau 40.
 3210	Petits niveaux vengés : %d fois, des membres au niveau maximum ont eu l'ennemi qui venait de tuer quelqu'un sous le niveau 40.
 3211	une petite fenêtre avec les dix dernières victoires de la guilde ; elle reste ouverte jusqu'à ce que vous la fermiez
+3212	Me prévenir
+3213	Un son discret quand un membre publie un groupe qui cherche votre rôle (choisi juste à côté). Désactivé tant que vous ne cochez pas, et muet pendant les heures calmes.

@@ -9,6 +9,7 @@
 - Player cards show **time grouped with you**, the days you both usually play, and calls for help they answered.
 - Home's news lists **new members** and **birthdays** coming up, and **world buffs** dropped in the last hour. Home also counts down to the **weekly reset**, shows crafting **orders waiting** for you, and asks once in a while whether your profile is still right.
 - The Roster: hover a member for their **rep**, today's rep, their other characters and their profile note; an open group post shows as their status; **In my zone** and **Copy roster** (for a spreadsheet or Discord); hover the count line for level 60s by class.
+- Guild > Groups: tick **Ping me** for a soft sound when a new group wants your role.
 - **Guild quotes:** officers pin memorable guild chat lines with `/wc quote` (it lists the last few lines to pick from). Home shows one a day on the poll card when no poll is open.
 - Events: **Copy for Discord**, who's going on hover, and the **next two weeks** of raids and events from the Calendar.
 

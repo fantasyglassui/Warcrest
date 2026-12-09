@@ -3218,4 +3218,6 @@ ns.LOCALES.esES = {
   ["Lowbies avenged: once, a max-level guildmate got the enemy who had just killed someone under level 40."] = "Novatos vengados: una vez, un miembro de nivel máximo atrapó al enemigo que acababa de matar a alguien por debajo del nivel 40.",
   ["Lowbies avenged: %d times, max-level guildmates got the enemy who had just killed someone under level 40."] = "Novatos vengados: %d veces, miembros de nivel máximo atraparon al enemigo que acababa de matar a alguien por debajo del nivel 40.",
   ["a small window with the guild's last ten kills; it stays open until you close it"] = "una ventanita con las diez últimas muertes de la hermandad; sigue abierta hasta que la cierres",
+  ["Ping me"] = "Avisarme",
+  ["A soft sound when a guildmate posts a group that wants your role (picked next to it). Off unless you tick it, and quiet during quiet times."] = "Un sonido suave cuando alguien de la hermandad publica un grupo que busca tu rol (elegido al lado). Apagado salvo que lo marques, y en silencio en las horas tranquilas.",
 }

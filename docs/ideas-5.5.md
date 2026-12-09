@@ -64,7 +64,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 73. [S] **Main and alts on the card.** The player card lists a member's alts and main. · *Skipped: already on the player card (alt of / alts)*
 74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · **Done**
 75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *Skipped: already there (Warcrest celebrates guild anniversaries when the member is online)*
-76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · *To do*
+76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · **Done** (tick Ping me on Guild > Groups)
 77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *Skipped: already there (reminders for events you're going to play their own sound, set in Settings > Sounds)*
 78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · **Done**
 79. [S] **Who's going in the event tooltip.** Hover an event to see who's going and who's maybe. · **Done**

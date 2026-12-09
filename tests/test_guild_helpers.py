@@ -30,6 +30,29 @@ def test_a_group_post_reaches_the_guild_and_asks_reach_the_poster_only():
     assert not alice.errors() and not bob.errors()
 
 
+def test_group_ping_for_your_role_only_when_ticked():
+    guild = setup()
+    alice, bob, cara = guild["Alice"], guild["Bob"], guild["Cara"]
+    bob.ns.db.sound = True
+    cara.ns.db.sound = True
+    bob.ns.db.groupPing, bob.ns.db.groupRole = True, "healer"
+    cara.ns.db.groupRole = "healer"                       # not ticked: no ping
+    bob.run("soundsPlayed = {}")
+    cara.run("soundsPlayed = {}")
+    alice.ns.PostGroup("Scholomance", 2, "tank")          # not Bob's role
+    guild.run(3)
+    assert bob.lua.eval("#soundsPlayed") == 0
+    alice.ns.CloseGroup()
+    guild.run(3)
+    alice.ns.PostGroup("Stratholme", 2, "healer,dps")
+    guild.run(3)
+    assert bob.lua.eval("#soundsPlayed") == 1 and "SoftPop" in str(bob.lua.eval("soundsPlayed[1][2]"))
+    assert cara.lua.eval("#soundsPlayed") == 0
+    bob.ns.OpenPanel("guild", "groups")
+    bob.ns.RefreshPanel()
+    assert not bob.errors()
+
+
 def test_closing_or_an_hour_ends_a_post():
     guild = setup()
     alice, bob = guild["Alice"], guild["Bob"]

@@ -3218,4 +3218,6 @@ ns.LOCALES.deDE = {
   ["Lowbies avenged: once, a max-level guildmate got the enemy who had just killed someone under level 40."] = "Niedrigstufige gerächt: einmal hat ein Gildenmitglied auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.",
   ["Lowbies avenged: %d times, max-level guildmates got the enemy who had just killed someone under level 40."] = "Niedrigstufige gerächt: %d-mal haben Gildenmitglieder auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.",
   ["a small window with the guild's last ten kills; it stays open until you close it"] = "ein kleines Fenster mit den letzten zehn Gilden-Kills; es bleibt offen, bis du es schließt",
+  ["Ping me"] = "Ping an mich",
+  ["A soft sound when a guildmate posts a group that wants your role (picked next to it). Off unless you tick it, and quiet during quiet times."] = "Ein leiser Ton, wenn ein Gildenmitglied eine Gruppe postet, die deine Rolle sucht (daneben gewählt). Aus, bis du es ankreuzt, und still in Ruhezeiten.",
 }

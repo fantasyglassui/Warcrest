@@ -13,7 +13,7 @@ local LEFT_W = 450
 local SIDE_X = LEFT_W + 14
 local SIDE_W = 740 - SIDE_X
 local INNER = SIDE_W - 28
-local myRole = "dps"
+local function myRole() return ns.db.groupRole or "dps" end
 
 local ROLE_LABEL = { tank = "Tank", healer = "Healer", dps = "Damage" }
 
@@ -34,7 +34,8 @@ local function Refresh()
   P.asks:SetItems(asks)
   P.list:SetEmptyText("No open groups. Post yours on the right.")
   P.list:SetItems(ns.OpenGroups())
-  P.role:SetText(ROLE_LABEL[myRole])
+  P.role:SetText(ns.T(ROLE_LABEL[myRole()]))
+  P.ping:SetChecked(ns.db.groupPing and true or false)
 end
 
 local function Build(page)
@@ -42,10 +43,16 @@ local function Build(page)
   local card = UI.Box(page, 0, 0, LEFT_W, 410, "Open groups")
   P.card = card
   P.role = UI.Cycle(card, 110, { { "dps", "Damage" }, { "healer", "Healer" }, { "tank", "Tank" } },
-    function(v) myRole = v end)
+    function(v) ns.db.groupRole = v end)
   P.role:SetHeight(24)
   P.role:SetPoint("TOPRIGHT", -12, -8)
   UI.Tooltip(P.role, "Your role", "The role you ask to join as.")
+  -- A soft sound when a new group wants your role.
+  P.ping = UI.Check(card, "Ping me", 0, 0)
+  P.ping:ClearAllPoints()
+  P.ping:SetPoint("RIGHT", P.role, "LEFT", -90, 0)
+  P.ping:SetScript("OnClick", function(self) ns.db.groupPing = self:GetChecked() and true or nil end)
+  UI.Tooltip(P.ping, "Ping me", "A soft sound when a guildmate posts a group that wants your role (picked next to it). Off unless you tick it, and quiet during quiet times.")
   P.list = UI.List(card, LEFT_W - 24, 410 - 48, 52,
     function(row)
       row.what = UI.Label(row, "", "Subheading")
@@ -59,7 +66,7 @@ local function Build(page)
       row.ask = UI.Button(row, "Ask to join", 116)
       row.ask:SetHeight(24)
       row.ask:SetPoint("RIGHT", -10, 0)
-      row.ask:SetScript("OnClick", function(self) ns.AskToJoin(self:GetParent().item.by, myRole) end)
+      row.ask:SetScript("OnClick", function(self) ns.AskToJoin(self:GetParent().item.by, myRole()) end)
       UI.RowLine(row)
     end,
     function(row, g)
