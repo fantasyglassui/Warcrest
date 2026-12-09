@@ -195,6 +195,19 @@ local function awayText(m)
   return ns.TP(math.floor(d / 30), "1 month", "%d months", math.floor(d / 30))
 end
 
+-- A roster row's tooltip: rep rank, today's rep, and how to open the card.
+function ns.RosterTooltip(m)
+  local total, today, _, rankName, _, nextAt = ns.Rep(m.name)
+  local lines = {}
+  local rep = ns.TF("Guild rep: %s", ns.T(rankName)) .. "  ·  " .. ns.Number(total)
+  if nextAt then rep = rep .. " / " .. ns.Number(nextAt) end
+  lines[#lines + 1] = rep
+  lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
+  if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  lines[#lines + 1] = ns.T("Double-click for their player card.")
+  return table.concat(lines, "\n")
+end
+
 -- The members shown as plain text, one per line, columns split by tabs (they
 -- paste into a spreadsheet as columns, and read fine in Discord).
 function ns.RosterText(rows)
@@ -361,6 +374,9 @@ local function BuildTable(page)
         ns.RefreshPanel()
       end)
       row:SetScript("OnDoubleClick", function(self) ns.ShowPlayerCard(self.item.name) end)
+      UI.Tooltip(row, function() return Ambiguate(row.item.name, "short") end, function()
+        return ns.RosterTooltip(row.item)
+      end)
     end,
     function(row, m)
       local r, g, b = UI.ClassColor(m.classFile)

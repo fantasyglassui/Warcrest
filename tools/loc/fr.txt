@@ -3000,3 +3000,4 @@
 3000	La liste en texte à coller sur Discord ou dans un tableur.
 3001	Si %d l'emporte : %d DKP restants
 3002	Si %d l'emporte : au moins %d DKP restants
+3003	Double-clic pour sa fiche de joueur.

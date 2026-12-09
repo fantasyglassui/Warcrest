@@ -3000,3 +3000,4 @@
 3000	La lista como texto para pegar en Discord o en una hoja de cálculo.
 3001	Si %d gana: te quedan %d DKP
 3002	Si %d gana: te quedan al menos %d DKP
+3003	Doble clic para ver su ficha de jugador.

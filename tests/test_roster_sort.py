@@ -45,3 +45,13 @@ def test_show_only_some_members():
     me.ns.ShowRoster("all")
     assert names(me, "priest") == ["Mira"]  # search finds classes too
     assert not me.errors()
+
+
+def test_roster_row_tooltip_shows_rep():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    alice = guild["Alice"]
+    m = [x for x in alice.ns.GetRoster().values() if x.name.startswith("Bob")][0]
+    text = alice.ns.RosterTooltip(m)
+    assert text.startswith("Guild rep: Neutral")
+    assert "No rep earned today yet." in text and "Double-click for their player card." in text

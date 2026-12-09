@@ -3009,4 +3009,5 @@ ns.LOCALES.deDE = {
   ["The list as text you can paste in Discord or a spreadsheet."] = "Die Liste als Text zum Einfügen in Discord oder eine Tabelle.",
   ["If %d wins: %d DKP left"] = "Wenn %d gewinnt: %d DKP übrig",
   ["If %d wins: at least %d DKP left"] = "Wenn %d gewinnt: mindestens %d DKP übrig",
+  ["Double-click for their player card."] = "Doppelklick für die Spielerkarte.",
 }
