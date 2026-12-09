@@ -244,18 +244,18 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · **Done** (from the officer log on your computer, so only promotions you saw happen)
 175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · **Done** (a "No answer: 4" button on an upcoming raid; each click whispers the next one)
 220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *Done*
-221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · *To do*
-222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · *To do*
+221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · *Done*
+222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · *Done*
 223. [S] **MOTD history.** The officer log keeps the message of the day when it changes. · *Done*
 224. [M] **Clean-up helper.** Members away over 90 days, at low ranks and not alts of active members, in one list. · *To do*
 225. [M] **Officer to-do list.** A short shared list for officers ("order flasks", "set up Ony"). · *To do*
 226. [M] **Where recruits came from.** A source on each recruit (whisper, friend, website) and a count of who stayed. · *To do*
-227. [M] **Attendance column.** Raid nights and events attended in the last 30 days as a roster column for officers. · *To do*
-228. [M] **Pending alt links.** Officers see every alt link waiting for a main's OK in one list. · *To do*
-229. [S] **Last raid on the roster.** A column with the date each member last came to a raid night. · *To do*
-230. [S] **Inactive by rank.** Filter the inactive list by rank. · *To do*
-231. [S] **Warcrest coverage on Home.** Officers see what share of active members have Warcrest. · *To do*
-232. [S] **Trials ending soon on Home.** Officers see trials ending in the next three days. · *To do*
+227. [M] **Attendance column.** Raid nights and events attended in the last 30 days as a roster column for officers. · *Done: in the roster hover and the copied roster (as spreadsheet columns); the table has no room for another column at the default size*
+228. [M] **Pending alt links.** Officers see every alt link waiting for a main's OK in one list. · *Done*
+229. [S] **Last raid on the roster.** A column with the date each member last came to a raid night. · *Done: with 227, in the hover and the copied roster*
+230. [S] **Inactive by rank.** Filter the inactive list by rank. · *Done*
+231. [S] **Warcrest coverage on Home.** Officers see what share of active members have Warcrest. · *Skipped: Home already shows officers the share with Warcrest when under half the active members have it; showing it always would only add clutter.*
+232. [S] **Trials ending soon on Home.** Officers see trials ending in the next three days. · *Done*
 233. [M] **Officer handover sheet.** A page for new officers: what they can do and where. · *To do*
 234. [L] **Copy the guild setup.** Copy the guild's Warcrest settings as text to set up a sister guild. · *To do*
 
@@ -264,15 +264,15 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 179. [S] **Help call tests everywhere.** Tests cover calls for help with guildmates in raids, dungeons and battlegrounds. · **Done** (dungeons, raids, battlegrounds and arenas, for calls and escorts)
 180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · **Done** (days on record, and the last comparison with an officer: how many days differed and were asked for)
 235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · **Done**
-236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *To do*
+236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *Done*
 237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *To do*
 238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · *To do*
-239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · *To do*
+239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · *Done*
 240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · *To do*
 241. [M] **Render checks for every new screen.** Each changed screen is drawn by the render test so layout breaks are caught. · **Done**
 242. [S] **Memory for new caches.** New lists build once per change, not on every redraw. · *To do*
 243. [S] **Updates panel for 5.5.** What's new in 5.5 on the Updates page, in all four languages. · **Done**
-244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · *To do*
+244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · *Done*
 245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · *To do*
 246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · *To do*
 247. [S] **Translations complete.** Every new string in German, French and Spanish, with a test that none is missing. · *To do*

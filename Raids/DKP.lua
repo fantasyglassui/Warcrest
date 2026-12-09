@@ -101,6 +101,18 @@ function ns.PendingAltRequests()
   return out
 end
 
+-- Every alt link still waiting for its main's OK, for officers: { { alt, main }, ... }.
+function ns.AllPendingAltLinks()
+  if not pending then loadLinks() end
+  local out = {}
+  for alt, main in pairs(pending) do
+    local r = ns.Member(alt)
+    out[#out + 1] = { alt = r and Ambiguate(r.name, "short") or alt, main = Ambiguate(main, "short") }
+  end
+  table.sort(out, function(a, b) return a.alt < b.alt end)
+  return out
+end
+
 -- Asked from the alt: who you've asked to be your main, if anyone.
 function ns.MyAltRequest()
   if not pending then loadLinks() end

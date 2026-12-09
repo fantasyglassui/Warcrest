@@ -422,6 +422,25 @@ local function RefreshStrip()
     laterButton("Got it", "later", function() ns.MarkWelcomeRead(); ns.RefreshPanel() end)
     return
   end
+  -- Officers: trials ending in the next three days.
+  local ending = ns.IsAddonOfficer() and not P.trialsLater and ns.TrialsEndingSoon and ns.TrialsEndingSoon(3) or {}
+  if #ending > 0 then
+    s:Show()
+    s.label:SetText(ns.T("Trials"))
+    local first = ending[1]
+    if #ending == 1 then
+      s.text:SetText(first.left <= 0 and ns.TF("%s's trial ends today.", first.name)
+        or ns.TP(first.left, "%s's trial ends tomorrow.", "%s's trial ends in %d days.", first.name, first.left))
+    else
+      local names = {}
+      for i, t in ipairs(ending) do if i <= 4 then names[i] = t.name end end
+      s.text:SetText(ns.TF("%d trials end in the next three days: %s", #ending, table.concat(names, ", ")))
+    end
+    s.go:SetText(ns.T("Recruits"))
+    s.go:SetScript("OnClick", function() ns.OpenPanel("recruit") end)
+    laterButton("Later", "later", function() P.trialsLater = true; ns.RefreshPanel() end)
+    return
+  end
   local step = ns.NextStartedStep and ns.NextStartedStep()
   local show = step and not P.later and not ns.db.started.dismissed
   if not show and ns.ProfileIsOld() and not P.profileLater then

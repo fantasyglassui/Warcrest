@@ -24,8 +24,20 @@ local SPOT_COLOR = "|cffff66ff"
 local cache
 local lastReported = {}  -- player key -> time a sighting was reported (by anyone)
 
+-- Sightings older than 90 days are of no use: drop them from saved data.
+function ns.TidySightings(now)
+  local cutoff, kept = (now or time()) - 90 * 86400, {}
+  for _, s in ipairs(ns.db.spotted or {}) do
+    if (tonumber(s.t) or 0) >= cutoff then kept[#kept + 1] = s end
+  end
+  local dropped = #(ns.db.spotted or {}) - #kept
+  ns.db.spotted = kept
+  return dropped
+end
+
 ns.OnLoad(function()
   ns.db.spotted = ns.db.spotted or {}
+  ns.TidySightings()
   ns.db.wantedHidden = ns.db.wantedHidden or {}
   ns.db.bounties = ns.db.bounties or {} -- player key -> time a guild member last killed them
   if ns.db.wantedRemoveOnKill == nil then ns.db.wantedRemoveOnKill = true end

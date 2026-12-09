@@ -220,6 +220,17 @@ function ns.MaxLevelClasses(roster)
 end
 
 -- A roster row's tooltip: rep rank, today's rep, and how to open the card.
+-- Raid nights and guild events in the last 30 days, and their last raid night (or nil).
+function ns.MemberAttendance(name)
+  local since, nights, last = GetServerTime() - 30 * 86400, 0, nil
+  for _, t in ipairs(ns.RaidNightsAttended and ns.RaidNightsAttended(name) or {}) do
+    if t >= since then nights = nights + 1 end
+    if not last or t > last then last = t end
+  end
+  local events = ns.EventsAttended and ns.EventsAttended(name, 30) or 0
+  return nights, events, last
+end
+
 function ns.RosterTooltip(m)
   local total, today, _, rankName, _, nextAt = ns.Rep(m.name)
   local lines = {}
@@ -228,6 +239,12 @@ function ns.RosterTooltip(m)
   lines[#lines + 1] = rep
   lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
   if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  local nights, events, lastRaid = ns.MemberAttendance(m.name)
+  if lastRaid or events > 0 then
+    local att = ns.TF("Last 30 days: %d raid nights, %d guild events", nights, events)
+    if lastRaid then att = att .. "  ·  " .. ns.TF("last raid %s", ns.Date("%b %d", lastRaid)) end
+    lines[#lines + 1] = att
+  end
   -- Their other characters (linked alts), and when each was last on.
   local main = ns.MainOf and ns.MainOf(Ambiguate(m.name, "short"))
   local family = {}
@@ -263,11 +280,13 @@ end
 -- paste into a spreadsheet as columns, and read fine in Discord).
 function ns.RosterText(rows)
   local out = { table.concat({ ns.T("Name"), ns.T("Level"), ns.T("Class"), ns.T("Rank"), ns.T("Guild rep"),
-    ns.T("Last online") }, "\t") }
+    ns.T("Last online"), ns.T("Raid nights (30 days)"), ns.T("Guild events (30 days)"), ns.T("Last raid") }, "\t") }
   for _, m in ipairs(rows) do
     local total, _, _, rankName = ns.Rep(m.name)
+    local nights, events, lastRaid = ns.MemberAttendance(m.name)
     out[#out + 1] = table.concat({ Ambiguate(m.name, "short"), tostring(m.level or ""), m.className or "",
-      m.rankName or "", ns.T(rankName) .. " (" .. ns.Number(total) .. ")", awayText(m) }, "\t")
+      m.rankName or "", ns.T(rankName) .. " (" .. ns.Number(total) .. ")", awayText(m), tostring(nights),
+      tostring(events), lastRaid and date("%Y-%m-%d", lastRaid) or "-" }, "\t")
   end
   return table.concat(out, "\n")
 end

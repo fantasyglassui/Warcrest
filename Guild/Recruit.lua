@@ -122,6 +122,24 @@ function ns.TrialProgress(r)
   return { days = days, length = length, over = days >= length, nights = nights, events = events }
 end
 
+-- Trials that end within `days` days (3 by default), soonest first:
+-- { { name, left }, ... }. For officers, so nobody's trial runs out unnoticed.
+function ns.TrialsEndingSoon(days)
+  days = days or 3
+  local out = {}
+  for _, r in ipairs(ns.Recruits()) do
+    local p = ns.TrialProgress(r)
+    if p and not p.over and p.length - p.days <= days then
+      out[#out + 1] = { name = Ambiguate(r.name, "short"), left = p.length - p.days }
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.left ~= b.left then return a.left < b.left end
+    return a.name < b.name
+  end)
+  return out
+end
+
 -- Has a trial grouped with an officer (10 minutes or more) since their trial
 -- started? From the grouped time guildmates already share.
 local function groupedWithOfficer(name, since)
@@ -203,6 +221,22 @@ local function asksToJoin(text)
     if text:find("%f[%a]" .. w .. "%f[%A]") then return true end
   end
   return false
+end
+
+-- A ready-made answer to someone who whispered about joining, sent as a whisper.
+function ns.JoinReplyText()
+  local guild = GetGuildInfo("player") or ns.T("the guild")
+  return ns.TF("Hi! Thanks for asking about <%s>. What class and level are you? An officer will get back to you soon.", guild)
+end
+
+function ns.ReplyToJoiner(name)
+  if not ns.IsAddonOfficer() or not name then return end
+  ns.SendChat(ns.JoinReplyText(), "WHISPER", nil, name)
+  for _, w in ipairs(ns.recruitWhispers) do
+    if ns.Key(w.name) == ns.Key(name) then w.replied = true end
+  end
+  if ns.RefreshPanel then ns.RefreshPanel() end
+  return true
 end
 
 ns.OnEvent("CHAT_MSG_WHISPER", function(text, sender)

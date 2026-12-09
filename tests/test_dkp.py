@@ -50,9 +50,13 @@ def test_undo():
     guild.run(3)
     assert bal(guild, "Cara") == 110
     oops = [c.entry for c in a.DKPChanges().values() if c.entry.reason == "Oops, meant 10"][0]
+    big = [c.entry.reason for c in a.DKPChangesShown("", True).values()]
+    assert big == ["Oops, meant 10"]                 # 100 DKP this week: a big change
     a.UndoDKP(oops, "")
     guild.run(3)
     assert bal(guild, "Cara") == 10
+    assert len(a.DKPChangesShown("", True)) == 0     # undone: no longer listed
+    guild["Alice"].ns.OpenPanel("dkp")
     guild["Alice"].said()
     a.UndoDKP(oops, "")
     guild.run(3)
@@ -99,9 +103,15 @@ def test_alt_needs_the_mains_confirmation():
     guild["Bobalt"].ns.RequestAltLink("Bob")
     guild.run(3)
     assert "Bobalt" in list(guild["Bob"].ns.PendingAltRequests().values())
+    waiting = guild["Gm"].ns.AllPendingAltLinks()               # officers see every waiting link
+    assert [(w.alt, w.main) for w in waiting.values()] == [("Bobalt", "Bob"), ("Cara", "Bob")]
+    guild["Gm"].ns.ShowAltsWindow()
+    shown = guild["Gm"].lua.eval("WarcrestAlts").waiting
+    assert shown.GetText(shown) == "Waiting for a main's OK: Bobalt (alt of Bob), Cara (alt of Bob)"
     guild["Bob"].ns.ConfirmAlt("Bobalt")
     guild.run(3)
     assert guild["Gm"].ns.MainOf("Bobalt") == "Bob"
+    assert [w.alt for w in guild["Gm"].ns.AllPendingAltLinks().values()] == ["Cara"]
     assert bal(guild, "Bob") == 40       # 10 + the alt's 30
     assert bal(guild, "Bobalt") == 40    # the alt spends the main's DKP
     # The roster tooltip names the other characters, and when each was on.

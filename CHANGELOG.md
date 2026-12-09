@@ -2,6 +2,7 @@
 
 ## 5.5.0 (not released yet)
 ### Guild life
+- **Getting started** has a sixth step: thank a guildmate.
 - **Say thanks.** `/wc thanks Name [what for]`, or **Say thanks** on a guildmate's player card. They hear about it, their card shows how many thanks they've had, and the weekly recap lists them.
 - **Levelling partners** (Guild > Levelling): guildmates online near your level, with Whisper and Invite.
 - **Ask for an escort:** while levelling, `/wc escort` (or the button on Guild > Levelling) asks guildmates at max level to come and see you through a dangerous zone. It works like a call for help, lasts 10 minutes, and whoever comes earns rep.
@@ -78,6 +79,12 @@
 - **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and pick **Ready for promotion** on the Roster.
 - **Copy for Discord** on Officers > Inactive.
 - **Officer note quick fill:** Main, Alt and Date buttons next to Save notes on the Roster.
+- Officers > Inactive: **pick one rank** to list (and copy) only its members.
+- **Attendance on the Roster:** hover a member for raid nights and guild events in the last 30 days and their last raid; **Copy roster** adds them as columns.
+- Officers > Recruit: **Reply** whispers a ready-made answer to someone who asked about joining.
+- The Alts window shows officers **every alt link still waiting** for its main's OK.
+- Loot > All changes: **Big changes** lists changes of 100 DKP or more this week, for a quick check.
+- **Trials ending soon:** officers see on Home whose trial ends in the next three days.
 - **Message of the Day history:** the officer log keeps each new message of the day; hover the box on the Roster to see the last five.
 
 ### Alerts and settings
@@ -105,6 +112,13 @@
 - Hover the rep line on a player card for their rep in **each of the last 8 weeks**.
 - Hover a name on **Most rep** for where their rep came from. Within 500 rep of your next rank, you get a **reminder** once a day.
 - Rep tooltips show today's rep by source and roughly how many days to your next rank.
+
+### Fixes
+- Loot: the search hints and the DKP rules line ("10% decay · open bids") are now translated, and the French "Award DKP" heading no longer runs into its hint.
+- Officers > Recruit: the trial checklist no longer runs into the note box in longer languages, and the table and whisper headings are translated.
+- `/wc report` lists the new 5.5 settings (AFK hold, weekday quiet hours, clock, kill feed and so on).
+- Wanted sightings older than 90 days are dropped from saved data at login.
+- Player cards: the small facts line wraps onto a second line instead of being cut off in German.
 
 ## 5.0.0
 ### Call for help

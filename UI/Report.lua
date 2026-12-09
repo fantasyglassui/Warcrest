@@ -63,6 +63,13 @@ function ns.BugReport()
     yes(ns.BountiesOn and ns.BountiesOn()), yes(cfg.enabled)))
   add(("Your settings: quiet in dungeons %s, quiet in combat %s, debug %s"):format(
     yes(ns.db.quietInstances), yes(ns.db.quietCombat), yes(ns.db.debug)))
+  local muted = 0
+  for _ in pairs(ns.db.mutedWho or {}) do muted = muted + 1 end
+  add(("5.5 settings: hold while AFK %s, weekday quiet hours %s, achievements from friends only %s, 12-hour clock %s, "
+    .. "weeks start Monday %s, wishlist tooltips %s, kill feed %s, wanted gap %d min, sounds muted %s, players muted %d"):format(
+    yes(ns.db.quietAFK ~= false), yes(ns.db.quietWeekdays), yes(ns.db.achFriendsOnly), yes(ns.db.clock12),
+    yes(ns.db.weekMonday), yes(ns.db.wishTooltips ~= false), yes(ns.db.killFeed),
+    math.floor((ns.WantedGap and ns.WantedGap() or 60) / 60), yes((tonumber(ns.db.soundMutedUntil) or 0) > GetServerTime()), muted))
   add(("History: %d shared records, %d kills, %d deaths, %d enemy guilds known, %d crafters"):format(
     count(ns.db.ledger), #(ns.db.killLog or {}), #(ns.db.deathLog or {}), count(ns.db.enemyGuilds), count(ns.db.crafters)))
   add(("Messages waiting to send: %d"):format(ns.QueueSize and ns.QueueSize() or 0))

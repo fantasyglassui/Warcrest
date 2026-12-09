@@ -80,3 +80,8 @@ def test_report_says_how_the_shared_record_synced():
     assert last is not None and last["with"] == "Alice" and last.asked >= 1 and days >= 1
     report = bob.ns.BugReport()
     assert "last compared with Alice" in report
+    # The settings new in 5.5 show too, so problems with them are easier to find.
+    bob.ns.MuteSoundsFor(600)
+    line = [l for l in report.splitlines() if l.startswith("5.5 settings:")][0]
+    assert "hold while AFK on" in line and "wanted gap 1 min" in line
+    assert "sounds muted on" in [l for l in bob.ns.BugReport().splitlines() if l.startswith("5.5 settings:")][0]

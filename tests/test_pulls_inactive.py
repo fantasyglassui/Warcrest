@@ -61,10 +61,33 @@ def test_inactive_members():
     assert text.splitlines()[1].startswith("- Dan (") and "away 2 months" in text
     # The roster as text: a header row and one row per member, tab-separated.
     rows = alice.ns.RosterText(alice.ns.GetRoster()).splitlines()
-    assert rows[0] == "Name\tLevel\tClass\tRank\tGuild rep\tLast online"
+    assert rows[0] == ("Name\tLevel\tClass\tRank\tGuild rep\tLast online\tRaid nights (30 days)"
+                       "\tGuild events (30 days)\tLast raid")
     dan = [r for r in rows if r.startswith("Dan\t")][0].split("\t")
-    assert dan[1] == "60" and dan[5] == "2 months"
+    assert dan[1] == "60" and dan[5] == "2 months" and dan[6:] == ["0", "0", "-"]
+    # Attendance: raid nights in 30 days and the last one, in the copy and the hover.
+    alice.lua.eval("""function(ns)
+      local now = GetServerTime()
+      ns.RaidNightsAttended = function(name)
+        if ns.Key(name) == ns.Key("Eve") then return { now - 40 * 86400, now - 5 * 86400, now - 2 * 86400 } end
+        return {}
+      end
+    end""")(alice.ns)
+    nights, events, last = alice.ns.MemberAttendance("Eve")
+    assert (nights, events) == (2, 0) and last is not None
+    rows = alice.ns.RosterText(alice.ns.GetRoster()).splitlines()
+    eve = [r for r in rows if r.startswith("Eve\t")][0].split("\t")
+    assert eve[6] == "2" and eve[8] != "-"
+    m = [x for x in alice.ns.GetRoster().values() if x.name.startswith("Eve")][0]
+    assert "Last 30 days: 2 raid nights, 0 guild events" in alice.ns.RosterTooltip(m)
     alice.ns.OpenPanel("officers", "inactive")
+    # Only one rank: Dan's rank lists him, any other rank nobody.
+    dan_rank = away[0].rankIndex
+    assert sorted(m.name for m in alice.ns.InactiveMembers(1, dan_rank).values()) == ["Dan", "Eve"]
+    assert alice.ns.InactiveText(30, dan_rank + 1).splitlines() == ["Away for 30 days or more (0):"]
+    assert len(list(alice.ns.InactiveMembers(30, dan_rank + 1).values())) == 0
+    alice.ns.SetInactiveRank(dan_rank)
+    alice.ns.SetInactiveRank(None)
     alice.ns.OpenPanel("roster")
     guild.run(1)
     assert not alice.errors()

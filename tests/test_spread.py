@@ -248,7 +248,7 @@ def test_alone_step():
     step = off.ns.NextStartedStep()
     assert step.id == "invite" and str(step.title) == "Invite your guild"
     _, n, total = off.ns.StartedSteps()
-    assert total == 6
+    assert total == 7
     off.ns.PostGuildInvite(off.ns.InviteText())
     done, _, _ = off.ns.StartedSteps()
     assert done["invite"]
@@ -262,7 +262,7 @@ def test_alone_step():
     # The window grows a row for it.
     bob.ns.ShowGettingStarted()
     w = bob.lua.eval("WarcrestGettingStarted")
-    assert w.rows[6].IsShown(w.rows[6])
+    assert w.rows[7].IsShown(w.rows[7])
     assert bob.errors() == [] and off.errors() == []
 
 
@@ -271,7 +271,7 @@ def test_no_invite_step_when_others_have_it():
     off = guild["Off"]
     only_have(off, ["Gm", "Off", "Alice"])
     _, _, total = off.ns.StartedSteps()
-    assert total == 5
+    assert total == 6
 
 
 def test_empty_hint_only_when_few_have_it():

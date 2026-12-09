@@ -62,6 +62,22 @@ local function RefreshAlts()
     alts.officer:ClearAllPoints()
     alts.officer:SetPoint("TOPLEFT", 16, y)
     y = y - 96
+    -- Links still waiting for a main's OK: an officer can link them directly.
+    local waiting = ns.AllPendingAltLinks()
+    alts.waiting:SetShown(#waiting > 0)
+    if #waiting > 0 then
+      local parts = {}
+      for i, w in ipairs(waiting) do
+        if i > 6 then parts[#parts + 1] = ns.TF("%d more", #waiting - 6) break end
+        parts[#parts + 1] = ns.TF("%s (alt of %s)", w.alt, w.main)
+      end
+      alts.waiting:SetText(ns.TF("Waiting for a main's OK: %s", table.concat(parts, ", ")))
+      alts.waiting:ClearAllPoints()
+      alts.waiting:SetPoint("TOPLEFT", 16, y + 4)
+      y = y - (alts.waiting:GetStringHeight() or 14) - 14
+    end
+  else
+    alts.waiting:Hide()
   end
   alts:SetHeight(-y + 4)
 end
@@ -124,6 +140,11 @@ function ns.ShowAltsWindow()
     f.decline:SetScript("OnClick", function()
       if f.confirm.alt then ns.UnlinkAlt(f.confirm.alt) end
     end)
+
+    f.waiting = UI.Label(f, "", "MutedSmall")
+    f.waiting:SetWidth(INNER)
+    f.waiting:SetSpacing(2)
+    f.waiting:Hide()
 
     -- Officers can link or unlink any alt directly.
     local o = CreateFrame("Frame", nil, f)

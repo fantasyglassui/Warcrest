@@ -65,6 +65,14 @@ def test_whispers_about_joining_are_noted_for_officers():
     assert alice.said("Jaina whispered about joining")
     guild["Bob"].fire("CHAT_MSG_WHISPER", "guild invite?", "Jaina-Realm")
     assert len(guild["Bob"].ns.recruitWhispers) == 0               # only officers
+    # A ready-made reply, whispered back.
+    alice.lua.eval("function() chatSent = {} end")()
+    assert alice.ns.ReplyToJoiner("Jaina")
+    sent = alice.lua.eval("chatSent")
+    assert sent[1][2] == "WHISPER" and sent[1][3] == "Jaina" and "Thanks for asking about <" in sent[1][1]
+    assert alice.ns.recruitWhispers[1].replied
+    assert guild["Bob"].ns.ReplyToJoiner("Jaina") is None          # only officers
+    alice.ns.OpenPanel("recruit")
     alice.ns.InviteRecruit("Jaina")
     assert alice.lua.eval("guildInvites[1]") == "Jaina"
     assert all(c.errors() == [] for c in guild.clients.values())
@@ -92,3 +100,21 @@ def test_trial_checklist_ticks_itself_from_shared_data():
     alice.ns.OpenPanel("recruit")
     alice.ns.RefreshPanel()
     assert not alice.errors() and not bob.errors()
+
+
+def test_trials_ending_soon_on_home():
+    guild = Guild(M)
+    alice = guild["Alice"]
+    alice.ns.SetRecruit("Bob", alice.lua.eval('{ status = "trial" }'))
+    guild.run(2)
+    assert len(alice.ns.TrialsEndingSoon(3)) == 0           # 14 days left
+    guild.clock += 12 * 86400
+    soon = alice.ns.TrialsEndingSoon(3)
+    assert len(soon) == 1 and soon[1].name == "Bob" and soon[1].left == 2
+    alice.ns.OpenPanel("home")
+    strip = alice.lua.eval("function(ns) return ns.UI.HomeCards.strip.text:GetText() end")(alice.ns)
+    assert strip == "Bob's trial ends in 2 days."
+    guild.clock += 3 * 86400                                 # over: no longer "soon"
+    assert len(alice.ns.TrialsEndingSoon(3)) == 0
+    assert len(guild["Bob"].ns.TrialsEndingSoon(3)) == 0 or not guild["Bob"].ns.IsAddonOfficer()
+    assert not alice.errors()

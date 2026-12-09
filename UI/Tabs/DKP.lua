@@ -13,6 +13,7 @@ local selected = {}       -- name key -> true, for officer awards
 local filterText = ""
 local raidOnly = false
 local mineOnly = false
+local bigOnly = false
 local view = "standings"  -- "loot" or "changes"
 
 StaticPopupDialogs["IMPERIUM_DECAY"] = {
@@ -148,13 +149,26 @@ function ns.StandingsMatch(name, q)
   return class:find(q, 1, true) ~= nil
 end
 
-local function RefreshChanges()
-  local q, shown = filterText:lower(), {}
+-- DKP changes matching a search; with `big`, only those of 100 DKP or more
+-- (up or down) in the last seven days that weren't undone, for a quick check.
+function ns.DKPChangesShown(q, big)
+  q = (q or ""):lower()
+  local shown, since = {}, GetServerTime() - 7 * 86400
   for _, c in ipairs(ns.DKPChanges()) do
     local e = c.entry
-    if q == "" or e.names:lower():find(q, 1, true) or e.reason:lower():find(q, 1, true) then shown[#shown + 1] = c end
+    local isBig = not c.undone and e.t >= since and math.abs(tonumber(e.amount) or 0) >= 100
+    if (q == "" or e.names:lower():find(q, 1, true) or e.reason:lower():find(q, 1, true)) and (not big or isBig) then
+      shown[#shown + 1] = c
+    end
   end
-  P.changeList:SetEmptyText(q == "" and "No DKP changes yet." or "No changes match your search.")
+  return shown
+end
+
+local function RefreshChanges()
+  local q = filterText:lower()
+  local shown = ns.DKPChangesShown(q, bigOnly)
+  P.changeList:SetEmptyText(bigOnly and "No changes of 100 DKP or more this week."
+    or q == "" and "No DKP changes yet." or "No changes match your search.")
   P.changeList:SetItems(shown)
 end
 
@@ -209,9 +223,10 @@ local function Refresh()
   P.changeHeads:SetShown(changes)
   P.raidOnly:SetShown(standings)
   P.mineOnly:SetShown(loot)
+  P.bigOnly:SetShown(changes)
   P.copyLoot:SetShown(loot)
 
-  P.search.hint:SetText(SEARCH_HINT[view])
+  P.search.hint:SetText(ns.T(SEARCH_HINT[view]))
   if loot then RefreshLoot() end
   if changes then RefreshChanges() end
   local requests = #ns.PendingAltRequests()
@@ -264,8 +279,9 @@ local function Refresh()
   if not P.decay:HasFocus() then P.decay:SetText(rules.decay) end
   P.weekly:SetChecked(rules.auto)
   P.hidden:SetChecked(rules.hidden)
-  P.rulesText:SetText(("%s%s|r decay%s · %s"):format(UI.Code("text"), rules.decay .. "%", rules.auto and " weekly" or "",
-    rules.hidden and "hidden bids, winner pays 2nd-highest + 1" or "open bids"))
+  local pct = UI.Code("text") .. rules.decay .. "%|r"
+  P.rulesText:SetText(ns.TF(rules.auto and "%s decay weekly" or "%s decay", pct) .. " · "
+    .. ns.T(rules.hidden and "hidden bids, winner pays 2nd-highest + 1" or "open bids"))
   local running = ns.AuctionRunning()
   P.auctionStart:SetShown(not running)
   P.auctionCancel:SetShown(running)
@@ -547,6 +563,10 @@ local function Build(page)
   mine:SetScript("OnClick", function(self) mineOnly = self:GetChecked() and true or false; ns.RefreshPanel() end)
   UI.Tooltip(mine, "Only mine", "Show only the loot you (or your alts) won.")
   P.mineOnly = mine
+  local big = UI.Check(page, "Big changes", 290, 0)
+  big:SetScript("OnClick", function(self) bigOnly = self:GetChecked() and true or false; ns.RefreshPanel() end)
+  UI.Tooltip(big, "Big changes", "Show only changes of 100 DKP or more, up or down, in the last seven days.")
+  P.bigOnly = big
 
   local card = TableCard(page)
   P.card = card
