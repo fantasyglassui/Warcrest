@@ -22,13 +22,20 @@ local function CMD(cmd, what) return B(cmd) .. "  " .. T(what) end
 local function join(list, sep) return table.concat(list, sep or "\n\n") end
 
 local TOPICS = {
-  { "Getting started", function() return join({
+  { "Getting started", function()
+    -- The guild's own rules first, when officers have written them.
+    local rules = ns.GuildText and ns.GuildText("rules")
+    local head = rules and (B(T("Guild rules:")) .. " " .. rules.text .. "\n" .. UI.Code("muted")
+      .. TF("Written by %s on %s.", rules.by, ns.Date("%b %d, %Y", rules.t)) .. "|r\n\n") or ""
+    return head .. join({
     T("Warcrest shares raids, DKP, kills and history between everyone in your guild who has it. There's nothing to set up for members: install it and it starts syncing."),
     TF("Open it with %s (or %s), the crest by your minimap, or Options > AddOns > Warcrest.", B("/warcrest"), B("/wc")),
     T("The more guildmates who have it, the better it works: only players with Warcrest share what they see. Guild > Who has Warcrest shows who has it."),
     T("Click any guild member's name, almost anywhere, to open their player card."),
     TF("New here? %s opens a short checklist that ticks itself off as you go: sign up for a raid, fill in your profile, share your recipes and pick a title.", B("/warcrest start")),
     TF("Officers: the guild setup (%s) sets who manages Warcrest, whether the guild uses DKP, and the guild's alerts.", B("/warcrest setup")),
+    TF("Officers: %s writes the guild rules (shown here and with /warcrest rules), and %s a welcome message new members see once on Home.",
+      B("/warcrest rules set ..."), B("/warcrest welcome set ...")),
   }) end },
   { "Raids and sign-ups", function() return join({
     P("Signing up:", "pick a raid in Raids, choose Tank, Healer or DPS, then Accept, Tentative or Decline. You can change your answer any time."),
@@ -114,6 +121,7 @@ local TOPICS = {
     CMD("/warcrest polls", "guild polls"),
     CMD("/warcrest levelling", "guildmates online near your level"),
     CMD("/warcrest sos", "call guildmates for help where you are; /warcrest coming answers a call"),
+    CMD("/warcrest rules", "the guild rules, if your officers have written them"),
     CMD("/warcrest feed", "a small window with the guild's last ten kills; it stays open until you close it"),
     CMD("/warcrest quote", "the guild quotes; officers pin a guild chat line with /warcrest quote and its number"),
     CMD("/warcrest bring", "what you're short of for the next raid, and who in the guild makes it"),

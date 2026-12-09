@@ -78,8 +78,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 87. [M] **Mentor badge.** Buddies who saw a new member through two weeks get a small badge on their card. · **Done**
 88. [M] **Group board history.** The last few closed groups, so you can repost one quickly. · **Done** (your last five groups, kept on your computer)
 89. [M] **Guild calendar export.** A text list of the next two weeks of raids and events for Discord. · **Done**
-90. [M] **Welcome message.** Officers write a welcome text new members see once on Home. · *To do*
-91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · *To do*
+90. [M] **Welcome message.** Officers write a welcome text new members see once on Home. · **Done** (/wc welcome set ...; shown once on Home to members who joined in the last two weeks)
+91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · **Done** in part (/wc rules set ...; shown at the top of Help > Getting started and with /wc rules. No "read" tick: knowing who read them would need sharing more)
 92. [M] **Event templates.** Save an event (PvP night, Onyxia run) as a template to repeat it. · *To do*
 93. [M] **Repeating events.** Make a guild event repeat weekly. · *To do*
 94. [M] **Who's in my zone.** Guild > Roster filter: guildmates in the same zone as you. · **Done**

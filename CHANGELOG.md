@@ -44,6 +44,7 @@
 - Officers hear, 15 minutes before a raid, **who accepted but isn't online**.
 
 ### Officers
+- **Welcome message and guild rules:** `/wc welcome set ...` writes a welcome new members see once on Home; `/wc rules set ...` writes the rules, shown at the top of Help and with `/wc rules`.
 - **Guild health** on Officers > Officer log: who logged in this week, who earned rep, and rep earned, this week and last.
 - **Trial checklist** on Officers > Recruit: met an officer, came to a raid night and a guild event, shared a profile. It ticks itself.
 - **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and pick **Ready for promotion** on the Roster.

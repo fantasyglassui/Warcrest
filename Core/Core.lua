@@ -976,6 +976,11 @@ SlashCmdList.WARCREST = function(input)
     if ns.QuoteCommand then ns.QuoteCommand(input:match("^%s*%S+%s+(.-)%s*$")) end
   elseif msg:find("^unquote") then
     if ns.UnquoteCommand then ns.UnquoteCommand(input:match("^%s*%S+%s+(%S+)")) end
+  elseif msg:find("^welcome set") then
+    -- (/wc welcome on its own opens Getting started, as before.)
+    if ns.GuildTextCommand then ns.GuildTextCommand("welcome", input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "rules" or msg:find("^rules ") then
+    if ns.GuildTextCommand then ns.GuildTextCommand("rules", input:match("^%s*%S+%s+(.-)%s*$")) end
   elseif msg == "feed" or msg == "killfeed" then
     if ns.ToggleKillFeed then ns.ToggleKillFeed() end
   elseif msg == "bring" or msg == "shopping" then
@@ -999,6 +1004,7 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("settings", "access") end
   elseif msg == "start" or msg == "welcome" or msg == "started" then
     if ns.ShowGettingStarted then ns.ShowGettingStarted() end
+    if msg == "welcome" and ns.GuildText and ns.GuildText("welcome") then ns.GuildTextCommand("welcome") end
   elseif msg == "setup" then
     if ns.ShowWelcome then ns.ShowWelcome(2) end
   elseif msg == "updates" or msg == "news" or msg == "changes" then

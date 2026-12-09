@@ -3226,3 +3226,16 @@
 3226	Mentor de %d miembros nuevos
 3227	1 poción o frasco de banda que nadie de la hermandad ha compartido aún (pasa el ratón).
 3228	%d pociones y frascos de banda que nadie de la hermandad ha compartido aún (pasa el ratón).
+3229	Bienvenida
+3230	Leer
+3231	Una bienvenida de tus oficiales:\n\n%s
+3232	Solo los oficiales pueden cambiar esto.
+3233	Guardado. Los miembros con Warcrest lo ven.
+3234	Borrado.
+3235	La hermandad aún no tiene mensaje de bienvenida. Oficiales: /wc welcome set vuestro texto.
+3236	La hermandad aún no tiene normas escritas. Oficiales: /wc rules set vuestro texto.
+3237	Mensaje de bienvenida:
+3238	Normas de la hermandad:
+3239	Escrito por %s el %s.
+3240	las normas de la hermandad, si tus oficiales las han escrito
+3241	Oficiales: %s escribe las normas de la hermandad (se ven aquí y con /warcrest rules), y %s un mensaje de bienvenida que los nuevos miembros ven una vez en el inicio.

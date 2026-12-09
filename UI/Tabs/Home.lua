@@ -311,6 +311,15 @@ end
 ------------------------------------------------------------------------
 -- The strip: officers are reminded to invite the guild when fewer than half
 -- the active members have Warcrest; otherwise your next Getting started step.
+StaticPopupDialogs["WARCREST_GUILD_TEXT"] = {
+  text = "",
+  button1 = OKAY,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
+
 local function laterButton(label, tip, onClick)
   P.strip.later:SetText(ns.T(label))
   P.strip.later:SetScript("OnClick", onClick)
@@ -366,6 +375,22 @@ local function RefreshStrip()
   end
   P.nudging = false
   if RefreshBuddyStrip(s) then return end
+  -- New here: the guild's welcome message, once.
+  local welcome = ns.UnreadWelcome and ns.UnreadWelcome()
+  if welcome then
+    s:Show()
+    s.label:SetText(ns.T("Welcome"))
+    s.text:SetText(welcome.text)
+    s.go:SetText(ns.T("Read"))
+    s.go:SetScript("OnClick", function()
+      StaticPopupDialogs.WARCREST_GUILD_TEXT.text = ns.TF("A welcome from your officers:\n\n%s", welcome.text)
+      StaticPopup_Show("WARCREST_GUILD_TEXT")
+      ns.MarkWelcomeRead()
+      ns.RefreshPanel()
+    end)
+    laterButton("Got it", "later", function() ns.MarkWelcomeRead(); ns.RefreshPanel() end)
+    return
+  end
   local step = ns.NextStartedStep and ns.NextStartedStep()
   local show = step and not P.later and not ns.db.started.dismissed
   if not show and ns.ProfileIsOld() and not P.profileLater then

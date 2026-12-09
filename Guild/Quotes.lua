@@ -10,6 +10,11 @@
 
   A quote is a shared officer record, QT { who, text, ref }: ref empty pins a
   quote, ref set to a quote's id takes it down. Versions before 5.5 ignore it.
+
+  The same record carries the guild's own texts, with who set to "#welcome"
+  or "#rules" (the latest one counts): a welcome message new members see once
+  on Home (/wc welcome set ...), and the guild rules (/wc rules set ...),
+  shown in the help window and with /wc rules.
 ]]
 
 local _, ns = ...
@@ -50,7 +55,7 @@ function ns.Quotes()
   for _, e in ipairs(ns.LedgerEntries("QT")) do
     if e.ref ~= "" then
       down[e.ref] = true
-    elseif e.text ~= "" and e.who ~= "" then
+    elseif e.text ~= "" and e.who ~= "" and e.who:sub(1, 1) ~= "#" then
       byId[e.id] = { id = e.id, who = Ambiguate(e.who, "short"), text = e.text, t = e.t, by = Ambiguate(e.a, "short") }
     end
   end
@@ -137,4 +142,62 @@ function ns.UnquoteCommand(arg)
   if not q then ns.Say(ns.T("There's no pinned quote with that number. Type /wc quote to see them.")) return false end
   if ns.UnpinQuote(q.id) then ns.Say(ns.TF("Taken down: %s", ns.QuoteText(q))) return true end
   return false
+end
+
+------------------------------------------------------------------------
+-- The guild's own texts: the welcome message and the rules
+------------------------------------------------------------------------
+local TEXTS = { welcome = true, rules = true }
+local TEXT_LONG = 240
+
+-- The latest text of a kind ("welcome" or "rules"): { text, t, by, id }, or nil.
+function ns.GuildText(which)
+  local found
+  for _, e in ipairs(ns.LedgerEntries("QT")) do
+    if e.who == "#" .. which and e.ref == "" then found = e end -- oldest first: the latest wins
+  end
+  if not found or found.text == "-" or found.text == "" then return nil end
+  return { text = found.text, t = found.t, by = Ambiguate(found.a, "short"), id = found.id }
+end
+
+-- Officers set one ("-" or "" clears it).
+function ns.SetGuildText(which, text)
+  if not TEXTS[which] then return false end
+  if not ns.IsAddonOfficer() then ns.Say(ns.T("Only officers can change this.")) return false end
+  text = tostring(text or ""):gsub("[\r\n|]", " "):gsub("%s+", " ")
+  text = strtrim(text):sub(1, TEXT_LONG)
+  if not ns.LedgerAdd("QT", { who = "#" .. which, text = text ~= "" and text or "-", ref = "" }) then return false end
+  ns.Say(text ~= "" and ns.T("Saved. Guildmates with Warcrest see it.") or ns.T("Cleared."))
+  return true
+end
+
+-- /wc welcome [set text], /wc rules [set text]
+function ns.GuildTextCommand(which, arg)
+  arg = strtrim(arg or "")
+  local text = arg:match("^[Ss][Ee][Tt]%s*(.*)$")
+  if text then return ns.SetGuildText(which, text) end
+  local g = ns.GuildText(which)
+  if not g then
+    ns.Say(which == "welcome" and ns.T("The guild has no welcome message yet. Officers: /wc welcome set your text.")
+      or ns.T("The guild has no rules written yet. Officers: /wc rules set your text."))
+    return false
+  end
+  ns.Say((which == "welcome" and ns.T("Welcome message:") or ns.T("Guild rules:")) .. " |cffffffff" .. g.text .. "|r")
+  if which == "welcome" then ns.db.welcomeSeen = g.id end
+  return true
+end
+
+-- The welcome message, for a new member who hasn't read it yet (joined in
+-- the last two weeks, by the guild's record).
+function ns.UnreadWelcome()
+  local g = ns.GuildText("welcome")
+  if not g or ns.db.welcomeSeen == g.id or ns.IsAddonOfficer() then return nil end
+  local since = ns.MemberSince and ns.MemberSince(UnitName("player"))
+  if since and GetServerTime() - since > 14 * 86400 then return nil end
+  return g
+end
+
+function ns.MarkWelcomeRead()
+  local g = ns.GuildText("welcome")
+  if g then ns.db.welcomeSeen = g.id end
 end

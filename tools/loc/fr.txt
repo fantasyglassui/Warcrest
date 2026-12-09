@@ -3226,3 +3226,16 @@
 3226	Mentor de %d nouveaux membres
 3227	1 potion ou flacon de raid que personne dans la guilde n'a encore partagé (survolez).
 3228	%d potions et flacons de raid que personne dans la guilde n'a encore partagés (survolez).
+3229	Bienvenue
+3230	Lire
+3231	Un mot de bienvenue de vos officiers :\n\n%s
+3232	Seuls les officiers peuvent modifier ceci.
+3233	Enregistré. Les membres avec Warcrest le voient.
+3234	Effacé.
+3235	La guilde n'a pas encore de message de bienvenue. Officiers : /wc welcome set votre texte.
+3236	La guilde n'a pas encore de règles écrites. Officiers : /wc rules set votre texte.
+3237	Message de bienvenue :
+3238	Règles de la guilde :
+3239	Écrit par %s le %s.
+3240	les règles de la guilde, si vos officiers les ont écrites
+3241	Officiers : %s écrit les règles de la guilde (affichées ici et avec /warcrest rules), et %s un message de bienvenue que les nouveaux membres voient une fois sur l'accueil.

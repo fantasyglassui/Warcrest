@@ -3226,3 +3226,16 @@
 3226	Mentor von %d neuen Mitgliedern
 3227	1 Schlachtzugstrank oder Fläschchen, das in der Gilde noch niemand geteilt hat (darüberfahren).
 3228	%d Schlachtzugstränke und Fläschchen, die in der Gilde noch niemand geteilt hat (darüberfahren).
+3229	Willkommen
+3230	Lesen
+3231	Ein Willkommen von deinen Offizieren:\n\n%s
+3232	Nur Offiziere können das ändern.
+3233	Gespeichert. Gildenmitglieder mit Warcrest sehen es.
+3234	Gelöscht.
+3235	Die Gilde hat noch keine Willkommensnachricht. Offiziere: /wc welcome set dein Text.
+3236	Die Gilde hat noch keine Regeln aufgeschrieben. Offiziere: /wc rules set dein Text.
+3237	Willkommensnachricht:
+3238	Gildenregeln:
+3239	Geschrieben von %s am %s.
+3240	die Gildenregeln, falls deine Offiziere sie aufgeschrieben haben
+3241	Offiziere: %s schreibt die Gildenregeln (hier und mit /warcrest rules zu sehen), und %s eine Willkommensnachricht, die neue Mitglieder einmal auf der Startseite sehen.
