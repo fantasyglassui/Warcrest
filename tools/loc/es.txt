@@ -2546,491 +2546,501 @@
 2546	Sin Warcrest
 2547	Nivel 60
 2548	Mostrar
-2549	Muestra a todos, o solo a los miembros con o sin Warcrest, de nivel 60 o a los oficiales. Haz clic en el encabezado de una columna para ordenar por ella, y otra vez para invertir el orden.
-2550	Ordenar por esta columna. Haz clic otra vez para invertir el orden.
-2551	Las muertes en campos de batalla y arenas ya no cuentan en ningún sitio (muertes, rachas, logros, guerras de hermandad), y las antiguas se eliminan.
-2552	Los perfiles y títulos llegan ahora a los miembros que estaban desconectados cuando cambiaron, aunque no haya ningún oficial conectado.
-2553	Menos memoria y menos tirones: Warcrest genera mucha menos basura mientras juegas y redibuja su ventana como mucho unas pocas veces por segundo cuando pasan muchas cosas a la vez.
-2554	157 logros nuevos, y los existentes cuestan un poco más. Los que ya tienes se mantienen.
-2555	Títulos más claros: sin duplicados y con nombres nuevos (el Legendario es ahora el Inmortal, el título de Divino es el Intocable).
-2556	Más opciones de accesibilidad: texto al 130 %, elección de fuente, letras más gruesas, más espacio entre líneas, avisos más grandes, avisos leídos en voz alta, icono parpadeante en la barra de tareas y una tecla para abrir Warcrest.
-2557	Organiza la lista de la hermandad: ordena por cualquier columna y muestra solo a los miembros con o sin Warcrest, de nivel 60 o a los oficiales. La búsqueda también encuentra clases, zonas y notas.
-2558	Las Hojas
-2559	Un logro secreto, conseguido al conectarse como Sathryus Wraithblade.
-2560	Sí
-2561	No
-2562	El juego oculta los beneficios en combate. Vuelve a comprobarlo tras el combate.
-2563	Únete a una banda o a un grupo para comprobarlo.
-2564	%d miembros · %d con frasco · %d bien alimentados
-2565	Nadie en el grupo.
-2566	Revisión de banda
-2567	Comprobar otra vez
-2568	FRASCO
-2569	ELIXIRES
-2570	COMIDA
-2571	BENEF. MUNDIALES
-2572	Leído del juego, así que salen todos, con o sin Warcrest. No en combate.
-2573	Frasco, elixires, comida y beneficios mundiales de cada miembro de la banda, los menos preparados primero. Solo fuera de combate.
-2574	Reutilizaciones
-2575	ARTESANO
-2576	REUTILIZACIÓN
-2577	LISTO
-2578	Listo
-2579	en %d min
-2580	en %d h
-2581	Transmutaciones, tela lunar, pellejo rugoso curado y el salero, de miembros con Warcrest.
-2582	Aún no hay reutilizaciones. Aparecen cuando se conectan miembros que tengan alguna.
-2583	Transmutación
-2584	Tela lunar
-2585	Pellejo rugoso curado
-2586	Salero
-2587	Lanzado %s en %s, visto por %s.
-2588	Dura hasta las %s para quienes lo recibieron.
-2589	Terminado.
-2590	Hoy no se ha visto.
-2591	Hoy no se han visto jefes de mundo. Cuando un miembro con Warcrest vea uno, aparecerá aquí.
-2592	Beneficios mundiales
-2593	Beneficio mundial
-2594	Avisarme
-2595	Un aviso y un sonido cuando un miembro ve lanzar un beneficio mundial o un jefe de mundo.
-2596	Lo ven los miembros con Warcrest que reciben el beneficio, en cualquier idioma.
-2597	Jefes de mundo
-2598	%s · %s · visto por %s
-2599	muerto
-2600	vivo
-2601	Grito de batalla del Cazadragones
-2602	Bendición del Jefe de Guerra
-2603	Espíritu de Zandalar
-2604	la cabeza de Onyxia o Nefarian
-2605	la cabeza de Rend
-2606	el Corazón de Hakkar
-2607	Azuregos
-2608	Lord Kazzak
-2609	Ysondre
-2610	Lethon
-2611	Emeriss
-2612	Taerar
-2613	%s lanzado en %s (visto por %s).
-2614	%s ha muerto en %s (visto por %s).
-2615	%s está en %s (visto por %s).
-2616	Beneficios y jefes de mundo
-2617	Beneficios mundiales lanzados y jefes de mundo vistos hoy
-2618	Grupos
-2619	Encuentra grupo dentro de la hermandad
-2620	cualquier rol
-2621	Actualizar mi grupo
-2622	Publicar mi grupo
-2623	Nadie ha pedido aún.
-2624	Publica tu grupo y quienes pidan unirse aparecerán aquí.
-2625	No hay grupos abiertos. Publica el tuyo a la derecha.
-2626	Grupos abiertos
-2627	Daño
-2628	El rol con el que pides unirte.
-2629	Pedir unirse
-2630	%s · busca %d · %s · %s
-2631	Pedido
-2632	Tu grupo
-2633	Para qué
-2634	Cuántos necesitas
-2635	Escribe primero para qué es el grupo.
-2636	Muestra tu grupo a los miembros con Warcrest durante una hora. Nada va al chat.
-2637	Cerrar mi grupo
-2638	Piden unirse
-2639	Invitado
-2640	%s busca %d: %s. Hermandad > Grupos.
-2641	%s pide unirse a tu grupo (%s).
-2642	%s pide unirse a tu grupo.
-2643	Alters: %s
-2644	Jugadores que no se han conectado con ninguno de sus personajes en el tiempo elegido, los que llevan más tiempo fuera primero. Los alters vinculados van con su principal (+1, +2). Haz clic para ver su ficha. Para expulsar o degradar, usa la ventana de hermandad del juego.
-2645	Beneficios y jefes de mundo (Eventos > Beneficios mundiales): la hermandad se entera cuando se entrega la cabeza de Onyxia, Nefarian o Rend o el Corazón de Hakkar, y cuando se ve un jefe de mundo.
-2646	Grupos (Hermandad > Grupos): publica qué vas a hacer y cuántos necesitas; los miembros piden unirse con un clic y tú los invitas con otro.
-2647	Reutilizaciones de profesión (Hermandad > Artesanos > Reutilizaciones): quién tiene transmutación, tela lunar, pellejo rugoso curado o un salero, y cuándo estará listo cada uno.
-2648	Revisión de banda (en Bandas): frasco, elixires, comida y beneficios mundiales de cada miembro antes del pull, incluso sin Warcrest.
-2649	Oficiales > Inactivos agrupa a los alters con su principal, así nadie sale como ausente mientras juega un alter.
-2650	Un nuevo comienzo: todo lo compartido con la hermandad (muertes, bandas, DKP, botín, eventos, perfiles, títulos, logros) se reinicia una vez para todos. Tus ajustes y los de la hermandad se mantienen.
-2651	Warcrest 4.3.0 empieza de cero: se han borrado las muertes, bandas, DKP, botín, eventos, perfiles, títulos y logros de toda la hermandad. Tus ajustes se mantienen.
-2652	Mucha menos memoria y tirones en hermandades grandes: los logros se calculan muchas menos veces y con menos coste, y las páginas generan mucha menos basura al redibujarse.
-2653	El progreso de los logros muestra separadores de miles, y Quién tiene Warcrest dice "Lo tiene" cuando aún no se conoce la versión.
-2654	En la web
-2655	Un enlace para añadir la hermandad a las clasificaciones de warcrest-addon.com/guilds, con la insignia de Warcrest.
-2656	Poner la hermandad en la web
-2657	Copia este enlace (haz clic y luego Ctrl+C) y ábrelo en el navegador. En menos de una hora la hermandad aparece en warcrest-addon.com/guilds con la insignia de Warcrest.
-2658	Clasificaciones de hermandades de WoW: Forever en warcrest-addon.com/guilds: carrera al 60, progreso de banda, equipo, actividad y más, actualizadas cada hora desde la Armería de Blizzard.
-2659	Oficiales: En la web (Hermandad > Quién tiene Warcrest) da un enlace que añade la hermandad a las clasificaciones con la insignia de Warcrest.
-2660	las Hojas
-2661	Neutral
-2662	Amistoso
-2663	Honorable
-2664	Reverenciado
-2665	Exaltado
-2666	Reputación de hermandad
-2667	REP
-2668	Reputación de hermandad: %s
-2669	%s hoy
-2670	%s de %s hoy
-2671	Tu reputación en la hermandad, ganada jugando juntos: grupos, noches de banda, jefes derrotados, eventos, ayuda en muertes y encargos de artesanía. Haz clic para ordenar.
-2672	Ahora eres %s con la hermandad (%s de reputación).
-2673	[%s] ¡%s ahora es %s con la hermandad!
-2674	Reputación de hermandad:
-2675	Tu reputación en la hermandad, ganada solo jugando juntos: 10 por cada 10 minutos en grupo con un miembro que tenga Warcrest, 100 por noche de banda, 25 por jefe derrotado con la hermandad, 50 por evento de hermandad, 5 por ayudar en una muerte, 15 por una venganza y 25 por cada encargo de artesanía que termines para un miembro. Hasta 1.000 al día. Nadie puede darla ni quitarla, y nunca baja. Amistoso a 3.000, Honorable a 9.000, Reverenciado a 21.000 y Exaltado a 42.000. Aparece en Inicio, la lista de miembros y las fichas de jugador.
-2676	Reputación de hermandad: tu reputación en la hermandad, ganada solo jugando juntos (grupos, noches de banda, jefes derrotados, eventos, ayuda en muertes, encargos de artesanía). Hasta 1.000 al día, nunca baja y nadie puede darla. En Inicio, la lista de miembros y las fichas de jugador.
-2677	El logro secreto Las Hojas ahora da el título «las Hojas».
-2678	COLOR
-2679	Color del aviso
-2680	Haz clic para elegir el color del aviso de esta alerta. Clic derecho para volver al color de Warcrest.
-2681	Volver a los colores de Warcrest
-2682	Devuelve cada aviso a su color original.
-2683	Un sonido y un color de aviso para cada tipo de alerta, y tus propios sonidos
-2684	Hermandad rival avistada
-2685	Elige tus propios colores de aviso en Ajustes > Sonidos: haz clic en un color para cambiarlo y clic derecho para volver al de Warcrest.
-2686	Un posible arreglo para los títulos que no aparecen en el chat, para quienes usan un accesorio de chat.
-2687	/warcrest report ahora dice por qué un título apareció o no en el chat.
-2688	Los títulos en el chat están desactivados. Escribe /reload para que Warcrest deje del todo de cambiar las líneas del chat.
-2689	Muestra en dorado los títulos de los miembros al principio de sus mensajes en tu ventana de chat: [Lyra]: (la Vengadora) hola. Solo tú ves el cambio; lo que enviaron no cambia.\n\nEn WoW: Forever esto puede hacer que el juego bloquee acciones de la ventana de chat en combate. Si ves «The game blocked ChatFrame1», desactívalo y escribe /reload.
-2690	El juego bloqueó una acción de la ventana de chat en combate porque Warcrest cambia las líneas del chat para los títulos. Desactiva «Mostrar títulos en el chat» (Logros > Títulos) y escribe /reload.
-2691	El juego bloqueó una acción de la ventana de chat en combate. Si sigue pasando, escribe /reload, y envía /warcrest report si vuelve a ocurrir.
-2692	El juego bloqueó %s para los accesorios. Si sigue pasando, envía /warcrest report.
-2693	Los títulos en el chat ahora están desactivados salvo que los actives (Logros > Títulos), porque podían hacer que el juego bloqueara acciones de la ventana de chat en combate.
-2694	Una acción bloqueada se explica una vez, no cada vez que ocurre.
-2695	Aún no se ha compartido ninguna profesión
-2696	Haz clic para elegir una profesión y mostrar solo sus recetas.
-2697	El botón de profesiones en Artesanos abre una lista para elegir y ahora muestra cada profesión con recetas compartidas.
-2698	Corregido «The game blocked Frame:SetPassThroughButtons()» causado por las marcas de Warcrest en el mapa del mundo en combate.
-2699	Corregido «Blizzard_MapCanvas.lua: assertion failed!» al poner muertes y avistamientos de buscados en el mapa del mundo.
-2700	Aparece tras tu nombre en tu ficha, en la ventana de hermandad, en los avisos de muertes y en las descripciones emergentes. Lo ven los miembros con Warcrest. Haz clic en un título obtenido para usarlo.
+2549	Ordenar por esta columna. Haz clic otra vez para invertir el orden.
+2550	Las muertes en campos de batalla y arenas ya no cuentan en ningún sitio (muertes, rachas, logros, guerras de hermandad), y las antiguas se eliminan.
+2551	Los perfiles y títulos llegan ahora a los miembros que estaban desconectados cuando cambiaron, aunque no haya ningún oficial conectado.
+2552	Menos memoria y menos tirones: Warcrest genera mucha menos basura mientras juegas y redibuja su ventana como mucho unas pocas veces por segundo cuando pasan muchas cosas a la vez.
+2553	157 logros nuevos, y los existentes cuestan un poco más. Los que ya tienes se mantienen.
+2554	Títulos más claros: sin duplicados y con nombres nuevos (el Legendario es ahora el Inmortal, el título de Divino es el Intocable).
+2555	Más opciones de accesibilidad: texto al 130 %, elección de fuente, letras más gruesas, más espacio entre líneas, avisos más grandes, avisos leídos en voz alta, icono parpadeante en la barra de tareas y una tecla para abrir Warcrest.
+2556	Organiza la lista de la hermandad: ordena por cualquier columna y muestra solo a los miembros con o sin Warcrest, de nivel 60 o a los oficiales. La búsqueda también encuentra clases, zonas y notas.
+2557	Las Hojas
+2558	Un logro secreto, conseguido al conectarse como Sathryus Wraithblade.
+2559	Sí
+2560	No
+2561	El juego oculta los beneficios en combate. Vuelve a comprobarlo tras el combate.
+2562	Únete a una banda o a un grupo para comprobarlo.
+2563	%d miembros · %d con frasco · %d bien alimentados
+2564	Nadie en el grupo.
+2565	Revisión de banda
+2566	Comprobar otra vez
+2567	FRASCO
+2568	ELIXIRES
+2569	COMIDA
+2570	BENEF. MUNDIALES
+2571	Leído del juego, así que salen todos, con o sin Warcrest. No en combate.
+2572	Frasco, elixires, comida y beneficios mundiales de cada miembro de la banda, los menos preparados primero. Solo fuera de combate.
+2573	Reutilizaciones
+2574	ARTESANO
+2575	REUTILIZACIÓN
+2576	LISTO
+2577	Listo
+2578	en %d min
+2579	en %d h
+2580	Transmutaciones, tela lunar, pellejo rugoso curado y el salero, de miembros con Warcrest.
+2581	Aún no hay reutilizaciones. Aparecen cuando se conectan miembros que tengan alguna.
+2582	Transmutación
+2583	Tela lunar
+2584	Pellejo rugoso curado
+2585	Salero
+2586	Lanzado %s en %s, visto por %s.
+2587	Dura hasta las %s para quienes lo recibieron.
+2588	Terminado.
+2589	Hoy no se ha visto.
+2590	Hoy no se han visto jefes de mundo. Cuando un miembro con Warcrest vea uno, aparecerá aquí.
+2591	Beneficios mundiales
+2592	Beneficio mundial
+2593	Avisarme
+2594	Un aviso y un sonido cuando un miembro ve lanzar un beneficio mundial o un jefe de mundo.
+2595	Lo ven los miembros con Warcrest que reciben el beneficio, en cualquier idioma.
+2596	Jefes de mundo
+2597	%s · %s · visto por %s
+2598	muerto
+2599	vivo
+2600	Grito de batalla del Cazadragones
+2601	Bendición del Jefe de Guerra
+2602	Espíritu de Zandalar
+2603	la cabeza de Onyxia o Nefarian
+2604	la cabeza de Rend
+2605	el Corazón de Hakkar
+2606	Azuregos
+2607	Lord Kazzak
+2608	Ysondre
+2609	Lethon
+2610	Emeriss
+2611	Taerar
+2612	%s lanzado en %s (visto por %s).
+2613	%s ha muerto en %s (visto por %s).
+2614	%s está en %s (visto por %s).
+2615	Beneficios y jefes de mundo
+2616	Beneficios mundiales lanzados y jefes de mundo vistos hoy
+2617	Grupos
+2618	Encuentra grupo dentro de la hermandad
+2619	cualquier rol
+2620	Actualizar mi grupo
+2621	Publicar mi grupo
+2622	Nadie ha pedido aún.
+2623	Publica tu grupo y quienes pidan unirse aparecerán aquí.
+2624	No hay grupos abiertos. Publica el tuyo a la derecha.
+2625	Grupos abiertos
+2626	Daño
+2627	El rol con el que pides unirte.
+2628	Pedir unirse
+2629	%s · busca %d · %s · %s
+2630	Pedido
+2631	Tu grupo
+2632	Para qué
+2633	Cuántos necesitas
+2634	Escribe primero para qué es el grupo.
+2635	Muestra tu grupo a los miembros con Warcrest durante una hora. Nada va al chat.
+2636	Cerrar mi grupo
+2637	Piden unirse
+2638	Invitado
+2639	%s busca %d: %s. Hermandad > Grupos.
+2640	%s pide unirse a tu grupo (%s).
+2641	%s pide unirse a tu grupo.
+2642	Alters: %s
+2643	Jugadores que no se han conectado con ninguno de sus personajes en el tiempo elegido, los que llevan más tiempo fuera primero. Los alters vinculados van con su principal (+1, +2). Haz clic para ver su ficha. Para expulsar o degradar, usa la ventana de hermandad del juego.
+2644	Beneficios y jefes de mundo (Eventos > Beneficios mundiales): la hermandad se entera cuando se entrega la cabeza de Onyxia, Nefarian o Rend o el Corazón de Hakkar, y cuando se ve un jefe de mundo.
+2645	Grupos (Hermandad > Grupos): publica qué vas a hacer y cuántos necesitas; los miembros piden unirse con un clic y tú los invitas con otro.
+2646	Reutilizaciones de profesión (Hermandad > Artesanos > Reutilizaciones): quién tiene transmutación, tela lunar, pellejo rugoso curado o un salero, y cuándo estará listo cada uno.
+2647	Revisión de banda (en Bandas): frasco, elixires, comida y beneficios mundiales de cada miembro antes del pull, incluso sin Warcrest.
+2648	Oficiales > Inactivos agrupa a los alters con su principal, así nadie sale como ausente mientras juega un alter.
+2649	Un nuevo comienzo: todo lo compartido con la hermandad (muertes, bandas, DKP, botín, eventos, perfiles, títulos, logros) se reinicia una vez para todos. Tus ajustes y los de la hermandad se mantienen.
+2650	Warcrest 4.3.0 empieza de cero: se han borrado las muertes, bandas, DKP, botín, eventos, perfiles, títulos y logros de toda la hermandad. Tus ajustes se mantienen.
+2651	Mucha menos memoria y tirones en hermandades grandes: los logros se calculan muchas menos veces y con menos coste, y las páginas generan mucha menos basura al redibujarse.
+2652	El progreso de los logros muestra separadores de miles, y Quién tiene Warcrest dice "Lo tiene" cuando aún no se conoce la versión.
+2653	En la web
+2654	Un enlace para añadir la hermandad a las clasificaciones de warcrest-addon.com/guilds, con la insignia de Warcrest.
+2655	Poner la hermandad en la web
+2656	Copia este enlace (haz clic y luego Ctrl+C) y ábrelo en el navegador. En menos de una hora la hermandad aparece en warcrest-addon.com/guilds con la insignia de Warcrest.
+2657	Clasificaciones de hermandades de WoW: Forever en warcrest-addon.com/guilds: carrera al 60, progreso de banda, equipo, actividad y más, actualizadas cada hora desde la Armería de Blizzard.
+2658	Oficiales: En la web (Hermandad > Quién tiene Warcrest) da un enlace que añade la hermandad a las clasificaciones con la insignia de Warcrest.
+2659	las Hojas
+2660	Neutral
+2661	Amistoso
+2662	Honorable
+2663	Reverenciado
+2664	Exaltado
+2665	Reputación de hermandad
+2666	REP
+2667	Reputación de hermandad: %s
+2668	%s hoy
+2669	%s de %s hoy
+2670	Tu reputación en la hermandad, ganada jugando juntos: grupos, noches de banda, jefes derrotados, eventos, ayuda en muertes y encargos de artesanía. Haz clic para ordenar.
+2671	Ahora eres %s con la hermandad (%s de reputación).
+2672	[%s] ¡%s ahora es %s con la hermandad!
+2673	Reputación de hermandad:
+2674	Tu reputación en la hermandad, ganada solo jugando juntos: 10 por cada 10 minutos en grupo con un miembro que tenga Warcrest, 100 por noche de banda, 25 por jefe derrotado con la hermandad, 50 por evento de hermandad, 5 por ayudar en una muerte, 15 por una venganza y 25 por cada encargo de artesanía que termines para un miembro. Hasta 1.000 al día. Nadie puede darla ni quitarla, y nunca baja. Amistoso a 3.000, Honorable a 9.000, Reverenciado a 21.000 y Exaltado a 42.000. Aparece en Inicio, la lista de miembros y las fichas de jugador.
+2675	Reputación de hermandad: tu reputación en la hermandad, ganada solo jugando juntos (grupos, noches de banda, jefes derrotados, eventos, ayuda en muertes, encargos de artesanía). Hasta 1.000 al día, nunca baja y nadie puede darla. En Inicio, la lista de miembros y las fichas de jugador.
+2676	El logro secreto Las Hojas ahora da el título «las Hojas».
+2677	COLOR
+2678	Color del aviso
+2679	Haz clic para elegir el color del aviso de esta alerta. Clic derecho para volver al color de Warcrest.
+2680	Volver a los colores de Warcrest
+2681	Devuelve cada aviso a su color original.
+2682	Un sonido y un color de aviso para cada tipo de alerta, y tus propios sonidos
+2683	Hermandad rival avistada
+2684	Elige tus propios colores de aviso en Ajustes > Sonidos: haz clic en un color para cambiarlo y clic derecho para volver al de Warcrest.
+2685	Un posible arreglo para los títulos que no aparecen en el chat, para quienes usan un accesorio de chat.
+2686	/warcrest report ahora dice por qué un título apareció o no en el chat.
+2687	Los títulos en el chat están desactivados. Escribe /reload para que Warcrest deje del todo de cambiar las líneas del chat.
+2688	Muestra en dorado los títulos de los miembros al principio de sus mensajes en tu ventana de chat: [Lyra]: (la Vengadora) hola. Solo tú ves el cambio; lo que enviaron no cambia.\n\nEn WoW: Forever esto puede hacer que el juego bloquee acciones de la ventana de chat en combate. Si ves «The game blocked ChatFrame1», desactívalo y escribe /reload.
+2689	El juego bloqueó una acción de la ventana de chat en combate porque Warcrest cambia las líneas del chat para los títulos. Desactiva «Mostrar títulos en el chat» (Logros > Títulos) y escribe /reload.
+2690	El juego bloqueó una acción de la ventana de chat en combate. Si sigue pasando, escribe /reload, y envía /warcrest report si vuelve a ocurrir.
+2691	El juego bloqueó %s para los accesorios. Si sigue pasando, envía /warcrest report.
+2692	Los títulos en el chat ahora están desactivados salvo que los actives (Logros > Títulos), porque podían hacer que el juego bloqueara acciones de la ventana de chat en combate.
+2693	Una acción bloqueada se explica una vez, no cada vez que ocurre.
+2694	Aún no se ha compartido ninguna profesión
+2695	Haz clic para elegir una profesión y mostrar solo sus recetas.
+2696	El botón de profesiones en Artesanos abre una lista para elegir y ahora muestra cada profesión con recetas compartidas.
+2697	Corregido «The game blocked Frame:SetPassThroughButtons()» causado por las marcas de Warcrest en el mapa del mundo en combate.
+2698	Corregido «Blizzard_MapCanvas.lua: assertion failed!» al poner muertes y avistamientos de buscados en el mapa del mundo.
+2699	Aparece tras tu nombre en tu ficha, en la ventana de hermandad, en los avisos de muertes y en las descripciones emergentes. Lo ven los miembros con Warcrest. Haz clic en un título obtenido para usarlo.
+2700	Títulos en las descripciones
 2701	Títulos en las descripciones
-2702	Títulos en las descripciones
-2703	Pasa el ratón sobre un miembro en el mundo, en los marcos de banda o en el mapa, y su descripción muestra su título en dorado.
-2704	Avisar cuando se conecten miembros con título
-2705	Miembros conectados
-2706	Un aviso cuando se conecta un miembro con Warcrest y un título: «Lyra la Vengadora está conectada.»
-2707	Escribe /wc flex para lucir tu título ante todos los que estén cerca.
-2708	%d de %d títulos en la hermandad
-2709	Aún no hay títulos.
-2710	Títulos de la hermandad
-2711	Solo uno en la hermandad
-2712	y %d más
-2713	Lo lleva %s
-2714	Cada título de la hermandad, los más raros primero, y quién lo lleva
-2715	Aún no has elegido un título. Elige uno en Logros > Títulos.
-2716	luce con orgullo el título %s.
-2717	%s está conectado.
-2718	Miembro conectado
-2719	Lo tiene 1 miembro
-2720	Lo tienen %d miembros
-2721	Nuevas formas de lucir títulos: en las descripciones de los miembros, en los avisos de muerte y el resumen semanal, un aviso cuando se conecta un miembro con título, /wc flex y una vista Títulos en Logros con cada título de la hermandad, los más raros primero.
-2722	El botón Logros de una ficha de jugador ahora muestra sus logros (la ficha los tapaba).
-2723	lucir tu título ante todos los que estén cerca
-2724	Sonidos de la hermandad
-2725	Enemigo avistado
-2726	Tango down
-2727	Disparo
-2728	Risa malvada
-2729	Are you kidding me
-2730	Wipe yourself off
-2731	Nuts of steel
-2732	¡Alerta!
-2733	Ocarina
-2734	Intro oscura
-2735	Cob
-2736	Daysblade
-2737	Smoking
-2738	Meat menu
-2739	14 sonidos de alerta nuevos, 101 en total: un nuevo tipo «Sonidos de la hermandad» con frases y fragmentos como Enemigo avistado, Tango down y Risa malvada (Ajustes > Sonidos).
-2740	/warcrest report dice más sobre las acciones bloqueadas y los títulos en el chat, para encontrar la causa.
-2741	Corregido «The game blocked UNKNOWN()» causado por las marcas de Warcrest en el mapa del mundo.
-2742	K/D %s
-2743	%d muertes JcJ · K/D %s
-2744	Tu K/D: %s · %d muertes causadas, %d muertes
-2745	K/D
-2746	Golpes de gracia por cada muerte ante un jugador enemigo, en el periodo elegido arriba. Los campos de batalla no cuentan.
-2747	Aspecto
-2748	WoW Forever
-2749	El aspecto oscuro de Warcrest, o WoW Forever: el estilo del juego, con bordes y títulos dorados, botones rojos y la fuente del juego.
-2750	K/D en la pestaña JcJ: cada nombre de los mejores cazacabezas muestra sus muertes causadas por cada muerte en JcJ, y una nueva línea muestra el tuyo.
-2751	Un aspecto WoW Forever: el estilo del juego, con bordes dorados, botones rojos y la fuente del juego (Ajustes > Accesibilidad > Aspecto).
-2752	Sincronización más sólida: los registros compartidos y los mensajes de las subastas de botín se comprueban con más rigor, y las respuestas grandes de puesta al día ya no saturan la cola de envío.
-2753	Tu K/D en la pestaña JcJ cuenta tus golpes de gracia igual que la clasificación.
-2754	Corregido: la petición constante de configurar la hermandad. Los ajustes de la hermandad llegan ahora a quien aún no los tiene, incluido el maestro de la hermandad.
-2755	Un personaje alternativo en otra hermandad ya no borra los ajustes de tu hermandad principal.
-2756	Lo Logró de Verdad
-2757	¡%s lo logró de verdad! ¡Nivel %d! ¡%s te saluda!
-2758	%s de verdad mató a %s en %s
-2759	Debería Estar Durmiendo
-2760	Despierto Antes que los Gallos
-2761	No Toca el Césped
-2762	Guarda Rencor
-2763	Cliente Habitual del Sanador Espiritual
-2764	Se Sabe el Camino del Cadáver de Memoria
-2765	el Juguete para Morder
-2766	el Aerodinámico
-2767	Olvidó Respirar
-2768	el Perdido en el Mar
-2769	Dice Sí a Todo
-2770	Calienta el Banquillo
-2771	Sacó Más que Tú
-2772	Otra Vez sin Blanca
-2773	%s debería estar durmiendo, pero mató a %s en %s
-2774	%s guarda rencor, y %s acaba de descubrirlo en %s
-2775	%s volvió a perder contra la gravedad en %s
-2776	%s en %s
-2777	%s fue asesinado por %s en %s. De vuelta para otra visita.
-2778	%s fue asesinado por %s en %s. Otra vez.
-2779	Nivel máximo da ahora el título Lo Logró de Verdad, y los avisos de nivel 60 y de muertes le siguen la broma.
-2780	14 títulos graciosos más, como Debería Estar Durmiendo, el Aerodinámico y el Juguete para Morder, algunos con sus propios avisos de broma.
-2781	Una insignia de reputación, desde Amistoso con la hermandad.
-2782	Pedir ayuda
-2783	Terminar llamada
-2784	Ayuda pedida en %s
-2785	Quedan %d:%02d
-2786	En camino: %s
-2787	Esperando respuesta de los miembros...
-2788	Copiar para Discord
-2789	Haz clic en el cuadro, pulsa Ctrl+C y pégalo en Discord.
-2790	Anterior
-2791	Siguiente
-2792	El resumen como texto para copiar y pegar en Discord.
-2793	La semana pasada
-2794	Semana del
-2795	Una semana tranquila: sin muertes, bandas ni botín.
-2796	Haz clic para decir que vas en camino.
-2797	Batallas
-2798	Tu llamada
-2799	Voy
-2800	Indica a los miembros conectados con Warcrest dónde estás y cuántos enemigos te rodean. También /wc sos, o una tecla en Asignación de teclas > AddOns.
-2801	Más logros
-2802	Más reputación este mes
-2803	Líderes
-2804	Haz clic para cambiar entre más logros y más reputación de hermandad este mes.
-2805	RESULTADO
-2806	Muertes causadas y sufridas seguidas en una zona forman una batalla. Todos los que estuvieron reciben un breve informe al terminar. Junto a cada nombre: muertes causadas/sufridas.
-2807	Ninguna batalla elegida
-2808	Informe de batalla
-2809	Nosotros (%d)
-2810	Ellos (%d)
-2811	Batallas JcJ en el mundo
-2812	1 batalla en los últimos 30 días
-2813	%d batallas en los últimos 30 días
-2814	Aún no hay batallas. Unas cuantas muertes seguidas en una zona forman una.
-2815	Ganada
-2816	Perdida
-2817	Empate
-2818	La semana pasada de un vistazo, semanas anteriores y el resumen como texto para Discord.
-2819	Padrino
-2820	Tú y %s aún no habéis agrupado. ¡Saluda y jugad juntos!
-2821	%s es tu padrino %d días más: pregúntale lo que quieras.
-2822	Eres el padrino de %s %d días más.
-2823	%d min juntos, el doble de reputación
-2824	%s acaba de unirse a la hermandad. ¿Serás su padrino durante dos semanas?
-2825	Ser su padrino
-2826	Muertes causadas %d  ·  Muertes %d
-2827	Mejores: %s
-2828	Jefes derrotados: %d
-2829	Reputación ganada: %s
-2830	Títulos nuevos: %s
-2831	Contar en peleas grandes
-2832	Un aviso que va contando
-2833	Cuando las muertes llegan seguidas, un aviso las va contando y muestra la última, en lugar de un aviso (y un sonido) por cada una. Los avisos siempre van también al chat.
-2834	Horas tranquilas
-2835	Sin avisos ni sonidos entre estas horas cada día, según el reloj de tu ordenador. Lo que llegó se resume después en el chat.
-2836	a
-2837	Los avisos retenidos se resumen en el chat al salir.
-2838	Muertes, mejores cazacabezas, bandas, jefes, botín, reputación y títulos nuevos de la semana, en el chat y en Inicio.
-2839	Padrinos
-2840	Seré padrino de los nuevos miembros
-2841	Cuando alguien se une, se pide en Inicio a los voluntarios que juegan a horas parecidas que lo acompañen dos semanas. El tiempo agrupados da el doble de reputación.
-2842	Se pregunta en Inicio cuando alguien nuevo se une.
-2843	sin hermandad
-2844	Batalla en %s, %s, %d min.
-2845	Nosotros: %d miembros. Ellos: %d (%s).
-2846	Muertes: nosotros %d, ellos %d.
-2847	Mejor asesino: %s (%d).
-2848	Ganamos.
-2849	Ganaron ellos.
-2850	Batalla en %s: nosotros %d, ellos %d. %s
-2851	Eres el padrino de %s las próximas dos semanas. ¡Saluda!
-2852	Reputación de hermandad: %s ganada.
-2853	Más: %s
-2854	Títulos nuevos: %s.
-2855	...y %d más en la pestaña Muertes y otras.
-2856	No has pedido ayuda.
-2857	Pedir ayuda a la hermandad
-2858	Peticiones de ayuda
-2859	aquí
-2860	Jefes derrotados
-2861	Reputación ganada
-2862	Una insignia de reputación en tu ficha.
-2863	Un borde plateado en los avisos sobre ti.
-2864	Un borde dorado en los avisos sobre ti.
-2865	Tu título en naranja Exaltado.
-2866	Debes estar en una hermandad para pedir ayuda.
-2867	Las peticiones de ayuda son para el mundo abierto, no mazmorras, bandas ni campos de batalla.
-2868	Acabas de pedir ayuda. Espera un poco antes de volver a pedirla.
-2869	un lugar desconocido
-2870	%s necesita ayuda en %s, %d enemigo
-2871	%s necesita ayuda en %s, %d enemigos
-2872	%s necesita ayuda en %s
-2873	Ayuda pedida: %s. Los miembros con Warcrest pueden verlo.
-2874	Llamada terminada. Gracias a %s por venir: ganan reputación de hermandad.
-2875	Llamada terminada.
-2876	Has llegado hasta %s. ¡Gracias por venir!
-2877	Ahora mismo no hay ninguna petición de ayuda.
-2878	Vas en camino hacia %s en %s.
-2879	Haz clic para ir, o escribe /wc coming.
-2880	%s va en camino.
-2881	%s ha llegado.
-2882	Batallas: %d, %d ganadas.
-2883	El informe de esta batalla como texto para copiar y pegar en Discord.
-2884	Tuyo:
-2885	Siguiente:
-2886	La reputación solo se gana jugando juntos. Cada rango te da algo que mostrar:
-2887	Padrino: %s, quedan %d días
-2888	horas tranquilas hasta las %02d:00
-2889	Ctrl-clic: en camino hacia %s
-2890	Ctrl-clic: pedir ayuda
-2891	Pedir ayuda: /wc sos (o el botón de la pestaña JcJ) muestra a los miembros dónde te atacan. Quien acude gana reputación.
-2892	Informes de batalla: muertes seguidas forman una batalla, con un informe para todos los que estuvieron (JcJ > Batallas).
-2893	Reputación de hermandad: más reputación del mes en Logros > Hermandad, y recompensas por rango: una insignia, bordes de aviso y un color de título Exaltado.
-2894	El resumen semanal como página: la semana pasada en Inicio tras el reinicio, semanas anteriores y Copiar para Discord.
-2895	Padrinos: voluntarios acompañan a los nuevos miembros sus dos primeras semanas, con el doble de reputación al agrupar juntos.
-2896	Horas tranquilas, y un aviso que va contando en peleas grandes en lugar de uno por muerte.
-2897	Créditos
-2898	Gracias
-2899	Warcrest se hace con y para la hermandad. Estas personas lo han hecho lo que es.
-2900	Creó Warcrest
-2901	Probador principal y ayudante
-2902	Y gracias a todos en la hermandad que probaron versiones nuevas, informaron de errores y pidieron funciones.
-2903	Las personas detrás de Warcrest
-2904	Nombres
-2905	Nombres completos
-2906	Nombres
-2907	Mostrar solo el nombre, o nombre y apellido (Sathryus Wraithblade), aquí y en los avisos JcJ.
-2908	Subir de nivel
-2909	Compañeros de hermandad para subir de nivel
-2910	miembros conectados de tu nivel
-2911	Miembros subiendo de nivel ahora
-2912	Cerca de tu nivel
-2913	Todos los conectados que aún no son nivel 60. Misma zona primero.
-2914	Miembros conectados a %d niveles de ti como mucho. Misma zona primero.
-2915	Ahora mismo nadie conectado está subiendo de nivel.
-2916	Ahora no hay nadie de tu nivel conectado. Vuelve a probar más tarde o publica un grupo en Hermandad > Grupos.
-2917	Has invitado a %s a tu grupo.
-2918	Lo invita a tu grupo.
-2919	%s, nivel %d
-2920	en tu zona
-2921	Cuidado: %s, que ha matado a miembros de la hermandad %d veces, está en %s contigo.
-2922	Cuidado: %s, un jugador buscado, está en %s contigo.
-2923	Abusón cerca
-2924	ÚLTIMOS DKP
-2925	Ganado una vez esta temporada:
-2926	Ganado %d veces esta temporada:
-2927	...y %d más
-2928	%d más
-2929	Aún en la lista de deseos de:
-2930	Haz clic para ver cada vez que se ganó.
-2931	reserva %d
-2932	Coloca a todos los que aceptaron y aún no están colocados: tanques en el grupo 1, un sanador en cada grupo y luego los demás, hasta el tamaño de la banda. Los que están en duda y los que sobran van a la reserva. Quienes más veces estuvieron en la reserva en las últimas bandas se colocan primero, para que la reserva vaya rotando.
-2933	Hoy: %s de %s
-2934	Aún no has ganado reputación hoy.
-2935	Más o menos un día hasta %s al ritmo de las dos últimas semanas.
-2936	Más o menos %d días hasta %s al ritmo de las dos últimas semanas.
-2937	Jefes derrotados en hermandad
-2938	Ayuda en muertes
-2939	Encargos de artesanía
-2940	Llamadas de ayuda atendidas
-2941	Agrupado con miembros
-2942	Agrupado con tu padrino
-2943	Agrupado contigo: %s este mes, %s en total
-2944	Agrupado contigo: %s en total
-2945	%d h
-2946	%d h %d min
-2947	Dar las gracias
-2948	Dar las gracias a %s. ¿Por qué? (Puedes dejarlo en blanco.)
-2949	Dale las gracias por una ayuda, un objeto fabricado o una mano en combate. Sale en su ficha y en el resumen semanal. Una vez al día por persona.
-2950	dar las gracias a un compañero; sale en su ficha
-2951	¿A quién quieres dar las gracias? Escribe /warcrest thanks Nombre, y por qué si quieres.
-2952	%s no está en la hermandad.
-2953	No puedes darte las gracias a ti mismo, pero buen intento.
-2954	Ya le has dado las gracias a %s hoy.
-2955	Le has dado las gracias a %s.
-2956	%s: «%s»
-2957	%s te da las gracias: «%s»
-2958	%s te da las gracias.
-2959	Agradecimientos
-2960	Alguien te dio las gracias mientras no estabas.
-2961	Te dieron las gracias %d veces mientras no estabas.
-2962	Agradecido una vez
-2963	Agradecido %d veces
+2702	Pasa el ratón sobre un miembro en el mundo, en los marcos de banda o en el mapa, y su descripción muestra su título en dorado.
+2703	Avisar cuando se conecten miembros con título
+2704	Miembros conectados
+2705	Un aviso cuando se conecta un miembro con Warcrest y un título: «Lyra la Vengadora está conectada.»
+2706	Escribe /wc flex para lucir tu título ante todos los que estén cerca.
+2707	%d de %d títulos en la hermandad
+2708	Aún no hay títulos.
+2709	Títulos de la hermandad
+2710	Solo uno en la hermandad
+2711	y %d más
+2712	Lo lleva %s
+2713	Cada título de la hermandad, los más raros primero, y quién lo lleva
+2714	Aún no has elegido un título. Elige uno en Logros > Títulos.
+2715	luce con orgullo el título %s.
+2716	%s está conectado.
+2717	Miembro conectado
+2718	Lo tiene 1 miembro
+2719	Lo tienen %d miembros
+2720	Nuevas formas de lucir títulos: en las descripciones de los miembros, en los avisos de muerte y el resumen semanal, un aviso cuando se conecta un miembro con título, /wc flex y una vista Títulos en Logros con cada título de la hermandad, los más raros primero.
+2721	El botón Logros de una ficha de jugador ahora muestra sus logros (la ficha los tapaba).
+2722	lucir tu título ante todos los que estén cerca
+2723	Sonidos de la hermandad
+2724	Enemigo avistado
+2725	Tango down
+2726	Disparo
+2727	Risa malvada
+2728	Are you kidding me
+2729	Wipe yourself off
+2730	Nuts of steel
+2731	¡Alerta!
+2732	Ocarina
+2733	Intro oscura
+2734	Cob
+2735	Daysblade
+2736	Smoking
+2737	Meat menu
+2738	14 sonidos de alerta nuevos, 101 en total: un nuevo tipo «Sonidos de la hermandad» con frases y fragmentos como Enemigo avistado, Tango down y Risa malvada (Ajustes > Sonidos).
+2739	/warcrest report dice más sobre las acciones bloqueadas y los títulos en el chat, para encontrar la causa.
+2740	Corregido «The game blocked UNKNOWN()» causado por las marcas de Warcrest en el mapa del mundo.
+2741	K/D %s
+2742	%d muertes JcJ · K/D %s
+2743	Tu K/D: %s · %d muertes causadas, %d muertes
+2744	K/D
+2745	Golpes de gracia por cada muerte ante un jugador enemigo, en el periodo elegido arriba. Los campos de batalla no cuentan.
+2746	Aspecto
+2747	WoW Forever
+2748	El aspecto oscuro de Warcrest, o WoW Forever: el estilo del juego, con bordes y títulos dorados, botones rojos y la fuente del juego.
+2749	K/D en la pestaña JcJ: cada nombre de los mejores cazacabezas muestra sus muertes causadas por cada muerte en JcJ, y una nueva línea muestra el tuyo.
+2750	Un aspecto WoW Forever: el estilo del juego, con bordes dorados, botones rojos y la fuente del juego (Ajustes > Accesibilidad > Aspecto).
+2751	Sincronización más sólida: los registros compartidos y los mensajes de las subastas de botín se comprueban con más rigor, y las respuestas grandes de puesta al día ya no saturan la cola de envío.
+2752	Tu K/D en la pestaña JcJ cuenta tus golpes de gracia igual que la clasificación.
+2753	Corregido: la petición constante de configurar la hermandad. Los ajustes de la hermandad llegan ahora a quien aún no los tiene, incluido el maestro de la hermandad.
+2754	Un personaje alternativo en otra hermandad ya no borra los ajustes de tu hermandad principal.
+2755	Lo Logró de Verdad
+2756	¡%s lo logró de verdad! ¡Nivel %d! ¡%s te saluda!
+2757	%s de verdad mató a %s en %s
+2758	Debería Estar Durmiendo
+2759	Despierto Antes que los Gallos
+2760	No Toca el Césped
+2761	Guarda Rencor
+2762	Cliente Habitual del Sanador Espiritual
+2763	Se Sabe el Camino del Cadáver de Memoria
+2764	el Juguete para Morder
+2765	el Aerodinámico
+2766	Olvidó Respirar
+2767	el Perdido en el Mar
+2768	Dice Sí a Todo
+2769	Calienta el Banquillo
+2770	Sacó Más que Tú
+2771	Otra Vez sin Blanca
+2772	%s debería estar durmiendo, pero mató a %s en %s
+2773	%s guarda rencor, y %s acaba de descubrirlo en %s
+2774	%s volvió a perder contra la gravedad en %s
+2775	%s en %s
+2776	%s fue asesinado por %s en %s. De vuelta para otra visita.
+2777	%s fue asesinado por %s en %s. Otra vez.
+2778	Nivel máximo da ahora el título Lo Logró de Verdad, y los avisos de nivel 60 y de muertes le siguen la broma.
+2779	14 títulos graciosos más, como Debería Estar Durmiendo, el Aerodinámico y el Juguete para Morder, algunos con sus propios avisos de broma.
+2780	Una insignia de reputación, desde Amistoso con la hermandad.
+2781	Pedir ayuda
+2782	Terminar llamada
+2783	Ayuda pedida en %s
+2784	Quedan %d:%02d
+2785	En camino: %s
+2786	Esperando respuesta de los miembros...
+2787	Copiar para Discord
+2788	Haz clic en el cuadro, pulsa Ctrl+C y pégalo en Discord.
+2789	Anterior
+2790	Siguiente
+2791	El resumen como texto para copiar y pegar en Discord.
+2792	La semana pasada
+2793	Semana del
+2794	Una semana tranquila: sin muertes, bandas ni botín.
+2795	Haz clic para decir que vas en camino.
+2796	Batallas
+2797	Tu llamada
+2798	Voy
+2799	Indica a los miembros conectados con Warcrest dónde estás y cuántos enemigos te rodean. También /wc sos, o una tecla en Asignación de teclas > AddOns.
+2800	Más logros
+2801	Más reputación este mes
+2802	Líderes
+2803	Haz clic para cambiar entre más logros y más reputación de hermandad este mes.
+2804	RESULTADO
+2805	Muertes causadas y sufridas seguidas en una zona forman una batalla. Todos los que estuvieron reciben un breve informe al terminar. Junto a cada nombre: muertes causadas/sufridas.
+2806	Ninguna batalla elegida
+2807	Informe de batalla
+2808	Nosotros (%d)
+2809	Ellos (%d)
+2810	Batallas JcJ en el mundo
+2811	1 batalla en los últimos 30 días
+2812	%d batallas en los últimos 30 días
+2813	Aún no hay batallas. Unas cuantas muertes seguidas en una zona forman una.
+2814	Ganada
+2815	Perdida
+2816	Empate
+2817	La semana pasada de un vistazo, semanas anteriores y el resumen como texto para Discord.
+2818	Padrino
+2819	Tú y %s aún no habéis agrupado. ¡Saluda y jugad juntos!
+2820	%s es tu padrino %d días más: pregúntale lo que quieras.
+2821	Eres el padrino de %s %d días más.
+2822	%d min juntos, el doble de reputación
+2823	%s acaba de unirse a la hermandad. ¿Serás su padrino durante dos semanas?
+2824	Ser su padrino
+2825	Muertes causadas %d  ·  Muertes %d
+2826	Mejores: %s
+2827	Jefes derrotados: %d
+2828	Reputación ganada: %s
+2829	Títulos nuevos: %s
+2830	Contar en peleas grandes
+2831	Un aviso que va contando
+2832	Cuando las muertes llegan seguidas, un aviso las va contando y muestra la última, en lugar de un aviso (y un sonido) por cada una. Los avisos siempre van también al chat.
+2833	Horas tranquilas
+2834	Sin avisos ni sonidos entre estas horas cada día, según el reloj de tu ordenador. Lo que llegó se resume después en el chat.
+2835	a
+2836	Los avisos retenidos se resumen en el chat al salir.
+2837	Muertes, mejores cazacabezas, bandas, jefes, botín, reputación y títulos nuevos de la semana, en el chat y en Inicio.
+2838	Padrinos
+2839	Seré padrino de los nuevos miembros
+2840	Cuando alguien se une, se pide en Inicio a los voluntarios que juegan a horas parecidas que lo acompañen dos semanas. El tiempo agrupados da el doble de reputación.
+2841	Se pregunta en Inicio cuando alguien nuevo se une.
+2842	sin hermandad
+2843	Batalla en %s, %s, %d min.
+2844	Nosotros: %d miembros. Ellos: %d (%s).
+2845	Muertes: nosotros %d, ellos %d.
+2846	Mejor asesino: %s (%d).
+2847	Ganamos.
+2848	Ganaron ellos.
+2849	Batalla en %s: nosotros %d, ellos %d. %s
+2850	Eres el padrino de %s las próximas dos semanas. ¡Saluda!
+2851	Reputación de hermandad: %s ganada.
+2852	Más: %s
+2853	Títulos nuevos: %s.
+2854	...y %d más en la pestaña Muertes y otras.
+2855	No has pedido ayuda.
+2856	Pedir ayuda a la hermandad
+2857	Peticiones de ayuda
+2858	aquí
+2859	Jefes derrotados
+2860	Reputación ganada
+2861	Una insignia de reputación en tu ficha.
+2862	Un borde plateado en los avisos sobre ti.
+2863	Un borde dorado en los avisos sobre ti.
+2864	Tu título en naranja Exaltado.
+2865	Debes estar en una hermandad para pedir ayuda.
+2866	Las peticiones de ayuda son para el mundo abierto, no mazmorras, bandas ni campos de batalla.
+2867	Acabas de pedir ayuda. Espera un poco antes de volver a pedirla.
+2868	un lugar desconocido
+2869	%s necesita ayuda en %s, %d enemigo
+2870	%s necesita ayuda en %s, %d enemigos
+2871	%s necesita ayuda en %s
+2872	Ayuda pedida: %s. Los miembros con Warcrest pueden verlo.
+2873	Llamada terminada. Gracias a %s por venir: ganan reputación de hermandad.
+2874	Llamada terminada.
+2875	Has llegado hasta %s. ¡Gracias por venir!
+2876	Ahora mismo no hay ninguna petición de ayuda.
+2877	Vas en camino hacia %s en %s.
+2878	Haz clic para ir, o escribe /wc coming.
+2879	%s va en camino.
+2880	%s ha llegado.
+2881	Batallas: %d, %d ganadas.
+2882	El informe de esta batalla como texto para copiar y pegar en Discord.
+2883	Tuyo:
+2884	Siguiente:
+2885	La reputación solo se gana jugando juntos. Cada rango te da algo que mostrar:
+2886	Padrino: %s, quedan %d días
+2887	horas tranquilas hasta las %02d:00
+2888	Ctrl-clic: en camino hacia %s
+2889	Ctrl-clic: pedir ayuda
+2890	Pedir ayuda: /wc sos (o el botón de la pestaña JcJ) muestra a los miembros dónde te atacan. Quien acude gana reputación.
+2891	Informes de batalla: muertes seguidas forman una batalla, con un informe para todos los que estuvieron (JcJ > Batallas).
+2892	Reputación de hermandad: más reputación del mes en Logros > Hermandad, y recompensas por rango: una insignia, bordes de aviso y un color de título Exaltado.
+2893	El resumen semanal como página: la semana pasada en Inicio tras el reinicio, semanas anteriores y Copiar para Discord.
+2894	Padrinos: voluntarios acompañan a los nuevos miembros sus dos primeras semanas, con el doble de reputación al agrupar juntos.
+2895	Horas tranquilas, y un aviso que va contando en peleas grandes en lugar de uno por muerte.
+2896	Créditos
+2897	Gracias
+2898	Warcrest se hace con y para la hermandad. Estas personas lo han hecho lo que es.
+2899	Creó Warcrest
+2900	Probador principal y ayudante
+2901	Y gracias a todos en la hermandad que probaron versiones nuevas, informaron de errores y pidieron funciones.
+2902	Las personas detrás de Warcrest
+2903	Nombres
+2904	Nombres completos
+2905	Nombres
+2906	Mostrar solo el nombre, o nombre y apellido (Sathryus Wraithblade), aquí y en los avisos JcJ.
+2907	Subir de nivel
+2908	Compañeros de hermandad para subir de nivel
+2909	miembros conectados de tu nivel
+2910	Miembros subiendo de nivel ahora
+2911	Cerca de tu nivel
+2912	Todos los conectados que aún no son nivel 60. Misma zona primero.
+2913	Miembros conectados a %d niveles de ti como mucho. Misma zona primero.
+2914	Ahora mismo nadie conectado está subiendo de nivel.
+2915	Ahora no hay nadie de tu nivel conectado. Vuelve a probar más tarde o publica un grupo en Hermandad > Grupos.
+2916	Has invitado a %s a tu grupo.
+2917	Lo invita a tu grupo.
+2918	%s, nivel %d
+2919	en tu zona
+2920	Cuidado: %s, que ha matado a miembros de la hermandad %d veces, está en %s contigo.
+2921	Cuidado: %s, un jugador buscado, está en %s contigo.
+2922	Abusón cerca
+2923	ÚLTIMOS DKP
+2924	Ganado una vez esta temporada:
+2925	Ganado %d veces esta temporada:
+2926	...y %d más
+2927	%d más
+2928	Aún en la lista de deseos de:
+2929	Haz clic para ver cada vez que se ganó.
+2930	reserva %d
+2931	Coloca a todos los que aceptaron y aún no están colocados: tanques en el grupo 1, un sanador en cada grupo y luego los demás, hasta el tamaño de la banda. Los que están en duda y los que sobran van a la reserva. Quienes más veces estuvieron en la reserva en las últimas bandas se colocan primero, para que la reserva vaya rotando.
+2932	Hoy: %s de %s
+2933	Aún no has ganado reputación hoy.
+2934	Más o menos un día hasta %s al ritmo de las dos últimas semanas.
+2935	Más o menos %d días hasta %s al ritmo de las dos últimas semanas.
+2936	Jefes derrotados en hermandad
+2937	Ayuda en muertes
+2938	Encargos de artesanía
+2939	Llamadas de ayuda atendidas
+2940	Agrupado con miembros
+2941	Agrupado con tu padrino
+2942	Agrupado contigo: %s este mes, %s en total
+2943	Agrupado contigo: %s en total
+2944	%d h
+2945	%d h %d min
+2946	Dar las gracias
+2947	Dar las gracias a %s. ¿Por qué? (Puedes dejarlo en blanco.)
+2948	Dale las gracias por una ayuda, un objeto fabricado o una mano en combate. Sale en su ficha y en el resumen semanal. Una vez al día por persona.
+2949	dar las gracias a un compañero; sale en su ficha
+2950	¿A quién quieres dar las gracias? Escribe /warcrest thanks Nombre, y por qué si quieres.
+2951	%s no está en la hermandad.
+2952	No puedes darte las gracias a ti mismo, pero buen intento.
+2953	Ya le has dado las gracias a %s hoy.
+2954	Le has dado las gracias a %s.
+2955	%s: «%s»
+2956	%s te da las gracias: «%s»
+2957	%s te da las gracias.
+2958	Agradecimientos
+2959	Alguien te dio las gracias mientras no estabas.
+2960	Te dieron las gracias %d veces mientras no estabas.
+2961	Agradecido una vez
+2962	Agradecido %d veces
+2963	Agradecimientos: %d gracias, para %s.
 2964	Agradecimientos: %d gracias, para %s.
-2965	Agradecimientos: %d gracias, para %s.
-2966	reinicio en %s
-2967	%d d %d h
-2968	Tú: %s, %s
-2969	%d muerte
-2970	%d muertes
-2971	%d caída
-2972	%d caídas
-2973	Muerte de la semana: %s mató a %s y acabó con una racha de %d compañeros muertos.
-2974	Muerte de la semana: %s mató a %s (nivel %d).
-2975	Todavía no hay alertas.
-2976	La última alerta:
-2977	Las últimas %d alertas:
-2978	Muertes JcJ: %d este mes, %d en total. Caídas: %d. K/D %s. Mejor racha: %d.
-2979	Reputación de hermandad: %s, %s (%s hoy).
-2980	Noches de banda en 30 días: %d de %d. Jefes: %d. Objetos ganados: %d. DKP: %d.
-2981	Logros: %d.
-2982	Tus números:
-2983	tus propios números en el chat: JcJ, reputación, bandas, botín
-2984	las últimas alertas otra vez, si un aviso pasó demasiado rápido
-2985	Cumpleaños de %s: %s
-2986	mañana
-2987	esta semana: %s ganadas, %s perdidas
-2988	%d empatadas
-2989	Nivel
-2990	Clase
-2991	Rango
-2992	Última conexión
-2993	conectado
-2994	Copiar lista
-2995	Los miembros mostrados (con tu búsqueda y filtros) como texto: nombre, nivel, clase, rango, reputación de hermandad y última conexión. Pégalo en una hoja de cálculo o en Discord.
-2996	Ausentes %d días o más (%d):
-2997	ausente %s
-2998	última banda %s
-2999	alters: %s
-3000	La lista como texto para pegar en Discord o en una hoja de cálculo.
-3001	Si %d gana: te quedan %d DKP
-3002	Si %d gana: te quedan al menos %d DKP
-3003	Doble clic para ver su ficha de jugador.
-3004	Sin responder
-3005	1 sin tu respuesta
-3006	%d sin tu respuesta
-3007	¿Silenciar las alertas sobre %s el resto del día? Seguirán saliendo en el chat.
-3008	Las alertas sobre %s están silenciadas hasta mañana. /warcrest unmute las recupera.
-3009	Las alertas sobre todos vuelven a estar activas.
-3010	clic derecho en un aviso sobre un compañero lo silencia hoy; esto lo recupera
-3011	Tu nota: %s
-3012	nota
-3013	Tu nota sobre %s (solo tú la ves):
-3014	Una nota corta solo para ti («pícaro, espera en el Cruce»). Sale aquí y en las alertas cuando lo avistan. Nunca se comparte.
-3015	Mapa
-3016	SALUD DE LA HERMANDAD
-3017	Salud de la hermandad
-3018	Conectados (7 días)
-3019	Ganaron reputación
-3020	Esta semana, con la anterior entre paréntesis. Conectados viene de la lista de la hermandad del juego, así que cuenta a todos. Ganaron reputación cuenta a los compañeros con Warcrest que jugaron juntos (grupos, noches de banda, jefes, eventos). Las semanas empiezan con el reinicio del martes.
-3021	Lleva: %s
-3022	equipo de resistencia al fuego
-3023	pociones de protección contra el fuego
-3024	Capa de escamas de Onyxia
-3025	equipo de resistencia a la naturaleza
-3026	resistencia a la escarcha para Viscidus
-3027	equipo de resistencia a la escarcha para Sapphiron
-3028	pociones de escudo de piedra
-3029	pociones de sanación
-3030	elixires de salud
-3031	pociones de maná
-3032	elixires de regeneración de maná
-3033	tus elixires
-3034	Buscar un ajuste
-3035	No se encontró nada.
-3036	Escribe una palabra (sonido, mapa, silencio, aviso...) para encontrar sus ajustes. Haz clic en uno para ir a él.
+2965	reinicio en %s
+2966	%d d %d h
+2967	Tú: %s, %s
+2968	%d muerte
+2969	%d muertes
+2970	%d caída
+2971	%d caídas
+2972	Muerte de la semana: %s mató a %s y acabó con una racha de %d compañeros muertos.
+2973	Muerte de la semana: %s mató a %s (nivel %d).
+2974	Todavía no hay alertas.
+2975	La última alerta:
+2976	Las últimas %d alertas:
+2977	Muertes JcJ: %d este mes, %d en total. Caídas: %d. K/D %s. Mejor racha: %d.
+2978	Reputación de hermandad: %s, %s (%s hoy).
+2979	Noches de banda en 30 días: %d de %d. Jefes: %d. Objetos ganados: %d. DKP: %d.
+2980	Logros: %d.
+2981	Tus números:
+2982	tus propios números en el chat: JcJ, reputación, bandas, botín
+2983	las últimas alertas otra vez, si un aviso pasó demasiado rápido
+2984	Cumpleaños de %s: %s
+2985	mañana
+2986	esta semana: %s ganadas, %s perdidas
+2987	%d empatadas
+2988	Nivel
+2989	Clase
+2990	Rango
+2991	Última conexión
+2992	conectado
+2993	Copiar lista
+2994	Los miembros mostrados (con tu búsqueda y filtros) como texto: nombre, nivel, clase, rango, reputación de hermandad y última conexión. Pégalo en una hoja de cálculo o en Discord.
+2995	Ausentes %d días o más (%d):
+2996	ausente %s
+2997	última banda %s
+2998	alters: %s
+2999	La lista como texto para pegar en Discord o en una hoja de cálculo.
+3000	Si %d gana: te quedan %d DKP
+3001	Si %d gana: te quedan al menos %d DKP
+3002	Doble clic para ver su ficha de jugador.
+3003	Sin responder
+3004	1 sin tu respuesta
+3005	%d sin tu respuesta
+3006	¿Silenciar las alertas sobre %s el resto del día? Seguirán saliendo en el chat.
+3007	Las alertas sobre %s están silenciadas hasta mañana. /warcrest unmute las recupera.
+3008	Las alertas sobre todos vuelven a estar activas.
+3009	clic derecho en un aviso sobre un compañero lo silencia hoy; esto lo recupera
+3010	Tu nota: %s
+3011	nota
+3012	Tu nota sobre %s (solo tú la ves):
+3013	Una nota corta solo para ti («pícaro, espera en el Cruce»). Sale aquí y en las alertas cuando lo avistan. Nunca se comparte.
+3014	Mapa
+3015	SALUD DE LA HERMANDAD
+3016	Salud de la hermandad
+3017	Conectados (7 días)
+3018	Ganaron reputación
+3019	Esta semana, con la anterior entre paréntesis. Conectados viene de la lista de la hermandad del juego, así que cuenta a todos. Ganaron reputación cuenta a los compañeros con Warcrest que jugaron juntos (grupos, noches de banda, jefes, eventos). Las semanas empiezan con el reinicio del martes.
+3020	Lleva: %s
+3021	equipo de resistencia al fuego
+3022	pociones de protección contra el fuego
+3023	Capa de escamas de Onyxia
+3024	equipo de resistencia a la naturaleza
+3025	resistencia a la escarcha para Viscidus
+3026	equipo de resistencia a la escarcha para Sapphiron
+3027	pociones de escudo de piedra
+3028	pociones de sanación
+3029	elixires de salud
+3030	pociones de maná
+3031	elixires de regeneración de maná
+3032	tus elixires
+3033	Buscar un ajuste
+3034	No se encontró nada.
+3035	Escribe una palabra (sonido, mapa, silencio, aviso...) para encontrar sus ajustes. Haz clic en uno para ir a él.
+3036	%d+ días en la hermandad, %d+ noches de banda en 30 días, reputación %s o mejor
+3037	Reglas de ascenso
+3038	En la hermandad
+3039	%d+ días
+3040	%d+
+3041	Noches de banda (30 días)
+3042	Los miembros que cumplen las tres salen en «Para ascender» en la lista. Solo para ti.
+3043	Para ascender
+3044	Mostrar a todos, o solo a miembros con o sin Warcrest, de nivel 60, oficiales o listos para ascender (según tus reglas). Haz clic en un encabezado para ordenar; otra vez para invertir el orden.
+3045	Nadie cumple todavía tus reglas: %s.
+3046	Listo para ascender: %d días en la hermandad, %d noches de banda en 30 días.

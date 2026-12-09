@@ -101,7 +101,7 @@ end
 ------------------------------------------------------------------------
 local MAX_LEVEL = 60
 ns.ROSTER_SORTS = { "rank", "name", "level", "rep", "where" }
-ns.ROSTER_SHOWS = { "all", "warcrest", "nowarcrest", "max", "officers" }
+ns.ROSTER_SHOWS = { "all", "warcrest", "nowarcrest", "max", "officers", "ready" }
 
 local function view()
   local v = ns.db.rosterView
@@ -133,6 +133,7 @@ local function wanted(m, show)
   if show == "nowarcrest" then return ns.versions[m.full] == nil end
   if show == "max" then return (m.level or 0) >= MAX_LEVEL end
   if show == "officers" then return ns.IsOfficerRank(m.rankIndex) end
+  if show == "ready" then return ns.ReadyForPromotion(m) end
   return true
 end
 
@@ -204,6 +205,10 @@ function ns.RosterTooltip(m)
   lines[#lines + 1] = rep
   lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
   if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  local ready, have = ns.ReadyForPromotion(m)
+  if ready then
+    lines[#lines + 1] = "|cff6fd08c" .. ns.TF("Ready for promotion: %d days in the guild, %d raid nights in 30 days.", have.days, have.raids) .. "|r"
+  end
   lines[#lines + 1] = ns.T("Double-click for their player card.")
   return table.concat(lines, "\n")
 end
@@ -246,7 +251,9 @@ local function Refresh()
     selected = fresh
   end
 
-  P.list:SetEmptyText((q ~= "" or v.show ~= "all") and "Nobody matches your search." or "The guild roster is still loading.")
+  P.rules:SetShown(v.show == "ready")
+  P.list:SetEmptyText(v.show == "ready" and ns.TF("Nobody meets your rules yet: %s.", ns.PromoRulesText())
+    or (q ~= "" or v.show ~= "all") and "Nobody matches your search." or "The guild roster is still loading.")
   P.list:SetItems(shown)
 
   local online, with, outdated = ns.VersionSummary(roster)
@@ -304,10 +311,10 @@ local function BuildTable(page)
   P.offline = UI.Check(page, "Show offline", 158, 0)
   P.offline:SetScript("OnClick", ns.RefreshPanel)
   P.show = UI.Cycle(page, 150, { { "all", "Everyone" }, { "warcrest", "With Warcrest" }, { "nowarcrest", "Without Warcrest" },
-    { "max", "Level 60" }, { "officers", "Officers" } }, ns.ShowRoster)
+    { "max", "Level 60" }, { "officers", "Officers" }, { "ready", "Ready for promotion" } }, ns.ShowRoster)
   P.show:SetHeight(26)
   P.show:SetPoint("TOPLEFT", LEFT_W - 150, -1)
-  UI.Tooltip(P.show, "Show", "Show everyone, or only members with or without Warcrest, at level 60, or officers. "
+  UI.Tooltip(P.show, "Show", "Show everyone, or only members with or without Warcrest, at level 60, officers, or ready for promotion (by your promotion rules). "
     .. "Click a column's heading to sort by it; click it again to turn the order around.")
 
   local card = Card(page, 0, -36, LEFT_W, 390)
@@ -404,6 +411,11 @@ local function BuildTable(page)
 
   P.count = UI.Label(page, "", "MutedSmall")
   P.count:SetPoint("TOPLEFT", 4, -436)
+  P.rules = UI.Button(page, "Promotion rules", 130)
+  P.rules:SetHeight(20)
+  P.rules:SetPoint("TOPRIGHT", page, "TOPLEFT", LEFT_W, -432)
+  P.rules:SetScript("OnClick", ns.ShowPromoRules)
+  UI.Tooltip(P.rules, "Promotion rules", function() return ns.PromoRulesText() end)
 end
 
 local function BuildMember(side)
@@ -565,6 +577,7 @@ local function Build(page)
   UI.Grow(page, P.card, 1, 1)
   UI.Grow(page, P.list, 1, 1)
   UI.Follow(page, P.count, 0, 1)
+  UI.Follow(page, P.rules, 1, 1)
   UI.Follow(page, side, 1, 0)
   UI.Grow(page, side, 0, 1)
 end

@@ -2546,491 +2546,501 @@
 2546	Sans Warcrest
 2547	Niveau 60
 2548	Afficher
-2549	Affichez tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, ou les officiers. Cliquez sur l'en-tête d'une colonne pour trier, et encore pour inverser l'ordre.
-2550	Trier par cette colonne. Cliquez à nouveau pour inverser l'ordre.
-2551	Les éliminations en champ de bataille et en arène ne comptent plus nulle part (éliminations, séries, hauts faits, guerres de guilde), et les anciennes sont effacées.
-2552	Les profils et les titres parviennent désormais aux membres qui étaient hors ligne lors du changement, même sans officier connecté.
-2553	Moins de mémoire et moins de ralentissements : Warcrest produit beaucoup moins de déchets en jeu et ne redessine sa fenêtre que quelques fois par seconde au plus quand beaucoup de choses arrivent en même temps.
-2554	157 nouveaux hauts faits, et les existants demandent un peu plus. Ceux déjà obtenus restent acquis.
-2555	Des titres plus clairs : plus de doublons, et de nouveaux noms (le Légendaire devient l'Immortel, le titre de Divin est l'Intouchable).
-2556	Plus d'options d'accessibilité : texte à 130 %, choix de la police, lettres plus épaisses, plus d'espace entre les lignes, bannières plus grandes, alertes lues à voix haute, icône clignotante dans la barre des tâches et une touche pour ouvrir Warcrest.
-2557	Organisez la liste de guilde : triez par n'importe quelle colonne, et n'affichez que les membres avec ou sans Warcrest, au niveau 60, ou les officiers. La recherche trouve aussi les classes, les zones et les notes.
-2558	Les Lames
-2559	Un haut fait secret, obtenu en se connectant en tant que Sathryus Wraithblade.
-2560	Oui
-2561	Non
-2562	Le jeu masque les améliorations en combat. Vérifiez après le combat.
-2563	Rejoignez un raid ou un groupe pour le vérifier.
-2564	%d membres · %d avec un flacon · %d rassasiés
-2565	Personne dans le groupe.
-2566	Vérif. du raid
-2567	Revérifier
-2568	FLACON
-2569	ÉLIXIRS
-2570	NOURRITURE
-2571	AMÉLIO. MONDIALES
-2572	Lu dans le jeu : tout le monde apparaît, avec ou sans Warcrest. Pas en combat.
-2573	Flacon, élixirs, nourriture et améliorations mondiales de chaque membre du raid, les moins préparés d'abord. Hors combat seulement.
-2574	Temps de recharge
-2575	ARTISAN
-2576	RECHARGE
-2577	PRÊT
-2578	Prêt
-2579	dans %d min
-2580	dans %d h
-2581	Transmutations, étoffe lunaire, peau robuste traitée et salière, des membres qui ont Warcrest.
-2582	Aucun temps de recharge pour l'instant. Ils apparaissent quand des membres qui en ont un se connectent.
-2583	Transmutation
-2584	Étoffe lunaire
-2585	Peau robuste traitée
-2586	Salière
-2587	Lancée %s à %s, vue par %s.
-2588	Dure jusqu'à %s pour ceux qui l'ont reçue.
-2589	Expirée.
-2590	Rien vu aujourd'hui.
-2591	Aucun boss mondial vu aujourd'hui. Quand un membre avec Warcrest en voit un, il apparaît ici.
-2592	Améliorations mondiales
-2593	Amélioration mondiale
-2594	M'alerter
-2595	Une bannière et un son quand un membre voit une amélioration mondiale lancée ou un boss mondial.
-2596	Vu par les membres avec Warcrest qui reçoivent l'amélioration, dans toutes les langues.
-2597	Boss mondiaux
-2598	%s · %s · vu par %s
-2599	mort
-2600	là
-2601	Cri de ralliement du Tueur de dragon
-2602	Bénédiction du chef de guerre
-2603	Esprit de Zandalar
-2604	la tête d'Onyxia ou de Nefarian
-2605	la tête de Rend
-2606	le Cœur d'Hakkar
-2607	Azuregos
-2608	Seigneur Kazzak
-2609	Ysondre
-2610	Léthon
-2611	Émeriss
-2612	Taerar
-2613	%s lancée à %s (vue par %s).
-2614	%s est mort à %s (vu par %s).
-2615	%s est là à %s (vu par %s).
-2616	Amélio. et boss mondiaux
-2617	Améliorations mondiales lancées et boss mondiaux vus aujourd'hui
-2618	Groupes
-2619	Trouvez un groupe dans la guilde
-2620	tout rôle
-2621	Mettre à jour mon groupe
-2622	Publier mon groupe
-2623	Personne n'a encore demandé.
-2624	Publiez votre groupe : ceux qui demandent à rejoindre apparaissent ici.
-2625	Aucun groupe ouvert. Publiez le vôtre à droite.
-2626	Groupes ouverts
-2627	Dégâts
-2628	Le rôle avec lequel vous demandez à rejoindre.
-2629	Rejoindre
-2630	%s · cherche %d · %s · %s
-2631	Demandé
-2632	Votre groupe
-2633	Pour quoi
-2634	Combien il vous en faut
-2635	Écrivez d'abord à quoi sert le groupe.
-2636	Montre votre groupe aux membres qui ont Warcrest pendant une heure. Rien dans le chat.
-2637	Fermer mon groupe
-2638	Demandent à rejoindre
-2639	Invité
-2640	%s cherche %d : %s. Guilde > Groupes.
-2641	%s demande à rejoindre votre groupe (%s).
-2642	%s demande à rejoindre votre groupe.
-2643	Rerolls : %s
-2644	Les joueurs qui ne se sont connectés sur aucun de leurs personnages pendant la durée choisie, les plus longtemps absents d'abord. Les rerolls liés sont avec leur principal (+1, +2). Cliquez pour leur carte de joueur. Pour renvoyer ou rétrograder, utilisez la fenêtre de guilde du jeu.
-2645	Améliorations et boss mondiaux (Événements > Améliorations mondiales) : la guilde est prévenue quand la tête d'Onyxia, de Nefarian ou de Rend ou le Cœur d'Hakkar est rendu, et quand un boss mondial est vu.
-2646	Groupes (Guilde > Groupes) : publiez ce que vous faites et combien il vous en faut ; les membres demandent à rejoindre d'un clic, et vous les invitez d'un clic.
-2647	Temps de recharge des métiers (Guilde > Artisans > Temps de recharge) : qui a une transmutation, l'étoffe lunaire, la peau robuste traitée ou une salière, et quand chacun est prêt.
-2648	Vérif. du raid (dans Raids) : flacon, élixirs, nourriture et améliorations mondiales de chaque membre avant le pull, même sans Warcrest.
-2649	Officiers > Inactifs regroupe les rerolls avec leur principal : personne n'apparaît absent en jouant un reroll.
-2650	Un nouveau départ : tout ce qui est partagé avec la guilde (éliminations, raids, DKP, butin, événements, profils, titres, hauts faits) est remis à zéro une fois pour tous. Vos réglages et ceux de la guilde sont conservés.
-2651	Warcrest 4.3.0 repart de zéro : éliminations, raids, DKP, butin, événements, profils, titres et hauts faits ont été effacés pour toute la guilde. Vos réglages sont conservés.
-2652	Beaucoup moins de mémoire et de ralentissements dans les grandes guildes : les hauts faits sont calculés bien moins souvent et à moindre coût, et les pages produisent bien moins de déchets en se redessinant.
-2653	La progression des hauts faits affiche les séparateurs de milliers, et Qui a Warcrest indique « L'a » quand la version n'est pas encore connue.
-2654	Sur le site
-2655	Un lien pour ajouter la guilde aux classements de warcrest-addon.com/guilds, avec le badge Warcrest.
-2656	Mettre la guilde sur le site
-2657	Copiez ce lien (cliquez dessus, puis Ctrl+C) et ouvrez-le dans votre navigateur. Dans l'heure, la guilde apparaît sur warcrest-addon.com/guilds avec le badge Warcrest.
-2658	Classements des guildes de WoW: Forever sur warcrest-addon.com/guilds : course au niveau 60, progression en raid, équipement, activité et plus, mis à jour chaque heure depuis l'Armurerie de Blizzard.
-2659	Officiers : Sur le site (Guilde > Qui a Warcrest) donne un lien qui ajoute la guilde aux classements avec le badge Warcrest.
-2660	les Lames
-2661	Neutre
-2662	Amical
-2663	Honoré
-2664	Révéré
-2665	Exalté
-2666	Réputation de guilde
-2667	RÉP
-2668	Réputation de guilde : %s
-2669	%s aujourd'hui
-2670	%s sur %s aujourd'hui
-2671	Votre réputation auprès de la guilde, gagnée en jouant ensemble : groupes, soirées de raid, boss vaincus, événements, aide aux victoires et commandes d'artisanat. Cliquez pour trier.
-2672	Vous êtes maintenant %s auprès de la guilde (%s de réputation).
-2673	[%s] %s est maintenant %s auprès de la guilde !
-2674	Réputation de guilde :
-2675	Votre réputation auprès de la guilde, gagnée uniquement en jouant ensemble : 10 toutes les 10 minutes en groupe avec un membre qui a Warcrest, 100 par soirée de raid, 25 par boss de guilde vaincu, 50 par événement de guilde, 5 pour une aide à une victoire, 15 par vengeance et 25 par commande d'artisanat terminée pour un membre. Jusqu'à 1 000 par jour. Personne ne peut la donner ni la retirer, et elle ne baisse jamais. Amical à 3 000, Honoré à 9 000, Révéré à 21 000 et Exalté à 42 000. Elle apparaît sur l'accueil, la liste des membres et les fiches de joueur.
-2676	Réputation de guilde : votre réputation auprès de la guilde, gagnée uniquement en jouant ensemble (groupes, soirées de raid, boss vaincus, événements, aide aux victoires, commandes d'artisanat). Jusqu'à 1 000 par jour, elle ne baisse jamais et personne ne peut la donner. Sur l'accueil, la liste des membres et les fiches de joueur.
-2677	Le haut fait secret Les Lames donne maintenant le titre « les Lames ».
-2678	COULEUR
-2679	Couleur de la bannière
-2680	Cliquez pour choisir la couleur de la bannière de cette alerte. Clic droit pour reprendre la couleur de Warcrest.
-2681	Reprendre les couleurs de Warcrest
-2682	Remet chaque bannière à sa couleur d'origine.
-2683	Un son et une couleur de bannière pour chaque type d'alerte, et vos propres sons
-2684	Guilde rivale repérée
-2685	Choisissez vos propres couleurs de bannière dans Paramètres > Sons : cliquez sur une couleur pour la changer, clic droit pour reprendre celle de Warcrest.
-2686	Une correction possible pour les titres absents du chat, pour ceux qui utilisent un add-on de chat.
-2687	/warcrest report indique maintenant pourquoi un titre s'est affiché ou non dans le chat.
-2688	Les titres dans le chat sont désactivés. Tapez /reload pour que Warcrest arrête complètement de modifier les lignes du chat.
-2689	Affiche les titres des membres en or au début de leurs messages dans votre fenêtre de chat : [Lyra] : (la Vengeresse) salut. Vous seul voyez le changement ; leur message n'est pas modifié.\n\nSur WoW: Forever, cela peut amener le jeu à bloquer les actions de la fenêtre de chat en combat. Si vous voyez « The game blocked ChatFrame1 », désactivez ceci et tapez /reload.
-2690	Le jeu a bloqué une action de la fenêtre de chat en combat, car Warcrest modifie les lignes du chat pour les titres. Désactivez « Afficher les titres dans le chat » (Hauts faits > Titres) et tapez /reload.
-2691	Le jeu a bloqué une action de la fenêtre de chat en combat. Si cela continue, tapez /reload, et envoyez /warcrest report si ça revient.
-2692	Le jeu a bloqué %s pour les add-ons. Si cela continue, envoyez /warcrest report.
-2693	Les titres dans le chat sont maintenant désactivés sauf si vous les activez (Hauts faits > Titres), car ils pouvaient amener le jeu à bloquer les actions de la fenêtre de chat en combat.
-2694	Une action bloquée est expliquée une seule fois, pas à chaque fois.
-2695	Aucun métier partagé pour l'instant
-2696	Cliquez pour choisir un métier et n'afficher que ses recettes.
-2697	Le bouton des métiers dans Artisans ouvre une liste où choisir, et affiche maintenant chaque métier ayant des recettes partagées.
-2698	Correction de « The game blocked Frame:SetPassThroughButtons() » causé par les marques de Warcrest sur la carte du monde en combat.
-2699	Correction de « Blizzard_MapCanvas.lua: assertion failed! » quand des morts et des joueurs recherchés étaient placés sur la carte du monde.
-2700	Affiché après votre nom sur votre fiche, dans la fenêtre de guilde, dans les alertes de victoire et dans les infobulles. Les membres avec Warcrest le voient. Cliquez sur un titre obtenu pour l'utiliser.
+2549	Trier par cette colonne. Cliquez à nouveau pour inverser l'ordre.
+2550	Les éliminations en champ de bataille et en arène ne comptent plus nulle part (éliminations, séries, hauts faits, guerres de guilde), et les anciennes sont effacées.
+2551	Les profils et les titres parviennent désormais aux membres qui étaient hors ligne lors du changement, même sans officier connecté.
+2552	Moins de mémoire et moins de ralentissements : Warcrest produit beaucoup moins de déchets en jeu et ne redessine sa fenêtre que quelques fois par seconde au plus quand beaucoup de choses arrivent en même temps.
+2553	157 nouveaux hauts faits, et les existants demandent un peu plus. Ceux déjà obtenus restent acquis.
+2554	Des titres plus clairs : plus de doublons, et de nouveaux noms (le Légendaire devient l'Immortel, le titre de Divin est l'Intouchable).
+2555	Plus d'options d'accessibilité : texte à 130 %, choix de la police, lettres plus épaisses, plus d'espace entre les lignes, bannières plus grandes, alertes lues à voix haute, icône clignotante dans la barre des tâches et une touche pour ouvrir Warcrest.
+2556	Organisez la liste de guilde : triez par n'importe quelle colonne, et n'affichez que les membres avec ou sans Warcrest, au niveau 60, ou les officiers. La recherche trouve aussi les classes, les zones et les notes.
+2557	Les Lames
+2558	Un haut fait secret, obtenu en se connectant en tant que Sathryus Wraithblade.
+2559	Oui
+2560	Non
+2561	Le jeu masque les améliorations en combat. Vérifiez après le combat.
+2562	Rejoignez un raid ou un groupe pour le vérifier.
+2563	%d membres · %d avec un flacon · %d rassasiés
+2564	Personne dans le groupe.
+2565	Vérif. du raid
+2566	Revérifier
+2567	FLACON
+2568	ÉLIXIRS
+2569	NOURRITURE
+2570	AMÉLIO. MONDIALES
+2571	Lu dans le jeu : tout le monde apparaît, avec ou sans Warcrest. Pas en combat.
+2572	Flacon, élixirs, nourriture et améliorations mondiales de chaque membre du raid, les moins préparés d'abord. Hors combat seulement.
+2573	Temps de recharge
+2574	ARTISAN
+2575	RECHARGE
+2576	PRÊT
+2577	Prêt
+2578	dans %d min
+2579	dans %d h
+2580	Transmutations, étoffe lunaire, peau robuste traitée et salière, des membres qui ont Warcrest.
+2581	Aucun temps de recharge pour l'instant. Ils apparaissent quand des membres qui en ont un se connectent.
+2582	Transmutation
+2583	Étoffe lunaire
+2584	Peau robuste traitée
+2585	Salière
+2586	Lancée %s à %s, vue par %s.
+2587	Dure jusqu'à %s pour ceux qui l'ont reçue.
+2588	Expirée.
+2589	Rien vu aujourd'hui.
+2590	Aucun boss mondial vu aujourd'hui. Quand un membre avec Warcrest en voit un, il apparaît ici.
+2591	Améliorations mondiales
+2592	Amélioration mondiale
+2593	M'alerter
+2594	Une bannière et un son quand un membre voit une amélioration mondiale lancée ou un boss mondial.
+2595	Vu par les membres avec Warcrest qui reçoivent l'amélioration, dans toutes les langues.
+2596	Boss mondiaux
+2597	%s · %s · vu par %s
+2598	mort
+2599	là
+2600	Cri de ralliement du Tueur de dragon
+2601	Bénédiction du chef de guerre
+2602	Esprit de Zandalar
+2603	la tête d'Onyxia ou de Nefarian
+2604	la tête de Rend
+2605	le Cœur d'Hakkar
+2606	Azuregos
+2607	Seigneur Kazzak
+2608	Ysondre
+2609	Léthon
+2610	Émeriss
+2611	Taerar
+2612	%s lancée à %s (vue par %s).
+2613	%s est mort à %s (vu par %s).
+2614	%s est là à %s (vu par %s).
+2615	Amélio. et boss mondiaux
+2616	Améliorations mondiales lancées et boss mondiaux vus aujourd'hui
+2617	Groupes
+2618	Trouvez un groupe dans la guilde
+2619	tout rôle
+2620	Mettre à jour mon groupe
+2621	Publier mon groupe
+2622	Personne n'a encore demandé.
+2623	Publiez votre groupe : ceux qui demandent à rejoindre apparaissent ici.
+2624	Aucun groupe ouvert. Publiez le vôtre à droite.
+2625	Groupes ouverts
+2626	Dégâts
+2627	Le rôle avec lequel vous demandez à rejoindre.
+2628	Rejoindre
+2629	%s · cherche %d · %s · %s
+2630	Demandé
+2631	Votre groupe
+2632	Pour quoi
+2633	Combien il vous en faut
+2634	Écrivez d'abord à quoi sert le groupe.
+2635	Montre votre groupe aux membres qui ont Warcrest pendant une heure. Rien dans le chat.
+2636	Fermer mon groupe
+2637	Demandent à rejoindre
+2638	Invité
+2639	%s cherche %d : %s. Guilde > Groupes.
+2640	%s demande à rejoindre votre groupe (%s).
+2641	%s demande à rejoindre votre groupe.
+2642	Rerolls : %s
+2643	Les joueurs qui ne se sont connectés sur aucun de leurs personnages pendant la durée choisie, les plus longtemps absents d'abord. Les rerolls liés sont avec leur principal (+1, +2). Cliquez pour leur carte de joueur. Pour renvoyer ou rétrograder, utilisez la fenêtre de guilde du jeu.
+2644	Améliorations et boss mondiaux (Événements > Améliorations mondiales) : la guilde est prévenue quand la tête d'Onyxia, de Nefarian ou de Rend ou le Cœur d'Hakkar est rendu, et quand un boss mondial est vu.
+2645	Groupes (Guilde > Groupes) : publiez ce que vous faites et combien il vous en faut ; les membres demandent à rejoindre d'un clic, et vous les invitez d'un clic.
+2646	Temps de recharge des métiers (Guilde > Artisans > Temps de recharge) : qui a une transmutation, l'étoffe lunaire, la peau robuste traitée ou une salière, et quand chacun est prêt.
+2647	Vérif. du raid (dans Raids) : flacon, élixirs, nourriture et améliorations mondiales de chaque membre avant le pull, même sans Warcrest.
+2648	Officiers > Inactifs regroupe les rerolls avec leur principal : personne n'apparaît absent en jouant un reroll.
+2649	Un nouveau départ : tout ce qui est partagé avec la guilde (éliminations, raids, DKP, butin, événements, profils, titres, hauts faits) est remis à zéro une fois pour tous. Vos réglages et ceux de la guilde sont conservés.
+2650	Warcrest 4.3.0 repart de zéro : éliminations, raids, DKP, butin, événements, profils, titres et hauts faits ont été effacés pour toute la guilde. Vos réglages sont conservés.
+2651	Beaucoup moins de mémoire et de ralentissements dans les grandes guildes : les hauts faits sont calculés bien moins souvent et à moindre coût, et les pages produisent bien moins de déchets en se redessinant.
+2652	La progression des hauts faits affiche les séparateurs de milliers, et Qui a Warcrest indique « L'a » quand la version n'est pas encore connue.
+2653	Sur le site
+2654	Un lien pour ajouter la guilde aux classements de warcrest-addon.com/guilds, avec le badge Warcrest.
+2655	Mettre la guilde sur le site
+2656	Copiez ce lien (cliquez dessus, puis Ctrl+C) et ouvrez-le dans votre navigateur. Dans l'heure, la guilde apparaît sur warcrest-addon.com/guilds avec le badge Warcrest.
+2657	Classements des guildes de WoW: Forever sur warcrest-addon.com/guilds : course au niveau 60, progression en raid, équipement, activité et plus, mis à jour chaque heure depuis l'Armurerie de Blizzard.
+2658	Officiers : Sur le site (Guilde > Qui a Warcrest) donne un lien qui ajoute la guilde aux classements avec le badge Warcrest.
+2659	les Lames
+2660	Neutre
+2661	Amical
+2662	Honoré
+2663	Révéré
+2664	Exalté
+2665	Réputation de guilde
+2666	RÉP
+2667	Réputation de guilde : %s
+2668	%s aujourd'hui
+2669	%s sur %s aujourd'hui
+2670	Votre réputation auprès de la guilde, gagnée en jouant ensemble : groupes, soirées de raid, boss vaincus, événements, aide aux victoires et commandes d'artisanat. Cliquez pour trier.
+2671	Vous êtes maintenant %s auprès de la guilde (%s de réputation).
+2672	[%s] %s est maintenant %s auprès de la guilde !
+2673	Réputation de guilde :
+2674	Votre réputation auprès de la guilde, gagnée uniquement en jouant ensemble : 10 toutes les 10 minutes en groupe avec un membre qui a Warcrest, 100 par soirée de raid, 25 par boss de guilde vaincu, 50 par événement de guilde, 5 pour une aide à une victoire, 15 par vengeance et 25 par commande d'artisanat terminée pour un membre. Jusqu'à 1 000 par jour. Personne ne peut la donner ni la retirer, et elle ne baisse jamais. Amical à 3 000, Honoré à 9 000, Révéré à 21 000 et Exalté à 42 000. Elle apparaît sur l'accueil, la liste des membres et les fiches de joueur.
+2675	Réputation de guilde : votre réputation auprès de la guilde, gagnée uniquement en jouant ensemble (groupes, soirées de raid, boss vaincus, événements, aide aux victoires, commandes d'artisanat). Jusqu'à 1 000 par jour, elle ne baisse jamais et personne ne peut la donner. Sur l'accueil, la liste des membres et les fiches de joueur.
+2676	Le haut fait secret Les Lames donne maintenant le titre « les Lames ».
+2677	COULEUR
+2678	Couleur de la bannière
+2679	Cliquez pour choisir la couleur de la bannière de cette alerte. Clic droit pour reprendre la couleur de Warcrest.
+2680	Reprendre les couleurs de Warcrest
+2681	Remet chaque bannière à sa couleur d'origine.
+2682	Un son et une couleur de bannière pour chaque type d'alerte, et vos propres sons
+2683	Guilde rivale repérée
+2684	Choisissez vos propres couleurs de bannière dans Paramètres > Sons : cliquez sur une couleur pour la changer, clic droit pour reprendre celle de Warcrest.
+2685	Une correction possible pour les titres absents du chat, pour ceux qui utilisent un add-on de chat.
+2686	/warcrest report indique maintenant pourquoi un titre s'est affiché ou non dans le chat.
+2687	Les titres dans le chat sont désactivés. Tapez /reload pour que Warcrest arrête complètement de modifier les lignes du chat.
+2688	Affiche les titres des membres en or au début de leurs messages dans votre fenêtre de chat : [Lyra] : (la Vengeresse) salut. Vous seul voyez le changement ; leur message n'est pas modifié.\n\nSur WoW: Forever, cela peut amener le jeu à bloquer les actions de la fenêtre de chat en combat. Si vous voyez « The game blocked ChatFrame1 », désactivez ceci et tapez /reload.
+2689	Le jeu a bloqué une action de la fenêtre de chat en combat, car Warcrest modifie les lignes du chat pour les titres. Désactivez « Afficher les titres dans le chat » (Hauts faits > Titres) et tapez /reload.
+2690	Le jeu a bloqué une action de la fenêtre de chat en combat. Si cela continue, tapez /reload, et envoyez /warcrest report si ça revient.
+2691	Le jeu a bloqué %s pour les add-ons. Si cela continue, envoyez /warcrest report.
+2692	Les titres dans le chat sont maintenant désactivés sauf si vous les activez (Hauts faits > Titres), car ils pouvaient amener le jeu à bloquer les actions de la fenêtre de chat en combat.
+2693	Une action bloquée est expliquée une seule fois, pas à chaque fois.
+2694	Aucun métier partagé pour l'instant
+2695	Cliquez pour choisir un métier et n'afficher que ses recettes.
+2696	Le bouton des métiers dans Artisans ouvre une liste où choisir, et affiche maintenant chaque métier ayant des recettes partagées.
+2697	Correction de « The game blocked Frame:SetPassThroughButtons() » causé par les marques de Warcrest sur la carte du monde en combat.
+2698	Correction de « Blizzard_MapCanvas.lua: assertion failed! » quand des morts et des joueurs recherchés étaient placés sur la carte du monde.
+2699	Affiché après votre nom sur votre fiche, dans la fenêtre de guilde, dans les alertes de victoire et dans les infobulles. Les membres avec Warcrest le voient. Cliquez sur un titre obtenu pour l'utiliser.
+2700	Titres dans les infobulles
 2701	Titres dans les infobulles
-2702	Titres dans les infobulles
-2703	Survolez un membre dans le monde, sur les cadres de raid ou sur la carte : son infobulle affiche son titre en or.
-2704	Signaler les membres titrés qui se connectent
-2705	Membres en ligne
-2706	Une bannière quand un membre avec Warcrest et un titre se connecte : « Lyra la Vengeresse est en ligne. »
-2707	Tapez /wc flex pour montrer votre titre à tous ceux qui sont autour.
-2708	%d titres sur %d détenus dans la guilde
-2709	Aucun titre pour l'instant.
-2710	Titres de la guilde
-2711	Le seul de la guilde
-2712	et %d autres
-2713	Porté par %s
-2714	Chaque titre de la guilde, les plus rares d'abord, et qui le porte
-2715	Vous n'avez pas encore choisi de titre. Choisissez-en un dans Hauts faits > Titres.
-2716	exhibe fièrement le titre %s.
-2717	%s est en ligne.
-2718	Membre en ligne
-2719	Obtenu par 1 membre
-2720	Obtenu par %d membres
-2721	De nouvelles façons de montrer les titres : dans les infobulles des membres, dans les alertes de mort et le récap de la semaine, une bannière quand un membre titré se connecte, /wc flex, et une vue Titres dans Hauts faits avec chaque titre de la guilde, les plus rares d'abord.
-2722	Le bouton Hauts faits d'une fiche de joueur affiche maintenant ses hauts faits (la fiche les cachait).
-2723	montrer votre titre à tous ceux qui sont autour
-2724	Sons de la guilde
-2725	Ennemi repéré
-2726	Tango down
-2727	Coup de feu
-2728	Rire maléfique
-2729	Are you kidding me
-2730	Wipe yourself off
-2731	Nuts of steel
-2732	Alerte !
-2733	Ocarina
-2734	Intro sombre
-2735	Cob
-2736	Daysblade
-2737	Smoking
-2738	Meat menu
-2739	14 nouveaux sons d'alerte, 101 en tout : un nouveau type « Sons de la guilde » avec des répliques et extraits comme Ennemi repéré, Tango down et Rire maléfique (Paramètres > Sons).
-2740	/warcrest report en dit plus sur les actions bloquées et les titres dans le chat, pour en trouver la cause.
-2741	Correction de « The game blocked UNKNOWN() » causé par les marques de Warcrest sur la carte du monde.
-2742	K/D %s
-2743	%d morts JcJ · K/D %s
-2744	Ton K/D : %s · %d victimes, %d morts
-2745	K/D
-2746	Coups fatals par mort face à un joueur ennemi, sur la période choisie plus haut. Les champs de bataille ne comptent pas.
-2747	Apparence
-2748	WoW Forever
-2749	L'apparence sombre de Warcrest, ou WoW Forever : le style du jeu, avec bordures et titres dorés, boutons rouges et la police du jeu.
-2750	K/D dans l'onglet JcJ : chaque nom des meilleurs chasseurs de têtes affiche ses victimes par mort en JcJ, et une nouvelle ligne montre le tien.
-2751	Une apparence WoW Forever : le style du jeu, avec bordures dorées, boutons rouges et la police du jeu (Paramètres > Accessibilité > Apparence).
-2752	Synchronisation plus solide : les données partagées et les messages des enchères de butin sont vérifiés plus strictement, et les grosses réponses de rattrapage ne saturent plus la file d'envoi.
-2753	Ton K/D dans l'onglet JcJ compte tes coups fatals de la même façon que le classement.
-2754	Corrigé : la demande répétée de configurer la guilde. Les réglages de la guilde parviennent maintenant à tous ceux qui ne les ont pas encore, maître de guilde compris.
-2755	Un personnage secondaire dans une autre guilde n'efface plus les réglages de ta guilde principale.
-2756	L'a Vraiment Fait
-2757	%s l'a vraiment fait ! Niveau %d ! %s te salue !
-2758	%s a vraiment tué %s à %s
-2759	Devrait Dormir
-2760	Debout Avant les Coqs
-2761	Ne Touche Jamais l'Herbe
-2762	Garde Rancune
-2763	Habitué du Guérisseur Spirituel
-2764	Connaît le Chemin du Cadavre par Cœur
-2765	le Jouet à Mâcher
-2766	l'Aérodynamique
-2767	A Oublié de Respirer
-2768	le Perdu en Mer
-2769	Dit Oui à Tout
-2770	Chauffe le Banc
-2771	A Mieux Lancé que Toi
-2772	Encore Fauché
-2773	%s devrait dormir mais a tué %s à %s
-2774	%s garde rancune, et %s vient de le découvrir à %s
-2775	%s a encore perdu contre la gravité à %s
-2776	%s à %s
-2777	%s a été tué par %s à %s. De retour pour une nouvelle visite.
-2778	%s a été tué par %s à %s. Encore.
-2779	Niveau maximum donne maintenant le titre L'a Vraiment Fait, et les alertes de niveau 60 et de victimes jouent le jeu.
-2780	14 nouveaux titres drôles, comme Devrait Dormir, l'Aérodynamique et le Jouet à Mâcher, certains avec leurs propres alertes rigolotes.
-2781	Un badge de réputation, à partir d'Amical avec la guilde.
-2782	Appel à l'aide
-2783	Terminer l'appel
-2784	Aide demandée à %s
-2785	Encore %d:%02d
-2786	En route : %s
-2787	En attente de réponse des membres...
-2788	Copier pour Discord
-2789	Cliquez dans la case, faites Ctrl+C, puis collez dans Discord.
-2790	Plus ancienne
-2791	Plus récente
-2792	Le récap en texte à copier et coller dans Discord.
-2793	La semaine dernière
-2794	Semaine du
-2795	Une semaine calme : ni victimes, ni raids, ni butin.
-2796	Cliquez pour dire que vous arrivez.
-2797	Batailles
-2798	Votre appel
-2799	J'arrive
-2800	Indique aux membres en ligne avec Warcrest où vous êtes et combien d'ennemis vous entourent. Aussi /wc sos, ou une touche dans Raccourcis > AddOns.
-2801	Le plus de hauts faits
-2802	Le plus de réputation ce mois-ci
-2803	Meneurs
-2804	Cliquez pour passer du plus de hauts faits au plus de réputation de guilde ce mois-ci.
-2805	RÉSULTAT
-2806	Des victimes et des morts de la guilde rapprochées dans une zone forment une bataille. Chaque participant reçoit un court rapport à la fin. À côté de chaque nom : victimes/morts.
-2807	Aucune bataille choisie
-2808	Rapport de bataille
-2809	Nous (%d)
-2810	Eux (%d)
-2811	Batailles JcJ sauvage
-2812	1 bataille ces 30 derniers jours
-2813	%d batailles ces 30 derniers jours
-2814	Pas encore de bataille. Quelques victimes et morts rapprochées dans une zone en forment une.
-2815	Gagnée
-2816	Perdue
-2817	Égalité
-2818	La semaine dernière en un coup d'œil, les semaines précédentes et le récap en texte pour Discord.
-2819	Parrain
-2820	Vous et %s n'avez pas encore groupé. Dites bonjour et jouez ensemble !
-2821	%s est votre parrain encore %d jours : demandez-lui ce que vous voulez.
-2822	Vous êtes le parrain de %s encore %d jours.
-2823	%d min ensemble, réputation doublée
-2824	%s vient de rejoindre la guilde. Voulez-vous être son parrain pendant deux semaines ?
-2825	Devenir parrain
-2826	Victimes %d  ·  Morts %d
-2827	Meilleurs : %s
-2828	Boss vaincus : %d
-2829	Réputation gagnée : %s
-2830	Nouveaux titres : %s
-2831	Compter dans les gros combats
-2832	Une bannière qui compte
-2833	Quand les victimes ou les morts s'enchaînent, une bannière les compte et montre la dernière, au lieu d'une bannière (et d'un son) chacune. Les alertes vont toujours aussi dans le chat.
-2834	Heures calmes
-2835	Ni bannières ni sons entre ces heures chaque jour, selon l'horloge de votre ordinateur. Ce qui est arrivé est résumé ensuite dans le chat.
-2836	à
-2837	Les alertes retenues sont résumées dans le chat une fois sorti.
-2838	Victimes, meilleurs chasseurs de têtes, raids, boss, butin, réputation et nouveaux titres de la semaine, dans le chat et sur l'Accueil.
-2839	Parrains
-2840	Je serai parrain des nouveaux membres
-2841	Quand quelqu'un rejoint la guilde, les volontaires qui jouent aux mêmes heures sont invités sur l'Accueil à s'en occuper pendant deux semaines. Le temps groupé ensemble rapporte deux fois plus de réputation.
-2842	Demandé sur l'Accueil quand quelqu'un arrive.
-2843	sans guilde
-2844	Bataille à %s, %s, %d min.
-2845	Nous : %d membres. Eux : %d (%s).
-2846	Victimes : nous %d, eux %d.
-2847	Meilleur tueur : %s (%d).
-2848	Nous avons gagné.
-2849	Ils ont gagné.
-2850	Bataille à %s : nous %d, eux %d. %s
-2851	Vous êtes le parrain de %s pour deux semaines. Dites bonjour !
-2852	Réputation de guilde : %s gagnée.
-2853	Le plus : %s
-2854	Nouveaux titres : %s.
-2855	...et %d de plus dans l'onglet Victimes et les autres.
-2856	Vous n'avez pas appelé à l'aide.
-2857	Appeler la guilde à l'aide
-2858	Appels à l'aide
-2859	là
-2860	Boss vaincus
-2861	Réputation gagnée
-2862	Un badge de réputation sur votre fiche.
-2863	Une bordure argentée sur les bannières qui vous concernent.
-2864	Une bordure dorée sur les bannières qui vous concernent.
-2865	Votre titre en orange Exalté.
-2866	Vous devez être dans une guilde pour appeler à l'aide.
-2867	Les appels à l'aide sont pour le monde extérieur, pas les donjons, raids ou champs de bataille.
-2868	Vous venez d'appeler à l'aide. Attendez un peu avant de rappeler.
-2869	un lieu inconnu
-2870	%s a besoin d'aide à %s, %d ennemi
-2871	%s a besoin d'aide à %s, %d ennemis
-2872	%s a besoin d'aide à %s
-2873	Aide demandée : %s. Les membres avec Warcrest le voient.
-2874	Appel terminé. Merci à %s d'être venus : ils gagnent de la réputation de guilde.
-2875	Appel terminé.
-2876	Vous avez rejoint %s. Merci d'être venu !
-2877	Il n'y a aucun appel à l'aide pour le moment.
-2878	Vous êtes en route vers %s à %s.
-2879	Cliquez pour y aller, ou tapez /wc coming.
-2880	%s arrive.
-2881	%s est là.
-2882	Batailles : %d, %d gagnées.
-2883	Le rapport de cette bataille en texte à copier et coller dans Discord.
-2884	À vous :
-2885	Ensuite :
-2886	La réputation se gagne seulement en jouant ensemble. Chaque rang vous donne quelque chose à montrer :
-2887	Parrain : %s, encore %d jours
-2888	heures calmes jusqu'à %02d:00
-2889	Ctrl-clic : en route vers %s
-2890	Ctrl-clic : appeler à l'aide
-2891	Appel à l'aide : /wc sos (ou le bouton de l'onglet JcJ) montre aux membres où vous êtes attaqué. Ceux qui viennent gagnent de la réputation.
-2892	Rapports de bataille : des victimes et des morts rapprochées forment une bataille, avec un rapport pour chaque participant (JcJ > Batailles).
-2893	Réputation de guilde : le plus de réputation du mois dans Hauts faits > Guilde, et des récompenses par rang : un badge, des bordures de bannière et une couleur de titre Exalté.
-2894	Le récap de la semaine en page : la semaine dernière sur l'Accueil après la réinitialisation, les semaines précédentes et Copier pour Discord.
-2895	Parrains : des volontaires s'occupent des nouveaux membres pendant deux semaines, avec deux fois plus de réputation en groupe.
-2896	Heures calmes, et une bannière qui compte dans les gros combats au lieu d'une par victime.
-2897	Crédits
-2898	Merci
-2899	Warcrest est fait avec et pour la guilde. Ces personnes en ont fait ce qu'il est.
-2900	A créé Warcrest
-2901	Testeur principal et aide
-2902	Et merci à tous ceux de la guilde qui ont essayé les nouvelles versions, signalé des bugs et demandé des fonctions.
-2903	Les personnes derrière Warcrest
-2904	Prénoms
-2905	Noms complets
-2906	Noms
-2907	Afficher seulement les prénoms, ou prénom et nom (Sathryus Wraithblade), ici et dans les alertes JcJ.
-2908	Montée de niveau
-2909	Des membres avec qui monter de niveau
-2910	membres en ligne proches de votre niveau
-2911	Membres qui montent de niveau
-2912	Proches de votre niveau
-2913	Tous les membres en ligne qui ne sont pas encore niveau 60. Même zone d'abord.
-2914	Membres en ligne à %d niveaux de vous au plus. Même zone d'abord.
-2915	Personne en ligne ne monte de niveau en ce moment.
-2916	Personne de votre niveau n'est en ligne. Réessayez plus tard ou publiez un groupe dans Guilde > Groupes.
-2917	%s invité dans votre groupe.
-2918	Les invite dans votre groupe.
-2919	%s, niveau %d
-2920	dans votre zone
-2921	Attention : %s, qui a tué des membres de la guilde %d fois, est à %s avec vous.
-2922	Attention : %s, un joueur recherché, est à %s avec vous.
-2923	Tueur de bas niveau à proximité
-2924	PRIX DKP
-2925	Gagné une fois cette saison :
-2926	Gagné %d fois cette saison :
-2927	...et %d de plus
-2928	%d de plus
-2929	Encore sur la liste de souhaits de :
-2930	Cliquez pour lister chaque fois qu'il a été gagné.
-2931	réserve %d
-2932	Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve. Ceux qui ont été le plus souvent en réserve lors des derniers raids sont placés en premier, pour que la réserve tourne.
-2933	Aujourd'hui : %s sur %s
-2934	Pas encore de réputation gagnée aujourd'hui.
-2935	Environ un jour avant %s au rythme des deux dernières semaines.
-2936	Environ %d jours avant %s au rythme des deux dernières semaines.
-2937	Boss tués en guilde
-2938	Aide aux victoires
-2939	Commandes d'artisanat
-2940	Appels à l'aide répondus
-2941	En groupe avec des membres
-2942	En groupe avec votre parrain
-2943	En groupe avec vous : %s ce mois-ci, %s en tout
-2944	En groupe avec vous : %s en tout
-2945	%d h
-2946	%d h %d min
-2947	Remercier
-2948	Remercier %s. Pour quoi ? (Tu peux laisser vide.)
-2949	Remercie-le pour un coup de main, un artisanat ou une aide au combat. Ça s'affiche sur sa fiche et dans le récap de la semaine. Une fois par jour par personne.
-2950	remercier un membre de la guilde ; ça s'affiche sur sa fiche
-2951	Qui veux-tu remercier ? Tape /warcrest thanks Nom, et pour quoi si tu veux.
-2952	%s n'est pas dans la guilde.
-2953	Tu ne peux pas te remercier toi-même, mais bien essayé.
-2954	Tu as déjà remercié %s aujourd'hui.
-2955	Tu as remercié %s.
-2956	%s : « %s »
-2957	%s te remercie : « %s »
-2958	%s te remercie.
-2959	Remerciements
-2960	Quelqu'un t'a remercié pendant ton absence.
-2961	Tu as été remercié %d fois pendant ton absence.
-2962	Remercié une fois
-2963	Remercié %d fois
-2964	Remerciements : %d merci, à %s.
-2965	Remerciements : %d mercis, à %s.
-2966	réinitialisation dans %s
-2967	%d j %d h
-2968	Toi : %s, %s
-2969	%d élimination
-2970	%d éliminations
-2971	%d mort
-2972	%d morts
-2973	Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.
-2974	Élimination de la semaine : %s a tué %s (niveau %d).
-2975	Aucune alerte pour l'instant.
-2976	La dernière alerte :
-2977	Les %d dernières alertes :
-2978	Éliminations JcJ : %d ce mois-ci, %d au total. Morts : %d. K/D %s. Meilleure série : %d.
-2979	Réputation de guilde : %s, %s (%s aujourd'hui).
-2980	Soirées de raid en 30 jours : %d sur %d. Boss : %d. Objets gagnés : %d. DKP : %d.
-2981	Hauts faits : %d.
-2982	Tes chiffres :
-2983	tes propres chiffres dans le chat : JcJ, réputation, raids, butin
-2984	les dernières alertes à nouveau, si une bannière est passée trop vite
-2985	Anniversaire de %s : %s
-2986	demain
-2987	cette semaine : %s gagnées, %s perdues
-2988	%d nulles
-2989	Niveau
-2990	Classe
-2991	Rang
-2992	Dernière connexion
-2993	en ligne
-2994	Copier la liste
-2995	Les membres affichés (avec ta recherche et tes filtres) en texte : nom, niveau, classe, rang, réputation de guilde et dernière connexion. Colle-le dans un tableur ou sur Discord.
-2996	Absents depuis %d jours ou plus (%d) :
-2997	absent depuis %s
-2998	dernier raid %s
-2999	rerolls : %s
-3000	La liste en texte à coller sur Discord ou dans un tableur.
-3001	Si %d l'emporte : %d DKP restants
-3002	Si %d l'emporte : au moins %d DKP restants
-3003	Double-clic pour sa fiche de joueur.
-3004	Sans réponse
-3005	1 sans ta réponse
-3006	%d sans ta réponse
-3007	Couper les alertes sur %s pour le reste de la journée ? Elles restent dans le chat.
-3008	Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.
-3009	Les alertes sur tout le monde sont réactivées.
-3010	clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive
-3011	Ta note : %s
-3012	note
-3013	Ta note sur %s (toi seul la vois) :
-3014	Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.
-3015	Carte
-3016	SANTÉ DE LA GUILDE
-3017	Santé de la guilde
-3018	Connectés (7 jours)
-3019	Ont gagné de la rép.
-3020	Cette semaine, la semaine dernière entre parenthèses. Connectés vient de la liste de guilde du jeu, donc compte tout le monde. Ont gagné de la rép. compte les membres avec Warcrest qui ont joué ensemble (groupes, soirées de raid, boss, événements). Les semaines commencent à la réinitialisation du mardi.
-3021	À apporter : %s
-3022	équipement de résistance au feu
-3023	potions de protection contre le feu
-3024	Cape en écailles d'Onyxia
-3025	équipement de résistance à la nature
-3026	résistance au givre pour Viscidus
-3027	équipement de résistance au givre pour Saphiron
-3028	potions de bouclier de pierre
-3029	potions de soins
-3030	élixirs de vie
-3031	potions de mana
-3032	élixirs de régénération de mana
-3033	tes élixirs
-3034	Chercher un réglage
-3035	Rien trouvé.
-3036	Tape un mot (son, carte, calme, bannière...) pour trouver les réglages qui en parlent. Clique sur l'un pour y aller.
+2702	Survolez un membre dans le monde, sur les cadres de raid ou sur la carte : son infobulle affiche son titre en or.
+2703	Signaler les membres titrés qui se connectent
+2704	Membres en ligne
+2705	Une bannière quand un membre avec Warcrest et un titre se connecte : « Lyra la Vengeresse est en ligne. »
+2706	Tapez /wc flex pour montrer votre titre à tous ceux qui sont autour.
+2707	%d titres sur %d détenus dans la guilde
+2708	Aucun titre pour l'instant.
+2709	Titres de la guilde
+2710	Le seul de la guilde
+2711	et %d autres
+2712	Porté par %s
+2713	Chaque titre de la guilde, les plus rares d'abord, et qui le porte
+2714	Vous n'avez pas encore choisi de titre. Choisissez-en un dans Hauts faits > Titres.
+2715	exhibe fièrement le titre %s.
+2716	%s est en ligne.
+2717	Membre en ligne
+2718	Obtenu par 1 membre
+2719	Obtenu par %d membres
+2720	De nouvelles façons de montrer les titres : dans les infobulles des membres, dans les alertes de mort et le récap de la semaine, une bannière quand un membre titré se connecte, /wc flex, et une vue Titres dans Hauts faits avec chaque titre de la guilde, les plus rares d'abord.
+2721	Le bouton Hauts faits d'une fiche de joueur affiche maintenant ses hauts faits (la fiche les cachait).
+2722	montrer votre titre à tous ceux qui sont autour
+2723	Sons de la guilde
+2724	Ennemi repéré
+2725	Tango down
+2726	Coup de feu
+2727	Rire maléfique
+2728	Are you kidding me
+2729	Wipe yourself off
+2730	Nuts of steel
+2731	Alerte !
+2732	Ocarina
+2733	Intro sombre
+2734	Cob
+2735	Daysblade
+2736	Smoking
+2737	Meat menu
+2738	14 nouveaux sons d'alerte, 101 en tout : un nouveau type « Sons de la guilde » avec des répliques et extraits comme Ennemi repéré, Tango down et Rire maléfique (Paramètres > Sons).
+2739	/warcrest report en dit plus sur les actions bloquées et les titres dans le chat, pour en trouver la cause.
+2740	Correction de « The game blocked UNKNOWN() » causé par les marques de Warcrest sur la carte du monde.
+2741	K/D %s
+2742	%d morts JcJ · K/D %s
+2743	Ton K/D : %s · %d victimes, %d morts
+2744	K/D
+2745	Coups fatals par mort face à un joueur ennemi, sur la période choisie plus haut. Les champs de bataille ne comptent pas.
+2746	Apparence
+2747	WoW Forever
+2748	L'apparence sombre de Warcrest, ou WoW Forever : le style du jeu, avec bordures et titres dorés, boutons rouges et la police du jeu.
+2749	K/D dans l'onglet JcJ : chaque nom des meilleurs chasseurs de têtes affiche ses victimes par mort en JcJ, et une nouvelle ligne montre le tien.
+2750	Une apparence WoW Forever : le style du jeu, avec bordures dorées, boutons rouges et la police du jeu (Paramètres > Accessibilité > Apparence).
+2751	Synchronisation plus solide : les données partagées et les messages des enchères de butin sont vérifiés plus strictement, et les grosses réponses de rattrapage ne saturent plus la file d'envoi.
+2752	Ton K/D dans l'onglet JcJ compte tes coups fatals de la même façon que le classement.
+2753	Corrigé : la demande répétée de configurer la guilde. Les réglages de la guilde parviennent maintenant à tous ceux qui ne les ont pas encore, maître de guilde compris.
+2754	Un personnage secondaire dans une autre guilde n'efface plus les réglages de ta guilde principale.
+2755	L'a Vraiment Fait
+2756	%s l'a vraiment fait ! Niveau %d ! %s te salue !
+2757	%s a vraiment tué %s à %s
+2758	Devrait Dormir
+2759	Debout Avant les Coqs
+2760	Ne Touche Jamais l'Herbe
+2761	Garde Rancune
+2762	Habitué du Guérisseur Spirituel
+2763	Connaît le Chemin du Cadavre par Cœur
+2764	le Jouet à Mâcher
+2765	l'Aérodynamique
+2766	A Oublié de Respirer
+2767	le Perdu en Mer
+2768	Dit Oui à Tout
+2769	Chauffe le Banc
+2770	A Mieux Lancé que Toi
+2771	Encore Fauché
+2772	%s devrait dormir mais a tué %s à %s
+2773	%s garde rancune, et %s vient de le découvrir à %s
+2774	%s a encore perdu contre la gravité à %s
+2775	%s à %s
+2776	%s a été tué par %s à %s. De retour pour une nouvelle visite.
+2777	%s a été tué par %s à %s. Encore.
+2778	Niveau maximum donne maintenant le titre L'a Vraiment Fait, et les alertes de niveau 60 et de victimes jouent le jeu.
+2779	14 nouveaux titres drôles, comme Devrait Dormir, l'Aérodynamique et le Jouet à Mâcher, certains avec leurs propres alertes rigolotes.
+2780	Un badge de réputation, à partir d'Amical avec la guilde.
+2781	Appel à l'aide
+2782	Terminer l'appel
+2783	Aide demandée à %s
+2784	Encore %d:%02d
+2785	En route : %s
+2786	En attente de réponse des membres...
+2787	Copier pour Discord
+2788	Cliquez dans la case, faites Ctrl+C, puis collez dans Discord.
+2789	Plus ancienne
+2790	Plus récente
+2791	Le récap en texte à copier et coller dans Discord.
+2792	La semaine dernière
+2793	Semaine du
+2794	Une semaine calme : ni victimes, ni raids, ni butin.
+2795	Cliquez pour dire que vous arrivez.
+2796	Batailles
+2797	Votre appel
+2798	J'arrive
+2799	Indique aux membres en ligne avec Warcrest où vous êtes et combien d'ennemis vous entourent. Aussi /wc sos, ou une touche dans Raccourcis > AddOns.
+2800	Le plus de hauts faits
+2801	Le plus de réputation ce mois-ci
+2802	Meneurs
+2803	Cliquez pour passer du plus de hauts faits au plus de réputation de guilde ce mois-ci.
+2804	RÉSULTAT
+2805	Des victimes et des morts de la guilde rapprochées dans une zone forment une bataille. Chaque participant reçoit un court rapport à la fin. À côté de chaque nom : victimes/morts.
+2806	Aucune bataille choisie
+2807	Rapport de bataille
+2808	Nous (%d)
+2809	Eux (%d)
+2810	Batailles JcJ sauvage
+2811	1 bataille ces 30 derniers jours
+2812	%d batailles ces 30 derniers jours
+2813	Pas encore de bataille. Quelques victimes et morts rapprochées dans une zone en forment une.
+2814	Gagnée
+2815	Perdue
+2816	Égalité
+2817	La semaine dernière en un coup d'œil, les semaines précédentes et le récap en texte pour Discord.
+2818	Parrain
+2819	Vous et %s n'avez pas encore groupé. Dites bonjour et jouez ensemble !
+2820	%s est votre parrain encore %d jours : demandez-lui ce que vous voulez.
+2821	Vous êtes le parrain de %s encore %d jours.
+2822	%d min ensemble, réputation doublée
+2823	%s vient de rejoindre la guilde. Voulez-vous être son parrain pendant deux semaines ?
+2824	Devenir parrain
+2825	Victimes %d  ·  Morts %d
+2826	Meilleurs : %s
+2827	Boss vaincus : %d
+2828	Réputation gagnée : %s
+2829	Nouveaux titres : %s
+2830	Compter dans les gros combats
+2831	Une bannière qui compte
+2832	Quand les victimes ou les morts s'enchaînent, une bannière les compte et montre la dernière, au lieu d'une bannière (et d'un son) chacune. Les alertes vont toujours aussi dans le chat.
+2833	Heures calmes
+2834	Ni bannières ni sons entre ces heures chaque jour, selon l'horloge de votre ordinateur. Ce qui est arrivé est résumé ensuite dans le chat.
+2835	à
+2836	Les alertes retenues sont résumées dans le chat une fois sorti.
+2837	Victimes, meilleurs chasseurs de têtes, raids, boss, butin, réputation et nouveaux titres de la semaine, dans le chat et sur l'Accueil.
+2838	Parrains
+2839	Je serai parrain des nouveaux membres
+2840	Quand quelqu'un rejoint la guilde, les volontaires qui jouent aux mêmes heures sont invités sur l'Accueil à s'en occuper pendant deux semaines. Le temps groupé ensemble rapporte deux fois plus de réputation.
+2841	Demandé sur l'Accueil quand quelqu'un arrive.
+2842	sans guilde
+2843	Bataille à %s, %s, %d min.
+2844	Nous : %d membres. Eux : %d (%s).
+2845	Victimes : nous %d, eux %d.
+2846	Meilleur tueur : %s (%d).
+2847	Nous avons gagné.
+2848	Ils ont gagné.
+2849	Bataille à %s : nous %d, eux %d. %s
+2850	Vous êtes le parrain de %s pour deux semaines. Dites bonjour !
+2851	Réputation de guilde : %s gagnée.
+2852	Le plus : %s
+2853	Nouveaux titres : %s.
+2854	...et %d de plus dans l'onglet Victimes et les autres.
+2855	Vous n'avez pas appelé à l'aide.
+2856	Appeler la guilde à l'aide
+2857	Appels à l'aide
+2858	là
+2859	Boss vaincus
+2860	Réputation gagnée
+2861	Un badge de réputation sur votre fiche.
+2862	Une bordure argentée sur les bannières qui vous concernent.
+2863	Une bordure dorée sur les bannières qui vous concernent.
+2864	Votre titre en orange Exalté.
+2865	Vous devez être dans une guilde pour appeler à l'aide.
+2866	Les appels à l'aide sont pour le monde extérieur, pas les donjons, raids ou champs de bataille.
+2867	Vous venez d'appeler à l'aide. Attendez un peu avant de rappeler.
+2868	un lieu inconnu
+2869	%s a besoin d'aide à %s, %d ennemi
+2870	%s a besoin d'aide à %s, %d ennemis
+2871	%s a besoin d'aide à %s
+2872	Aide demandée : %s. Les membres avec Warcrest le voient.
+2873	Appel terminé. Merci à %s d'être venus : ils gagnent de la réputation de guilde.
+2874	Appel terminé.
+2875	Vous avez rejoint %s. Merci d'être venu !
+2876	Il n'y a aucun appel à l'aide pour le moment.
+2877	Vous êtes en route vers %s à %s.
+2878	Cliquez pour y aller, ou tapez /wc coming.
+2879	%s arrive.
+2880	%s est là.
+2881	Batailles : %d, %d gagnées.
+2882	Le rapport de cette bataille en texte à copier et coller dans Discord.
+2883	À vous :
+2884	Ensuite :
+2885	La réputation se gagne seulement en jouant ensemble. Chaque rang vous donne quelque chose à montrer :
+2886	Parrain : %s, encore %d jours
+2887	heures calmes jusqu'à %02d:00
+2888	Ctrl-clic : en route vers %s
+2889	Ctrl-clic : appeler à l'aide
+2890	Appel à l'aide : /wc sos (ou le bouton de l'onglet JcJ) montre aux membres où vous êtes attaqué. Ceux qui viennent gagnent de la réputation.
+2891	Rapports de bataille : des victimes et des morts rapprochées forment une bataille, avec un rapport pour chaque participant (JcJ > Batailles).
+2892	Réputation de guilde : le plus de réputation du mois dans Hauts faits > Guilde, et des récompenses par rang : un badge, des bordures de bannière et une couleur de titre Exalté.
+2893	Le récap de la semaine en page : la semaine dernière sur l'Accueil après la réinitialisation, les semaines précédentes et Copier pour Discord.
+2894	Parrains : des volontaires s'occupent des nouveaux membres pendant deux semaines, avec deux fois plus de réputation en groupe.
+2895	Heures calmes, et une bannière qui compte dans les gros combats au lieu d'une par victime.
+2896	Crédits
+2897	Merci
+2898	Warcrest est fait avec et pour la guilde. Ces personnes en ont fait ce qu'il est.
+2899	A créé Warcrest
+2900	Testeur principal et aide
+2901	Et merci à tous ceux de la guilde qui ont essayé les nouvelles versions, signalé des bugs et demandé des fonctions.
+2902	Les personnes derrière Warcrest
+2903	Prénoms
+2904	Noms complets
+2905	Noms
+2906	Afficher seulement les prénoms, ou prénom et nom (Sathryus Wraithblade), ici et dans les alertes JcJ.
+2907	Montée de niveau
+2908	Des membres avec qui monter de niveau
+2909	membres en ligne proches de votre niveau
+2910	Membres qui montent de niveau
+2911	Proches de votre niveau
+2912	Tous les membres en ligne qui ne sont pas encore niveau 60. Même zone d'abord.
+2913	Membres en ligne à %d niveaux de vous au plus. Même zone d'abord.
+2914	Personne en ligne ne monte de niveau en ce moment.
+2915	Personne de votre niveau n'est en ligne. Réessayez plus tard ou publiez un groupe dans Guilde > Groupes.
+2916	%s invité dans votre groupe.
+2917	Les invite dans votre groupe.
+2918	%s, niveau %d
+2919	dans votre zone
+2920	Attention : %s, qui a tué des membres de la guilde %d fois, est à %s avec vous.
+2921	Attention : %s, un joueur recherché, est à %s avec vous.
+2922	Tueur de bas niveau à proximité
+2923	PRIX DKP
+2924	Gagné une fois cette saison :
+2925	Gagné %d fois cette saison :
+2926	...et %d de plus
+2927	%d de plus
+2928	Encore sur la liste de souhaits de :
+2929	Cliquez pour lister chaque fois qu'il a été gagné.
+2930	réserve %d
+2931	Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve. Ceux qui ont été le plus souvent en réserve lors des derniers raids sont placés en premier, pour que la réserve tourne.
+2932	Aujourd'hui : %s sur %s
+2933	Pas encore de réputation gagnée aujourd'hui.
+2934	Environ un jour avant %s au rythme des deux dernières semaines.
+2935	Environ %d jours avant %s au rythme des deux dernières semaines.
+2936	Boss tués en guilde
+2937	Aide aux victoires
+2938	Commandes d'artisanat
+2939	Appels à l'aide répondus
+2940	En groupe avec des membres
+2941	En groupe avec votre parrain
+2942	En groupe avec vous : %s ce mois-ci, %s en tout
+2943	En groupe avec vous : %s en tout
+2944	%d h
+2945	%d h %d min
+2946	Remercier
+2947	Remercier %s. Pour quoi ? (Tu peux laisser vide.)
+2948	Remercie-le pour un coup de main, un artisanat ou une aide au combat. Ça s'affiche sur sa fiche et dans le récap de la semaine. Une fois par jour par personne.
+2949	remercier un membre de la guilde ; ça s'affiche sur sa fiche
+2950	Qui veux-tu remercier ? Tape /warcrest thanks Nom, et pour quoi si tu veux.
+2951	%s n'est pas dans la guilde.
+2952	Tu ne peux pas te remercier toi-même, mais bien essayé.
+2953	Tu as déjà remercié %s aujourd'hui.
+2954	Tu as remercié %s.
+2955	%s : « %s »
+2956	%s te remercie : « %s »
+2957	%s te remercie.
+2958	Remerciements
+2959	Quelqu'un t'a remercié pendant ton absence.
+2960	Tu as été remercié %d fois pendant ton absence.
+2961	Remercié une fois
+2962	Remercié %d fois
+2963	Remerciements : %d merci, à %s.
+2964	Remerciements : %d mercis, à %s.
+2965	réinitialisation dans %s
+2966	%d j %d h
+2967	Toi : %s, %s
+2968	%d élimination
+2969	%d éliminations
+2970	%d mort
+2971	%d morts
+2972	Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.
+2973	Élimination de la semaine : %s a tué %s (niveau %d).
+2974	Aucune alerte pour l'instant.
+2975	La dernière alerte :
+2976	Les %d dernières alertes :
+2977	Éliminations JcJ : %d ce mois-ci, %d au total. Morts : %d. K/D %s. Meilleure série : %d.
+2978	Réputation de guilde : %s, %s (%s aujourd'hui).
+2979	Soirées de raid en 30 jours : %d sur %d. Boss : %d. Objets gagnés : %d. DKP : %d.
+2980	Hauts faits : %d.
+2981	Tes chiffres :
+2982	tes propres chiffres dans le chat : JcJ, réputation, raids, butin
+2983	les dernières alertes à nouveau, si une bannière est passée trop vite
+2984	Anniversaire de %s : %s
+2985	demain
+2986	cette semaine : %s gagnées, %s perdues
+2987	%d nulles
+2988	Niveau
+2989	Classe
+2990	Rang
+2991	Dernière connexion
+2992	en ligne
+2993	Copier la liste
+2994	Les membres affichés (avec ta recherche et tes filtres) en texte : nom, niveau, classe, rang, réputation de guilde et dernière connexion. Colle-le dans un tableur ou sur Discord.
+2995	Absents depuis %d jours ou plus (%d) :
+2996	absent depuis %s
+2997	dernier raid %s
+2998	rerolls : %s
+2999	La liste en texte à coller sur Discord ou dans un tableur.
+3000	Si %d l'emporte : %d DKP restants
+3001	Si %d l'emporte : au moins %d DKP restants
+3002	Double-clic pour sa fiche de joueur.
+3003	Sans réponse
+3004	1 sans ta réponse
+3005	%d sans ta réponse
+3006	Couper les alertes sur %s pour le reste de la journée ? Elles restent dans le chat.
+3007	Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.
+3008	Les alertes sur tout le monde sont réactivées.
+3009	clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive
+3010	Ta note : %s
+3011	note
+3012	Ta note sur %s (toi seul la vois) :
+3013	Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.
+3014	Carte
+3015	SANTÉ DE LA GUILDE
+3016	Santé de la guilde
+3017	Connectés (7 jours)
+3018	Ont gagné de la rép.
+3019	Cette semaine, la semaine dernière entre parenthèses. Connectés vient de la liste de guilde du jeu, donc compte tout le monde. Ont gagné de la rép. compte les membres avec Warcrest qui ont joué ensemble (groupes, soirées de raid, boss, événements). Les semaines commencent à la réinitialisation du mardi.
+3020	À apporter : %s
+3021	équipement de résistance au feu
+3022	potions de protection contre le feu
+3023	Cape en écailles d'Onyxia
+3024	équipement de résistance à la nature
+3025	résistance au givre pour Viscidus
+3026	équipement de résistance au givre pour Saphiron
+3027	potions de bouclier de pierre
+3028	potions de soins
+3029	élixirs de vie
+3030	potions de mana
+3031	élixirs de régénération de mana
+3032	tes élixirs
+3033	Chercher un réglage
+3034	Rien trouvé.
+3035	Tape un mot (son, carte, calme, bannière...) pour trouver les réglages qui en parlent. Clique sur l'un pour y aller.
+3036	%d+ jours dans la guilde, %d+ soirées de raid en 30 jours, réputation %s ou mieux
+3037	Règles de promotion
+3038	Dans la guilde
+3039	%d+ jours
+3040	%d+
+3041	Soirées de raid (30 jours)
+3042	Les membres qui remplissent les trois apparaissent sous « À promouvoir » dans la liste. Rien que pour toi.
+3043	À promouvoir
+3044	Afficher tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, les officiers, ou prêts pour une promotion (selon tes règles). Clique sur un en-tête pour trier ; reclique pour inverser l'ordre.
+3045	Personne ne remplit encore tes règles : %s.
+3046	Prêt pour une promotion : %d jours dans la guilde, %d soirées de raid en 30 jours.
