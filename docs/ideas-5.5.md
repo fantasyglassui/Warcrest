@@ -136,7 +136,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 130. [L] **DKP auction for multiple copies.** Auction two of the same item at once. · *Skipped for 5.5: changes the auction messages every version reads; mixed versions in one raid would disagree on who won*
 131. [S] **DKP standings by class.** Filter standings by class. · **Done** (type a class in the standings search: "priest" lists every priest)
 132. [S] **Copy loot history.** Copy the loot history as text. · **Done** (Copy on Loot history, with the search and Only mine applied)
-133. [S] **Attunement reminder.** Members missing an attunement for the next raid see it on Home. · *To do*
+133. [S] **Attunement reminder.** Members missing an attunement for the next raid see it on Home. · **Done** (on Home's raid card, only when the game can tell)
 134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · *To do*
 135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *To do*
 136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · *To do*

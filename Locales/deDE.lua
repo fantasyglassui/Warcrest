@@ -3307,4 +3307,5 @@ ns.LOCALES.deDE = {
   ["Search members or a class"] = "Mitglieder oder eine Klasse suchen",
   ["Copy loot history"] = "Beuteverlauf kopieren",
   ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.",
+  ["you're not attuned for %s"] = "du bist nicht eingestimmt für %s",
 }

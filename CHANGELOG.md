@@ -50,7 +50,7 @@
 - Player cards show **raid nights in a row**.
 - Standings: type a **class** in the search ("priest") to list only that class. Loot history: **Copy** as text.
 - Standings: hover a name for their DKP **after the next weekly decay**.
-- Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
+- Raids you **haven't answered** are marked, and Home's raid card says when **you're not attuned** for the next raid. Home's raid card says **what to bring** for your role.
 - The auction window shows **what your DKP will be** if your bid wins.
 - The raid night recap lists **wipes per boss** and **who came late**; Progress lists bosses in their usual order.
 - Officers see on Loot history **who came to the last four raid nights but won nothing**.

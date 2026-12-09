@@ -3298,3 +3298,4 @@
 3298	Chercher un membre ou une classe
 3299	Copier l'historique du butin
 3300	L'historique du butin affiché (recherche et Seulement les miens compris) en texte : date, objet, gagnant et prix, un par ligne.
+3301	vous n'êtes pas harmonisé pour %s

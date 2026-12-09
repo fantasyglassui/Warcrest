@@ -483,6 +483,11 @@ local function RefreshRaid()
     else
       parts[#parts + 1] = UI.Code("accent") .. ns.T("you haven't signed up") .. "|r"
     end
+    -- Not attuned for it yet (when the game can tell).
+    local att = ns.AttunementForRaid and ns.AttunementForRaid(e.title)
+    if att and not active and ns.HaveAttunement(att.key) == false then
+      parts[#parts + 1] = UI.Code("bad") .. ns.TF("you're not attuned for %s", att.short) .. "|r"
+    end
   end
   c.info:SetText(table.concat(parts, "  ·  "))
   if e then

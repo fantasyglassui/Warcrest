@@ -3298,3 +3298,4 @@
 3298	Mitglieder oder eine Klasse suchen
 3299	Beuteverlauf kopieren
 3300	Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.
+3301	du bist nicht eingestimmt für %s

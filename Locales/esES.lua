@@ -3307,4 +3307,5 @@ ns.LOCALES.esES = {
   ["Search members or a class"] = "Buscar miembros o una clase",
   ["Copy loot history"] = "Copiar historial de botín",
   ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.",
+  ["you're not attuned for %s"] = "no estás armonizado para %s",
 }

@@ -84,3 +84,23 @@ def test_profession_gaps_on_crafters():
     assert "Greater Fire Protection Potion" not in gaps
     alice.ns.ShowCrafters()
     assert not alice.errors()
+
+
+def test_home_says_when_youre_not_attuned():
+    guild = Guild(M)
+    alice = guild["Alice"]
+    alice.ns.db.welcomed = True
+    alice.ns.CreateRaid("Molten Core", int(guild.clock) + 3600, "")
+    guild.run(2)
+    assert alice.ns.HaveAttunement("mc") is False
+    alice.ns.OpenPanel("home")
+    alice.ns.RefreshPanel()
+    rd = Renderer(alice)
+    texts = "\n".join(str(fs["_GetText"] or "") for fs in walk_text(rd, alice.lua.eval("WarcrestPanel")))
+    assert "you're not attuned for MC" in texts
+    alice.run("questsDone[7848] = true")
+    assert alice.ns.HaveAttunement("mc") is True
+    alice.ns.RefreshPanel()
+    texts = "\n".join(str(fs["_GetText"] or "") for fs in walk_text(rd, alice.lua.eval("WarcrestPanel")))
+    assert "not attuned" not in texts
+    assert not alice.errors()
