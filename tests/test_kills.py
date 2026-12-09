@@ -196,3 +196,13 @@ def test_kill_feed_window():
     a.run('SlashCmdList.WARCREST("feed")')
     assert not win.IsShown(win) and not a.ns.db.killFeed
     assert not a.errors()
+
+
+def test_title_preview_for_kill_alerts():
+    guild = Guild([("Alice", 1)])
+    a = guild["Alice"].ns
+    assert a.KillPreview("Bob", "level", "Really Did") == "Bob Really Did kill Grak in Duskwood"
+    assert a.KillPreview("Bob", "avenger", "the Avenger") == "Bob the Avenger killed Grak in Duskwood"
+    assert a.KillPreview("Bob", None, None) == "Bob killed Grak in Duskwood"
+    a.ShowTitleChooser()
+    assert not guild["Alice"].errors()

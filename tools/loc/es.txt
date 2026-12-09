@@ -3325,3 +3325,5 @@
 3325	Responde a 5 llamadas de ayuda en una semana.
 3326	Agradecido
 3327	Recibe las gracias de miembros de la hermandad 10 veces.
+3328	En un aviso de muerte
+3329	Bosque del Ocaso

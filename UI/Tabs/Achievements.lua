@@ -104,6 +104,17 @@ local function BuildChooser()
         refreshChooser()
         if ns.RefreshPanel then ns.RefreshPanel() end
       end)
+      -- A preview: how a kill alert would read with this title.
+      row:SetScript("OnEnter", function(self)
+        local r = self.item
+        if not r then return end
+        local me = Ambiguate(UnitName("player"), "short")
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(ns.T("On a kill alert"))
+        GameTooltip:AddLine(ns.KillPreview(me, r.id ~= "" and r.id or nil, r.id ~= "" and ns.T(r.title) or nil), 1, 0.82, 0, true)
+        GameTooltip:Show()
+      end)
+      row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     end,
     function(row, r)
       local current = chooser.pendingId or currentTitle()

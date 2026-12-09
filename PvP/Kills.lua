@@ -379,6 +379,15 @@ local KILL_JOKES = {
   vendetta = "%s Holds a Grudge, and %s just found out in %s",
 }
 
+-- How a kill alert reads with a title (the title chooser's preview).
+function ns.KillPreview(name, titleId, titleText)
+  local joke = titleId and KILL_JOKES[titleId]
+  local zone = ns.T("Duskwood")
+  if joke then return ns.TF(joke, name, "Grak", zone) end
+  local who = titleText and titleText ~= "" and (name .. " " .. titleText) or name
+  return ns.TF("%s killed %s in %s", who, "Grak", zone)
+end
+
 function ns.DescribeKill(k, titled)
   local kb = ns.KillingBlow(k)
   local line

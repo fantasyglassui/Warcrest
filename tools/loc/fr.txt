@@ -3325,3 +3325,5 @@
 3325	Répondez à 5 appels à l'aide en une semaine.
 3326	Remercié
 3327	Soyez remercié 10 fois par des membres de la guilde.
+3328	Dans une alerte de victoire
+3329	Bois de la Pénombre

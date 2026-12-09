@@ -3325,3 +3325,5 @@
 3325	Beantworte 5 Hilferufe in einer Woche.
 3326	Bedankt
 3327	Werde 10-mal von Gildenmitgliedern bedankt.
+3328	In einer Kill-Meldung
+3329	Dämmerwald

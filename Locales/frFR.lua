@@ -3334,4 +3334,6 @@ ns.LOCALES.frFR = {
   ["Answer 5 calls for help in one week."] = "Répondez à 5 appels à l'aide en une semaine.",
   ["Thanked"] = "Remercié",
   ["Be thanked by guildmates 10 times."] = "Soyez remercié 10 fois par des membres de la guilde.",
+  ["On a kill alert"] = "Dans une alerte de victoire",
+  ["Duskwood"] = "Bois de la Pénombre",
 }

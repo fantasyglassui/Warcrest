@@ -3334,4 +3334,6 @@ ns.LOCALES.esES = {
   ["Answer 5 calls for help in one week."] = "Responde a 5 llamadas de ayuda en una semana.",
   ["Thanked"] = "Agradecido",
   ["Be thanked by guildmates 10 times."] = "Recibe las gracias de miembros de la hermandad 10 veces.",
+  ["On a kill alert"] = "En un aviso de muerte",
+  ["Duskwood"] = "Bosque del Ocaso",
 }

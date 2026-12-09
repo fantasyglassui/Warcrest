@@ -3334,4 +3334,6 @@ ns.LOCALES.deDE = {
   ["Answer 5 calls for help in one week."] = "Beantworte 5 Hilferufe in einer Woche.",
   ["Thanked"] = "Bedankt",
   ["Be thanked by guildmates 10 times."] = "Werde 10-mal von Gildenmitgliedern bedankt.",
+  ["On a kill alert"] = "In einer Kill-Meldung",
+  ["Duskwood"] = "Dämmerwald",
 }

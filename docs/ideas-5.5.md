@@ -166,7 +166,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 147. [M] **Achievement hints.** A short hint for hidden achievements once someone in the guild has them. · *Skipped: the only hidden achievement belongs to one named player, so a hint would give nothing away to anyone else*
 148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *Skipped: Home already shows today's rep against the 1,000-a-day cap, which is the goal that matters*
 149. [M] **New achievements:** Help Arrived (answer 10 calls), Peacekeeper (answer 5 calls in a week), Thanked (10 shout-outs). · **Done** (worked out from the help call and thanks records everyone already has)
-150. [M] **Title preview.** See how a title looks on a banner before picking it. · *To do*
+150. [M] **Title preview.** See how a title looks on a banner before picking it. · **Done** (hover a title in the chooser: how a kill alert reads with it, joke alerts included)
 151. [M] **Rep for mentoring.** A buddy earns a small bonus when their new member hits level 60 (counted from shared data). · *To do*
 152. [L] **Achievement feed.** A scrolling list of everything earned in the guild today. · *To do*
 153. [S] **Rep rank colours on the roster.** An option to colour roster names by rep rank instead of class. · *To do*
