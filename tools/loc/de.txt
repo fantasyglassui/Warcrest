@@ -3239,3 +3239,17 @@
 3239	Geschrieben von %s am %s.
 3240	die Gildenregeln, falls deine Offiziere sie aufgeschrieben haben
 3241	Offiziere: %s schreibt die Gildenregeln (hier und mit /warcrest rules zu sehen), und %s eine Willkommensnachricht, die neue Mitglieder einmal auf der Startseite sehen.
+3242	Noch keine Vorlagen
+3243	Aus einer Vorlage
+3244	Wiederholen
+3245	Erstellt dieselbe Veranstaltung jede Woche am gleichen Tag zur gleichen Zeit, damit Gildenmitglieder auf jede antworten können.
+3246	Vorlagen
+3247	Fülle das Formular mit einer Veranstaltung aus, die du mit Als Vorlage speichern gesichert hast.
+3248	%d wöchentliche Veranstaltungen erstellt.
+3249	Als Vorlage speichern
+3250	Behält Art, Name, Uhrzeit, Dauer und Notizen dieser Veranstaltung (auf diesem Computer), um das Formular nächstes Mal mit einem Klick auszufüllen.
+3251	Gib der Veranstaltung zuerst einen Namen.
+3252	„%s“ als Vorlage gespeichert.
+3253	Nur einmal
+3254	Wöchentlich, 4 Wochen
+3255	Wöchentlich, 8 Wochen

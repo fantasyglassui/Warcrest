@@ -3239,3 +3239,17 @@
 3239	Escrito por %s el %s.
 3240	las normas de la hermandad, si tus oficiales las han escrito
 3241	Oficiales: %s escribe las normas de la hermandad (se ven aquí y con /warcrest rules), y %s un mensaje de bienvenida que los nuevos miembros ven una vez en el inicio.
+3242	Aún no hay plantillas
+3243	Desde una plantilla
+3244	Repetir
+3245	Crea el mismo evento cada semana el mismo día y a la misma hora, para que los miembros puedan responder a cada uno.
+3246	Plantillas
+3247	Rellena el formulario con un evento que guardaste con Guardar como plantilla.
+3248	Se crearon %d eventos semanales.
+3249	Guardar como plantilla
+3250	Guarda el tipo, nombre, hora, duración y notas de este evento (en este ordenador), para rellenar el formulario con un clic la próxima vez.
+3251	Ponle primero un nombre al evento.
+3252	Se guardó «%s» como plantilla.
+3253	Solo una vez
+3254	Semanal, 4 semanas
+3255	Semanal, 8 semanas

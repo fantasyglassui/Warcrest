@@ -80,8 +80,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 89. [M] **Guild calendar export.** A text list of the next two weeks of raids and events for Discord. · **Done**
 90. [M] **Welcome message.** Officers write a welcome text new members see once on Home. · **Done** (/wc welcome set ...; shown once on Home to members who joined in the last two weeks)
 91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · **Done** in part (/wc rules set ...; shown at the top of Help > Getting started and with /wc rules. No "read" tick: knowing who read them would need sharing more)
-92. [M] **Event templates.** Save an event (PvP night, Onyxia run) as a template to repeat it. · *To do*
-93. [M] **Repeating events.** Make a guild event repeat weekly. · *To do*
+92. [M] **Event templates.** Save an event (PvP night, Onyxia run) as a template to repeat it. · **Done** (Save as template and From a template on the new event form; kept on your computer)
+93. [M] **Repeating events.** Make a guild event repeat weekly. · **Done** (Repeat: weekly for 4 or 8 weeks; each week is its own event, so answers stay separate)
 94. [M] **Who's in my zone.** Guild > Roster filter: guildmates in the same zone as you. · **Done**
 95. [M] **Same zone, same level.** Guild > Groups marks guildmates in your zone within five levels, for questing together. · *Skipped: Guild > Levelling already lists guildmates near your level, the ones in your zone first*
 96. [M] **Main-change requests.** A member asks officers to swap which character counts as main for DKP. · *To do*

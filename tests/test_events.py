@@ -113,3 +113,25 @@ def test_events_as_text_for_discord():
     alice.ns.OpenPanel("events")
     alice.ns.OpenPanel("calendar")
     assert not alice.errors()
+
+
+def test_weekly_events_and_templates():
+    guild = Guild(M)
+    bob, cara = guild["Bob"], guild["Cara"]
+    t = int(guild.clock) + 3600
+    starts = bob.lua.table_from([t + i * 7 * 86400 for i in range(4)])
+    first, made = bob.ns.CreateGuildEvents("pvp", "Tarren Mill raid", starts, "Meet at Southshore", 90)
+    guild.run(3)
+    assert made == 4 and first.title == "Tarren Mill raid"
+    titles = [e.title for e in cara.ns.GuildEvents().values()]
+    assert titles.count("Tarren Mill raid") == 4
+    # Templates are kept on your computer, newest first, one per name.
+    assert not bob.ns.SaveEventTemplate(bob.lua.eval('{ title = "" }'))
+    assert bob.ns.SaveEventTemplate(bob.lua.eval('{ etype = "pvp", title = "Tarren Mill raid", time = "21:00", mins = 90, notes = "x" }'))
+    assert bob.ns.SaveEventTemplate(bob.lua.eval('{ etype = "nonsense", title = "Kazzak", time = "19:00", mins = 60, notes = "" }'))
+    assert bob.ns.SaveEventTemplate(bob.lua.eval('{ etype = "pvp", title = "Tarren Mill raid", time = "20:00", mins = 120, notes = "y" }'))
+    tpl = list(bob.ns.EventTemplates().values())
+    assert [x.title for x in tpl] == ["Tarren Mill raid", "Kazzak"] and tpl[0].time == "20:00" and tpl[1].etype == "other"
+    bob.ns.UI.NewGuildEvent()
+    bob.ns.RefreshPanel()
+    assert not bob.errors()

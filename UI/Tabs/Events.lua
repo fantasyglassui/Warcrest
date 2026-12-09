@@ -16,6 +16,8 @@ local view = "event"   -- "event" or "new"
 local tabView = "events" -- "events" or "polls"
 local TAB
 local newDay, newType, newMins = 0, "pvp", 120
+local newRepeat = 1
+local REPEATS = { { 1, "Just once" }, { 4, "Weekly, 4 weeks" }, { 8, "Weekly, 8 weeks" } }
 
 local LEFT_W = 280
 local RIGHT_X = LEFT_W + 14
@@ -148,6 +150,12 @@ local function Refresh()
     RefreshEvent(e)
   else
     P.newDayText:SetText(ns.Date("%A, %b %d", dayStart(newDay)))
+    local tpl = ns.EventTemplates()
+    local topts = {}
+    for i, t in ipairs(tpl) do topts[#topts + 1] = { i, t.title } end
+    P.newTemplate.options = #topts > 0 and topts or { { 0, ns.T("No templates yet") } }
+    P.newTemplate:SetText(#topts > 0 and ns.T("From a template") or ns.T("No templates yet"))
+    UI.SetEnabled(P.newTemplate, #topts > 0)
   end
 end
 
@@ -340,14 +348,39 @@ local function BuildNewView(parent)
   P.newNotes:SetHeight(26)
   P.newNotes:SetPoint("TOPLEFT", 18, -224)
 
+  -- Repeat it weekly: the same event on the same day of the week.
+  UI.FieldLabel(n, "Repeat", 18, -260)
+  P.newRepeat = UI.Cycle(n, 200, REPEATS, function(v) newRepeat = v end)
+  P.newRepeat:SetHeight(26)
+  P.newRepeat:SetPoint("TOPLEFT", 18, -272)
+  UI.Tooltip(P.newRepeat, "Repeat", "Makes the same event each week on the same day and time, so guildmates can answer each one.")
+  -- Templates: events you run often.
+  P.newTemplate = UI.Dropdown(n, RIGHT_W - 36 - 206, { { 0, "" } }, function(v)
+    local t = ns.EventTemplates()[v]
+    if not t then return end
+    newType, newMins = t.etype, t.mins
+    P.newType:SetValue(t.etype)
+    P.newTitle:SetText(t.title)
+    P.newTime:SetText(t.time)
+    P.newNotes:SetText(t.notes)
+    for i, o in ipairs(LENGTHS) do
+      if o[1] == t.mins then P.newLength.index, P.newLength.value = i, o[1]; P.newLength:SetText(o[2]) end
+    end
+  end)
+  P.newTemplate:SetHeight(26)
+  P.newTemplate:SetPoint("LEFT", P.newRepeat, "RIGHT", 6, 0)
+  UI.Tooltip(P.newTemplate, "Templates", "Fill in the form from an event you saved with Save as template.")
+
   local create = UI.Button(n, "Create event", 120, "primary")
   create:SetHeight(28)
-  create:SetPoint("TOPLEFT", 18, -270)
+  create:SetPoint("TOPLEFT", 18, -316)
   create:SetScript("OnClick", function()
     local seconds = parseTime(P.newTime:GetText())
     if not seconds then ns.Say("Enter the start time like 20:00.") return end
-    local e = ns.CreateGuildEvent(newType, P.newTitle:GetText(), dayStart(newDay) + seconds,
-      strtrim(P.newNotes:GetText() or ""), newMins)
+    local starts = {}
+    for i = 1, newRepeat do starts[i] = dayStart(newDay + (i - 1) * 7) + seconds end
+    local e, made = ns.CreateGuildEvents(newType, P.newTitle:GetText(), starts, strtrim(P.newNotes:GetText() or ""), newMins)
+    if e and made > 1 then ns.Say(ns.TF("Made %d weekly events.", made)) end
     if e then
       selectedId, view = e.id, "event"
       P.newTitle:SetText("")
@@ -359,6 +392,16 @@ local function BuildNewView(parent)
   back:SetHeight(28)
   back:SetPoint("LEFT", create, "RIGHT", 6, 0)
   back:SetScript("OnClick", function() view = "event"; ns.RefreshPanel() end)
+  local save = UI.Button(n, "Save as template", 140)
+  save:SetHeight(28)
+  save:SetPoint("LEFT", back, "RIGHT", 6, 0)
+  save:SetScript("OnClick", function()
+    if ns.SaveEventTemplate({ etype = newType, title = P.newTitle:GetText(), time = strtrim(P.newTime:GetText() or ""),
+        mins = newMins, notes = strtrim(P.newNotes:GetText() or "") }) then
+      ns.RefreshPanel()
+    end
+  end)
+  UI.Tooltip(save, "Save as template", "Keeps this event's kind, name, time, length and notes (on this computer), to fill the form in one click next time.")
 end
 
 local function Build(page)

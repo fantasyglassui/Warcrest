@@ -14,6 +14,7 @@
 - Guild > Crafters says which **raid potions and flasks** nobody in the guild has shared yet.
 - Guild > Groups: tick **Ping me** for a soft sound when a new group wants your role, and post **one of your last groups** again in two clicks.
 - **Guild quotes:** officers pin memorable guild chat lines with `/wc quote` (it lists the last few lines to pick from). Home shows one a day on the poll card when no poll is open.
+- Events: **repeat weekly** (4 or 8 weeks), and **templates** for events you run often.
 - Events: **Copy for Discord**, who's going on hover, and the **next two weeks** of raids and events from the Calendar.
 
 ### PvP

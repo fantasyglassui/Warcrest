@@ -3239,3 +3239,17 @@
 3239	Écrit par %s le %s.
 3240	les règles de la guilde, si vos officiers les ont écrites
 3241	Officiers : %s écrit les règles de la guilde (affichées ici et avec /warcrest rules), et %s un message de bienvenue que les nouveaux membres voient une fois sur l'accueil.
+3242	Pas encore de modèles
+3243	À partir d'un modèle
+3244	Répéter
+3245	Crée le même événement chaque semaine, même jour, même heure, pour que les membres puissent répondre à chacun.
+3246	Modèles
+3247	Remplit le formulaire avec un événement enregistré via Enregistrer comme modèle.
+3248	%d événements hebdomadaires créés.
+3249	Enregistrer comme modèle
+3250	Garde le type, le nom, l'heure, la durée et les notes de cet événement (sur cet ordinateur), pour remplir le formulaire en un clic la prochaine fois.
+3251	Donnez d'abord un nom à l'événement.
+3252	« %s » enregistré comme modèle.
+3253	Une seule fois
+3254	Chaque semaine, 4 semaines
+3255	Chaque semaine, 8 semaines
