@@ -353,6 +353,11 @@ local function fill(p)
   else
     lines[#lines + 1] = ns.T("Most killed: nobody yet")
   end
+  -- Who they fight alongside most (kills they both had a hand in).
+  if p.partner then
+    lines[#lines + 1] = ns.TP(p.partnerCount, "Fights alongside: %s, 1 kill together", "Fights alongside: %s, %d kills together",
+      col("text", p.partner), p.partnerCount)
+  end
   f.pvpLines:SetText(table.concat(lines, "\n"))
 
   f.dkp.number:SetText(ns.UsesDKP() and p.dkp or "-")

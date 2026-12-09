@@ -92,9 +92,28 @@ function M.Build(page)
   local place = UI.Box(side, 0, 0, SIDE_W, 236, "Place a bounty")
   M.place = place
   UI.FieldLabel(place, "Enemy player", 14, -40)
-  M.target = UI.EditBox(place, INNER, 24)
+  M.target = UI.EditBox(place, INNER - 96, 24)
   M.target:SetHeight(26)
   M.target:SetPoint("TOPLEFT", 14, -54)
+  -- Suggest: the Wanted players who killed the most guildmates this week.
+  M.suggest = UI.Button(place, "Suggest", 90)
+  M.suggest:SetHeight(26)
+  M.suggest:SetPoint("LEFT", M.target, "RIGHT", 6, 0)
+  M.suggest:SetScript("OnClick", function()
+    local list = ns.BountySuggestions(5)
+    if #list == 0 then ns.Say(ns.T("No Wanted player has killed guildmates in the last 7 days.")) return end
+    M.suggestAt = ((M.suggestAt or 0) % #list) + 1
+    local s = list[M.suggestAt]
+    M.target:SetText(s.name)
+    M.note:SetText(ns.TP(s.count, "Killed a guildmate this week", "Killed %d guildmates this week", s.count))
+  end)
+  UI.Tooltip(M.suggest, "Suggest a target", function()
+    local list = ns.BountySuggestions(5)
+    if #list == 0 then return ns.T("No Wanted player has killed guildmates in the last 7 days.") end
+    local lines = { ns.T("Wanted players who killed the most guildmates in the last 7 days. Click again for the next one.") }
+    for i, s in ipairs(list) do lines[#lines + 1] = ("%d. %s (%d)"):format(i, s.name, s.count) end
+    return table.concat(lines, "\n")
+  end)
   M.rewardLabel = UI.FieldLabel(place, "Reward (DKP)", 14, -90)
   M.amount = UI.EditBox(place, 90, 4)
   M.amount:SetHeight(26)

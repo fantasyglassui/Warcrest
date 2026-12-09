@@ -195,6 +195,13 @@ function M.Refresh()
     lines[#lines + 1] = diff > 0 and (UI.Code("good") .. ns.TF("We're ahead by %d.", diff) .. "|r")
       or (diff < 0 and (UI.Code("bad") .. ns.TF("They're ahead by %d.", -diff) .. "|r") or ns.T("Dead even."))
   end
+  -- This week's score (since the weekly reset) next to the all-time one.
+  local function scoreIn(f, t)
+    for _, r in ipairs(ns.GuildWar(f, t)) do if r.guild == found.guild then return r end end
+    return { kills = 0, deaths = 0 }
+  end
+  local wFrom, wTo = ns.WeekRange(0)
+  lines[#lines + 1] = ns.TF("This week: %s  ·  All time: %s", score(scoreIn(wFrom, wTo)), score(scoreIn(nil, nil)))
   local a, an, b, bn = topHands(found.guild, fromT, toT)
   if a then lines[#lines + 1] = ns.TF("Our top hunter: %s (%d)", UI.Code("text") .. a .. "|r", an) end
   if b then lines[#lines + 1] = ns.TF("Their worst: %s (%d)", RIVAL .. b .. "|r", bn) end

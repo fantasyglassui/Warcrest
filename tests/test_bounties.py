@@ -109,3 +109,30 @@ def test_bounties_view_renders(tmp_path):
     rd = Renderer(me)
     rd.render(me.lua.eval("WarcrestPanel"), str(tmp_path / "bounties.png"))
     assert not me.errors()
+
+
+def test_suggestions_are_wanted_players_who_killed_guildmates_this_week():
+    guild = Guild(MEMBERS)
+    ready(guild)
+    set_guild(guild, bounties=True)
+    olly = guild["Olly"]
+    t = int(guild.clock)
+
+    def death(at, who, killer):
+        olly.ns.MergeDeath(olly.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "STV", killer = "%s" }'
+                                         % (at, who, killer)))
+    for i in range(4):
+        death(t - 600 - i * 900, "Bob", "Grak-Realm")
+    for i in range(2):
+        death(t - 900 - i * 900, "Cara", "Zug-Realm")
+    death(t - 9 * 86400, "Cara", "Oldie-Realm")       # too long ago
+    death(t - 9 * 86400 - 900, "Cara", "Oldie-Realm")
+    olly.ns.OnHistoryChanged()
+    got = [(s.name, s.count) for s in olly.ns.BountySuggestions(5).values()]
+    assert got[0] == ("Grak", 4) and all(n != "Oldie" for n, _ in got)
+    assert olly.ns.PlaceBounty("Grak", 10, "")
+    guild.run(3)
+    assert all(s.name != "Grak" for s in olly.ns.BountySuggestions(5).values())
+    olly.ns.OpenPanel("wanted", "bounties")
+    olly.ns.RefreshPanel()
+    assert not olly.errors()

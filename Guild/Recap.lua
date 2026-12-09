@@ -30,10 +30,13 @@ end
 -- The kill of the week: the one that ended the longest run of guildmate kills
 -- by one enemy (2 or more), else the kill on the highest-level enemy.
 -- { kill = k, by = killing blow, ended = guildmates they'd killed, level }
-function ns.KillOfTheWeek(fromT, toT, kills)
-  kills = kills or ns.QueryKills("all", fromT, toT)
+-- When we killed each enemy, and when each enemy killed a guildmate:
+-- key -> { times }. Built once per change to the logs.
+local runIndex, runStamp
+local function runs()
+  local stamp = (ns.HistoryVersion and ns.HistoryVersion() or 0) .. ":" .. #(ns.db.killLog or {}) .. ":" .. #(ns.db.deathLog or {})
+  if runIndex and runStamp == stamp then return runIndex end
   local function key(name) return ns.Key(Ambiguate(name or "", "short")) end
-  -- When we killed each enemy, and when each enemy killed a guildmate.
   local killedAt, killsBy = {}, {}
   for _, k in ipairs(ns.db.killLog or {}) do
     local v = key(k.victim)
@@ -47,21 +50,52 @@ function ns.KillOfTheWeek(fromT, toT, kills)
       table.insert(killsBy[v], d.t)
     end
   end
+  runIndex, runStamp = { killedAt = killedAt, killsBy = killsBy }, stamp
+  return runIndex
+end
+
+-- How many guildmates the victim of a kill had killed since we last killed
+-- them: the enemy streak this kill ended.
+function ns.EnemyRunEnded(k)
+  local idx = runs()
+  local v = ns.Key(Ambiguate(k.victim or "", "short"))
+  local since = 0
+  for _, t in ipairs(idx.killedAt[v] or {}) do if t < k.t and t > since then since = t end end
+  local ended = 0
+  for _, t in ipairs(idx.killsBy[v] or {}) do if t > since and t < k.t then ended = ended + 1 end end
+  return ended
+end
+
+function ns.KillOfTheWeek(fromT, toT, kills)
+  kills = kills or ns.QueryKills("all", fromT, toT)
   local best
   for _, k in ipairs(kills) do
-    local v = key(k.victim)
-    -- Their run: guildmates they killed since we last killed them.
-    local since = 0
-    for _, t in ipairs(killedAt[v] or {}) do if t < k.t and t > since then since = t end end
-    local ended = 0
-    for _, t in ipairs(killsBy[v] or {}) do if t > since and t < k.t then ended = ended + 1 end end
-    local c = { kill = k, by = ns.KillingBlow(k), ended = ended, level = tonumber(k.level) or 0 }
+    local c = { kill = k, by = ns.KillingBlow(k), ended = ns.EnemyRunEnded(k), level = tonumber(k.level) or 0 }
     c.score = c.ended >= 2 and (1000 + c.ended) or c.level
     if c.score > 0 and c.by and (not best or c.score > best.score or (c.score == best.score and k.t > best.kill.t)) then
       best = c
     end
   end
   return best
+end
+
+-- Streak enders: who ended the most enemy streaks (an enemy who had killed 2
+-- or more guildmates in a row) between two times: { { name, count } }, most first.
+function ns.StreakEnders(fromT, toT, n)
+  local by, names = {}, {}
+  for _, k in ipairs(ns.QueryKills("all", fromT, toT)) do
+    local who = ns.KillingBlow(k)
+    if who and ns.EnemyRunEnded(k) >= 2 then
+      local key = ns.Key(who)
+      by[key] = (by[key] or 0) + 1
+      names[key] = Ambiguate(who, "short")
+    end
+  end
+  local out = {}
+  for key, c in pairs(by) do out[#out + 1] = { name = names[key], count = c } end
+  table.sort(out, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.name < b.name end)
+  while n and #out > n do table.remove(out) end
+  return out
 end
 
 -- Everything the recap says about one week. offset -1 = last week, 0 = this week so far.

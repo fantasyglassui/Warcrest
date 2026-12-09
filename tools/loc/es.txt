@@ -3180,3 +3180,21 @@
 3180	Tu resistencia al fuego: %d
 3181	Tu resistencia a la naturaleza: %d
 3182	Tu resistencia a la escarcha: %d
+3183	Sugerir
+3184	Ningún jugador buscado ha matado a miembros de la hermandad en los últimos 7 días.
+3185	Sugerir un objetivo
+3186	Los jugadores buscados que más miembros de la hermandad han matado en los últimos 7 días. Haz clic otra vez para el siguiente.
+3187	Rompedor de rachas: nadie aún
+3188	Rompedores de rachas
+3189	Golpes de gracia a un enemigo que había matado a dos o más miembros de la hermandad seguidos, en el periodo elegido arriba.
+3190	Esta semana: %s  ·  En total: %s
+3191	¡La %s muerte de la hermandad este mes!
+3192	%s.ª
+3193	La logró %s, sobre %s en %s.
+3194	Más ayudas: %s (%d).
+3195	Lucha junto a: %s, 1 muerte juntos
+3196	Lucha junto a: %s, %d muertes juntos
+3197	Mató a un miembro de la hermandad esta semana
+3198	Mató a %d miembros de la hermandad esta semana
+3199	Rompedor de rachas: %s · 1 racha enemiga rota
+3200	Rompedor de rachas: %s · %d rachas enemigas rotas

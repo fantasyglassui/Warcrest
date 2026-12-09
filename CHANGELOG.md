@@ -19,6 +19,12 @@
 - PvP > Kills: pick a **zone** to see only the kills there. Wanted: sort by **last seen**. The PvP menu says when a Wanted player was just spotted.
 - Kill alerts in your zone say **near you**. Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
 - Battles: this week's wins and losses at the top, and **One line** to paste in guild chat.
+- **Kill milestones:** a banner for the guild's 100th, 500th and 1,000th kill of the month.
+- Guild wars: the picked guild shows **this week's score** next to the all-time one.
+- Player cards say who someone **fights alongside** most.
+- PvP > Kills names the **streak ender**: who ended the most enemy streaks (hover for the top five).
+- Bounties: **Suggest** fills in the Wanted player who killed the most guildmates this week.
+- Battle reports name who had the **most assists**.
 - The weekly recap adds the **kill of the week**, the guild's K/D, the enemy guild fought most and calls for help answered.
 
 ### Raids and loot

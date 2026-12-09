@@ -149,6 +149,12 @@ def test_kill_of_the_week():
     lines = bob.ns.RecapLines(r)
     text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
     assert "Kill of the week: Alice killed Grak, ending a run of 3 guildmates killed." in text
+    # Alice is the streak ender: Bob's kill of Grak ended a run of only one.
+    enders = list(bob.ns.StreakEnders(t - 3600, t + 3600).values())
+    assert [(e.name, e.count) for e in enders] == [("Alice", 1)]
+    bob.ns.OpenPanel("kills")
+    bob.ns.RefreshPanel()
+    assert not bob.errors()
 
 
 def test_kd_most_fought_guild_and_help_calls_in_the_recap():

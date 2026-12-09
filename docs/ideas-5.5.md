@@ -26,15 +26,15 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 49. [S] **Help call count on the card.** The player card shows how many calls for help someone answered. · **Done**
 50. [S] **Rival guild of the week.** The recap names the enemy guild the guild fought most. · **Done**
 51. [S] **Battles: copy one line.** A short one-line summary of a battle to paste in guild chat. · **Done**
-52. [M] **Kill milestones.** A banner at the guild's 100th, 500th and 1,000th kill of the month. · *To do*
-53. [M] **Guild war score this week.** Each rival on PvP > Guild wars shows this week's score next to the all-time one. · *To do*
-54. [M] **PvP partners.** The player card shows who someone has killed most enemies alongside. · *To do*
-55. [M] **Streak ender board.** Who has ended the most enemy streaks this month. · *To do*
-56. [M] **Bounty suggestions.** PvP > Bounties suggests the Wanted players who killed the most guildmates this week. · *To do*
-57. [M] **Wanted decay.** Enemies not seen for 60 days drop to the bottom of the Wanted list, greyed. · *To do*
-58. [M] **Night watch roster.** Guildmates can tick "on call" for help calls; Home shows how many are on call now. · *To do*
-59. [M] **Battle MVP.** Battle reports name the guildmate with the most assists, not just the top killer. · *To do*
-60. [M] **Wanted reasons.** Officers can add a short public reason to a Wanted player ("camps the Searing Gorge flight path"). · *To do*
+52. [M] **Kill milestones.** A banner at the guild's 100th, 500th and 1,000th kill of the month. · **Done** (100th, 500th and 1,000th; kills caught up later count quietly)
+53. [M] **Guild war score this week.** Each rival on PvP > Guild wars shows this week's score next to the all-time one. · **Done** (on the picked guild's details)
+54. [M] **PvP partners.** The player card shows who someone has killed most enemies alongside. · **Done**
+55. [M] **Streak ender board.** Who has ended the most enemy streaks this month. · **Done** (a line under Top head hunters, with the top five on hover)
+56. [M] **Bounty suggestions.** PvP > Bounties suggests the Wanted players who killed the most guildmates this week. · **Done** (Suggest button by the target box)
+57. [M] **Wanted decay.** Enemies not seen for 60 days drop to the bottom of the Wanted list, greyed. · *Skipped: the Wanted list only counts kills from the last 30 days, so enemies who stop ganking already drop off on their own*
+58. [M] **Night watch roster.** Guildmates can tick "on call" for help calls; Home shows how many are on call now. · *Skipped: needs a new shared on-call status for everyone; calls for help already reach every guildmate online with Warcrest, and they can choose to hear only low-level calls*
+59. [M] **Battle MVP.** Battle reports name the guildmate with the most assists, not just the top killer. · **Done** (named for the most assists, 2 or more)
+60. [M] **Wanted reasons.** Officers can add a short public reason to a Wanted player ("camps the Searing Gorge flight path"). · *Skipped: would need a new shared record kind; the bounty note and private enemy notes cover it*
 61. [M] **Kill feed window.** A small movable window with the last ten guild kills, for streamers. · *To do*
 62. [M] **Protect the lowbies.** A weekly count of how many times level 60s killed an enemy that had just killed a low-level guildmate. · *To do*
 63. [M] **War declarations.** Officers write a short reason when marking a rival, shown on the Guild wars row. · *To do*
@@ -46,7 +46,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 69. [S] **Quiet help calls at max level.** Option to only hear calls for help from guildmates below a level you pick. · **Done**
 70. [S] **Wanted count on the sidebar.** The PvP section shows a badge when a Wanted player was seen in the last 10 minutes. · **Done**
 71. [S] **Kill alert with your zone.** When a guildmate gets a kill in the zone you're in, the banner says "near you". · **Done**
-161. [S] **Deaths by enemy guild.** PvP > Guild wars shows, for each enemy guild, which of their players killed guildmates most. · *To do*
+161. [S] **Deaths by enemy guild.** PvP > Guild wars shows, for each enemy guild, which of their players killed guildmates most. · *Skipped: already there (Their worst, on the picked guild's details)*
 162. [S] **Wanted player's guild.** The Wanted list shows the enemy's guild when a guildmate has seen it. · *To do*
 163. [M] **Kill alerts with assists.** "Bob killed Grak with Lyra and Tom" when guildmates helped. · *To do*
 181. [S] **Your first kill.** The player card shows the date and enemy of someone's first recorded kill. · *To do*

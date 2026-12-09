@@ -3180,3 +3180,21 @@
 3180	Deine Feuerresistenz: %d
 3181	Deine Naturresistenz: %d
 3182	Deine Frostresistenz: %d
+3183	Vorschlagen
+3184	Kein Gesuchter hat in den letzten 7 Tagen Gildenmitglieder getötet.
+3185	Ziel vorschlagen
+3186	Gesuchte, die in den letzten 7 Tagen die meisten Gildenmitglieder getötet haben. Klicke erneut für den nächsten.
+3187	Serienbrecher: noch niemand
+3188	Serienbrecher
+3189	Todesstöße gegen einen Feind, der zwei oder mehr Gildenmitglieder in Folge getötet hatte, im oben gewählten Zeitraum.
+3190	Diese Woche: %s  ·  Insgesamt: %s
+3191	Der %s Kill der Gilde diesen Monat!
+3192	%s.
+3193	%s hat ihn geschafft, an %s in %s.
+3194	Meiste Mithilfe: %s (%d).
+3195	Kämpft an der Seite von: %s, 1 gemeinsamer Kill
+3196	Kämpft an der Seite von: %s, %d gemeinsame Kills
+3197	Hat diese Woche ein Gildenmitglied getötet
+3198	Hat diese Woche %d Gildenmitglieder getötet
+3199	Serienbrecher: %s · 1 feindliche Serie beendet
+3200	Serienbrecher: %s · %d feindliche Serien beendet

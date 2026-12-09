@@ -26,7 +26,7 @@ local function addTo(side, name, guild)
   local k = key(name)
   local e = side[k]
   if not e then
-    e = { name = Ambiguate(name, "short"), kills = 0, deaths = 0 }
+    e = { name = Ambiguate(name, "short"), kills = 0, deaths = 0, assists = 0 }
     side[k] = e
   end
   if guild and guild ~= "" then e.guild = guild end
@@ -35,7 +35,7 @@ end
 
 -- Every battle in the history, newest first:
 -- { id, zone, from, to, ours = { key = { name, kills, deaths } }, theirs = { ... },
---   ourKills, theirKills, top = { name, kills }, events }
+--   ourKills, theirKills, top = { name, kills }, helper = { name, assists } (2 or more), events }
 local cache, cacheStamp
 function ns.Battles()
   local stamp = (ns.HistoryVersion and ns.HistoryVersion() or 0) .. "/" .. #(ns.db.killLog or {}) .. "/"
@@ -73,7 +73,7 @@ function ns.Battles()
       local kb = ns.KillingBlow(k)
       for _, n in ipairs(k.killers or {}) do
         local m = addTo(b.ours, n)
-        if n == kb then m.kills = m.kills + 1 end
+        if n == kb then m.kills = m.kills + 1 else m.assists = m.assists + 1 end
       end
       local v = addTo(b.theirs, k.victim, k.vg or (ns.EnemyGuild and ns.EnemyGuild(k.victim)))
       v.deaths = v.deaths + 1
@@ -96,6 +96,11 @@ function ns.Battles()
     for _, m in pairs(b.ours) do
       if m.kills > 0 and (not b.top or m.kills > b.top.kills or (m.kills == b.top.kills and m.name < b.top.name)) then
         b.top = m
+      end
+      -- The battle's helper: the most assists (2 or more).
+      if m.assists >= 2 and (not b.helper or m.assists > b.helper.assists
+          or (m.assists == b.helper.assists and m.name < b.helper.name)) then
+        b.helper = m
       end
     end
   end
@@ -139,7 +144,8 @@ function ns.BattleReportLines(b)
     ns.TF("Battle in %s, %s, %d min.", b.zone, ns.Date("%b %d %H:%M", b.from), mins),
     ns.TF("Us: %d guild members. Them: %d (%s).", count(b.ours), count(b.theirs), ns.BattleGuilds(b)),
     ns.TF("Kills: we got %d, they got %d.", b.ourKills, b.theirKills)
-      .. (b.top and ("  " .. ns.TF("Top killer: %s (%d).", b.top.name, b.top.kills)) or ""),
+      .. (b.top and ("  " .. ns.TF("Top killer: %s (%d).", b.top.name, b.top.kills)) or "")
+      .. (b.helper and ("  " .. ns.TF("Most assists: %s (%d).", b.helper.name, b.helper.assists)) or ""),
     ns.T(result == "won" and "We won." or (result == "lost" and "They won." or "Dead even.")),
   }
   return lines

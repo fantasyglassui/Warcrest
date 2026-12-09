@@ -3180,3 +3180,21 @@
 3180	Votre résistance au feu : %d
 3181	Votre résistance à la nature : %d
 3182	Votre résistance au givre : %d
+3183	Suggérer
+3184	Aucun joueur recherché n'a tué de membre de la guilde ces 7 derniers jours.
+3185	Suggérer une cible
+3186	Les joueurs recherchés qui ont tué le plus de membres de la guilde ces 7 derniers jours. Cliquez à nouveau pour le suivant.
+3187	Briseur de séries : personne pour l'instant
+3188	Briseurs de séries
+3189	Coups de grâce sur un ennemi qui avait tué deux membres de la guilde ou plus d'affilée, sur la période choisie en haut.
+3190	Cette semaine : %s  ·  Depuis toujours : %s
+3191	Le %s kill de la guilde ce mois-ci !
+3192	%se
+3193	Signé %s, sur %s à %s.
+3194	Le plus d'aides : %s (%d).
+3195	Combat aux côtés de : %s, 1 victoire ensemble
+3196	Combat aux côtés de : %s, %d victoires ensemble
+3197	A tué un membre de la guilde cette semaine
+3198	A tué %d membres de la guilde cette semaine
+3199	Briseur de séries : %s · 1 série ennemie brisée
+3200	Briseur de séries : %s · %d séries ennemies brisées
