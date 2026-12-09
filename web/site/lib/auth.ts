@@ -22,7 +22,7 @@ export async function currentUser() {
 
 export async function requireUser() {
   const user = await currentUser();
-  if (!user) redirect("/");
+  if (!user) redirect("/signin");
   return user;
 }
 
@@ -43,7 +43,7 @@ export async function guildFor(slug: string, need: Role = "member") {
     role = m?.role ?? null;
   }
   if (!role && !(guild.public && need === "member")) {
-    if (!user) redirect("/");
+    if (!user) redirect(`/signin?next=${encodeURIComponent(`/g/${slug}`)}`);
     notFound();
   }
   if (need !== "member" && (!role || !atLeast(role, need))) notFound();
