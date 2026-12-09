@@ -3306,3 +3306,8 @@
 3306	Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.
 3307	Estás en reserva para %s y ganas los DKP de la banda. Sigue conectado y listo por si te llaman.
 3308	la banda
+3309	%s de reputación
+3310	1 muerte
+3311	1 noche de banda
+3312	%d noches de banda
+3313	Tu semana: %s.

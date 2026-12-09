@@ -198,3 +198,8 @@ def test_lowbies_avenged_in_the_recap():
     lines = alice.ns.RecapLines(r)
     text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
     assert "Lowbies avenged: once" in text
+    # Alice's own week, for her only.
+    assert alice.ns.RecapMine(r).startswith("Your week: ") and "2 kills" in alice.ns.RecapMine(r)
+    assert "Your week" not in alice.ns.RecapDiscordText(0)
+    page = alice.ns.ShowRecapPage(0)
+    assert "Your week" in page.lines[1].GetText(page.lines[1])

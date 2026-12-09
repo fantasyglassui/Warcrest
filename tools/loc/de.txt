@@ -3306,3 +3306,8 @@
 3306	Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.
 3307	Du bist auf Abruf für %s und bekommst die DKP des Schlachtzugs. Bleib online und bereit, falls du gerufen wirst.
 3308	den Schlachtzug
+3309	%s Ruf
+3310	1 Kill
+3311	1 Schlachtzugsabend
+3312	%d Schlachtzugsabende
+3313	Deine Woche: %s.

@@ -35,6 +35,7 @@
 - **Kill feed:** `/wc feed` opens a small window with the guild's last ten kills. It stays where you put it.
 - Revenge alerts say **"The feud goes on."** when we'd killed that enemy shortly before.
 - The weekly recap counts **lowbies avenged**: max-level guildmates getting the enemy who had just killed someone under level 40.
+- The weekly recap starts with **your own week**: your rep, kills and raid nights.
 - The weekly recap adds the **kill of the week**, the guild's K/D, the enemy guild fought most and calls for help answered.
 
 ### Raids and loot

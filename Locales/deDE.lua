@@ -3315,4 +3315,9 @@ ns.LOCALES.deDE = {
   ["Click to hide or show the items you've won on your wishlist."] = "Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.",
   ["You're on standby for %s and earn the raid's DKP. Stay online and ready in case you're called in."] = "Du bist auf Abruf für %s und bekommst die DKP des Schlachtzugs. Bleib online und bereit, falls du gerufen wirst.",
   ["the raid"] = "den Schlachtzug",
+  ["%s rep"] = "%s Ruf",
+  ["1 kill"] = "1 Kill",
+  ["1 raid night"] = "1 Schlachtzugsabend",
+  ["%d raid nights"] = "%d Schlachtzugsabende",
+  ["Your week: %s."] = "Deine Woche: %s.",
 }

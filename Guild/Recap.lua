@@ -345,6 +345,25 @@ function ns.RecapDiscordText(offset)
 end
 
 -- Show a week's recap in chat. offset -1 = last week, 0 = this week so far.
+-- Your own week, for you only (not in the text for Discord): "Your week: 340 rep, 2 kills."
+function ns.RecapMine(r)
+  local me = UnitName("player")
+  local rep = ns.RepEarned and ns.RepEarned(me, r.from, r.to) or 0
+  local kills = 0
+  for _, k in ipairs(ns.QueryKills("all", r.from, r.to)) do
+    if ns.IsMe(ns.KillingBlow(k) or "") then kills = kills + 1 end
+  end
+  local nights = 0
+  for _, t in ipairs(ns.RaidNightsAttended and ns.RaidNightsAttended(me) or {}) do
+    if t >= r.from and t < r.to then nights = nights + 1 end
+  end
+  if rep == 0 and kills == 0 and nights == 0 then return nil end
+  local parts = { ns.TF("%s rep", ns.Number(rep)) }
+  if kills > 0 then parts[#parts + 1] = ns.TP(kills, "1 kill", "%d kills", kills) end
+  if nights > 0 then parts[#parts + 1] = ns.TP(nights, "1 raid night", "%d raid nights", nights) end
+  return ns.TF("Your week: %s.", table.concat(parts, ", "))
+end
+
 function ns.ShowRecap(offset, quietIfEmpty)
   local r = ns.WeeklyRecap(offset)
   if r.empty and quietIfEmpty then return false end
@@ -356,6 +375,8 @@ function ns.ShowRecap(offset, quietIfEmpty)
   else
     for _, line in ipairs(lines) do print("  " .. line) end
   end
+  local mine = ns.RecapMine(r)
+  if mine then print("  " .. mine) end
   return true
 end
 

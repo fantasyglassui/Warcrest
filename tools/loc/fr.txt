@@ -3306,3 +3306,8 @@
 3306	Cliquez pour masquer ou afficher les objets gagnés dans votre liste de souhaits.
 3307	Vous êtes en réserve pour %s et gagnez les DKP du raid. Restez en ligne et prêt au cas où on vous appelle.
 3308	le raid
+3309	%s de réputation
+3310	1 victoire
+3311	1 soirée de raid
+3312	%d soirées de raid
+3313	Votre semaine : %s.
