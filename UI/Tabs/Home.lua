@@ -94,6 +94,10 @@ local function BuildRaid(page)
   c.jobText:SetPoint("TOPLEFT", 10, -8)
   c.jobText:SetSpacing(4)
   if c.jobText.SetMaxLines then c.jobText:SetMaxLines(2) end
+  -- What to bring, for your role.
+  c.bring = UI.Label(c, "", "Small")
+  c.bring:SetPoint("BOTTOMLEFT", 16, 14)
+  c.bring:SetWordWrap(false)
   c.open = UI.Button(c, "Open raid", 110)
   c.open:SetHeight(26)
   c.open:SetPoint("TOPRIGHT", -14, -36)
@@ -224,6 +228,7 @@ local function Layout(w, h)
   P.raid.title:SetWidth(rw - 160)
   P.raid.info:SetWidth(rw - 32)
   P.raid.roles:SetWidth(rw - 32)
+  P.raid.bring:SetWidth(rw - 32)
   P.raid.job:SetWidth(rw - 32)
   P.raid.jobText:SetWidth(rw - 52)
   P.poll.q:SetWidth(cw - 32)
@@ -368,6 +373,7 @@ local function RefreshRaid()
   local e = nextRaid()
   c.jobsLabel:SetText("")
   c.roles:SetText("")
+  c.bring:SetText("")
   c.job:Hide()
   if active then
     c.kicker:SetText(ns.Upper(ns.T("Raid night in progress")))
@@ -405,6 +411,9 @@ local function RefreshRaid()
     local mk = ns.RaidMakeup and ns.RaidMakeup(e.id)
     local warn = mk and mk.warnings and mk.warnings[1]
     c.roles:SetText(UI.Code("muted") .. roles .. "|r" .. (warn and ("   " .. UI.Code("warn") .. warn .. "|r") or ""))
+  end
+  if e and not active then
+    c.bring:SetText(UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, ns.MyRaidRole(e.id)), ", ")) .. "|r")
   end
   local jobs = myJobs(e and e.title or (active and active.title))
   if #jobs == 0 and e then

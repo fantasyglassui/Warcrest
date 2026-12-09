@@ -106,3 +106,19 @@ def test_reset_countdown_and_your_pvp_week():
     panel = alice.lua.eval("WarcrestPanel")
     assert "reset in 2 d 5 h" in panel.subheading.GetText(panel.subheading)
     assert not alice.errors()
+
+
+def test_bring_list_for_the_next_raid():
+    guild = ready()
+    alice = guild["Alice"]
+    mc = list(alice.ns.BringList("Molten Core", "tank").values())
+    assert mc[0] == "fire resistance gear" and "fire protection potions" in mc and "stoneshield potions" in mc
+    assert list(alice.ns.BringList("Naxx 25 alt run", "healer").values())[0] == "frost resistance gear for Sapphiron"
+    assert list(alice.ns.BringList("Some other raid", "nonsense").values()) == ["your elixirs", "healing potions"]
+    ev = alice.ns.CreateRaid("Molten Core", int(guild.clock) + 3600, "")
+    guild.run(2)
+    alice.ns.SignUp(ev.id, "accept", "healer")
+    guild.run(2)
+    assert alice.ns.MyRaidRole(ev.id) == "healer"
+    alice.ns.OpenPanel("home")
+    assert not alice.errors()

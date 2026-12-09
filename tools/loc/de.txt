@@ -3018,3 +3018,16 @@
 3018	Eingeloggt (7 Tage)
 3019	Ruf verdient (Spieler)
 3020	Diese Woche, letzte Woche in Klammern. Eingeloggt kommt aus der Gildenliste des Spiels und zählt alle. Ruf verdient zählt Gildenmitglieder mit Warcrest, die zusammen gespielt haben (Gruppen, Schlachtzugsabende, Bosse, Veranstaltungen). Wochen beginnen mit dem Reset am Dienstag.
+3021	Mitbringen: %s
+3022	Feuerwiderstandsausrüstung
+3023	Feuerschutztränke
+3024	Onyxiaschuppenumhang
+3025	Naturwiderstandsausrüstung
+3026	Frostwiderstand für Viscidus
+3027	Frostwiderstandsausrüstung für Saphiron
+3028	Steinschildtränke
+3029	Heiltränke
+3030	Lebenselixiere
+3031	Manatränke
+3032	Elixiere für Manaregeneration
+3033	deine Elixiere

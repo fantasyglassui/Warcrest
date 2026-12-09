@@ -79,6 +79,7 @@ Guild\Buddies.lua
 Guild\Thanks.lua
 Guild\Cooldowns.lua
 Raids\RaidCheck.lua
+Raids\BringList.lua
 
 # 6. Interface: the theme, shared widgets and the guild panel
 UI\Theme.lua

@@ -3018,3 +3018,16 @@
 3018	Connectés (7 jours)
 3019	Ont gagné de la rép.
 3020	Cette semaine, la semaine dernière entre parenthèses. Connectés vient de la liste de guilde du jeu, donc compte tout le monde. Ont gagné de la rép. compte les membres avec Warcrest qui ont joué ensemble (groupes, soirées de raid, boss, événements). Les semaines commencent à la réinitialisation du mardi.
+3021	À apporter : %s
+3022	équipement de résistance au feu
+3023	potions de protection contre le feu
+3024	Cape en écailles d'Onyxia
+3025	équipement de résistance à la nature
+3026	résistance au givre pour Viscidus
+3027	équipement de résistance au givre pour Saphiron
+3028	potions de bouclier de pierre
+3029	potions de soins
+3030	élixirs de vie
+3031	potions de mana
+3032	élixirs de régénération de mana
+3033	tes élixirs
