@@ -80,6 +80,20 @@ local function raidBadge()
   end
 end
 
+-- Loot won since you last looked at the Loot history.
+function ns.NewLootCount()
+  local seen = tonumber(ns.db.lootSeen) or 0
+  local n = 0
+  for _, l in ipairs(ns.LootHistory and ns.LootHistory() or {}) do if l.t > seen then n = n + 1 end end
+  return n
+end
+
+local function lootBadge()
+  if not ns.db.lootSeen then return end -- the first look sets where "new" starts
+  local n = ns.NewLootCount()
+  if n > 0 then return ns.TF("%d new", n), "accent" end
+end
+
 -- A Wanted player spotted in the last 10 minutes.
 local function wantedBadge()
   local now = GetServerTime()
@@ -101,7 +115,7 @@ local SECTIONS = {
     { tab = "calendar", label = "Calendar" }, { tab = "worldbuffs", label = "World buffs" } } },
   { group = "Raids & loot" },
   { id = "raids", title = "Raids", icon = "raids", badge = raidBadge, items = { { tab = "raids" } } },
-  { id = "loot", title = "Loot", icon = "dkp", items = {
+  { id = "loot", title = "Loot", icon = "dkp", badge = lootBadge, items = {
     { tab = "dkp", view = "standings", label = "Standings" }, { tab = "dkp", view = "loot", label = "Loot history" },
     { tab = "dkp", view = "changes", label = "All changes" }, { tab = "wishlist", label = "Wishlist" } } },
   { group = "PvP & glory" },
@@ -205,6 +219,8 @@ local function ShowSection(s, i)
   end
   section, item = s, i
   local t, it = currentTab()
+  -- Looking at the loot history: everything won so far is seen.
+  if (t.id == "dkp" and it.view == "loot") or not ns.db.lootSeen then ns.db.lootSeen = GetServerTime() end
   ns.db.lastTab, ns.db.lastSection, ns.db.lastItem = t.id, s.id, i -- reopen here next time
   for _, x in ipairs(UI.tabs) do x.page:SetShown(x == t) end
   if it.view and t.view then t.view:Pick(it.view) end

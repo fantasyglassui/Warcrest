@@ -3371,3 +3371,46 @@
 3371	Horas tranquilas: solo entre semana. Las noches de viernes y sábado siguen con sonido.
 3372	Horas tranquilas: todos los días.
 3373	horas tranquilas solo las noches entre semana, o de nuevo todas
+3374	Ningún logro coincide con «%s».
+3375	1 logro coincide:
+3376	%d logros coinciden:
+3377	...y %d más.
+3378	buscar logros por nombre o lo que piden, con tu progreso
+3379	Elige 1, 5 o 15 minutos: /wc wantedgap 5
+3380	El mismo jugador buscado te avisa como mucho una vez por minuto.
+3381	El mismo jugador buscado te avisa como mucho una vez cada %d minutos.
+3382	cuánto tarda el mismo jugador buscado en poder avisarte otra vez: 1, 5 o 15 minutos
+3383	Avisos de logros: solo de tu compañero y de los miembros con los que has ido en grupo esta semana.
+3384	Avisos de logros: de toda la hermandad.
+3385	avisos de logros solo de tu compañero y de quienes han ido en grupo contigo esta semana, o de todos
+3386	Sonidos más suaves
+3387	Elige sonidos cortos y suaves para cada tipo de aviso (las llamadas de ayuda conservan uno claro). Volver a los sonidos de Warcrest los restaura.
+3388	Sonidos más suaves elegidos para todos los avisos. Las llamadas de ayuda conservan uno claro.
+3389	Las horas se muestran en formato de 12 horas (8:30 pm).
+3390	Las horas se muestran en formato de 24 horas (20:30).
+3391	horas en formato de 12 o de 24 horas
+3392	Las semanas del calendario empiezan el lunes.
+3393	Las semanas del calendario empiezan el domingo.
+3394	las semanas del calendario empiezan el lunes, o el domingo
+3395	No existe el comando «%s». ¿Querías decir /wc %s?
+3396	Llamadas de ayuda:
+3397	¿te atacan en el mundo abierto? /warcrest sos (o Pedir ayuda en JcJ > Muertes, Ctrl-clic en el botón del minimapa, o una tecla) muestra a los miembros con Warcrest dónde estás. Hacen clic en el aviso para decir que van, y ganan reputación al llegar. Nunca desde ni hacia mazmorras, bandas o campos de batalla.
+3398	Escoltas:
+3399	mientras subes de nivel, /warcrest escort (o Hermandad > Subir de nivel) pide a los miembros de nivel máximo que te acompañen por una zona peligrosa.
+3400	Batallas:
+3401	las muertes cercanas en una misma zona forman una batalla. Cada participante recibe un breve informe, y JcJ > Batallas las guarda, con Copiar para Discord y una cronología.
+3402	Compañeros:
+3403	marca Seré compañero en Ajustes > General. Cuando entra alguien nuevo, se pregunta en el inicio a los voluntarios con horarios más parecidos; el primero que acepta lo cuida dos semanas, con el doble de reputación por jugar juntos.
+3404	¿Detener la subasta en curso? Nadie paga nada.
+3405	%d nuevos
+3406	DKP ganados en las noches de banda (puntualidad, cada hora, cada jefe) y por premios, menos lo gastado en botín. Puesto: tu lugar entre todos los que tienen DKP. Asistencia: noches de banda de los últimos 30 días. Haz clic para la clasificación.
+3407	Los logros que has conseguido, de todos los que hay. Haz clic para verlos.
+3408	Fecha
+3409	Main: 
+3410	Alter de 
+3411	Añade «Main: » a la nota de oficial.
+3412	Añade «Alter de » a la nota de oficial, para el nombre del principal.
+3413	Añade la fecha de hoy a la nota de oficial.
+3414	Mensajes anteriores
+3415	Los cambios del mensaje del día se guardan aquí mientras estás conectado.
+3416	Mensaje del día: %s

@@ -205,7 +205,7 @@ local function RefreshSession()
   local officer = ns.IsAddonOfficer()
   local dkp = ns.UsesDKP()
   if s then
-    local text = ("%sIn progress:|r %s, started %s by %s."):format(UI.Code("good"), s.title, date("%H:%M", s.t), s.a)
+    local text = ("%sIn progress:|r %s, started %s by %s."):format(UI.Code("good"), s.title, ns.Date("%H:%M", s.t), s.a)
     if dkp and s.hourly > 0 then
       text = text .. (" %d DKP per hour%s."):format(s.hourly, (s.boss or 0) > 0 and (", " .. s.boss .. " per boss") or "")
       local mine = ns.db.session

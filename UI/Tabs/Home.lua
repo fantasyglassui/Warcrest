@@ -12,6 +12,7 @@ local C = UI.C
 local Ambiguate = ns.Ambiguate
 
 local P = {}
+UI.HomeCards = P -- (the cards, for tests)
 local GAP = 12
 local STRIP_H = 40
 
@@ -158,6 +159,19 @@ local function BuildDKP(page)
   c.repHover:SetHeight(56)
   c.repHover:EnableMouse(true)
   UI.Tooltip(c.repHover, "Guild rep", function() return ns.RepRewardsText(me()) end)
+  -- What the big number counts.
+  c.bigHover = CreateFrame("Frame", nil, c)
+  c.bigHover:SetPoint("TOPLEFT", 10, -28)
+  c.bigHover:SetPoint("TOPRIGHT", -10, -28)
+  c.bigHover:SetHeight(110)
+  c.bigHover:EnableMouse(true)
+  UI.Tooltip(c.bigHover, function() return ns.UsesDKP() and ns.T("Your DKP") or ns.T("Your achievements") end, function()
+    if ns.UsesDKP() then
+      return ns.T("DKP earned on raid nights (on time, each hour, each boss) and from awards, minus what you've spent on loot. Place: where you stand among everyone with DKP. Attended: raid nights in the last 30 days. Click for the standings.")
+    end
+    return ns.T("Achievements you've earned, out of all there are to earn. Click to see them.")
+  end)
+  c.bigHover:SetScript("OnMouseUp", function() if c:GetScript("OnClick") then c:GetScript("OnClick")(c) end end)
   P.dkp = c
 end
 

@@ -79,6 +79,9 @@ local TOPICS = {
     P("Wanted:", "enemy players who keep killing guild members. When anyone spots one, everyone is alerted and the spot is marked on the map."),
     P("Rival guilds:", "PvP > Guild wars shows the score against every enemy guild. Officers mark rivals: the guild is alerted when a group of them is seen, and the weekly recap says how the war went."),
     P("Bounties:", "off until an officer turns them on (Settings > Alerts > Bounties). Then officers can put a reward on an enemy player's head in PvP > Bounties, and the first guild member to kill them in 30 days claims it, paid in DKP if the guild uses it."),
+    P("Calls for help:", "jumped in the open world? /warcrest sos (or Call for help on PvP > Kills, Ctrl-click the minimap button, or a key you bind) shows guildmates with Warcrest where you are. They click the banner to say they're coming, and earn rep when they get there. Never from or into a dungeon, raid or battleground."),
+    P("Escorts:", "while levelling, /warcrest escort (or Guild > Levelling) asks guildmates at max level to come and see you through a dangerous zone."),
+    P("Battles:", "kills and deaths close together in one zone make one battle. Everyone in it gets a short report, and PvP > Battles keeps them, with Copy for Discord and a timeline."),
   }) end },
   { "Achievements and titles", function() return join({
     T("Achievements shows what you've earned and your progress on the rest, for PvP, raids, bosses and loot. They come from the guild's shared history, so they count what you did before you installed Warcrest."),
@@ -88,6 +91,7 @@ local TOPICS = {
   }) end },
   { "Polls and orders", function() return join({
     P("Polls:", "Events > Polls. Ask the guild a question with a few answers, and everyone with Warcrest votes. Officers can always start one; they can let members start them too (Settings > Alerts)."),
+    P("Buddies:", "tick I'll be a buddy in Settings > General. When someone new joins, the volunteers who play at the most similar times are asked on Home; the first to say yes looks after them for two weeks, with twice the rep for playing together."),
     P("Crafting orders:", "find a recipe in Guild > Crafters (/warcrest craft), click it, pick a crafter and place an order, saying if you're bringing the materials. The crafter accepts, declines or marks it done, and you hear when it changes. Orders shows yours."),
   }) end },
   { "Alerts and settings", function() return join({
@@ -122,7 +126,12 @@ local TOPICS = {
     CMD("/warcrest levelling", "guildmates online near your level"),
     CMD("/warcrest sos", "call guildmates for help where you are; /warcrest coming answers a call"),
     CMD("/warcrest pull 10", "a pull countdown for everyone in the raid with Warcrest (raid leader, assistants, officers); 0 cancels"),
+    CMD("/warcrest ach word", "find achievements by name or what they ask for, with your progress"),
     CMD("/warcrest quiet weekdays", "quiet hours only on weekday nights, or every night again"),
+    CMD("/warcrest wantedgap 5", "how long before the same Wanted player can alert you again: 1, 5 or 15 minutes"),
+    CMD("/warcrest achfriends", "achievement alerts only from your buddy and guildmates you've grouped with this week, or from everyone"),
+    CMD("/warcrest monday", "the calendar's weeks start on Monday, or on Sunday"),
+    CMD("/warcrest clock", "times on a 12-hour or a 24-hour clock"),
     CMD("/warcrest afk", "hold alerts while you're away from the keyboard (on), or not"),
     CMD("/warcrest wishtips", "guild wishlists on item tooltips, on or off"),
     CMD("/warcrest rules", "the guild rules, if your officers have written them"),

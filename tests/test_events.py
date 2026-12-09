@@ -135,3 +135,17 @@ def test_weekly_events_and_templates():
     bob.ns.UI.NewGuildEvent()
     bob.ns.RefreshPanel()
     assert not bob.errors()
+
+
+def test_calendar_weeks_can_start_on_monday():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    bob.ns.OpenPanel("calendar")
+    bob.ns.RefreshPanel()
+    heads = bob.lua.eval("function(ns) local h = ns.UI.RaidCalendar.heads return h[1]:GetText() end")(bob.ns)
+    assert heads == "SUN"
+    bob.run('SlashCmdList.WARCREST("monday")')
+    bob.ns.RefreshPanel()
+    heads = bob.lua.eval("function(ns) local h = ns.UI.RaidCalendar.heads return h[1]:GetText() .. h[7]:GetText() end")(bob.ns)
+    assert heads == "MONSUN"
+    assert not bob.errors()

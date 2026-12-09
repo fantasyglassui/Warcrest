@@ -208,6 +208,19 @@ end
 
 function ns.ResetAlertSounds() wipe(ns.db.alertSounds) end
 
+-- The softer set: quiet sounds for every kind, but a clear one for calls for help.
+local SOFT = { kill = "wc:SoftPop", death = "wc:SoftNotice", wanted = "wc:SoftNotice", bounty = "wc:SoftPop",
+  streak = "wc:SoftPop", revenge = "wc:SoftPop", champion = "wc:NotifyDing", boss = "wc:NotifyDing",
+  raid = "wc:NotifyDing", event = "wc:SoftPop", rival = "wc:SoftNotice", loot = "wc:SoftPop",
+  achievement = "wc:SoftPop", celebrate = "wc:SoftPop", worldbuff = "wc:SoftNotice", rep = "wc:SoftPop",
+  battle = "wc:SoftNotice" }
+function ns.UseSofterSounds()
+  for _, k in ipairs(ns.SOUND_KINDS) do
+    if SOFT[k.key] then ns.SetAlertSound(k.key, SOFT[k.key]) end
+  end
+  ns.Say(ns.T("Softer sounds picked for every alert. Calls for help keep a clear one."))
+end
+
 -- Play a sound from the library. Returns whether the game could play it.
 function ns.PlaySoundID(id)
   local s = ns.SoundByID(id)

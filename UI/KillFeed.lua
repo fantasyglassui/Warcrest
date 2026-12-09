@@ -25,7 +25,7 @@ function ns.KillFeedLines(n)
   for _, k in ipairs(ns.db.killLog or {}) do
     if not ns.KillHidden(k) then
       local who = ns.KillingBlow(k) or "?"
-      out[#out + 1] = UI.Code("muted") .. date("%H:%M", k.t) .. "|r  " .. ns.TF("%s killed %s",
+      out[#out + 1] = UI.Code("muted") .. ns.Date("%H:%M", k.t) .. "|r  " .. ns.TF("%s killed %s",
         UI.Code("accent") .. ns.Ambiguate(who, "short") .. "|r", "|cffffffff" .. (k.victim or "?") .. "|r")
       if #out >= (n or ROWS) then break end
     end

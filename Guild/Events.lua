@@ -322,7 +322,7 @@ local function remind()
     if e.start > now and e.start - now <= REMIND_BEFORE and not ns.db.eventReminded[e.id]
         and mine and mine.status ~= "no" then
       ns.db.eventReminded[e.id] = true
-      ns.Notify("|cff4fd1c5" .. ns.TF("%s starts at %s (in %d min).", e.title, date("%H:%M", e.start),
+      ns.Notify("|cff4fd1c5" .. ns.TF("%s starts at %s (in %d min).", e.title, ns.Date("%H:%M", e.start),
         math.max(1, math.floor((e.start - now) / 60))) .. "|r", nil, nil, nil, "event", "Guild event")
     end
   end

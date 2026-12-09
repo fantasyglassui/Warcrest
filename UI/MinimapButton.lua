@@ -73,7 +73,7 @@ local function showTooltip(self)
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine(ns.T("Last alerts:"), 0.6, 0.6, 0.6)
     for i = 1, math.min(3, #recent) do
-      GameTooltip:AddLine(date("%H:%M", recent[i].t) .. "  " .. recent[i].text, 1, 1, 1, true)
+      GameTooltip:AddLine(ns.Date("%H:%M", recent[i].t) .. "  " .. recent[i].text, 1, 1, 1, true)
     end
   end
   GameTooltip:Show()

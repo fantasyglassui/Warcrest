@@ -226,3 +226,38 @@ def test_copy_loot_history_as_text():
     assert "|c" not in text and "|H" not in text
     a.OpenPanel("dkp", "loot")
     assert not guild["Alice"].errors()
+
+
+def test_cancelling_an_auction_asks_first():
+    guild = raid_night()
+    a = guild["Alice"]
+    a.ns.OpenPanel("dkp")
+    a.ns.StartAuction(LEGS, 5, 20)
+    guild.run(1)
+    assert a.ns.AuctionRunning()
+    a.run('StaticPopupDialogs.WARCREST_CANCEL_AUCTION.OnAccept()')     # Yes, on the question
+    assert not a.ns.AuctionRunning()
+    assert not a.errors()
+
+
+def test_new_loot_badge_until_you_look():
+    guild = raid_night()
+    a = guild["Alice"]
+    a.ns.OpenPanel("home")
+    guild.jump(5)
+    a.ns.AwardDKP(names(a, "Bob"), -30, "Won " + LEGS)
+    guild.run(3)
+    assert a.ns.NewLootCount() == 1
+
+    def badge():
+        return a.lua.eval("""function()
+          for _, b in ipairs(WarcrestPanel.navButtons) do
+            if b.section.id == "loot" then return b.badge:GetText() end
+          end
+        end""")()
+    a.ns.RefreshPanel()
+    assert badge() == "1 new"
+    a.ns.OpenPanel("dkp", "loot")
+    assert a.ns.NewLootCount() == 0
+    a.ns.RefreshPanel()
+    assert badge() in ("", None)

@@ -29,6 +29,7 @@
 - **Ganker warning:** under level 40, a Wanted player spotted in your zone always shows on screen.
 - **Your own kills and deaths** on Home's PvP card, and **bounty contracts**: officers can set a guild goal for kills in one zone, with progress on Home.
 - The Wanted list shows each enemy's **guild** when a guildmate has seen it.
+- `/wc wantedgap 5` (or 1, or 15): how long before the same Wanted player can alert you again.
 - **Enemy notes:** a private note on a Wanted player, shown on their row and when they're spotted. Sightings also say when that enemy last killed you.
 - PvP > Kills: pick a **zone** to see only the kills there. Wanted: sort by **last seen**. The PvP menu says when a Wanted player was just spotted.
 - Kill alerts in your zone say **near you**. Death alerts give a low-level guildmate's level: "Bob (32) was killed by Grak". Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
@@ -49,6 +50,7 @@
 - My wishlist: click the "won" count to **hide items you've won**.
 - **Item tooltips** anywhere in the game say which guildmates have the item on their wishlist (`/wc wishtips` turns it off).
 - Guild wishlist: hover an item to see who wants it **by attendance** (Need first), with raids attended.
+- The Loot section says how many items were won **since you last looked** at the Loot history.
 - **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.
 - **Standby reminder:** when an officer puts you on standby, you're told to stay online and ready.
 - **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least. Hover the bench for what standby earns.
@@ -62,6 +64,7 @@
 - Standings: hover a name for their DKP **after the next weekly decay**.
 - Home's raid card counts how many who accepted are **attuned**.
 - Raids you **haven't answered** are marked, and Home's raid card says when **you're not attuned** for the next raid. Home's raid card says **what to bring** for your role.
+- Cancelling a running auction **asks first**.
 - The auction window shows **what your DKP will be** if your bid wins.
 - The raid night recap lists **wipes per boss** and **who came late**; Progress lists bosses in their usual order.
 - Officers see on an upcoming raid how many **regulars haven't answered**; each click whispers the next one.
@@ -74,10 +77,16 @@
 - **Trial checklist** on Officers > Recruit: met an officer, came to a raid night and a guild event, shared a profile. It ticks itself.
 - **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and pick **Ready for promotion** on the Roster.
 - **Copy for Discord** on Officers > Inactive.
+- **Officer note quick fill:** Main, Alt and Date buttons next to Save notes on the Roster.
+- **Message of the Day history:** the officer log keeps each new message of the day; hover the box on the Roster to see the last five.
 
 ### Alerts and settings
 - **While you were away:** at login, one line in chat with the kills, deaths, achievements and new members since you last played.
+- `/wc achfriends`: achievement alerts only from your buddy and guildmates you've grouped with this week.
 - **Quiet hours on weekdays only:** `/wc quiet weekdays` keeps Friday and Saturday nights loud.
+- A mistyped `/wc` command suggests the closest real one.
+- `/wc clock` shows times on a **12-hour clock**; `/wc monday` starts the calendar's weeks on **Monday**.
+- Settings > Sounds: **Softer sounds** picks quiet ones for every alert in one click (calls for help keep a clear one).
 - Minimap button: **Shift-right-click mutes alert sounds** for 10 minutes, and hovering it shows the **last three alerts**.
 - **Away from the keyboard** counts like quiet hours: alerts are held and summed up when you're back (`/wc afk` turns this off).
 - **Quieter level-ups for alts:** a linked alt of someone already at max level only gets an alert when it reaches max level too.
@@ -89,6 +98,7 @@
 - Title chooser: hover a title to see how many have it and wear it, and **preview** how a kill alert reads with it.
 - **3 new achievements:** Help Arrived (answer 10 calls for help), Peacekeeper (5 in one week) and Thanked (10 shout-outs).
 - Achievements earned by under 5% of the guild are marked **Rare**; hover any for how many guildmates have it.
+- **Find an achievement:** `/wc ach word` lists the matches with your progress.
 - **Shift-click an achievement** to put it, with your progress, in the chat box.
 - Your Achievements page says which two you're **nearly done** with.
 - **Seasons:** three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec). Achievements > Guild can show **most rep this season** (or of all time), and whoever tops a season gets a **Season champion** badge on their card.

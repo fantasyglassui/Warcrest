@@ -68,3 +68,14 @@ def test_help_and_whats_new_fit_translated():
         rd.render(me.lua.eval("WarcrestPlayerCard"), "/tmp/card.png")
         assert sorted(rd.truncated) == [], loc
         assert me.ns.T("Raid night recap") != "Raid night recap"
+
+
+def test_twelve_hour_clock():
+    guild = Guild([("Thorne", 1)])
+    me = guild["Thorne"]
+    t = me.lua.eval("time({ year = 2026, month = 11, day = 20, hour = 20, min = 5 })")
+    assert me.ns.Date("%b %d, %H:%M", t) == "Nov 20, 20:05"
+    me.run('SlashCmdList.WARCREST("clock")')
+    assert me.ns.Date("%b %d, %H:%M", t) == "Nov 20, 8:05 pm"
+    noon = me.lua.eval("time({ year = 2026, month = 11, day = 20, hour = 0, min = 30 })")
+    assert me.ns.Date("%H:%M", noon) == "12:30 am"

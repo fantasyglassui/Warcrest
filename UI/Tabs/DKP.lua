@@ -85,6 +85,17 @@ local SEARCH_HINT = { standings = "Search members or a class", loot = "Search lo
 
 -- Heading text for a table column. right: offset from the right edge (the rows'
 -- offset minus the scroll bar's room), else from the left.
+StaticPopupDialogs["WARCREST_CANCEL_AUCTION"] = {
+  text = "",
+  button1 = YES,
+  button2 = NO,
+  OnAccept = function() ns.CancelAuction(); ns.RefreshPanel() end,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
+
 local function Head(parent, text, x, right)
   local fs = UI.Label(parent, text, "Label")
   if right then
@@ -394,7 +405,11 @@ local function BuildOfficer(parent)
   P.auctionCancel = UI.Button(auction, "Cancel", startW)
   P.auctionCancel:SetHeight(24)
   P.auctionCancel:SetPoint("TOPLEFT", 182, -82)
-  P.auctionCancel:SetScript("OnClick", function() ns.CancelAuction(); ns.RefreshPanel() end)
+  -- One extra click, so an auction isn't stopped by accident.
+  P.auctionCancel:SetScript("OnClick", function()
+    StaticPopupDialogs.WARCREST_CANCEL_AUCTION.text = ns.T("Stop the auction running now? Nobody pays anything.")
+    StaticPopup_Show("WARCREST_CANCEL_AUCTION")
+  end)
   UI.Tooltip(P.auctionCancel, "Cancel auction", "Stops the auction running now. Nobody pays anything.")
 
   -- Rules, for the whole guild

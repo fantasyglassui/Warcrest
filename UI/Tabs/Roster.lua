@@ -49,7 +49,7 @@ local function UpdateDetail()
   local p = ns.Perms()
   local m = selected
 
-  for _, w in ipairs({ d.pub, d.off, d.save, d.promote, d.demote, d.remove }) do
+  for _, w in ipairs({ d.pub, d.off, d.save, d.promote, d.demote, d.remove, unpack(d.fills) }) do
     UI.SetEnabled(w, false)
   end
   UI.SetEnabled(d.card, m ~= nil)
@@ -92,6 +92,7 @@ local function UpdateDetail()
   UI.SetEnabled(d.pub, p.publicNote)
   UI.SetEnabled(d.off, p.officerNote)
   UI.SetEnabled(d.save, p.publicNote or p.officerNote)
+  for _, b in ipairs(d.fills) do UI.SetEnabled(b, p.officerNote) end
   -- You can only act on ranks below your own; the server enforces this too.
   UI.SetEnabled(d.promote, p.promote and not isMe and m.rankIndex > myRank + 1)
   UI.SetEnabled(d.demote, p.demote and not isMe and m.rankIndex > myRank and m.rankIndex < UI.NumRanks() - 1)
@@ -476,6 +477,30 @@ local function BuildTable(page)
   UI.Tooltip(P.rules, "Promotion rules", function() return ns.PromoRulesText() end)
 end
 
+-- Picks a member in the table (by name), as a click on their row does.
+function ns.SelectRosterMember(name)
+  local key = ns.Key(Ambiguate(name or "", "short"))
+  for _, m in ipairs(ns.GetRoster()) do
+    if ns.Key(Ambiguate(m.name, "short")) == key then
+      selected = m
+      if ns.RefreshPanel then ns.RefreshPanel() end
+      return m
+    end
+  end
+end
+
+-- Adds a ready-made start (or today's date, for false) to the officer note box.
+function ns.FillOfficerNote(start)
+  local d = P.detail
+  if not (d and selected and ns.Perms().officerNote) then return end
+  local add = start and ns.T(start) or date("%Y-%m-%d")
+  local text = d.off:GetText() or ""
+  if text ~= "" and not text:find("%s$") then text = text .. " " end
+  d.off:SetText((text .. add):sub(1, 31))
+  if d.off.SetFocus then d.off:SetFocus() end
+  return d.off:GetText()
+end
+
 local function BuildMember(side)
   local d = Card(side, 0, 0, SIDE_W, 300)
   P.detail = d
@@ -502,9 +527,27 @@ local function BuildMember(side)
   d.offHidden = UI.Label(d, "Your rank can't see officer notes", "MutedSmall")
   d.offHidden:SetPoint("LEFT", d.off, "LEFT", 8, 0)
 
-  d.save = UI.Button(d, "Save notes", 100)
+  d.save = UI.Button(d, "Save notes", 92)
   d.save:SetHeight(24)
   d.save:SetPoint("TOPLEFT", 14, -182)
+
+  -- Quick fill for officer notes: the usual starts, and today's date.
+  local fillW = (INNER - 92 - 18) / 3
+  d.fills = {}
+  local prev = d.save
+  for _, f in ipairs({
+    { "Main", "Main: ", "Adds \"Main: \" to the officer note." },
+    { "Alt", "Alt of ", "Adds \"Alt of \" to the officer note, for the main's name." },
+    { "Date", false, "Adds today's date to the officer note." },
+  }) do
+    local b = UI.Button(d, f[1], fillW)
+    b:SetHeight(24)
+    b:SetPoint("LEFT", prev, "RIGHT", 6, 0)
+    UI.Tooltip(b, f[1], f[3])
+    b:SetScript("OnClick", function() ns.FillOfficerNote(f[2]) end)
+    d.fills[#d.fills + 1] = b
+    prev = b
+  end
   UI.Tooltip(d.save, "Save notes", "Saves the public and officer notes typed above. Each one needs your rank to have permission to edit it.")
   d.save:SetScript("OnClick", function()
     local m = selected
@@ -595,6 +638,14 @@ local function BuildGuild(side)
   P.motdBox = UI.EditBox(gc, INNER - 86, 128)
   P.motdBox:SetHeight(24)
   P.motdBox:SetPoint("TOPLEFT", 14, -94)
+  UI.Tooltip(P.motdBox, "Earlier messages", function()
+    local lines = {}
+    for i, e in ipairs(ns.MOTDHistory()) do
+      if i > 5 then break end
+      lines[#lines + 1] = ns.Date("%b %d", e.t) .. ": " .. e.text
+    end
+    return #lines > 0 and table.concat(lines, "\n") or ns.T("Changes to the message of the day are kept here while you're online.")
+  end)
   P.motdBtn = UI.SecureButton(gc, "Save", 80)
   P.motdBtn:SetHeight(24)
   P.motdBtn:SetPoint("LEFT", P.motdBox, "RIGHT", 6, 0)

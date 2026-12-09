@@ -3371,3 +3371,46 @@
 3371	Heures calmes : en semaine seulement. Les nuits du vendredi et du samedi restent sonores.
 3372	Heures calmes : tous les jours.
 3373	heures calmes seulement les soirs de semaine, ou à nouveau tous les soirs
+3374	Aucun haut fait ne correspond à « %s ».
+3375	1 haut fait correspond :
+3376	%d hauts faits correspondent :
+3377	...et %d autres.
+3378	trouver des hauts faits par nom ou condition, avec votre progression
+3379	Choisissez 1, 5 ou 15 minutes : /wc wantedgap 5
+3380	Le même joueur recherché vous alerte au plus une fois par minute.
+3381	Le même joueur recherché vous alerte au plus une fois toutes les %d minutes.
+3382	délai avant que le même joueur recherché puisse vous alerter à nouveau : 1, 5 ou 15 minutes
+3383	Alertes de hauts faits : seulement de votre parrain et des membres avec qui vous avez groupé cette semaine.
+3384	Alertes de hauts faits : de toute la guilde.
+3385	alertes de hauts faits seulement de votre parrain et des membres avec qui vous avez groupé cette semaine, ou de tous
+3386	Sons plus doux
+3387	Choisit des sons courts et discrets pour chaque type d'alerte (les appels à l'aide gardent un son net). Revenir aux sons de Warcrest les remet.
+3388	Sons plus doux choisis pour chaque alerte. Les appels à l'aide gardent un son net.
+3389	Les heures s'affichent au format 12 heures (8:30 pm).
+3390	Les heures s'affichent au format 24 heures (20:30).
+3391	heures au format 12 ou 24 heures
+3392	Les semaines du calendrier commencent le lundi.
+3393	Les semaines du calendrier commencent le dimanche.
+3394	les semaines du calendrier commencent le lundi, ou le dimanche
+3395	Pas de commande « %s ». Vouliez-vous dire /wc %s ?
+3396	Appels à l'aide :
+3397	attaqué dans le monde ouvert ? /warcrest sos (ou Appeler à l'aide dans JcJ > Victoires, Ctrl-clic sur le bouton de la minicarte, ou une touche) montre aux membres avec Warcrest où vous êtes. Ils cliquent sur la bannière pour dire qu'ils arrivent, et gagnent de la réputation une fois sur place. Jamais depuis ou vers un donjon, un raid ou un champ de bataille.
+3398	Escortes :
+3399	en montant de niveau, /warcrest escort (ou Guilde > Montée de niveau) demande aux membres au niveau maximum de vous accompagner dans une zone dangereuse.
+3400	Batailles :
+3401	les victoires et les morts rapprochées dans une même zone forment une bataille. Chaque participant reçoit un court rapport, et JcJ > Batailles les garde, avec Copier pour Discord et une chronologie.
+3402	Parrains :
+3403	cochez Je veux bien être parrain dans Paramètres > Général. Quand quelqu'un rejoint la guilde, les volontaires aux horaires les plus proches sont sollicités sur l'accueil ; le premier à accepter s'en occupe deux semaines, avec deux fois plus de réputation en jouant ensemble.
+3404	Arrêter l'enchère en cours ? Personne ne paie rien.
+3405	%d nouv.
+3406	DKP gagnés lors des soirées de raid (à l'heure, chaque heure, chaque boss) et par attribution, moins ce que vous avez dépensé en butin. Place : votre rang parmi tous ceux qui ont des DKP. Présence : soirées de raid des 30 derniers jours. Cliquez pour le classement.
+3407	Les hauts faits que vous avez obtenus, sur tous ceux à obtenir. Cliquez pour les voir.
+3408	Date
+3409	Main : 
+3410	Reroll de 
+3411	Ajoute « Main : » à la note d'officier.
+3412	Ajoute « Reroll de » à la note d'officier, pour le nom du personnage principal.
+3413	Ajoute la date du jour à la note d'officier.
+3414	Messages précédents
+3415	Les changements du message du jour sont gardés ici tant que tu es en ligne.
+3416	Message du jour : %s

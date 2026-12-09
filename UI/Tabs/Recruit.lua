@@ -226,7 +226,7 @@ local function Build(page)
     end,
     function(row, w)
       row.name:SetText(Ambiguate(w.name, "short"))
-      row.text:SetText(date("%H:%M", w.t) .. "  " .. w.text)
+      row.text:SetText(ns.Date("%H:%M", w.t) .. "  " .. w.text)
       row.add:SetShown(ns.Recruit(w.name) == nil)
     end, true)
   P.whispers.frame:SetPoint("TOPLEFT", wcard, "TOPLEFT", 0, -32)

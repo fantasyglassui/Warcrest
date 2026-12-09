@@ -3371,3 +3371,46 @@
 3371	Ruhezeiten: nur unter der Woche. Freitag- und Samstagnacht bleiben laut.
 3372	Ruhezeiten: jeden Tag.
 3373	Ruhezeiten nur in Nächten unter der Woche, oder wieder jede Nacht
+3374	Kein Erfolg passt zu „%s“.
+3375	1 Erfolg passt:
+3376	%d Erfolge passen:
+3377	...und %d weitere.
+3378	Erfolge nach Name oder Bedingung finden, mit deinem Fortschritt
+3379	Wähle 1, 5 oder 15 Minuten: /wc wantedgap 5
+3380	Derselbe Gesuchte meldet sich höchstens einmal pro Minute.
+3381	Derselbe Gesuchte meldet sich höchstens alle %d Minuten.
+3382	wie lange, bis derselbe Gesuchte dich wieder warnen kann: 1, 5 oder 15 Minuten
+3383	Erfolgsmeldungen: nur von deinem Buddy und Gildenmitgliedern, mit denen du diese Woche in einer Gruppe warst.
+3384	Erfolgsmeldungen: von allen in der Gilde.
+3385	Erfolgsmeldungen nur von deinem Buddy und Gildenmitgliedern, mit denen du diese Woche gruppiert warst, oder von allen
+3386	Leisere Töne
+3387	Wählt leise, kurze Töne für jede Art von Meldung (Hilferufe behalten einen deutlichen). Warcrest-Töne wieder verwenden stellt sie zurück.
+3388	Leisere Töne für alle Meldungen gewählt. Hilferufe behalten einen deutlichen.
+3389	Uhrzeiten werden im 12-Stunden-Format angezeigt (8:30 pm).
+3390	Uhrzeiten werden im 24-Stunden-Format angezeigt (20:30).
+3391	Uhrzeiten im 12- oder 24-Stunden-Format
+3392	Die Wochen im Kalender beginnen am Montag.
+3393	Die Wochen im Kalender beginnen am Sonntag.
+3394	die Wochen im Kalender beginnen am Montag oder am Sonntag
+3395	Kein Befehl „%s“. Meintest du /wc %s?
+3396	Hilferufe:
+3397	in der offenen Welt überfallen? /warcrest sos (oder Um Hilfe rufen unter PvP > Kills, Strg-Klick auf den Minikarten-Knopf oder eine eigene Taste) zeigt Gildenmitgliedern mit Warcrest, wo du bist. Sie klicken auf das Banner, um zu sagen, dass sie kommen, und bekommen Ruf, wenn sie ankommen. Nie aus oder in Dungeons, Schlachtzüge oder Schlachtfelder.
+3398	Begleitschutz:
+3399	beim Leveln bittet /warcrest escort (oder Gilde > Leveln) Gildenmitglieder auf Höchststufe, dich durch ein gefährliches Gebiet zu bringen.
+3400	Schlachten:
+3401	Kills und Tode kurz hintereinander in einem Gebiet ergeben eine Schlacht. Alle Beteiligten bekommen einen kurzen Bericht, und PvP > Schlachten bewahrt sie auf, mit Für Discord kopieren und einer Zeitleiste.
+3402	Buddys:
+3403	kreuze Ich bin gern Buddy unter Einstellungen > Allgemein an. Wenn jemand Neues beitritt, werden die Freiwilligen mit den ähnlichsten Spielzeiten auf der Startseite gefragt; wer zuerst zusagt, kümmert sich zwei Wochen um sie, mit doppeltem Ruf fürs Zusammenspielen.
+3404	Die laufende Auktion beenden? Niemand zahlt etwas.
+3405	%d neu
+3406	DKP, verdient an Schlachtzugsabenden (pünktlich, jede Stunde, jeder Boss) und durch Vergaben, abzüglich dessen, was du für Beute ausgegeben hast. Platz: deine Stelle unter allen mit DKP. Teilgenommen: Schlachtzugsabende der letzten 30 Tage. Klicke für die Rangliste.
+3407	Deine verdienten Erfolge, von allen, die es gibt. Klicke, um sie zu sehen.
+3408	Datum
+3409	Main: 
+3410	Twink von 
+3411	Fügt der Offiziersnotiz „Main: “ hinzu.
+3412	Fügt der Offiziersnotiz „Twink von “ hinzu, für den Namen des Mains.
+3413	Fügt der Offiziersnotiz das heutige Datum hinzu.
+3414	Frühere Nachrichten
+3415	Änderungen an der Nachricht des Tages werden hier festgehalten, solange du online bist.
+3416	Nachricht des Tages: %s

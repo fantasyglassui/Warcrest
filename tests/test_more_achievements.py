@@ -223,3 +223,32 @@ def test_new_titles_on_homes_news():
     news = [n.text for n in guild["Bob"].ns.HomeNews().values()]
     text = "\n".join(news)
     assert "Cara earned the title |cffe0b94cShould Be Asleep|r" in text
+
+
+def test_find_achievements_by_word():
+    guild = Guild(MEMBERS)
+    alice = guild["Alice"]
+    found = list(alice.ns.FindAchievements("rampage").values())
+    assert found and all(isinstance(x, str) for x in found)
+    assert len(list(alice.ns.FindAchievements("").values())) == 0
+    alice.run('SlashCmdList.WARCREST("ach thanked")')
+    lines = alice.said()
+    assert any("1 achievement matches" in x for x in lines) and any("Thanked: " in x for x in lines)
+    alice.run('SlashCmdList.WARCREST("ach zzzz")')
+    assert alice.said("No achievement matches")
+
+
+def test_achievement_alerts_from_friends_only():
+    guild = Guild(MEMBERS)
+    alice, bob = guild["Alice"], guild["Bob"]
+    assert alice.ns.AchievementFromFriend("Bob")           # everyone, by default
+    alice.run('SlashCmdList.WARCREST("achfriends")')
+    assert alice.ns.db.achFriendsOnly
+    assert not alice.ns.AchievementFromFriend("Bob")
+    assert alice.ns.AchievementFromFriend("Alice")
+    # Grouped with Bob this week (both report it): he counts.
+    start = int(guild.clock) - 1800
+    alice.ns.LedgerAdd("GR", alice.lua.eval('{ from = %d, mins = 20, names = "Bob" }' % start))
+    bob.ns.LedgerAdd("GR", bob.lua.eval('{ from = %d, mins = 20, names = "Alice" }' % start))
+    guild.run(3)
+    assert alice.ns.AchievementFromFriend("Bob")

@@ -710,7 +710,7 @@ local function remind()
       ns.db.reminded[e.id] = true
       local mins = math.max(1, math.floor((e.start - now) / 60))
       ns.Notify(ns.TF("|cff66ccffRaid reminder: %s starts at %s (in %d min).|r", e.title,
-        date("%H:%M", e.start), mins), nil, nil, nil, "raid", "Raid reminder")
+        ns.Date("%H:%M", e.start), mins), nil, nil, nil, "raid", "Raid reminder")
     end
   end
 end

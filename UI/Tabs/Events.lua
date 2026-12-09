@@ -79,7 +79,7 @@ local function RefreshEvent(e)
   local t = ns.EventType(e.etype)
   d.tag:SetText(typeCode(e) .. ns.Upper(ns.T(t.label)) .. "|r")
   d.title:SetText(e.title)
-  d.when:SetText(("%s - %s (%s)  ·  %s %s"):format(ns.Date("%a %b %d, %H:%M", e.start), date("%H:%M", ns.EventEnds(e)),
+  d.when:SetText(("%s - %s (%s)  ·  %s %s"):format(ns.Date("%a %b %d, %H:%M", e.start), ns.Date("%H:%M", ns.EventEnds(e)),
     lengthText(e.mins), ns.T("by"), Ambiguate(e.a, "short")))
   d.notes:SetText(e.notes ~= "" and e.notes or ns.T("No notes."))
 

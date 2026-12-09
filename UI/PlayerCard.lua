@@ -364,7 +364,23 @@ local function fill(p)
     end
     plines[#plines + 1] = line
   end
-  if #extra > 0 and #plines < 5 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
+  -- The small facts, as many to a line as fit (longer languages need more lines).
+  local probe, cur = f.profile[5], {}
+  local function width(text)
+    probe:SetText(text)
+    return (probe.GetUnboundedStringWidth and tonumber(probe:GetUnboundedStringWidth())) or probe:GetStringWidth()
+  end
+  for _, e in ipairs(extra) do
+    if #plines >= 5 then break end
+    local try = cur[1] and (table.concat(cur, "  ·  ") .. "  ·  " .. e) or e
+    if cur[1] and width(try) > WIDTH - 32 then
+      plines[#plines + 1] = UI.Code("muted") .. table.concat(cur, "  ·  ") .. "|r"
+      cur = { e }
+    else
+      cur[#cur + 1] = e
+    end
+  end
+  if cur[1] and #plines < 5 then plines[#plines + 1] = UI.Code("muted") .. table.concat(cur, "  ·  ") .. "|r" end
   for i, fs in ipairs(f.profile) do fs:SetText(plines[i] or "") end
 
   f.monthKills.number:SetText(p.monthKills)

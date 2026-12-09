@@ -282,6 +282,18 @@ function ns.ShowGankerWarning(s)
 end
 
 local SAME_SIGHTING = 60 -- seconds in which another report of the same enemy isn't shown again
+local GAPS = { [1] = 60, [5] = 300, [15] = 900 }
+function ns.WantedGap() return GAPS[tonumber(ns.db.wantedGap) or 1] or SAME_SIGHTING end
+
+-- /wc wantedgap 1|5|15: minutes before the same Wanted player can alert you again.
+function ns.SetWantedGap(minutes)
+  minutes = tonumber(minutes)
+  if not GAPS[minutes or 0] then ns.Say(ns.T("Pick 1, 5 or 15 minutes: /wc wantedgap 5")) return false end
+  ns.db.wantedGap = minutes
+  ns.Say(ns.TP(minutes, "The same Wanted player alerts you at most once a minute.",
+    "The same Wanted player alerts you at most once every %d minutes.", minutes))
+  return true
+end
 local shownAt = {}      -- enemy key -> GetTime() of the last sighting shown
 ns.OnMessage("S", function(p, sender)
   local name = p[2]
@@ -298,8 +310,12 @@ ns.OnMessage("S", function(p, sender)
   while #ns.db.spotted > MAX_SIGHTINGS do table.remove(ns.db.spotted) end
   cache = nil
   -- Two guildmates can spot the same enemy at the same moment: say it once.
-  if not shownAt[k] or GetTime() - shownAt[k] > SAME_SIGHTING then
-    if ns.IsGankerWarning(s) then ns.ShowGankerWarning(s) else ns.ShowSighting(s) end
+  -- The same enemy again: after a minute, or the gap you picked (/wc wantedgap).
+  -- A ganker warning (you're low level, in their zone) keeps the one minute.
+  local ganker = ns.IsGankerWarning(s)
+  local gap = ganker and SAME_SIGHTING or ns.WantedGap()
+  if not shownAt[k] or GetTime() - shownAt[k] > gap then
+    if ganker then ns.ShowGankerWarning(s) else ns.ShowSighting(s) end
   end
   shownAt[k] = GetTime()
   if ns.RefreshPanel then ns.RefreshPanel() end

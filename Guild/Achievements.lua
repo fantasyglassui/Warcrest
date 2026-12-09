@@ -1081,6 +1081,47 @@ function ns.AchievementShareText(id, name)
   return ("[%s] %s: %s"):format(ns.BRAND or "Warcrest", ns.T(a.name), state)
 end
 
+-- Achievement alerts from friends only (/wc achfriends): yourself, your
+-- buddy, and guildmates you've grouped with this week. Otherwise everyone.
+function ns.AchievementFromFriend(name)
+  if not ns.db.achFriendsOnly or ns.IsMe(name) then return true end
+  local pair = ns.BuddyOf and ns.BuddyOf(UnitName("player"))
+  if pair and ns.Key(pair.partner) == ns.Key(name) then return true end
+  if ns.GroupedTogether then
+    local fromT = ns.WeekRange(0)
+    if ns.GroupedTogether(UnitName("player"), name, fromT, GetServerTime() + 1) > 0 then return true end
+  end
+  return false
+end
+
+-- Find achievements by a word in their name or what they ask for (in your
+-- language): { ids }, in the list's order.
+function ns.FindAchievements(word)
+  word = strtrim(tostring(word or "")):lower()
+  local out = {}
+  if word == "" then return out end
+  for _, a in ipairs(LIST) do
+    if not a.secret and (ns.T(a.name):lower():find(word, 1, true) or ns.T(a.desc):lower():find(word, 1, true)
+        or (a.title and ns.T(a.title):lower():find(word, 1, true))) then
+      out[#out + 1] = a.id
+    end
+  end
+  return out
+end
+
+-- /wc ach word: the matches in chat, with your progress.
+function ns.SearchAchievements(word)
+  local found = ns.FindAchievements(word)
+  if #found == 0 then ns.Say(ns.TF("No achievement matches \"%s\".", strtrim(word or ""))) return found end
+  ns.Say(ns.TP(#found, "1 achievement matches:", "%d achievements match:", #found))
+  for i, id in ipairs(found) do
+    if i > 8 then print("  " .. ns.TF("...and %d more.", #found - 8)) break end
+    local a = BY_ID[id]
+    print("  " .. ns.AchievementShareText(id):gsub("^%[.-%] ", "") .. "  |cff8b95a7" .. ns.T(a.desc) .. "|r")
+  end
+  return found
+end
+
 -- Shift-click an achievement: its line goes in the chat box (nothing is sent).
 function ns.ShareAchievement(id, name)
   local text = ns.AchievementShareText(id, name)
@@ -1308,7 +1349,7 @@ local function recheck()
         if e.t then
           now_[a.id] = true
           if ready and was and not was[a.id] and e.t > 0 and now - e.t <= ANNOUNCE_WITHIN then
-            if wanted() then
+            if wanted() and ns.AchievementFromFriend(short) then
               local text = ns.TF("%s earned %s!", short, ns.T(a.name))
               if a.title then text = text .. " " .. ns.TF("New title: %s %s.", short, ns.T(a.title)) end
               ns.Notify(ns.COLOR .. text .. "|r", ns.COLOR .. text .. "|r", nil, nil, "achievement", nil, short)
@@ -1511,7 +1552,7 @@ function ns.AchievementCheck(name)
     local r = ns.lastReport
     if r then
       line(("Your last kill this session: %s (level %s, you %s) at %s: %s."):format(r.victim, tostring(r.level or "?"),
-        tostring(r.mine or "?"), date("%H:%M", r.at), r.honor and "honorable, sent to the guild" or "grey, not sent"))
+        tostring(r.mine or "?"), ns.Date("%H:%M", r.at), r.honor and "honorable, sent to the guild" or "grey, not sent"))
     else
       line("No kill seen yet this session.")
     end

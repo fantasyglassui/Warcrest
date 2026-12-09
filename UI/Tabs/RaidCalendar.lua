@@ -54,21 +54,21 @@ local function collect(fromT, toT)
     if e.start >= fromT and e.start < toT and (e.start >= now or not nights[dayKey(e.start)]) then
       local past = e.start < now
       add(e.start, { kind = past and "past" or "raid", time = e.start, event = e,
-        text = e.title, sub = date("%H:%M", e.start) })
+        text = e.title, sub = ns.Date("%H:%M", e.start) })
     end
   end
   -- Guild events (not raids), in their own colours.
   for _, e in ipairs(ns.AllGuildEvents and ns.AllGuildEvents() or {}) do
     if e.start >= fromT and e.start < toT then
       add(e.start, { kind = "gevent", time = e.start, gevent = e, code = "|cff" .. ns.EventType(e.etype).color,
-        text = e.title, sub = date("%H:%M", e.start) })
+        text = e.title, sub = ns.Date("%H:%M", e.start) })
     end
   end
   for key, s in pairs(nights) do
     local killed = bosses[key] or {}
     local text = s.title ~= "" and s.title or "Raid night"
     local tip = { ns.Date("%A, %b %d at %H:%M", s.t), ns.TF("Raid night: %s", text) }
-    for _, k in ipairs(killed) do tip[#tip + 1] = ns.TF("Killed %s (%s)", k.name, date("%H:%M", k.t)) end
+    for _, k in ipairs(killed) do tip[#tip + 1] = ns.TF("Killed %s (%s)", k.name, ns.Date("%H:%M", k.t)) end
     add(s.t, { kind = "night", time = s.t, text = text,
       sub = #killed > 0 and ns.TP(#killed, "%d boss killed", "%d bosses killed", #killed) or "Raid night",
       tip = table.concat(tip, "\n") })
@@ -77,7 +77,7 @@ local function collect(fromT, toT)
   -- Boss kills on a day with no raid night recorded.
   for _, list in pairs(bosses) do
     local tip = {}
-    for _, k in ipairs(list) do tip[#tip + 1] = ns.TF("Killed %s in %s (%s)", k.name, k.raid, date("%H:%M", k.t)) end
+    for _, k in ipairs(list) do tip[#tip + 1] = ns.TF("Killed %s in %s (%s)", k.name, k.raid, ns.Date("%H:%M", k.t)) end
     add(list[1].t, { kind = "night", time = list[1].t, text = list[1].raid,
       sub = ns.TP(#list, "%d boss killed", "%d bosses killed", #list), tip = table.concat(tip, "\n") })
   end
@@ -127,7 +127,7 @@ local function Cell(parent, i, w, h)
       elseif item.kind == "gevent" then
         local e = item.gevent
         GameTooltip:AddLine(" ")
-        GameTooltip:AddLine(item.code .. ns.T(ns.EventType(e.etype).label) .. "|r: " .. e.title .. "  " .. date("%H:%M", e.start), 1, 1, 1)
+        GameTooltip:AddLine(item.code .. ns.T(ns.EventType(e.etype).label) .. "|r: " .. e.title .. "  " .. ns.Date("%H:%M", e.start), 1, 1, 1)
         local n = ns.EventCounts(e.id)
         GameTooltip:AddLine(ns.T("%d going, %d maybe"):format(n.going, n.maybe), 0.8, 0.8, 0.8)
         if e.notes and e.notes ~= "" then GameTooltip:AddLine(e.notes, 0.7, 0.7, 0.7, true) end
@@ -135,7 +135,7 @@ local function Cell(parent, i, w, h)
       else
         local e = item.event
         GameTooltip:AddLine(" ")
-        GameTooltip:AddLine(e.title .. "  " .. date("%H:%M", e.start), 1, 0.82, 0.3)
+        GameTooltip:AddLine(e.title .. "  " .. ns.Date("%H:%M", e.start), 1, 0.82, 0.3)
         local counts = ns.SignupCounts and ns.SignupCounts(e.id)
         if counts then
           GameTooltip:AddLine(("%d accepted, %d tentative"):format(counts.accept or 0, counts.tentative or 0), 0.8, 0.8, 0.8)
@@ -225,6 +225,10 @@ function M.Refresh()
   M.title:SetText(ns.Date("%B %Y", fromT))
   M.todayButton:SetShown(offset ~= 0)
   local firstDay = tonumber(date("%w", fromT)) -- 0 = Sunday
+  -- Weeks can start on Monday (/wc monday).
+  local monday = ns.db.weekMonday and 1 or 0
+  firstDay = (firstDay - monday) % 7
+  for i, fs in ipairs(M.heads) do fs:SetText(ns.T(DAY_NAMES[(i - 1 + monday) % 7 + 1])) end
   local gridStart = fromT - firstDay * 86400 + 3600 -- (an hour in, so daylight saving can't slip a day)
   local days = collect(gridStart - 3600, gridStart + COLS * ROWS * 86400)
   local today = dayKey(time())

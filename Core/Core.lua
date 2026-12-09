@@ -874,6 +874,40 @@ ns.OnEvent("ADDON_ACTION_FORBIDDEN", function(who, func) blocked("forbidden", wh
 ------------------------------------------------------------------------
 -- Slash commands
 ------------------------------------------------------------------------
+-- The commands, for "did you mean?" on a typo.
+local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "quiet", "sync", "test", "sound", "warn",
+  "minimap", "share", "invite", "council", "raidrecap", "bosses", "profile", "profiles", "craft", "events", "recruit",
+  "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
+  "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
+  "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
+  "feed", "pull", "rules", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach" }
+
+local function distance(a, b)
+  local prev, cur = {}, {}
+  for j = 0, #b do prev[j] = j end
+  for i = 1, #a do
+    cur[0] = i
+    for j = 1, #b do
+      local cost = a:sub(i, i) == b:sub(j, j) and 0 or 1
+      cur[j] = math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+    end
+    prev, cur = cur, prev
+  end
+  return prev[#b]
+end
+
+-- The real command closest to a typo (two letters off at most), or nil.
+function ns.ClosestCommand(word)
+  word = (word or ""):lower()
+  if #word < 3 then return nil end
+  local best, bestD
+  for _, c in ipairs(COMMANDS) do
+    local d = distance(word, c)
+    if d <= 2 and d < #c and (not bestD or d < bestD) then best, bestD = c, d end
+  end
+  return best
+end
+
 SLASH_WARCREST1 = "/warcrest"
 SLASH_WARCREST2 = "/wc"
 SLASH_WARCREST3 = "/imperium" -- the addon's old name, so old habits still work
@@ -1005,6 +1039,20 @@ SlashCmdList.WARCREST = function(input)
     if ns.StartPullTimer then ns.StartPullTimer(msg:match("%d+")) end
   elseif msg == "wishtips" then
     if ns.ToggleWishTooltips then ns.ToggleWishTooltips() end
+  elseif msg == "monday" then
+    ns.db.weekMonday = not ns.db.weekMonday
+    ns.Say(ns.db.weekMonday and ns.T("The calendar's weeks start on Monday.") or ns.T("The calendar's weeks start on Sunday."))
+    if ns.RefreshPanel then ns.RefreshPanel() end
+  elseif msg == "clock" then
+    ns.db.clock12 = not ns.db.clock12
+    ns.Say(ns.db.clock12 and ns.T("Times are shown on a 12-hour clock (8:30 pm).") or ns.T("Times are shown on a 24-hour clock (20:30)."))
+    if ns.RefreshPanel then ns.RefreshPanel() end
+  elseif msg == "achfriends" then
+    ns.db.achFriendsOnly = not ns.db.achFriendsOnly
+    ns.Say(ns.db.achFriendsOnly and ns.T("Achievement alerts: only from your buddy and guildmates you've grouped with this week.")
+      or ns.T("Achievement alerts: from everyone in the guild."))
+  elseif msg:find("^wantedgap") then
+    ns.SetWantedGap(msg:match("%d+"))
   elseif msg == "afk" then
     ns.db.quietAFK = ns.db.quietAFK == false
     ns.Say(ns.db.quietAFK and ns.T("Alerts are held while you're away from the keyboard.")
@@ -1040,6 +1088,9 @@ SlashCmdList.WARCREST = function(input)
   elseif msg == "recap" or msg == "recap now" or msg == "recap week" then
     if ns.ShowRecap then ns.ShowRecap(msg == "recap" and -1 or 0) end
     if ns.ShowRecapPage then ns.ShowRecapPage(msg == "recap" and -1 or 0) end
+  elseif msg:find("^ach%S* ") then
+    -- /warcrest ach word: find achievements.
+    ns.SearchAchievements(input:match("^%s*%S+%s+(.-)%s*$"))
   elseif msg == "achievements" or msg == "ach" then
     ns.ShowAchievements()
   elseif msg == "wishlist" or msg == "wish" then
@@ -1057,6 +1108,9 @@ SlashCmdList.WARCREST = function(input)
       print("  No problems so far.")
     end
   else
+    -- A typo: the closest real command.
+    local guess = ns.ClosestCommand(msg:match("^(%S+)") or "")
+    if guess then ns.Say(ns.TF("No command \"%s\". Did you mean /wc %s?", msg:match("^(%S+)") or msg, guess)) end
     ns.Say("Commands:")
     print("  /warcrest - open Warcrest (or /wc)")
     print("  /warcrest raids | dkp | kills | wanted | wishlist | achievements - open that page")

@@ -156,7 +156,7 @@ end
 function ns.BattleTimeline(b)
   local out = {}
   for _, e in ipairs(b.log or {}) do
-    local when = date("%H:%M", e.t)
+    local when = ns.Date("%H:%M", e.t)
     if e.kill then
       local kb = ns.KillingBlow(e.kill) or "?"
       local line = ns.TF("%s killed %s", Ambiguate(kb, "short"), e.kill.victim or "?")

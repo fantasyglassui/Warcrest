@@ -46,3 +46,16 @@ def test_you_can_pick_your_own_colour_for_a_banner():
     assert colour(a, "death") == (0xe8, 0x46, 0x7c)
     assert not a.errors()
 
+
+
+def test_softer_sounds_in_one_click():
+    from harness import Guild as G
+    guild = G([("Alice", 1)])
+    a = guild["Alice"].ns
+    a.UseSofterSounds()
+    assert a.AlertSound("kill") == "wc:SoftPop" and a.AlertSound("death") == "wc:SoftNotice"
+    assert a.AlertSound("help") == "wc:AlarmPulse"           # calls for help stay clear
+    a.ResetAlertSounds()
+    assert a.AlertSound("kill") == "wc:SwordClash"
+    a.OpenPanel("settings", "sounds")
+    assert not guild["Alice"].errors()

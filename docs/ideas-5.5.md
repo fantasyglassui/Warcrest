@@ -120,9 +120,9 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 114. [M] **Attendance streaks.** The player card shows how many raid nights in a row someone has made. · **Done** (under Raids and DKP on the card, from 2 in a row)
 115. [M] **DKP projection.** Standings show what everyone will have after this week's decay. · **Done** (hover a name on the standings, when weekly decay is on)
 116. [M] **Loot spread.** Officers see who hasn't won anything in the last four raid nights. · **Done** (officers see it in the subtitle of Loot history: who came to the last 4 raid nights but won nothing)
-117. [M] **Soft reserve.** An option for loot by soft reserve, using the wishlist (one item per raid). · *To do*
+117. [M] **Soft reserve.** An option for loot by soft reserve, using the wishlist (one item per raid). · *Skipped for 5.5: a new way to hand out loot touches auctions, the council and the loot history at once; too big to do well in this version*
 118. [M] **Raid composition helper.** The raid plan warns about missing buffs (no Paladin for Blessings, no Priest for Fortitude). · **Done** (the missing-class warning now says what goes missing: "No Priest (Fortitude)")
-119. [M] **Assignment templates.** Save a boss's assignments to reuse next week. · *To do*
+119. [M] **Assignment templates.** Save a boss's assignments to reuse next week. · *Skipped: already the case: a boss's assignments stay in the shared record until an officer changes them, so they're there next week*
 120. [M] **Pull timer.** /wc pull 10 counts down in raid warning for everyone with Warcrest. · **Done** (big countdown for everyone in the raid with Warcrest, said once in raid warning; one new message kind, PT)
 121. [M] **Ready check summary.** After a ready check, who wasn't ready and why (afk, not answering). · **Done** (one line in chat for the leader, assistants and whoever started it)
 122. [M] **Late arrivals.** The raid night recap lists who came late. · **Done** (who joined after the start, as the hourly attendance notes them)
@@ -172,7 +172,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 153. [S] **Rep rank colours on the roster.** An option to colour roster names by rep rank instead of class. · **Done** differently (names keep their class colours, which the guild relies on; the REP column is coloured by rank instead)
 154. [S] **Rep earned today on the card.** A guildmate's card shows their rep today under the bar. · *Skipped: already there (today's rep shows on the card's rep line)*
 155. [S] **Exalted list.** Achievements > Guild lists everyone who has reached Exalted, and when. · **Done** differently (Most rep of all time on Achievements > Guild puts Exalted members first; when they got there isn't recorded)
-156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · *To do*
+156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · **Done** as a command (/wc ach word lists the matches with your progress; the Achievements page has no room for a box)
 157. [S] **Share progress.** Shift-click an achievement to put its name and your progress in the chat box. · **Done** (it goes in the chat box; nothing is sent until you press Enter)
 158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · **Done** (all time joins this month and this season)
 159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · **Done** (how many have earned it and how many wear it)
@@ -200,9 +200,9 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 194. [S] **Mute sounds for 10 minutes.** Right-click the minimap button for a quick sound mute. · **Done** (Shift-right-click: right-click alone still opens alert settings)
 195. [S] **Quiet hours on weekdays only.** A tick to keep weekend evenings loud. · **Done** (/wc quiet weekdays: Friday and Saturday nights stay loud)
 196. [S] **Alerts on the minimap tooltip.** Hovering the minimap button shows the last three alerts. · **Done**
-197. [S] **Wanted alert gap.** Pick how long before the same Wanted player can alert you again (1, 5 or 15 minutes). · *To do*
-198. [S] **Achievement alerts from friends only.** Option to hear achievements only from buddies and people you've grouped with this week. · *To do*
-199. [S] **A softer sound set.** One click in Settings > Sounds picks quieter sounds for every alert. · *To do*
+197. [S] **Wanted alert gap.** Pick how long before the same Wanted player can alert you again (1, 5 or 15 minutes). · **Done** (/wc wantedgap 1, 5 or 15; ganker warnings for low levels keep the one minute)
+198. [S] **Achievement alerts from friends only.** Option to hear achievements only from buddies and people you've grouped with this week. · **Done** (/wc achfriends; your own and your buddy's always show)
+199. [S] **A softer sound set.** One click in Settings > Sounds picks quieter sounds for every alert. · **Done** (calls for help keep a clear sound)
 
 ## UI and accessibility
 
@@ -220,18 +220,18 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 204. [M] **Choose Home's cards.** Hide the Home cards you don't use, and bring them back in Settings. · *To do*
 205. [M] **Shapes as well as colours.** Status marks (online, signed up, attuned) get a shape too, for colour-blind players. · *To do*
 206. [M] **Copy this page as text.** A button that gives the current list as plain text, for screen readers or Discord. · *To do*
-207. [S] **12 or 24 hour clock.** Pick how times are written in Warcrest. · *To do*
-208. [S] **Week starts on Monday.** Option for the calendar. · *To do*
+207. [S] **12 or 24 hour clock.** Pick how times are written in Warcrest. · **Done** (/wc clock)
+208. [S] **Week starts on Monday.** Option for the calendar. · **Done** (/wc monday)
 209. [M] **One search for everything.** A box that finds guildmates, items and achievements and opens the right page. · *To do*
 210. [S] **Every empty list says what to do.** Empty pages explain how they fill up, with a button where there is one. · *To do*
-211. [S] **Did you mean?** A mistyped /wc command suggests the closest real one. · *To do*
-212. [S] **Help topics for Battles, Buddies and Calls for help.** The help window catches up with 5.0. · *To do*
-213. [S] **Confirm before ending an auction early.** One extra click so an auction isn't ended by accident. · *To do*
+211. [S] **Did you mean?** A mistyped /wc command suggests the closest real one. · **Done**
+212. [S] **Help topics for Battles, Buddies and Calls for help.** The help window catches up with 5.0. · **Done** (calls for help, escorts and battles under PvP; buddies under Polls and orders)
+213. [S] **Confirm before ending an auction early.** One extra click so an auction isn't ended by accident. · **Done** (Cancel on a running auction asks first)
 214. [S] **Keep the size per character.** Option to remember the window's size and place separately on each character. · *To do*
-215. [S] **New loot badge.** The Loot section shows a badge when items were won since you last looked. · *To do*
-216. [S] **Credits translated.** The Credits page in German, French and Spanish. · *To do*
-217. [M] **Player card from anywhere.** Right-click a name in guild chat or on a unit frame for "Warcrest card" (without touching how titles show in chat). · *To do*
-218. [S] **Clearer tooltips on numbers.** Every big number on Home explains what it counts when hovered. · *To do*
+215. [S] **New loot badge.** The Loot section shows a badge when items were won since you last looked. · **Done** ("2 new" next to Loot until you open the Loot history)
+216. [S] **Credits translated.** The Credits page in German, French and Spanish. · *Skipped: already there (every line of the Credits page is translated)*
+217. [M] **Player card from anywhere.** Right-click a name in guild chat or on a unit frame for "Warcrest card" (without touching how titles show in chat). · *Skipped: adding to the game's right-click menus is what caused the "blocked action" errors fixed in 4.5 and 4.6; clicking any name in Warcrest, or /wc card Name, already opens a card*
+218. [S] **Clearer tooltips on numbers.** Every big number on Home explains what it counts when hovered. · **Done** (the big number on Home's DKP / achievements card explains what it counts; rep, PvP and the reset already had tooltips)
 219. [S] **Wider name columns.** At bigger window sizes, name columns grow so long names aren't cut. · *To do*
 
 ## Officers
@@ -243,10 +243,10 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 34. [M] **Trial checklist.** Officers tick off what a trial has done (met an officer, raid night, gear check) on the recruit's row. · **Done** (ticks itself from shared data: met an officer, raid night, guild event, profile)
 174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · **Done** (from the officer log on your computer, so only promotions you saw happen)
 175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · **Done** (a "No answer: 4" button on an upcoming raid; each click whispers the next one)
-220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *To do*
+220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *Done*
 221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · *To do*
 222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · *To do*
-223. [S] **MOTD history.** The officer log keeps the message of the day when it changes. · *To do*
+223. [S] **MOTD history.** The officer log keeps the message of the day when it changes. · *Done*
 224. [M] **Clean-up helper.** Members away over 90 days, at low ranks and not alts of active members, in one list. · *To do*
 225. [M] **Officer to-do list.** A short shared list for officers ("order flasks", "set up Ony"). · *To do*
 226. [M] **Where recruits came from.** A source on each recruit (whisper, friend, website) and a count of who stayed. · *To do*

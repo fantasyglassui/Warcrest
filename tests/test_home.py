@@ -139,3 +139,18 @@ def test_guild_section_hover_splits_online_by_level():
       return table.concat(out, "\\\\n")
     end""")()
     assert "Online: 2 at max level, 1 levelling." in got
+
+
+def test_homes_big_number_explains_itself():
+    guild = ready()
+    alice = guild["Alice"]
+    alice.ns.OpenPanel("home")
+    got = alice.lua.eval("""function(ns_ref)
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local h
+      h = ns_ref.UI.HomeCards.dkp.bigHover
+      h:GetScript("OnEnter")(h)
+      return table.concat(out, "\\\\n")
+    end""")(alice.ns)
+    assert "Achievements you've earned" in got or "DKP earned on raid nights" in got
