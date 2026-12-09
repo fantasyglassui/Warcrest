@@ -3031,3 +3031,6 @@
 3031	pociones de maná
 3032	elixires de regeneración de maná
 3033	tus elixires
+3034	Buscar un ajuste
+3035	No se encontró nada.
+3036	Escribe una palabra (sonido, mapa, silencio, aviso...) para encontrar sus ajustes. Haz clic en uno para ir a él.

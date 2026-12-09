@@ -552,15 +552,127 @@ local function BuildAccess(page)
   return f
 end
 
+------------------------------------------------------------------------
+-- Search: every setting's name and help text, noted while the views are
+-- built, so a word finds the setting and a click opens its view.
+------------------------------------------------------------------------
+local index = {} -- { view, title, words }
+local VIEW_NAMES = { alerts = "Alerts", sounds = "Sounds", general = "General", access = "Accessibility" }
+
+local function recording(view, build, ...)
+  local check, box, tip = UI.Check, UI.Box, UI.Tooltip
+  local byTitle = {}
+  local function note(title, words)
+    if type(title) ~= "string" or title == "" then return end
+    local e = byTitle[title]
+    if not e then
+      e = { view = view, title = title, words = "" }
+      byTitle[title] = e
+      index[#index + 1] = e
+    end
+    if type(words) == "string" then e.words = e.words .. " " .. words end
+  end
+  UI.Check = function(parent, text, ...) note(text) return check(parent, text, ...) end
+  UI.Box = function(parent, x, y, w, h, title, ...) note(title) return box(parent, x, y, w, h, title, ...) end
+  UI.Tooltip = function(w, title, text, ...) note(title, text) return tip(w, title, text, ...) end
+  local ok, result = pcall(build, ...)
+  UI.Check, UI.Box, UI.Tooltip = check, box, tip
+  if not ok then error(result, 0) end
+  return result
+end
+
+-- Settings matching a word: names first, then help text. { view, title }.
+function ns.SearchSettings(q)
+  q = strtrim(tostring(q or "")):lower()
+  if #q < 2 then return {} end
+  local names, more = {}, {}
+  for _, e in ipairs(index) do
+    local title = (e.title .. " " .. ns.T(e.title)):lower()
+    if title:find(q, 1, true) then names[#names + 1] = e
+    elseif (e.words .. " " .. ns.T(strtrim(e.words))):lower():find(q, 1, true) then more[#more + 1] = e end
+  end
+  for _, e in ipairs(more) do names[#names + 1] = e end
+  return names
+end
+
+local MAX_RESULTS = 8
+local function BuildSearch(bar)
+  local results = CreateFrame("Frame", nil, bar)
+  P.results = results
+  results:SetFrameStrata("FULLSCREEN_DIALOG")
+  results:SetWidth(320)
+  UI.Fill(results, C.card)
+  UI.Border(results, C.edge[1], C.edge[2], C.edge[3], 1)
+  results:EnableMouse(true)
+  results:Hide()
+  results.rows = {}
+  for i = 1, MAX_RESULTS do
+    local r = CreateFrame("Button", nil, results)
+    r:SetHeight(22)
+    r:SetPoint("TOPLEFT", 1, -1 - (i - 1) * 22)
+    r:SetPoint("RIGHT", -1, 0)
+    r.text = UI.Label(r, "", "Small")
+    r.text:SetPoint("LEFT", 10, 0)
+    r.text:SetPoint("RIGHT", -90, 0)
+    r.text:SetWordWrap(false)
+    r.where = UI.Label(r, "", "MutedSmall")
+    r.where:SetPoint("RIGHT", -10, 0)
+    r.hl = r:CreateTexture(nil, "BACKGROUND")
+    r.hl:SetAllPoints()
+    r.hl:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.12)
+    r.hl:Hide()
+    r:SetScript("OnEnter", function(self) self.hl:Show() end)
+    r:SetScript("OnLeave", function(self) self.hl:Hide() end)
+    r:SetScript("OnClick", function(self)
+      P.search:SetText("")
+      P.search:ClearFocus()
+      results:Hide()
+      P.view:SetValue(self.entry.view)
+      ns.RefreshPanel()
+    end)
+    results.rows[i] = r
+  end
+  P.search = UI.SearchBox(bar, 170, "Find a setting", function(text)
+    local found = ns.SearchSettings(text)
+    for i, r in ipairs(results.rows) do
+      local e = found[i]
+      r.entry = e
+      r:SetShown(e ~= nil)
+      if e then
+        r.text:SetText(ns.T(e.title))
+        r.where:SetText(ns.T(VIEW_NAMES[e.view] or ""))
+      end
+    end
+    local n = math.min(#found, MAX_RESULTS)
+    if strtrim(text) ~= "" and #strtrim(text) >= 2 then
+      results:SetHeight(n > 0 and (n * 22 + 2) or 24)
+      results.empty:SetShown(n == 0)
+      results:Show()
+    else
+      results:Hide()
+    end
+  end)
+  results.empty = UI.Label(results, "Nothing found.", "MutedSmall")
+  results.empty:SetPoint("LEFT", 10, 0)
+  results:SetPoint("TOPRIGHT", P.search, "BOTTOMRIGHT", 0, -2)
+  P.search:SetScript("OnEscapePressed", function(self) self:SetText(""); self:ClearFocus() end)
+  ns.settingsResults = results
+  -- For tests: type into the box.
+  function ns.SettingsSearchFor(text) P.search:SetText(text); P.search:GetScript("OnTextChanged")(P.search) end
+  UI.Tooltip(P.search, "Find a setting", "Type a word (sound, map, quiet, banner...) to find the settings about it. Click one to go to it.")
+end
+
 local function Build(page)
   P.view = UI.Segmented(page.headerBar, { { "alerts", "Alerts" }, { "sounds", "Sounds" }, { "general", "General" }, { "access", "Accessibility" } },
     ns.RefreshPanel)
   P.view:SetPoint("RIGHT")
   TAB.view = P.view
-  local alerts = BuildAlerts(page)
-  local general = BuildGeneral(page)
-  local access = BuildAccess(page)
-  local sounds = UI.SoundsView.Build(page)
+  local alerts = recording("alerts", BuildAlerts, page)
+  local general = recording("general", BuildGeneral, page)
+  local access = recording("access", BuildAccess, page)
+  local sounds = recording("sounds", UI.SoundsView.Build, page)
+  BuildSearch(page.headerBar)
+  P.search:SetPoint("RIGHT", P.view, "LEFT", -10, 0)
   P.views.sounds = sounds
 
   -- A bigger window: the alert table gets the room; the side cards move right.

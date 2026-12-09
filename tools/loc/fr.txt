@@ -3031,3 +3031,6 @@
 3031	potions de mana
 3032	élixirs de régénération de mana
 3033	tes élixirs
+3034	Chercher un réglage
+3035	Rien trouvé.
+3036	Tape un mot (son, carte, calme, bannière...) pour trouver les réglages qui en parlent. Clique sur l'un pour y aller.

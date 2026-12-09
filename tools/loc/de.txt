@@ -3031,3 +3031,6 @@
 3031	Manatränke
 3032	Elixiere für Manaregeneration
 3033	deine Elixiere
+3034	Einstellung suchen
+3035	Nichts gefunden.
+3036	Tippe ein Wort (Sound, Karte, Ruhe, Banner ...), um die passenden Einstellungen zu finden. Klicke eine an, um dorthin zu gehen.

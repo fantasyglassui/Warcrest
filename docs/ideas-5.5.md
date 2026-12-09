@@ -207,7 +207,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 ## UI and accessibility
 
 9. [S] **Reset countdown.** Home shows how long until the weekly reset. · **Done**
-12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · *To do*
+12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · **Done**
 20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · **Done**
 29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *Skipped: already works, the window reopens where you left it*
 37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *To do*

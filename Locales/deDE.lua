@@ -3040,4 +3040,7 @@ ns.LOCALES.deDE = {
   ["mana potions"] = "Manatränke",
   ["mana regeneration elixirs"] = "Elixiere für Manaregeneration",
   ["your elixirs"] = "deine Elixiere",
+  ["Find a setting"] = "Einstellung suchen",
+  ["Nothing found."] = "Nichts gefunden.",
+  ["Type a word (sound, map, quiet, banner...) to find the settings about it. Click one to go to it."] = "Tippe ein Wort (Sound, Karte, Ruhe, Banner ...), um die passenden Einstellungen zu finden. Klicke eine an, um dorthin zu gehen.",
 }
