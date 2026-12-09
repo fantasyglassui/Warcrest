@@ -2798,471 +2798,469 @@
 2798	Meiste Erfolge
 2799	Meister Ruf diesen Monat
 2800	Spitzenreiter
-2801	Klicke, um zwischen meisten Erfolgen und meistem Gildenruf diesen Monat zu wechseln.
-2802	ERGEBNIS
-2803	Kills und Gildentode kurz nacheinander in einem Gebiet ergeben eine Schlacht. Alle Beteiligten bekommen danach einen kurzen Bericht. Neben jedem Namen: Kills/Tode.
-2804	Keine Schlacht gewählt
-2805	Schlachtbericht
-2806	Wir (%d)
-2807	Sie (%d)
-2808	Welt-PvP-Schlachten
-2809	1 Schlacht in den letzten 30 Tagen
-2810	%d Schlachten in den letzten 30 Tagen
-2811	Noch keine Schlachten. Ein paar Kills und Tode kurz nacheinander in einem Gebiet ergeben eine.
-2812	Gewonnen
-2813	Verloren
-2814	Unentschieden
-2815	Die letzte Woche auf einen Blick, ältere Wochen und der Rückblick als Text für Discord.
-2816	Pate
-2817	Du und %s habt noch nicht zusammen gespielt. Sag Hallo und spielt zusammen!
-2818	%s ist noch %d Tage dein Pate: frag einfach alles.
-2819	Du bist Pate von %s, noch %d Tage.
-2820	%d Min. zusammen, doppelter Ruf
-2821	%s ist gerade der Gilde beigetreten. Wirst du für zwei Wochen Pate?
-2822	Pate werden
-2823	Kills %d  ·  Tode %d
-2824	Beste: %s
-2825	Bosse besiegt: %d
-2826	Ruf verdient: %s
-2827	Neue Titel: %s
-2828	In großen Kämpfen hochzählen
-2829	Ein Banner, das hochzählt
-2830	Wenn Kills oder Tode schnell hintereinander kommen, zählt ein Banner sie hoch und zeigt den neuesten, statt je einem Banner (und Ton). Meldungen gehen immer auch in den Chat.
-2831	Ruhezeiten
-2832	Keine Banner oder Töne zwischen diesen Uhrzeiten, nach der Uhr deines Computers. Was hereinkam, wird danach im Chat zusammengefasst.
-2833	bis
-2834	Zurückgehaltene Meldungen werden im Chat zusammengefasst, sobald du draußen bist.
-2835	Kills, beste Kopfgeldjäger, Schlachtzüge, Bosse, Beute, Ruf und neue Titel der Gildenwoche, im Chat und auf der Startseite.
-2836	Paten
-2837	Ich werde Pate für neue Mitglieder
-2838	Wenn jemand Neues beitritt, werden Freiwillige, die zu ähnlichen Zeiten spielen, auf der Startseite gefragt, sich zwei Wochen um sie zu kümmern. Gemeinsam in der Gruppe gibt es doppelten Gildenruf.
-2839	Wird auf der Startseite gefragt, wenn jemand Neues beitritt.
-2840	keine Gilde
-2841	Schlacht in %s, %s, %d Min.
-2842	Wir: %d Gildenmitglieder. Sie: %d (%s).
-2843	Kills: wir %d, sie %d.
-2844	Bester Killer: %s (%d).
-2845	Wir haben gewonnen.
-2846	Sie haben gewonnen.
-2847	Schlacht in %s: wir %d, sie %d. %s
-2848	Du bist die nächsten zwei Wochen Pate von %s. Sag Hallo!
-2849	Gildenruf: %s verdient.
-2850	Am meisten: %s
-2851	Neue Titel: %s.
-2852	...und %d weitere im Kills- und anderen Tabs.
-2853	Du hast keine Hilfe gerufen.
-2854	Die Gilde um Hilfe rufen
-2855	Hilferufe
-2856	da
-2857	Bosse besiegt
-2858	Ruf verdient
-2859	Ein Ruf-Abzeichen auf deiner Spielerkarte.
-2860	Ein silberner Rahmen um Banner über dich.
-2861	Ein goldener Rahmen um Banner über dich.
-2862	Dein Titel in Ehrfürchtig-Orange.
-2863	Du musst in einer Gilde sein, um Hilfe zu rufen.
-2864	Hilferufe gibt es nur in der offenen Welt, nicht in Dungeons, Schlachtzügen oder Schlachtfeldern.
-2865	Du hast gerade erst Hilfe gerufen. Warte kurz, bevor du wieder rufst.
-2866	einem unbekannten Ort
-2867	%s braucht Hilfe in %s, %d Feind
-2868	%s braucht Hilfe in %s, %d Feinde
-2869	%s braucht Hilfe in %s
-2870	Hilfe gerufen: %s. Gildenmitglieder mit Warcrest sehen es.
-2871	Ruf beendet. Danke an %s fürs Kommen: dafür gibt es Gildenruf.
-2872	Ruf beendet.
-2873	Du hast %s erreicht. Danke fürs Kommen!
-2874	Gerade gibt es keinen Hilferuf zum Beantworten.
-2875	Du bist unterwegs zu %s in %s.
-2876	Klicke zum Hingehen oder tippe /wc coming.
-2877	%s ist unterwegs.
-2878	%s ist da.
-2879	Schlachten: %d, %d gewonnen.
-2880	Der Bericht dieser Schlacht als Text zum Kopieren und Einfügen in Discord.
-2881	Deins:
-2882	Als Nächstes:
-2883	Ruf verdient man nur durch gemeinsames Spielen. Jeder Rang gibt dir etwas zum Zeigen:
-2884	Pate: %s, noch %d Tage
-2885	Ruhezeit bis %02d:00
-2886	Strg-Klick: unterwegs zu %s
-2887	Strg-Klick: Hilfe rufen
-2888	Hilferuf: /wc sos (oder der Knopf im PvP-Tab) zeigt Gildenmitgliedern, wo du angegriffen wirst. Wer kommt, bekommt Ruf.
-2889	Schlachtberichte: Kills und Tode kurz nacheinander werden eine Schlacht, mit Bericht für alle Beteiligten (PvP > Schlachten).
-2890	Gildenruf: meister Ruf diesen Monat unter Erfolge > Gilde, und Belohnungen je Rang: ein Abzeichen, Bannerrahmen und eine Ehrfürchtig-Titelfarbe.
-2891	Der Wochenrückblick als Seite: die letzte Woche auf der Startseite nach dem Reset, ältere Wochen und Für Discord kopieren.
-2892	Paten: Freiwillige kümmern sich in den ersten zwei Wochen um neue Mitglieder, mit doppeltem Ruf fürs gemeinsame Spielen.
-2893	Ruhezeiten, und ein Banner, das in großen Kämpfen hochzählt, statt eines pro Kill.
-2894	Mitwirkende
-2895	Danke
-2896	Warcrest entsteht mit und für die Gilde. Diese Leute haben es zu dem gemacht, was es ist.
-2897	Hat Warcrest gemacht
-2898	Haupttester und Helfer
-2899	Und danke an alle in der Gilde, die neue Versionen ausprobiert, Fehler gemeldet und Funktionen gewünscht haben.
-2900	Die Leute hinter Warcrest
-2901	Vornamen
-2902	Ganze Namen
-2903	Namen
-2904	Nur Vornamen zeigen, oder Vor- und Nachname (Sathryus Wraithblade), hier und in PvP-Meldungen.
-2905	Du musst in einer Gilde sein, um für die Website zu exportieren.
-2906	Website-Export bereit (%d KB). Füge ihn auf der Upload-Seite der Warcrest-Website ein.
-2907	Export für die Website
-2908	Klicke in das Feld, drücke Strg+C und füge es auf der Upload-Seite der Warcrest-Website ein.
-2909	Leveln
-2910	Gildenmitglieder zum gemeinsamen Leveln
-2911	Gildenmitglieder online in deiner Stufe
-2912	Gildenmitglieder, die gerade leveln
-2913	In deiner Stufe
-2914	Alle Online-Mitglieder, die noch nicht Stufe 60 sind. Gleiches Gebiet zuerst.
-2915	Online-Gildenmitglieder bis zu %d Stufen von dir entfernt. Gleiches Gebiet zuerst.
-2916	Gerade levelt niemand, der online ist.
-2917	Gerade ist niemand in deiner Stufe online. Versuch es später oder poste eine Gruppe unter Gilde > Gruppen.
-2918	%s in deine Gruppe eingeladen.
-2919	Lädt sie in deine Gruppe ein.
-2920	%s, Stufe %d
-2921	in deinem Gebiet
-2922	Vorsicht: %s, der schon %d-mal Gildenmitglieder getötet hat, ist mit dir in %s.
-2923	Vorsicht: %s, ein gesuchter Spieler, ist mit dir in %s.
-2924	Ganker in der Nähe
-2925	LETZTE DKP
-2926	Diese Saison einmal gewonnen:
-2927	Diese Saison %d-mal gewonnen:
-2928	...und %d weitere
-2929	%d weitere
-2930	Noch auf der Wunschliste von:
-2931	Klicken, um jedes Mal aufzulisten, wann es gewonnen wurde.
-2932	%d× Bank
-2933	Teilt alle ein, die zugesagt haben und noch nicht eingeteilt sind: Tanks in Gruppe 1, ein Heiler in jede Gruppe, dann alle anderen bis zur Schlachtzuggröße. Vorläufige Anmeldungen und alle darüber kommen auf die Bank. Wer in den letzten Schlachtzügen am öftesten auf der Bank saß, wird zuerst eingeteilt, damit die Bank reihum geht.
-2934	Heute: %s von %s
-2935	Heute noch kein Ruf verdient.
-2936	Etwa ein Tag bis %s im Tempo der letzten zwei Wochen.
-2937	Etwa %d Tage bis %s im Tempo der letzten zwei Wochen.
-2938	Gilden-Bosskills
-2939	Hilfe bei Kills
-2940	Handwerksaufträge
-2941	Hilferufe beantwortet
-2942	In der Gruppe mit Gildenmitgliedern
-2943	In der Gruppe mit deinem Paten
-2944	Mit dir in der Gruppe: %s diesen Monat, %s insgesamt
-2945	Mit dir in der Gruppe: %s insgesamt
-2946	%d Std.
-2947	%d Std. %d Min.
-2948	Danke sagen
-2949	%s danken. Wofür? (Du kannst es leer lassen.)
-2950	Bedank dich für eine Hilfe, ein Handwerk oder Beistand im Kampf. Es steht auf der Karte und im Wochenrückblick. Einmal am Tag pro Person.
-2951	einem Gildenmitglied danken; es steht auf seiner Spielerkarte
-2952	Wem möchtest du danken? Tippe /warcrest thanks Name, und wofür, wenn du magst.
-2953	%s ist nicht in der Gilde.
-2954	Du kannst dir nicht selbst danken, aber netter Versuch.
-2955	Du hast %s heute schon gedankt.
-2956	Du hast %s gedankt.
-2957	%s: „%s“
-2958	%s dankt dir: „%s“
-2959	%s dankt dir.
-2960	Dank
-2961	Während du weg warst, hat dir jemand gedankt.
-2962	Während du weg warst, wurde dir %d-mal gedankt.
-2963	Einmal bedankt
-2964	%d-mal bedankt
-2965	Danksagungen: %d Dank, an %s.
-2966	Danksagungen: %d Danke, an %s.
-2967	Reset in %s
-2968	%d T. %d Std.
-2969	Du: %s, %s
-2970	%d Kill
-2971	%d Kills
-2972	%d Tod
-2973	%d Tode
-2974	Kill der Woche: %s hat %s getötet und eine Serie von %d getöteten Gildenmitgliedern beendet.
-2975	Kill der Woche: %s hat %s getötet (Stufe %d).
-2976	Noch keine Alarme.
-2977	Der letzte Alarm:
-2978	Die letzten %d Alarme:
-2979	PvP-Kills: %d diesen Monat, %d insgesamt. Tode: %d. K/D %s. Beste Serie: %d.
-2980	Gildenruf: %s, %s (%s heute).
-2981	Schlachtzugsabende in 30 Tagen: %d von %d. Bosse: %d. Gewonnene Gegenstände: %d. DKP: %d.
-2982	Erfolge: %d.
-2983	Deine Zahlen:
-2984	deine eigenen Zahlen im Chat: PvP, Ruf, Schlachtzüge, Beute
-2985	die letzten Alarme noch einmal, falls ein Banner zu schnell vorbei war
-2986	Geburtstag von %s: %s
-2987	morgen
-2988	diese Woche: %s gewonnen, %s verloren
-2989	%d unentschieden
-2990	Stufe
-2991	Klasse
-2992	Rang
-2993	Zuletzt online
-2994	online
-2995	Liste kopieren
-2996	Die angezeigten Mitglieder (mit Suche und Filtern) als Text: Name, Stufe, Klasse, Rang, Gildenruf und zuletzt online. Füge ihn in eine Tabelle oder in Discord ein.
-2997	Seit %d Tagen oder länger weg (%d):
-2998	weg seit %s
-2999	letzter Schlachtzug %s
-3000	Twinks: %s
-3001	Die Liste als Text zum Einfügen in Discord oder eine Tabelle.
-3002	Wenn %d gewinnt: %d DKP übrig
-3003	Wenn %d gewinnt: mindestens %d DKP übrig
-3004	Doppelklick für die Spielerkarte.
-3005	Nicht geantwortet
-3006	1 noch nicht beantwortet
-3007	%d noch nicht beantwortet
-3008	Alarme über %s für den Rest des Tages stummschalten? Im Chat erscheinen sie weiter.
-3009	Alarme über %s sind bis morgen stumm. /warcrest unmute schaltet sie wieder ein.
-3010	Alarme über alle sind wieder an.
-3011	Rechtsklick auf ein Banner über ein Gildenmitglied schaltet es für heute stumm; das hier hebt es auf
-3012	Deine Notiz: %s
-3013	Notiz
-3014	Deine Notiz zu %s (nur du siehst sie):
-3015	Eine kurze Notiz nur für dich („Schurke, wartet am Wegekreuz“). Sie steht hier und in Alarmen, wenn er gesichtet wird. Wird nie geteilt.
-3016	Karte
-3017	GILDENZUSTAND
-3018	Gildenzustand
-3019	Eingeloggt (7 Tage)
-3020	Ruf verdient (Spieler)
-3021	Diese Woche, letzte Woche in Klammern. Eingeloggt kommt aus der Gildenliste des Spiels und zählt alle. Ruf verdient zählt Gildenmitglieder mit Warcrest, die zusammen gespielt haben (Gruppen, Schlachtzugsabende, Bosse, Veranstaltungen). Wochen beginnen mit dem Reset am Dienstag.
-3022	Mitbringen: %s
-3023	Feuerwiderstandsausrüstung
-3024	Feuerschutztränke
-3025	Onyxiaschuppenumhang
-3026	Naturwiderstandsausrüstung
-3027	Frostwiderstand für Viscidus
-3028	Frostwiderstandsausrüstung für Saphiron
-3029	Steinschildtränke
-3030	Heiltränke
-3031	Lebenselixiere
-3032	Manatränke
-3033	Elixiere für Manaregeneration
-3034	deine Elixiere
-3035	Einstellung suchen
-3036	Nichts gefunden.
-3037	Tippe ein Wort (Sound, Karte, Ruhe, Banner ...), um die passenden Einstellungen zu finden. Klicke eine an, um dorthin zu gehen.
-3038	%d+ Tage in der Gilde, %d+ Schlachtzugsabende in 30 Tagen, Ruf %s oder besser
-3039	Beförderungsregeln
-3040	In der Gilde
-3041	%d+ Tage
-3042	%d+
-3043	Schlachtzugsabende (30 Tage)
-3044	Wer alle drei erfüllt, steht in der Mitgliederliste unter „Zu befördern“. Nur für dich.
-3045	Zu befördern
-3046	Noch erfüllt niemand deine Regeln: %s.
-3047	Bereit zur Beförderung: %d Tage in der Gilde, %d Schlachtzugsabende in 30 Tagen.
-3048	Sucht %d: %s
-3049	Gilde > Gruppen
-3050	Getötete Feinde in deiner Zone
-3051	Töte %d feindlichen Spieler in %s
-3052	Töte %d feindliche Spieler in %s
-3053	Ziel %d/%d
-3054	Die besten Killer der Gilde diese Woche, und deine. Klicken für das Kill-Protokoll.
-3055	Gildenziel: %s (bisher %d).
-3056	Klicken, um zu ändern, was das neue Ziel für die ganze Gilde zählt. In deiner Zone: Kills in der Zone, in der du beim Hinzufügen bist (ein Kopfgeldauftrag: „50 Kills im Hügelland diese Woche“). Es steht auf der Startseite aller.
-3057	Letzte Alarme
-3058	Die letzten 50 Alarme, die neuesten zuerst. Sie bleiben auch im Chat. /warcrest last zeigt die letzten dort.
-3059	Letzte
-3060	Die letzten 50 Alarme mit Uhrzeit, falls ein Banner zu schnell vorbei war.
-3061	Gilden-K/D: %s.
-3062	Am meisten bekämpft: <%s>, wir töteten %d, sie töteten %d.
-3063	Beantwortete Hilferufe: %d, von %d Gildenmitglied.
-3064	Beantwortete Hilferufe: %d, von %d Gildenmitgliedern.
-3065	hat einen Hilferuf beantwortet
-3066	hat %d Hilferufe beantwortet
-3067	Er hat dich %s getötet.
-3068	heute schon
-3069	gestern
-3070	vor %d Tagen
-3071	Alle Zonen
-3072	Zone
-3073	Nur die Kills in einer Zone zeigen. Die Bestenliste rechts folgt.
-3074	Nach Kills
-3075	Zuletzt gesehen
-3076	Reihenfolge
-3077	Die mit den meisten Kills an der Gilde zuerst, oder die zuletzt gesichteten zuerst.
-3078	Aus den Toden der Gilde. Ausblenden ändert nur deine Liste.
-3079	wir haben gewonnen
-3080	sie haben gewonnen
-3081	unentschieden
-3082	Schlacht in %s: %d zu %d, %s.
-3083	Bester: %s (%d).
-3084	Eine Zeile
-3085	Eine kurze Zeile zu dieser Schlacht für den Gildenchat.
-3086	Etwa %d Meter von dir.
-3087	gesichtet
-3088	in deiner Nähe
-3089	Spielt an deinen Tagen: %s
-3090	Hilferufe von
-3091	Unter Stufe 60
-3092	Unter Stufe 50
-3093	Unter Stufe 40
-3094	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.
-3095	1 Auftrag wartet
-3096	%d Aufträge warten
-3097	Dabei (%d): %s
-3098	Vielleicht: %s
-3099	die nächsten %d Tage
-3100	Noch nichts geplant.
-3101	Noch niemand dabei.
-3102	Die gewählte Veranstaltung mit allen, die dabei sind, als Text für Discord.
-3103	2 Wochen für Discord
-3104	Die Schlachtzüge und Gildenveranstaltungen der nächsten zwei Wochen als Text für Discord.
-3105	Bank
-3106	Die Bank wartet, falls jemand nicht kann.
-3107	Reserve bekommt die DKP des Schlachtzugs: %d pünktlich, %d pro Stunde, %d pro Boss. Ein Offizier trägt sie unter Schlachtzüge > Schlachtzugsabend ein.
-3108	Reserve bekommt die DKP des Schlachtzugs (pünktlich, jede Stunde und pro Boss), sobald ein Offizier sie unter Schlachtzüge > Schlachtzugsabend einträgt.
-3109	Wipes: %s.
-3110	Nur meine
-3111	Nur die Beute zeigen, die du (oder deine Twinks) gewonnen hast.
-3112	Du hast noch keine Beute gewonnen.
-3113	Spielt auch: %s
-3114	%d angezeigt
-3115	%d von %d online haben das Addon
-3116	%d veraltet
-3117	Stufe 60 nach Klasse
-3118	Noch niemand auf Stufe 60.
-3119	|cffff9900%s beginnt gleich. Zugesagt, aber nicht online:|r %s.
-3120	Prüfen
-3121	Noch aktuell? Spezialisierung, Rolle, Spielzeiten.
-3122	%s: %s, vor %d Min.
-3123	Drachentöter
-3124	Zandalar
-3125	In meiner Zone
-3126	Alle zeigen oder nur Mitglieder mit oder ohne Warcrest, auf Stufe 60, Offiziere, bereit zur Beförderung (nach deinen Beförderungsregeln) oder online in deiner Zone. Klicke auf eine Spaltenüberschrift, um danach zu sortieren; noch einmal klicken dreht die Reihenfolge um.
-3127	Danke sagen: /wc thanks Name oder Danke sagen auf einer Spielerkarte. Danksagungen stehen auf der Karte und im Wochenrückblick.
-3128	Startseite: neue Mitglieder, Geburtstage, Weltbuffs, der Wochenreset, wartende Aufträge und deine eigene PvP-Woche.
-3129	PvP: Notizen zu Feinden, ein Zonenfilter bei Kills, Kopfgeldaufträge, der Kill der Woche und Hilferufe, die sagen, wie weit weg du bist.
-3130	Schlachtzüge und Beute: Beuteverlauf pro Gegenstand, faire Bankrotation, was mitzubringen ist, und deine DKP nach einem gewonnenen Gebot.
-3131	Offiziere: Gildenzustand, Beförderungsvorschläge und Für Discord kopieren bei Mitgliederliste und Inaktiven.
-3132	Einstellungssuche, letzte Alarme, /wc stats und Rechtsklick auf ein Banner, um ein Gildenmitglied für heute stummzuschalten.
-3133	Begleitschutz
-3134	Begleitschutz angefragt in %s
-3135	Begleitschutz anfragen
-3136	Bittet Gildenmitglieder auf Höchststufe, dich durch ein gefährliches Gebiet zu bringen. Sie bekommen ein Banner und eine Markierung auf der Karte. Oder tippe /wc escort.
-3137	%s (Stufe %d) bittet um Begleitschutz in %s
-3138	%s bittet um Begleitschutz in %s
-3139	Du musst in einer Gilde sein, um Begleitschutz anzufragen.
-3140	Begleitschutz gibt es in der offenen Welt, nicht in Dungeons, Schlachtzügen oder Schlachtfeldern.
-3141	Begleitschutz ist für Gildenmitglieder, die noch leveln. Auf Höchststufe rufst du stattdessen um Hilfe (/wc sos).
-3142	Begleitschutz angefragt in %s. Gildenmitglieder auf Höchststufe mit Warcrest sehen es.
-3143	Bedank dich für den Begleitschutz mit /wc thanks Name.
-3144	Gildenmitglieder dorthin um Hilfe rufen, wo du bist; /warcrest coming antwortet auf einen Ruf
-3145	beim Leveln Gildenmitglieder auf Höchststufe um Begleitschutz bitten
-3146	Begleitschutz: Beim Leveln bittet /wc escort (oder Gilde > Leveln) Gildenmitglieder auf Höchststufe, dich sicher durchzubringen.
-3147	Am seltensten: %s
-3148	Einkaufsliste
-3149	Deine Taschen haben die Tränke und Elixiere von der Liste.
-3150	In deinen Taschen gezählt. Tippe /wc bring für diese Liste im Chat.
-3151	%d fehlen
-3152	Checkliste %d von %d:
-3153	%s: %d von %d
-3154	%s stellt es her
-3155	%s und %d weitere stellen es her
-3156	Es ist noch kein Schlachtzug geplant.
-3157	Du hast alles von der Liste für %s.
-3158	Was dir für %s noch fehlt:
-3159	Offizier getroffen
-3160	was dir für den nächsten Schlachtzug fehlt und wer in der Gilde es herstellt
-3161	Gildenzitat
-3162	„%s“ - %s
-3163	Nur Offiziere können Zitate anheften.
-3164	Tippe /wc quote Name: was gesagt wurde, oder /wc quote und eine Nummer aus der Liste.
-3165	Dieses Zitat ist schon angeheftet.
-3166	An die Gildenzitate geheftet: %s
-3167	Es gibt keine Gildenchat-Zeile mit dieser Nummer. Tippe /wc quote, um sie zu sehen.
-3168	Noch keine Gildenzitate angeheftet.
-3169	1 Gildenzitat:
-3170	%d Gildenzitate:
-3171	Gildenchat-Zeilen, die du anheften kannst, erscheinen hier, sobald sie gesagt werden.
-3172	Hefte eine davon mit /wc quote und ihrer Nummer an:
-3173	Es gibt kein angeheftetes Zitat mit dieser Nummer. Tippe /wc quote, um sie zu sehen.
-3174	Abgenommen: %s
-3175	die Gildenzitate; Offiziere heften eine Gildenchat-Zeile mit /warcrest quote und ihrer Nummer an
-3176	Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.
-3177	Saisonsieger: %s
-3178	Meister Ruf diese Saison
-3179	Klicke, um zwischen den meisten Erfolgen, dem meisten Gildenruf diesen Monat und dieser Saison zu wechseln (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez). Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.
-3180	Deine Feuerresistenz: %d
-3181	Deine Naturresistenz: %d
-3182	Deine Frostresistenz: %d
-3183	Vorschlagen
-3184	Kein Gesuchter hat in den letzten 7 Tagen Gildenmitglieder getötet.
-3185	Ziel vorschlagen
-3186	Gesuchte, die in den letzten 7 Tagen die meisten Gildenmitglieder getötet haben. Klicke erneut für den nächsten.
-3187	Serienbrecher: noch niemand
-3188	Serienbrecher
-3189	Todesstöße gegen einen Feind, der zwei oder mehr Gildenmitglieder in Folge getötet hatte, im oben gewählten Zeitraum.
-3190	Diese Woche: %s  ·  Insgesamt: %s
-3191	Der %s Kill der Gilde diesen Monat!
-3192	%s.
-3193	%s hat ihn geschafft, an %s in %s.
-3194	Meiste Mithilfe: %s (%d).
-3195	Kämpft an der Seite von: %s, 1 gemeinsamer Kill
-3196	Kämpft an der Seite von: %s, %d gemeinsame Kills
-3197	Hat diese Woche ein Gildenmitglied getötet
-3198	Hat diese Woche %d Gildenmitglieder getötet
-3199	Serienbrecher: %s · 1 feindliche Serie beendet
-3200	Serienbrecher: %s · %d feindliche Serien beendet
-3201	%s hat %s getötet
-3202	Gilden-Kills
-3203	Noch keine Gilden-Kills.
-3204	Zeitleiste
-3205	Jeder Kill und Tod dieser Schlacht der Reihe nach, als Text zum Kopieren.
-3206	(mit %s)
-3207	%s ist gestorben
-3208	Die Fehde geht weiter.
-3209	Niedrigstufige gerächt: einmal hat ein Gildenmitglied auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
-3210	Niedrigstufige gerächt: %d-mal haben Gildenmitglieder auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
-3211	ein kleines Fenster mit den letzten zehn Gilden-Kills; es bleibt offen, bis du es schließt
-3212	Ping an mich
-3213	Ein leiser Ton, wenn ein Gildenmitglied eine Gruppe postet, die deine Rolle sucht (daneben gewählt). Aus, bis du es ankreuzt, und still in Ruhezeiten.
-3214	Das hat in der Gilde noch niemand geteilt
-3215	Schlachtzugstränke und Fläschchen. Wenn du eins herstellen kannst, öffne dein Berufsfenster, um es zu teilen.
-3216	Eine deiner letzten Gruppen posten
-3217	Deine letzten Gruppen
-3218	Wähle eine, um das Formular damit auszufüllen, dann klicke auf Meine Gruppe posten.
-3219	Wusstest du?
-3220	Meiste Kills an einem Tag: %s, %d am %s.
-3221	Der Feind, den wir am häufigsten getötet haben: %s, %d-mal.
-3222	Längster Schlachtzugsabend: %s, %s am %s.
-3223	ein Schlachtzug
-3224	Am häufigsten gewonnener Gegenstand: %s, %d-mal.
-3225	Mentor von 1 neuen Mitglied
-3226	Mentor von %d neuen Mitgliedern
-3227	1 Schlachtzugstrank oder Fläschchen, das in der Gilde noch niemand geteilt hat (darüberfahren).
-3228	%d Schlachtzugstränke und Fläschchen, die in der Gilde noch niemand geteilt hat (darüberfahren).
-3229	Willkommen
-3230	Lesen
-3231	Ein Willkommen von deinen Offizieren:\n\n%s
-3232	Nur Offiziere können das ändern.
-3233	Gespeichert. Gildenmitglieder mit Warcrest sehen es.
-3234	Gelöscht.
-3235	Die Gilde hat noch keine Willkommensnachricht. Offiziere: /wc welcome set dein Text.
-3236	Die Gilde hat noch keine Regeln aufgeschrieben. Offiziere: /wc rules set dein Text.
-3237	Willkommensnachricht:
-3238	Gildenregeln:
-3239	Geschrieben von %s am %s.
-3240	die Gildenregeln, falls deine Offiziere sie aufgeschrieben haben
-3241	Offiziere: %s schreibt die Gildenregeln (hier und mit /warcrest rules zu sehen), und %s eine Willkommensnachricht, die neue Mitglieder einmal auf der Startseite sehen.
-3242	Noch keine Vorlagen
-3243	Aus einer Vorlage
-3244	Wiederholen
-3245	Erstellt dieselbe Veranstaltung jede Woche am gleichen Tag zur gleichen Zeit, damit Gildenmitglieder auf jede antworten können.
-3246	Vorlagen
-3247	Fülle das Formular mit einer Veranstaltung aus, die du mit Als Vorlage speichern gesichert hast.
-3248	%d wöchentliche Veranstaltungen erstellt.
-3249	Als Vorlage speichern
-3250	Behält Art, Name, Uhrzeit, Dauer und Notizen dieser Veranstaltung (auf diesem Computer), um das Formular nächstes Mal mit einem Klick auszufüllen.
-3251	Gib der Veranstaltung zuerst einen Namen.
-3252	„%s“ als Vorlage gespeichert.
-3253	Nur einmal
-3254	Wöchentlich, 4 Wochen
-3255	Wöchentlich, 8 Wochen
-3256	Sag %s Hallo
-3257	Hallo sagen
-3258	Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.
-3259	Willkommen in der Gilde, %s!
-3260	%s Schlachtzugsabende in Folge
-3261	Nach dem nächsten wöchentlichen Verfall (%d%%): %d DKP
-3262	Kopieren
-3263	Die Bosse dieses Schlachtzugs, Erstkills, Wipes und Bestzeiten, als Text zum Einfügen in Discord.
-3264	Erstkill %s
-3265	noch nicht besiegt
-3266	Bestzeit %s
-3267	1 Wipe
-3268	%d Wipes
+2801	ERGEBNIS
+2802	Kills und Gildentode kurz nacheinander in einem Gebiet ergeben eine Schlacht. Alle Beteiligten bekommen danach einen kurzen Bericht. Neben jedem Namen: Kills/Tode.
+2803	Keine Schlacht gewählt
+2804	Schlachtbericht
+2805	Wir (%d)
+2806	Sie (%d)
+2807	Welt-PvP-Schlachten
+2808	1 Schlacht in den letzten 30 Tagen
+2809	%d Schlachten in den letzten 30 Tagen
+2810	Noch keine Schlachten. Ein paar Kills und Tode kurz nacheinander in einem Gebiet ergeben eine.
+2811	Gewonnen
+2812	Verloren
+2813	Unentschieden
+2814	Die letzte Woche auf einen Blick, ältere Wochen und der Rückblick als Text für Discord.
+2815	Pate
+2816	Du und %s habt noch nicht zusammen gespielt. Sag Hallo und spielt zusammen!
+2817	%s ist noch %d Tage dein Pate: frag einfach alles.
+2818	Du bist Pate von %s, noch %d Tage.
+2819	%d Min. zusammen, doppelter Ruf
+2820	%s ist gerade der Gilde beigetreten. Wirst du für zwei Wochen Pate?
+2821	Pate werden
+2822	Kills %d  ·  Tode %d
+2823	Beste: %s
+2824	Bosse besiegt: %d
+2825	Ruf verdient: %s
+2826	Neue Titel: %s
+2827	In großen Kämpfen hochzählen
+2828	Ein Banner, das hochzählt
+2829	Wenn Kills oder Tode schnell hintereinander kommen, zählt ein Banner sie hoch und zeigt den neuesten, statt je einem Banner (und Ton). Meldungen gehen immer auch in den Chat.
+2830	Ruhezeiten
+2831	Keine Banner oder Töne zwischen diesen Uhrzeiten, nach der Uhr deines Computers. Was hereinkam, wird danach im Chat zusammengefasst.
+2832	bis
+2833	Zurückgehaltene Meldungen werden im Chat zusammengefasst, sobald du draußen bist.
+2834	Kills, beste Kopfgeldjäger, Schlachtzüge, Bosse, Beute, Ruf und neue Titel der Gildenwoche, im Chat und auf der Startseite.
+2835	Paten
+2836	Ich werde Pate für neue Mitglieder
+2837	Wenn jemand Neues beitritt, werden Freiwillige, die zu ähnlichen Zeiten spielen, auf der Startseite gefragt, sich zwei Wochen um sie zu kümmern. Gemeinsam in der Gruppe gibt es doppelten Gildenruf.
+2838	Wird auf der Startseite gefragt, wenn jemand Neues beitritt.
+2839	keine Gilde
+2840	Schlacht in %s, %s, %d Min.
+2841	Wir: %d Gildenmitglieder. Sie: %d (%s).
+2842	Kills: wir %d, sie %d.
+2843	Bester Killer: %s (%d).
+2844	Wir haben gewonnen.
+2845	Sie haben gewonnen.
+2846	Schlacht in %s: wir %d, sie %d. %s
+2847	Du bist die nächsten zwei Wochen Pate von %s. Sag Hallo!
+2848	Gildenruf: %s verdient.
+2849	Am meisten: %s
+2850	Neue Titel: %s.
+2851	...und %d weitere im Kills- und anderen Tabs.
+2852	Du hast keine Hilfe gerufen.
+2853	Die Gilde um Hilfe rufen
+2854	Hilferufe
+2855	da
+2856	Bosse besiegt
+2857	Ruf verdient
+2858	Ein Ruf-Abzeichen auf deiner Spielerkarte.
+2859	Ein silberner Rahmen um Banner über dich.
+2860	Ein goldener Rahmen um Banner über dich.
+2861	Dein Titel in Ehrfürchtig-Orange.
+2862	Du musst in einer Gilde sein, um Hilfe zu rufen.
+2863	Hilferufe gibt es nur in der offenen Welt, nicht in Dungeons, Schlachtzügen oder Schlachtfeldern.
+2864	Du hast gerade erst Hilfe gerufen. Warte kurz, bevor du wieder rufst.
+2865	einem unbekannten Ort
+2866	%s braucht Hilfe in %s, %d Feind
+2867	%s braucht Hilfe in %s, %d Feinde
+2868	%s braucht Hilfe in %s
+2869	Hilfe gerufen: %s. Gildenmitglieder mit Warcrest sehen es.
+2870	Ruf beendet. Danke an %s fürs Kommen: dafür gibt es Gildenruf.
+2871	Ruf beendet.
+2872	Du hast %s erreicht. Danke fürs Kommen!
+2873	Gerade gibt es keinen Hilferuf zum Beantworten.
+2874	Du bist unterwegs zu %s in %s.
+2875	Klicke zum Hingehen oder tippe /wc coming.
+2876	%s ist unterwegs.
+2877	%s ist da.
+2878	Schlachten: %d, %d gewonnen.
+2879	Der Bericht dieser Schlacht als Text zum Kopieren und Einfügen in Discord.
+2880	Deins:
+2881	Als Nächstes:
+2882	Ruf verdient man nur durch gemeinsames Spielen. Jeder Rang gibt dir etwas zum Zeigen:
+2883	Pate: %s, noch %d Tage
+2884	Ruhezeit bis %02d:00
+2885	Strg-Klick: unterwegs zu %s
+2886	Strg-Klick: Hilfe rufen
+2887	Hilferuf: /wc sos (oder der Knopf im PvP-Tab) zeigt Gildenmitgliedern, wo du angegriffen wirst. Wer kommt, bekommt Ruf.
+2888	Schlachtberichte: Kills und Tode kurz nacheinander werden eine Schlacht, mit Bericht für alle Beteiligten (PvP > Schlachten).
+2889	Gildenruf: meister Ruf diesen Monat unter Erfolge > Gilde, und Belohnungen je Rang: ein Abzeichen, Bannerrahmen und eine Ehrfürchtig-Titelfarbe.
+2890	Der Wochenrückblick als Seite: die letzte Woche auf der Startseite nach dem Reset, ältere Wochen und Für Discord kopieren.
+2891	Paten: Freiwillige kümmern sich in den ersten zwei Wochen um neue Mitglieder, mit doppeltem Ruf fürs gemeinsame Spielen.
+2892	Ruhezeiten, und ein Banner, das in großen Kämpfen hochzählt, statt eines pro Kill.
+2893	Mitwirkende
+2894	Danke
+2895	Warcrest entsteht mit und für die Gilde. Diese Leute haben es zu dem gemacht, was es ist.
+2896	Hat Warcrest gemacht
+2897	Haupttester und Helfer
+2898	Und danke an alle in der Gilde, die neue Versionen ausprobiert, Fehler gemeldet und Funktionen gewünscht haben.
+2899	Die Leute hinter Warcrest
+2900	Vornamen
+2901	Ganze Namen
+2902	Namen
+2903	Nur Vornamen zeigen, oder Vor- und Nachname (Sathryus Wraithblade), hier und in PvP-Meldungen.
+2904	Du musst in einer Gilde sein, um für die Website zu exportieren.
+2905	Website-Export bereit (%d KB). Füge ihn auf der Upload-Seite der Warcrest-Website ein.
+2906	Export für die Website
+2907	Klicke in das Feld, drücke Strg+C und füge es auf der Upload-Seite der Warcrest-Website ein.
+2908	Leveln
+2909	Gildenmitglieder zum gemeinsamen Leveln
+2910	Gildenmitglieder online in deiner Stufe
+2911	Gildenmitglieder, die gerade leveln
+2912	In deiner Stufe
+2913	Alle Online-Mitglieder, die noch nicht Stufe 60 sind. Gleiches Gebiet zuerst.
+2914	Online-Gildenmitglieder bis zu %d Stufen von dir entfernt. Gleiches Gebiet zuerst.
+2915	Gerade levelt niemand, der online ist.
+2916	Gerade ist niemand in deiner Stufe online. Versuch es später oder poste eine Gruppe unter Gilde > Gruppen.
+2917	%s in deine Gruppe eingeladen.
+2918	Lädt sie in deine Gruppe ein.
+2919	%s, Stufe %d
+2920	in deinem Gebiet
+2921	Vorsicht: %s, der schon %d-mal Gildenmitglieder getötet hat, ist mit dir in %s.
+2922	Vorsicht: %s, ein gesuchter Spieler, ist mit dir in %s.
+2923	Ganker in der Nähe
+2924	LETZTE DKP
+2925	Diese Saison einmal gewonnen:
+2926	Diese Saison %d-mal gewonnen:
+2927	...und %d weitere
+2928	%d weitere
+2929	Noch auf der Wunschliste von:
+2930	Klicken, um jedes Mal aufzulisten, wann es gewonnen wurde.
+2931	%d× Bank
+2932	Teilt alle ein, die zugesagt haben und noch nicht eingeteilt sind: Tanks in Gruppe 1, ein Heiler in jede Gruppe, dann alle anderen bis zur Schlachtzuggröße. Vorläufige Anmeldungen und alle darüber kommen auf die Bank. Wer in den letzten Schlachtzügen am öftesten auf der Bank saß, wird zuerst eingeteilt, damit die Bank reihum geht.
+2933	Heute: %s von %s
+2934	Heute noch kein Ruf verdient.
+2935	Etwa ein Tag bis %s im Tempo der letzten zwei Wochen.
+2936	Etwa %d Tage bis %s im Tempo der letzten zwei Wochen.
+2937	Gilden-Bosskills
+2938	Hilfe bei Kills
+2939	Handwerksaufträge
+2940	Hilferufe beantwortet
+2941	In der Gruppe mit Gildenmitgliedern
+2942	In der Gruppe mit deinem Paten
+2943	Mit dir in der Gruppe: %s diesen Monat, %s insgesamt
+2944	Mit dir in der Gruppe: %s insgesamt
+2945	%d Std.
+2946	%d Std. %d Min.
+2947	Danke sagen
+2948	%s danken. Wofür? (Du kannst es leer lassen.)
+2949	Bedank dich für eine Hilfe, ein Handwerk oder Beistand im Kampf. Es steht auf der Karte und im Wochenrückblick. Einmal am Tag pro Person.
+2950	einem Gildenmitglied danken; es steht auf seiner Spielerkarte
+2951	Wem möchtest du danken? Tippe /warcrest thanks Name, und wofür, wenn du magst.
+2952	%s ist nicht in der Gilde.
+2953	Du kannst dir nicht selbst danken, aber netter Versuch.
+2954	Du hast %s heute schon gedankt.
+2955	Du hast %s gedankt.
+2956	%s: „%s“
+2957	%s dankt dir: „%s“
+2958	%s dankt dir.
+2959	Dank
+2960	Während du weg warst, hat dir jemand gedankt.
+2961	Während du weg warst, wurde dir %d-mal gedankt.
+2962	Einmal bedankt
+2963	%d-mal bedankt
+2964	Danksagungen: %d Dank, an %s.
+2965	Danksagungen: %d Danke, an %s.
+2966	Reset in %s
+2967	%d T. %d Std.
+2968	Du: %s, %s
+2969	%d Kill
+2970	%d Kills
+2971	%d Tod
+2972	%d Tode
+2973	Kill der Woche: %s hat %s getötet und eine Serie von %d getöteten Gildenmitgliedern beendet.
+2974	Kill der Woche: %s hat %s getötet (Stufe %d).
+2975	Noch keine Alarme.
+2976	Der letzte Alarm:
+2977	Die letzten %d Alarme:
+2978	PvP-Kills: %d diesen Monat, %d insgesamt. Tode: %d. K/D %s. Beste Serie: %d.
+2979	Gildenruf: %s, %s (%s heute).
+2980	Schlachtzugsabende in 30 Tagen: %d von %d. Bosse: %d. Gewonnene Gegenstände: %d. DKP: %d.
+2981	Erfolge: %d.
+2982	Deine Zahlen:
+2983	deine eigenen Zahlen im Chat: PvP, Ruf, Schlachtzüge, Beute
+2984	die letzten Alarme noch einmal, falls ein Banner zu schnell vorbei war
+2985	Geburtstag von %s: %s
+2986	morgen
+2987	diese Woche: %s gewonnen, %s verloren
+2988	%d unentschieden
+2989	Stufe
+2990	Klasse
+2991	Rang
+2992	Zuletzt online
+2993	online
+2994	Liste kopieren
+2995	Die angezeigten Mitglieder (mit Suche und Filtern) als Text: Name, Stufe, Klasse, Rang, Gildenruf und zuletzt online. Füge ihn in eine Tabelle oder in Discord ein.
+2996	Seit %d Tagen oder länger weg (%d):
+2997	weg seit %s
+2998	letzter Schlachtzug %s
+2999	Twinks: %s
+3000	Die Liste als Text zum Einfügen in Discord oder eine Tabelle.
+3001	Wenn %d gewinnt: %d DKP übrig
+3002	Wenn %d gewinnt: mindestens %d DKP übrig
+3003	Doppelklick für die Spielerkarte.
+3004	Nicht geantwortet
+3005	1 noch nicht beantwortet
+3006	%d noch nicht beantwortet
+3007	Alarme über %s für den Rest des Tages stummschalten? Im Chat erscheinen sie weiter.
+3008	Alarme über %s sind bis morgen stumm. /warcrest unmute schaltet sie wieder ein.
+3009	Alarme über alle sind wieder an.
+3010	Rechtsklick auf ein Banner über ein Gildenmitglied schaltet es für heute stumm; das hier hebt es auf
+3011	Deine Notiz: %s
+3012	Notiz
+3013	Deine Notiz zu %s (nur du siehst sie):
+3014	Eine kurze Notiz nur für dich („Schurke, wartet am Wegekreuz“). Sie steht hier und in Alarmen, wenn er gesichtet wird. Wird nie geteilt.
+3015	Karte
+3016	GILDENZUSTAND
+3017	Gildenzustand
+3018	Eingeloggt (7 Tage)
+3019	Ruf verdient (Spieler)
+3020	Diese Woche, letzte Woche in Klammern. Eingeloggt kommt aus der Gildenliste des Spiels und zählt alle. Ruf verdient zählt Gildenmitglieder mit Warcrest, die zusammen gespielt haben (Gruppen, Schlachtzugsabende, Bosse, Veranstaltungen). Wochen beginnen mit dem Reset am Dienstag.
+3021	Mitbringen: %s
+3022	Feuerwiderstandsausrüstung
+3023	Feuerschutztränke
+3024	Onyxiaschuppenumhang
+3025	Naturwiderstandsausrüstung
+3026	Frostwiderstand für Viscidus
+3027	Frostwiderstandsausrüstung für Saphiron
+3028	Steinschildtränke
+3029	Heiltränke
+3030	Lebenselixiere
+3031	Manatränke
+3032	Elixiere für Manaregeneration
+3033	deine Elixiere
+3034	Einstellung suchen
+3035	Nichts gefunden.
+3036	Tippe ein Wort (Sound, Karte, Ruhe, Banner ...), um die passenden Einstellungen zu finden. Klicke eine an, um dorthin zu gehen.
+3037	%d+ Tage in der Gilde, %d+ Schlachtzugsabende in 30 Tagen, Ruf %s oder besser
+3038	Beförderungsregeln
+3039	In der Gilde
+3040	%d+ Tage
+3041	%d+
+3042	Schlachtzugsabende (30 Tage)
+3043	Wer alle drei erfüllt, steht in der Mitgliederliste unter „Zu befördern“. Nur für dich.
+3044	Zu befördern
+3045	Noch erfüllt niemand deine Regeln: %s.
+3046	Bereit zur Beförderung: %d Tage in der Gilde, %d Schlachtzugsabende in 30 Tagen.
+3047	Sucht %d: %s
+3048	Gilde > Gruppen
+3049	Getötete Feinde in deiner Zone
+3050	Töte %d feindlichen Spieler in %s
+3051	Töte %d feindliche Spieler in %s
+3052	Ziel %d/%d
+3053	Die besten Killer der Gilde diese Woche, und deine. Klicken für das Kill-Protokoll.
+3054	Gildenziel: %s (bisher %d).
+3055	Klicken, um zu ändern, was das neue Ziel für die ganze Gilde zählt. In deiner Zone: Kills in der Zone, in der du beim Hinzufügen bist (ein Kopfgeldauftrag: „50 Kills im Hügelland diese Woche“). Es steht auf der Startseite aller.
+3056	Letzte Alarme
+3057	Die letzten 50 Alarme, die neuesten zuerst. Sie bleiben auch im Chat. /warcrest last zeigt die letzten dort.
+3058	Letzte
+3059	Die letzten 50 Alarme mit Uhrzeit, falls ein Banner zu schnell vorbei war.
+3060	Gilden-K/D: %s.
+3061	Am meisten bekämpft: <%s>, wir töteten %d, sie töteten %d.
+3062	Beantwortete Hilferufe: %d, von %d Gildenmitglied.
+3063	Beantwortete Hilferufe: %d, von %d Gildenmitgliedern.
+3064	hat einen Hilferuf beantwortet
+3065	hat %d Hilferufe beantwortet
+3066	Er hat dich %s getötet.
+3067	heute schon
+3068	gestern
+3069	vor %d Tagen
+3070	Alle Zonen
+3071	Zone
+3072	Nur die Kills in einer Zone zeigen. Die Bestenliste rechts folgt.
+3073	Nach Kills
+3074	Zuletzt gesehen
+3075	Reihenfolge
+3076	Die mit den meisten Kills an der Gilde zuerst, oder die zuletzt gesichteten zuerst.
+3077	Aus den Toden der Gilde. Ausblenden ändert nur deine Liste.
+3078	wir haben gewonnen
+3079	sie haben gewonnen
+3080	unentschieden
+3081	Schlacht in %s: %d zu %d, %s.
+3082	Bester: %s (%d).
+3083	Eine Zeile
+3084	Eine kurze Zeile zu dieser Schlacht für den Gildenchat.
+3085	Etwa %d Meter von dir.
+3086	gesichtet
+3087	in deiner Nähe
+3088	Spielt an deinen Tagen: %s
+3089	Hilferufe von
+3090	Unter Stufe 60
+3091	Unter Stufe 50
+3092	Unter Stufe 40
+3093	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.
+3094	1 Auftrag wartet
+3095	%d Aufträge warten
+3096	Dabei (%d): %s
+3097	Vielleicht: %s
+3098	die nächsten %d Tage
+3099	Noch nichts geplant.
+3100	Noch niemand dabei.
+3101	Die gewählte Veranstaltung mit allen, die dabei sind, als Text für Discord.
+3102	2 Wochen für Discord
+3103	Die Schlachtzüge und Gildenveranstaltungen der nächsten zwei Wochen als Text für Discord.
+3104	Bank
+3105	Die Bank wartet, falls jemand nicht kann.
+3106	Reserve bekommt die DKP des Schlachtzugs: %d pünktlich, %d pro Stunde, %d pro Boss. Ein Offizier trägt sie unter Schlachtzüge > Schlachtzugsabend ein.
+3107	Reserve bekommt die DKP des Schlachtzugs (pünktlich, jede Stunde und pro Boss), sobald ein Offizier sie unter Schlachtzüge > Schlachtzugsabend einträgt.
+3108	Wipes: %s.
+3109	Nur meine
+3110	Nur die Beute zeigen, die du (oder deine Twinks) gewonnen hast.
+3111	Du hast noch keine Beute gewonnen.
+3112	Spielt auch: %s
+3113	%d angezeigt
+3114	%d von %d online haben das Addon
+3115	%d veraltet
+3116	Stufe 60 nach Klasse
+3117	Noch niemand auf Stufe 60.
+3118	|cffff9900%s beginnt gleich. Zugesagt, aber nicht online:|r %s.
+3119	Prüfen
+3120	Noch aktuell? Spezialisierung, Rolle, Spielzeiten.
+3121	%s: %s, vor %d Min.
+3122	Drachentöter
+3123	Zandalar
+3124	In meiner Zone
+3125	Alle zeigen oder nur Mitglieder mit oder ohne Warcrest, auf Stufe 60, Offiziere, bereit zur Beförderung (nach deinen Beförderungsregeln) oder online in deiner Zone. Klicke auf eine Spaltenüberschrift, um danach zu sortieren; noch einmal klicken dreht die Reihenfolge um.
+3126	Danke sagen: /wc thanks Name oder Danke sagen auf einer Spielerkarte. Danksagungen stehen auf der Karte und im Wochenrückblick.
+3127	Startseite: neue Mitglieder, Geburtstage, Weltbuffs, der Wochenreset, wartende Aufträge und deine eigene PvP-Woche.
+3128	PvP: Notizen zu Feinden, ein Zonenfilter bei Kills, Kopfgeldaufträge, der Kill der Woche und Hilferufe, die sagen, wie weit weg du bist.
+3129	Schlachtzüge und Beute: Beuteverlauf pro Gegenstand, faire Bankrotation, was mitzubringen ist, und deine DKP nach einem gewonnenen Gebot.
+3130	Offiziere: Gildenzustand, Beförderungsvorschläge und Für Discord kopieren bei Mitgliederliste und Inaktiven.
+3131	Einstellungssuche, letzte Alarme, /wc stats und Rechtsklick auf ein Banner, um ein Gildenmitglied für heute stummzuschalten.
+3132	Begleitschutz
+3133	Begleitschutz angefragt in %s
+3134	Begleitschutz anfragen
+3135	Bittet Gildenmitglieder auf Höchststufe, dich durch ein gefährliches Gebiet zu bringen. Sie bekommen ein Banner und eine Markierung auf der Karte. Oder tippe /wc escort.
+3136	%s (Stufe %d) bittet um Begleitschutz in %s
+3137	%s bittet um Begleitschutz in %s
+3138	Du musst in einer Gilde sein, um Begleitschutz anzufragen.
+3139	Begleitschutz gibt es in der offenen Welt, nicht in Dungeons, Schlachtzügen oder Schlachtfeldern.
+3140	Begleitschutz ist für Gildenmitglieder, die noch leveln. Auf Höchststufe rufst du stattdessen um Hilfe (/wc sos).
+3141	Begleitschutz angefragt in %s. Gildenmitglieder auf Höchststufe mit Warcrest sehen es.
+3142	Bedank dich für den Begleitschutz mit /wc thanks Name.
+3143	Gildenmitglieder dorthin um Hilfe rufen, wo du bist; /warcrest coming antwortet auf einen Ruf
+3144	beim Leveln Gildenmitglieder auf Höchststufe um Begleitschutz bitten
+3145	Begleitschutz: Beim Leveln bittet /wc escort (oder Gilde > Leveln) Gildenmitglieder auf Höchststufe, dich sicher durchzubringen.
+3146	Am seltensten: %s
+3147	Einkaufsliste
+3148	Deine Taschen haben die Tränke und Elixiere von der Liste.
+3149	In deinen Taschen gezählt. Tippe /wc bring für diese Liste im Chat.
+3150	%d fehlen
+3151	Checkliste %d von %d:
+3152	%s: %d von %d
+3153	%s stellt es her
+3154	%s und %d weitere stellen es her
+3155	Es ist noch kein Schlachtzug geplant.
+3156	Du hast alles von der Liste für %s.
+3157	Was dir für %s noch fehlt:
+3158	Offizier getroffen
+3159	was dir für den nächsten Schlachtzug fehlt und wer in der Gilde es herstellt
+3160	Gildenzitat
+3161	„%s“ - %s
+3162	Nur Offiziere können Zitate anheften.
+3163	Tippe /wc quote Name: was gesagt wurde, oder /wc quote und eine Nummer aus der Liste.
+3164	Dieses Zitat ist schon angeheftet.
+3165	An die Gildenzitate geheftet: %s
+3166	Es gibt keine Gildenchat-Zeile mit dieser Nummer. Tippe /wc quote, um sie zu sehen.
+3167	Noch keine Gildenzitate angeheftet.
+3168	1 Gildenzitat:
+3169	%d Gildenzitate:
+3170	Gildenchat-Zeilen, die du anheften kannst, erscheinen hier, sobald sie gesagt werden.
+3171	Hefte eine davon mit /wc quote und ihrer Nummer an:
+3172	Es gibt kein angeheftetes Zitat mit dieser Nummer. Tippe /wc quote, um sie zu sehen.
+3173	Abgenommen: %s
+3174	die Gildenzitate; Offiziere heften eine Gildenchat-Zeile mit /warcrest quote und ihrer Nummer an
+3175	Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.
+3176	Saisonsieger: %s
+3177	Meister Ruf diese Saison
+3178	Klicke, um zwischen den meisten Erfolgen, dem meisten Gildenruf diesen Monat und dieser Saison zu wechseln (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez). Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.
+3179	Deine Feuerresistenz: %d
+3180	Deine Naturresistenz: %d
+3181	Deine Frostresistenz: %d
+3182	Vorschlagen
+3183	Kein Gesuchter hat in den letzten 7 Tagen Gildenmitglieder getötet.
+3184	Ziel vorschlagen
+3185	Gesuchte, die in den letzten 7 Tagen die meisten Gildenmitglieder getötet haben. Klicke erneut für den nächsten.
+3186	Serienbrecher: noch niemand
+3187	Serienbrecher
+3188	Todesstöße gegen einen Feind, der zwei oder mehr Gildenmitglieder in Folge getötet hatte, im oben gewählten Zeitraum.
+3189	Diese Woche: %s  ·  Insgesamt: %s
+3190	Der %s Kill der Gilde diesen Monat!
+3191	%s.
+3192	%s hat ihn geschafft, an %s in %s.
+3193	Meiste Mithilfe: %s (%d).
+3194	Kämpft an der Seite von: %s, 1 gemeinsamer Kill
+3195	Kämpft an der Seite von: %s, %d gemeinsame Kills
+3196	Hat diese Woche ein Gildenmitglied getötet
+3197	Hat diese Woche %d Gildenmitglieder getötet
+3198	%s hat %s getötet
+3199	Gilden-Kills
+3200	Noch keine Gilden-Kills.
+3201	Zeitleiste
+3202	Jeder Kill und Tod dieser Schlacht der Reihe nach, als Text zum Kopieren.
+3203	(mit %s)
+3204	%s ist gestorben
+3205	Die Fehde geht weiter.
+3206	Niedrigstufige gerächt: einmal hat ein Gildenmitglied auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
+3207	Niedrigstufige gerächt: %d-mal haben Gildenmitglieder auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
+3208	ein kleines Fenster mit den letzten zehn Gilden-Kills; es bleibt offen, bis du es schließt
+3209	Ping an mich
+3210	Ein leiser Ton, wenn ein Gildenmitglied eine Gruppe postet, die deine Rolle sucht (daneben gewählt). Aus, bis du es ankreuzt, und still in Ruhezeiten.
+3211	Das hat in der Gilde noch niemand geteilt
+3212	Schlachtzugstränke und Fläschchen. Wenn du eins herstellen kannst, öffne dein Berufsfenster, um es zu teilen.
+3213	Eine deiner letzten Gruppen posten
+3214	Deine letzten Gruppen
+3215	Wähle eine, um das Formular damit auszufüllen, dann klicke auf Meine Gruppe posten.
+3216	Wusstest du?
+3217	Meiste Kills an einem Tag: %s, %d am %s.
+3218	Der Feind, den wir am häufigsten getötet haben: %s, %d-mal.
+3219	Längster Schlachtzugsabend: %s, %s am %s.
+3220	ein Schlachtzug
+3221	Am häufigsten gewonnener Gegenstand: %s, %d-mal.
+3222	Mentor von 1 neuen Mitglied
+3223	Mentor von %d neuen Mitgliedern
+3224	1 Schlachtzugstrank oder Fläschchen, das in der Gilde noch niemand geteilt hat (darüberfahren).
+3225	%d Schlachtzugstränke und Fläschchen, die in der Gilde noch niemand geteilt hat (darüberfahren).
+3226	Willkommen
+3227	Lesen
+3228	Ein Willkommen von deinen Offizieren:\n\n%s
+3229	Nur Offiziere können das ändern.
+3230	Gespeichert. Gildenmitglieder mit Warcrest sehen es.
+3231	Gelöscht.
+3232	Die Gilde hat noch keine Willkommensnachricht. Offiziere: /wc welcome set dein Text.
+3233	Die Gilde hat noch keine Regeln aufgeschrieben. Offiziere: /wc rules set dein Text.
+3234	Willkommensnachricht:
+3235	Gildenregeln:
+3236	Geschrieben von %s am %s.
+3237	die Gildenregeln, falls deine Offiziere sie aufgeschrieben haben
+3238	Offiziere: %s schreibt die Gildenregeln (hier und mit /warcrest rules zu sehen), und %s eine Willkommensnachricht, die neue Mitglieder einmal auf der Startseite sehen.
+3239	Noch keine Vorlagen
+3240	Aus einer Vorlage
+3241	Wiederholen
+3242	Erstellt dieselbe Veranstaltung jede Woche am gleichen Tag zur gleichen Zeit, damit Gildenmitglieder auf jede antworten können.
+3243	Vorlagen
+3244	Fülle das Formular mit einer Veranstaltung aus, die du mit Als Vorlage speichern gesichert hast.
+3245	%d wöchentliche Veranstaltungen erstellt.
+3246	Als Vorlage speichern
+3247	Behält Art, Name, Uhrzeit, Dauer und Notizen dieser Veranstaltung (auf diesem Computer), um das Formular nächstes Mal mit einem Klick auszufüllen.
+3248	Gib der Veranstaltung zuerst einen Namen.
+3249	„%s“ als Vorlage gespeichert.
+3250	Nur einmal
+3251	Wöchentlich, 4 Wochen
+3252	Wöchentlich, 8 Wochen
+3253	Sag %s Hallo
+3254	Hallo sagen
+3255	Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.
+3256	Willkommen in der Gilde, %s!
+3257	%s Schlachtzugsabende in Folge
+3258	Nach dem nächsten wöchentlichen Verfall (%d%%): %d DKP
+3259	Kopieren
+3260	Die Bosse dieses Schlachtzugs, Erstkills, Wipes und Bestzeiten, als Text zum Einfügen in Discord.
+3261	Erstkill %s
+3262	noch nicht besiegt
+3263	Bestzeit %s
+3264	1 Wipe
+3265	%d Wipes
+3266	Serienbrecher: %s · %d

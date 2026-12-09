@@ -173,8 +173,8 @@ local function Refresh()
   -- Streak enders in this period.
   P.endersList = ns.StreakEnders(fromT, toT, 5)
   local ender = P.endersList[1]
-  P.enders:SetText(ender and ns.TP(ender.count, "Streak ender: %s · 1 enemy streak ended", "Streak ender: %s · %d enemy streaks ended",
-    UI.Code("text") .. ender.name .. "|r", ender.count) or ns.T("Streak ender: nobody yet"))
+  P.enders:SetText(ender and ns.TF("Streak ender: %s · %d", UI.Code("text") .. ender.name .. "|r", ender.count)
+    or ns.T("Streak ender: nobody yet"))
 
   -- Your own K/D in this period.
   local me = UnitName("player")
