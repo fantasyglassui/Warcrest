@@ -104,7 +104,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 5. [M] **Fair bench rotation.** The raid plan shows how often each sign-up sat on the bench in the last raid nights, and Auto-fill benches those who've sat out least. · **Done**
 16. [S] **Sign-ups you missed.** The Raids page shows a small "You haven't answered" mark on upcoming raids you haven't signed up for. · *To do*
 22. [S] **Bring list in the raid card.** Home's raid card lists the consumables your role usually needs for that raid (fire resistance for Molten Core, and so on). · *To do*
-26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · *To do*
+26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · **Done**
 32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · *To do*
 39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · *To do*
 104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · *To do*

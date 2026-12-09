@@ -2998,3 +2998,5 @@
 2998	letzter Schlachtzug %s
 2999	Twinks: %s
 3000	Die Liste als Text zum Einfügen in Discord oder eine Tabelle.
+3001	Wenn %d gewinnt: %d DKP übrig
+3002	Wenn %d gewinnt: mindestens %d DKP übrig

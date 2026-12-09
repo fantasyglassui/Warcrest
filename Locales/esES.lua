@@ -3007,4 +3007,6 @@ ns.LOCALES.esES = {
   ["last raid %s"] = "última banda %s",
   ["alts: %s"] = "alters: %s",
   ["The list as text you can paste in Discord or a spreadsheet."] = "La lista como texto para pegar en Discord o en una hoja de cálculo.",
+  ["If %d wins: %d DKP left"] = "Si %d gana: te quedan %d DKP",
+  ["If %d wins: at least %d DKP left"] = "Si %d gana: te quedan al menos %d DKP",
 }
