@@ -21,6 +21,7 @@ local MAX_SIGHTINGS = 50
 local SPOT_ICON = "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_3:0|t"
 local SPOT_COLOR = "|cffff66ff"
 
+local LOW_LEVEL = 40 -- kills on players below this count as picking on low levels
 local cache
 local lastReported = {}  -- player key -> time a sighting was reported (by anyone)
 
@@ -93,11 +94,14 @@ local function build()
       local w = byKey[k]
       if not w then
         w = { key = k, name = Ambiguate(e.killer, "short"), count = 0, victims = {}, last = e.t,
-          lastVictim = e.who, lastZone = e.zone }
+          lastVictim = e.who, lastZone = e.zone, zones = {}, low = 0 }
         byKey[k] = w
       end
       w.count = w.count + 1
-      w.victims[e.who] = true
+      w.victims[e.who] = (w.victims[e.who] or 0) + 1
+      if e.zone and e.zone ~= "" then w.zones[e.zone] = (w.zones[e.zone] or 0) + 1 end
+      local lvl = tonumber(e.level) or 0
+      if lvl > 0 and lvl < LOW_LEVEL then w.low = w.low + 1 end
     end
   end
   local list = {}
@@ -147,6 +151,53 @@ end
 function ns.SetWantedSort(by)
   ns.db.wantedSort = by == "seen" and "seen" or "kills"
   if ns.RefreshPanel then ns.RefreshPanel() end
+end
+
+-- Why someone is wanted, in words: who they killed (the most often first),
+-- where, and how many of the kills were on low-level players.
+-- full: "Killed Bob 3 times, Sue and Tom, mostly in the Barrens. 4 of the kills were on players under level 40."
+-- short (for the list): "Bob ×3, Sue and Tom · mostly in the Barrens · 4 under level 40"
+function ns.WantedReason(w, full)
+  if not w then return "" end
+  local names = {}
+  for who, n in pairs(w.victims or {}) do names[#names + 1] = { Ambiguate(who, "short"), tonumber(n) or 1 } end
+  table.sort(names, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
+  local shown = {}
+  for i = 1, math.min(3, #names) do
+    local who, n = names[i][1], names[i][2]
+    shown[i] = n > 1 and (full and ns.TF("%s %d times", who, n) or (who .. " ×" .. n)) or who
+  end
+  local whom
+  if #names > 3 then
+    whom = ns.TF("%s and %d more", table.concat(shown, ", "), #names - 3)
+  elseif #shown > 1 then
+    whom = ns.TF("%s and %s", table.concat(shown, ", ", 1, #shown - 1), shown[#shown])
+  else
+    whom = shown[1] or "?"
+  end
+  -- The zone most of the kills were in.
+  local top, topN, zones, total = nil, 0, 0, 0
+  for z, n in pairs(w.zones or {}) do
+    zones, total = zones + 1, total + n
+    if n > topN or (n == topN and top and z < top) then top, topN = z, n end
+  end
+  local where
+  if top and topN == total then where = ns.TF("all in %s", top)
+  elseif top and topN * 2 >= total then where = ns.TF("mostly in %s", top)
+  elseif zones > 1 then where = ns.TF("in %d zones", zones) end
+  local low = tonumber(w.low) or 0
+  if full then
+    local text = ns.TF("Killed %s", whom) .. (where and (", " .. where) or "") .. "."
+    if low > 0 then
+      text = text .. " " .. (low == w.count and ns.TF("All on players under level %d.", LOW_LEVEL)
+        or ns.TF("%d of the kills were on players under level %d.", low, LOW_LEVEL))
+    end
+    return text
+  end
+  local parts = { whom }
+  if where then parts[#parts + 1] = where end
+  if low > 0 then parts[#parts + 1] = ns.TF("%d under level %d", low, LOW_LEVEL) end
+  return table.concat(parts, "  ·  ")
 end
 
 function ns.WantedInfo(name)

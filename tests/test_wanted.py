@@ -154,3 +154,23 @@ def test_old_sightings_are_tidied_away():
     assert alice.ns.TidySightings(now) == 1
     assert [s.name for s in alice.ns.db.spotted.values()] == ["Grak"]
     assert not alice.errors()
+
+
+def test_the_reason_says_who_where_and_low_levels():
+    """Each wanted player says why in words: who they killed, where, low levels."""
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)])
+    bob = guild["Bob"]
+    for i, (who, zone, lvl) in enumerate([("Bob", "Barrens", 22), ("Bob", "Barrens", 23), ("Alice", "Barrens", 60),
+                                          ("Bob", "Barrens", 24), ("Cara", "Ashenvale", 30)]):
+        bob.ns.MergeDeath(bob.lua.eval(
+            '{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "%s", killer = "Ganker-Stormrage", level = %d }'
+            % (int(guild.clock) - 3000 + i * 100, who, zone, lvl)))
+    w = bob.ns.WantedList()[1]
+    full = bob.ns.WantedReason(w, True)
+    assert full == "Killed Bob 3 times, Alice and Cara, mostly in Barrens. 4 of the kills were on players under level 40."
+    short = bob.ns.WantedReason(w)
+    assert short == "Bob ×3, Alice and Cara  ·  mostly in Barrens  ·  4 under level 40"
+    # The tab shows it under the name.
+    bob.ns.OpenPanel("wanted")
+    bob.ns.RefreshPanel()
+    assert bob.errors() == []

@@ -49,11 +49,9 @@ local function RefreshDetail(w, list)
   d.label:SetText(w == list[1] and "MOST WANTED" or "SELECTED")
   d.name:SetText(WANTED .. w.name .. "|r")
   d.count:SetText(w.count)
-  local victims = UI.Code("text") .. w.victimCount .. "|r"
   local lines = {
-    w.victimCount == 1 and ns.TF(w.count == 1 and "Killed %s guild member, once." or "Killed %s guild member, %d times in all.",
-      victims, w.count)
-      or ns.TF("Killed %s guild members, %d times in all.", victims, w.count),
+    -- Why they're wanted: who they killed, where, and low levels (the count is beside the name).
+    UI.Code("text") .. ns.WantedReason(w, true) .. "|r",
     ns.TF("Last kill: %s in %s, %s.", UI.Code("text") .. Ambiguate(w.lastVictim, "short") .. "|r", w.lastZone or "?", ago(w.last)),
     w.seen and ns.TF("Last seen: %s by %s, %s.", w.seen.zone, Ambiguate(w.seen.by, "short"), ago(w.seen.t))
       or (UI.Code("muted") .. ns.T("Not seen lately.") .. "|r"),
@@ -121,21 +119,27 @@ local function BuildTable(page)
   local heads = { { "PLAYER", 12 }, { "KILLS", 214 }, { "MEMBERS", 270 }, { "LAST KILL", 350 } }
   local y = UI.TableHeads(card, heads)
 
-  P.list = UI.List(card, TABLE_W - 24, 412 + y - 2, 26,
+  -- Two lines a row: the numbers, then why they're wanted.
+  P.list = UI.List(card, TABLE_W - 24, 412 + y - 2, 40,
     function(row)
       UI.RowSelection(row)
       row.name = UI.Label(row, "", "Subheading")
-      row.name:SetPoint("LEFT", 12, 0)
+      row.name:SetPoint("TOPLEFT", 12, -5)
       row.name:SetWidth(190)
       row.name:SetWordWrap(false)
       row.count = UI.Label(row, "", "Number")
-      row.count:SetPoint("LEFT", 214, 0)
+      row.count:SetPoint("TOPLEFT", 214, -5)
       row.victims = UI.Label(row, "", "Small")
-      row.victims:SetPoint("LEFT", 270, 0)
+      row.victims:SetPoint("TOPLEFT", 270, -6)
       row.last = UI.Label(row, "", "MutedSmall")
-      row.last:SetPoint("LEFT", 350, 0)
+      row.last:SetPoint("TOPLEFT", 350, -6)
       row.last:SetPoint("RIGHT", -8, 0)
       row.last:SetWordWrap(false)
+      row.why = UI.Label(row, "", "MutedSmall")
+      row.why:SetPoint("BOTTOMLEFT", 12, 5)
+      row.why:SetPoint("RIGHT", -8, 0)
+      row.why:SetJustifyH("LEFT")
+      row.why:SetWordWrap(false)
       UI.RowLine(row)
       row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
       row:SetScript("OnClick", function(self, button)
@@ -153,7 +157,8 @@ local function BuildTable(page)
       UI.Tooltip(row, function() return WANTED .. row.item.name .. "|r" end, function()
         local note = ns.EnemyNote(row.item.name)
         local g = ns.EnemyGuild and ns.EnemyGuild(row.item.name)
-        return (g and (ns.TF("Guild: %s", "<" .. g .. ">") .. "\n") or "") .. (note and (ns.TF("Your note: %s", note) .. "\n\n") or "")
+        return ns.WantedReason(row.item, true) .. "\n\n"
+          .. (g and (ns.TF("Guild: %s", "<" .. g .. ">") .. "\n") or "") .. (note and (ns.TF("Your note: %s", note) .. "\n\n") or "")
           .. ns.T("Click to see details. Double-click to see where they were last seen. Right-click to hide them from your list.")
       end)
     end,
@@ -165,6 +170,7 @@ local function BuildTable(page)
       row.count:SetText(w.count)
       row.victims:SetText(w.victimCount)
       row.last:SetText(ago(w.last))
+      row.why:SetText(ns.WantedReason(w))
       UI.SetRowSelected(row, P.current ~= nil and P.current.key == w.key)
     end, true)
   P.list.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, y - 1)

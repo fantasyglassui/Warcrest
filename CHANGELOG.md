@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.5.1 (not released yet)
+- **Why they're Wanted:** each player on the Wanted list says why in words, under their name: who they killed (the most often first), where, and how many of the kills were on players under level 40. The details on the right and the hover say it in full: "Killed Bob 3 times, Alice and Cara, mostly in the Barrens. 4 of the kills were on players under level 40."
+
 ## 5.5.0
 ### Guild life
 - **Getting started** has a sixth step: thank a guildmate.
