@@ -3449,3 +3449,11 @@
 3449	Ce personnage garde maintenant sa propre taille de fenêtre.
 3450	La taille de la fenêtre est de nouveau partagée par tous tes personnages.
 3451	ce personnage garde sa propre taille de fenêtre (size shared pour annuler)
+3452	Recrues :
+3453	Officiers > Recrutement : la liste partagée, les essais avec leur liste, Répondre aux demandes pour rejoindre, et le message de recrutement.
+3454	Raids et butin :
+3455	Nouveau raid dans Raids ; le soir du raid, Lancer le raid, la réserve et les DKP ; Butin pour les attributions, les enchères, les Gros changements et la fenêtre des rerolls.
+3456	Promotions :
+3457	fixe tes règles avec Règles de promotion dans la liste des membres, puis choisis À promouvoir.
+3458	Textes de guilde :
+3459	/wc welcome set et /wc rules set pour les nouveaux membres ; /wc quote épingle une ligne du chat de guilde sur l'Accueil.

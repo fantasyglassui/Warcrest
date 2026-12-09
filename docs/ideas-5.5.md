@@ -213,21 +213,21 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *Skipped: Settings > Accessibility already has a Window size slider (70-150%) and the window can be resized; a second layout for every page would double the upkeep*
 176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · **Done** (Profiles now keeps its sort too; the roster, the Wanted list and the kill log already did)
 177. [S] **Bigger text on cards.** The text size setting also covers the player card and banners. · *Skipped: already there (Settings > Accessibility > Text size changes every Warcrest font, the player card's included; banners have their own Banner size)*
-200. [S] **Arrow keys in the side menu.** Up and down move between sections when the window has focus. · *To do*
+200. [S] **Arrow keys in the side menu.** Up and down move between sections when the window has focus. · *Skipped: taking the arrow keys would stop players moving their character while the window is open*
 201. [S] **Extra line spacing.** An accessibility option that spaces lines out for easier reading. · *Skipped: already there (Settings > Accessibility > More space between lines)*
 202. [S] **High contrast for Nightwatch.** Brighter text and borders on the same flat dark look. · *Skipped: already there (Settings > Accessibility > High contrast, on the Nightwatch look)*
-203. [S] **Collapse the side menu.** Shrink the side menu to icons to give pages more room. · *To do*
-204. [M] **Choose Home's cards.** Hide the Home cards you don't use, and bring them back in Settings. · *To do*
-205. [M] **Shapes as well as colours.** Status marks (online, signed up, attuned) get a shape too, for colour-blind players. · *To do*
-206. [M] **Copy this page as text.** A button that gives the current list as plain text, for screen readers or Discord. · *To do*
+203. [S] **Collapse the side menu.** Shrink the side menu to icons to give pages more room. · *Skipped: the side menu is already narrow, and in four languages icons alone would be harder to read than the names*
+204. [M] **Choose Home's cards.** Hide the Home cards you don't use, and bring them back in Settings. · *Skipped for 5.5: Home fits its cards to the window; letting players hide any of them needs that layout reworked first. A good one for later*
+205. [M] **Shapes as well as colours.** Status marks (online, signed up, attuned) get a shape too, for colour-blind players. · *Skipped: statuses already come with words (Accepted, Offline, Attuned, Done), not colour alone, and the colour-blind setting changes the colours*
+206. [M] **Copy this page as text.** A button that gives the current list as plain text, for screen readers or Discord. · *Skipped: the lists people copy most (Roster, Inactive, Loot history, All changes, Raid progress, recaps) already have a Copy button; a general one would need each page's own text*
 207. [S] **12 or 24 hour clock.** Pick how times are written in Warcrest. · **Done** (/wc clock)
 208. [S] **Week starts on Monday.** Option for the calendar. · **Done** (/wc monday)
-209. [M] **One search for everything.** A box that finds guildmates, items and achievements and opens the right page. · *To do*
-210. [S] **Every empty list says what to do.** Empty pages explain how they fill up, with a button where there is one. · *To do*
+209. [M] **One search for everything.** A box that finds guildmates, items and achievements and opens the right page. · *Skipped for 5.5: large, and each page already has its own search; left for a later version*
+210. [S] **Every empty list says what to do.** Empty pages explain how they fill up, with a button where there is one. · **Done**: checked every list; each says how it fills up when empty (the title chooser and boss list are never empty)
 211. [S] **Did you mean?** A mistyped /wc command suggests the closest real one. · **Done**
 212. [S] **Help topics for Battles, Buddies and Calls for help.** The help window catches up with 5.0. · **Done** (calls for help, escorts and battles under PvP; buddies under Polls and orders)
 213. [S] **Confirm before ending an auction early.** One extra click so an auction isn't ended by accident. · **Done** (Cancel on a running auction asks first)
-214. [S] **Keep the size per character.** Option to remember the window's size and place separately on each character. · *Done: `/wc size mine` (and `size shared` to undo)*
+214. [S] **Keep the size per character.** Option to remember the window's size and place separately on each character. · **Done**: `/wc size mine` (and `size shared` to undo)
 215. [S] **New loot badge.** The Loot section shows a badge when items were won since you last looked. · **Done** ("2 new" next to Loot until you open the Loot history)
 216. [S] **Credits translated.** The Credits page in German, French and Spanish. · *Skipped: already there (every line of the Credits page is translated)*
 217. [M] **Player card from anywhere.** Right-click a name in guild chat or on a unit frame for "Warcrest card" (without touching how titles show in chat). · *Skipped: adding to the game's right-click menus is what caused the "blocked action" errors fixed in 4.5 and 4.6; clicking any name in Warcrest, or /wc card Name, already opens a card*
@@ -243,39 +243,39 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 34. [M] **Trial checklist.** Officers tick off what a trial has done (met an officer, raid night, gear check) on the recruit's row. · **Done** (ticks itself from shared data: met an officer, raid night, guild event, profile)
 174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · **Done** (from the officer log on your computer, so only promotions you saw happen)
 175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · **Done** (a "No answer: 4" button on an upcoming raid; each click whispers the next one)
-220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *Done*
-221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · *Done*
-222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · *Done*
-223. [S] **MOTD history.** The officer log keeps the message of the day when it changes. · *Done*
-224. [M] **Clean-up helper.** Members away over 90 days, at low ranks and not alts of active members, in one list. · *To do*
-225. [M] **Officer to-do list.** A short shared list for officers ("order flasks", "set up Ony"). · *To do*
-226. [M] **Where recruits came from.** A source on each recruit (whisper, friend, website) and a count of who stayed. · *To do*
-227. [M] **Attendance column.** Raid nights and events attended in the last 30 days as a roster column for officers. · *Done: in the roster hover and the copied roster (as spreadsheet columns); the table has no room for another column at the default size*
-228. [M] **Pending alt links.** Officers see every alt link waiting for a main's OK in one list. · *Done*
-229. [S] **Last raid on the roster.** A column with the date each member last came to a raid night. · *Done: with 227, in the hover and the copied roster*
-230. [S] **Inactive by rank.** Filter the inactive list by rank. · *Done*
+220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · **Done**
+221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · **Done**
+222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · **Done**
+223. [S] **MOTD history.** The officer log keeps the message of the day when it changes. · **Done**
+224. [M] **Clean-up helper.** Members away over 90 days, at low ranks and not alts of active members, in one list. · *Skipped: Officers > Inactive at 90 days, with the new rank picker, is already this list (alts count with their main, so an alt of an active player is never listed)*
+225. [M] **Officer to-do list.** A short shared list for officers ("order flasks", "set up Ony"). · *Skipped: it needs a new shared record kind for little gain; officer chat and the officer log cover it. Your call if you still want it*
+226. [M] **Where recruits came from.** A source on each recruit (whisper, friend, website) and a count of who stayed. · *Skipped: it would change the shared recruit record, which 5.0 guildmates would mis-read; the recruit note can hold where they came from*
+227. [M] **Attendance column.** Raid nights and events attended in the last 30 days as a roster column for officers. · **Done**: in the roster hover and the copied roster (as spreadsheet columns); the table has no room for another column at the default size
+228. [M] **Pending alt links.** Officers see every alt link waiting for a main's OK in one list. · **Done**
+229. [S] **Last raid on the roster.** A column with the date each member last came to a raid night. · **Done**: with 227, in the hover and the copied roster
+230. [S] **Inactive by rank.** Filter the inactive list by rank. · **Done**
 231. [S] **Warcrest coverage on Home.** Officers see what share of active members have Warcrest. · *Skipped: Home already shows officers the share with Warcrest when under half the active members have it; showing it always would only add clutter.*
-232. [S] **Trials ending soon on Home.** Officers see trials ending in the next three days. · *Done*
-233. [M] **Officer handover sheet.** A page for new officers: what they can do and where. · *To do*
-234. [L] **Copy the guild setup.** Copy the guild's Warcrest settings as text to set up a sister guild. · *To do*
+232. [S] **Trials ending soon on Home.** Officers see trials ending in the next three days. · **Done**
+233. [M] **Officer handover sheet.** A page for new officers: what they can do and where. · **Done**: Help > For officers now covers recruits, raids and loot, promotions and guild texts, with where each one is
+234. [L] **Copy the guild setup.** Copy the guild's Warcrest settings as text to set up a sister guild. · *Skipped for 5.5: large and touches every guild setting; left for a later version*
 
 ## Quality and fixes
 
 179. [S] **Help call tests everywhere.** Tests cover calls for help with guildmates in raids, dungeons and battlegrounds. · **Done** (dungeons, raids, battlegrounds and arenas, for calls and escorts)
 180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · **Done** (days on record, and the last comparison with an officer: how many days differed and were asked for)
 235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · **Done**
-236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *Done*
-237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *Done: new name labels are single-line and end in "..." when cut; the translated render tests check every page*
-238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · *Done: new lists match by first name through the roster's "Name-Surname"; the test guild's roster uses full names, so every new test checks it*
-239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · *Done*
-240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · *Done*
+236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · **Done**
+237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · **Done**: new name labels are single-line and end in "..." when cut; the translated render tests check every page
+238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · **Done**: new lists match by first name through the roster's "Name-Surname"; the test guild's roster uses full names, so every new test checks it
+239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · **Done**
+240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · **Done**
 241. [M] **Render checks for every new screen.** Each changed screen is drawn by the render test so layout breaks are caught. · **Done**
-242. [S] **Memory for new caches.** New lists build once per change, not on every redraw. · *To do*
+242. [S] **Memory for new caches.** New lists build once per change, not on every redraw. · **Done**: checked the new lists; they reuse the existing caches (achievements, rep, raid nights), and the Inactive page now works its list out once per redraw instead of twice
 243. [S] **Updates panel for 5.5.** What's new in 5.5 on the Updates page, in all four languages. · **Done**
-244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · *Done*
-245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · *Done: 13 roadmap ideas built in 5.5 are now In progress for 5.5; switch them to Ready when 5.5.0 is published*
-246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · *Done*
-247. [S] **Translations complete.** Every new string in German, French and Spanish, with a test that none is missing. · *Done*
-248. [M] **Faster first open.** Pages that are slow to build in a big guild are built when first opened, not at login. · *To do*
-249. [S] **Locale-safe numbers.** Every new number uses the player's thousands separator. · *Done: checked the new rep, DKP and season numbers; they go through the locale's separator, with a test*
-250. [S] **Errors caught.** New code runs through Warcrest's error catcher so a mistake shows in /wc report instead of breaking a page. · *Done: page refreshes, the player card and every tooltip now run through the error catcher*
+244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · **Done**
+245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · **Done**: 13 roadmap ideas built in 5.5 are now In progress for 5.5; switch them to Ready when 5.5.0 is published
+246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · **Done**
+247. [S] **Translations complete.** Every new string in German, French and Spanish, with a test that none is missing. · **Done**
+248. [M] **Faster first open.** Pages that are slow to build in a big guild are built when first opened, not at login. · *Skipped: already the case: pages are built when the window first opens (not at login) and only the page you're on is redrawn*
+249. [S] **Locale-safe numbers.** Every new number uses the player's thousands separator. · **Done**: checked the new rep, DKP and season numbers; they go through the locale's separator, with a test
+250. [S] **Errors caught.** New code runs through Warcrest's error catcher so a mistake shows in /wc report instead of breaking a page. · **Done**: page refreshes, the player card and every tooltip now run through the error catcher

@@ -182,7 +182,11 @@ function M.Refresh()
   for i, o in ipairs(opts) do
     if (o[1] or nil) == rankFilter then M.rank.index = i; M.rank.value = o[1]; M.rank:SetText(o[2]) end
   end
-  local list = ns.InactiveMembers(days, rankFilter)
+  local list = all
+  if rankFilter ~= nil then
+    list = {}
+    for _, it in ipairs(all) do if it.rankIndex == rankFilter then list[#list + 1] = it end end
+  end
   M.list:SetEmptyText(ns.TF("Nobody has been away for %d days or more.", days))
   M.list:SetItems(list)
   M.count:SetText(#list)

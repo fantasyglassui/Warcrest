@@ -3449,3 +3449,11 @@
 3449	Dieser Charakter behält jetzt seine eigene Fenstergröße.
 3450	Die Fenstergröße gilt wieder für alle deine Charaktere.
 3451	dieser Charakter behält seine eigene Fenstergröße (size shared macht es rückgängig)
+3452	Rekruten:
+3453	Offiziere > Rekrutierung: die gemeinsame Liste, Probezeiten mit ihrer Checkliste, Antworten auf Beitrittsanfragen und die Werbenachricht.
+3454	Schlachtzüge und Beute:
+3455	Neuer Schlachtzug unter Schlachtzüge; am Raidabend Schlachtzug starten, Abruf und DKP; Beute für Vergaben, Auktionen, Große Änderungen und das Twink-Fenster.
+3456	Beförderungen:
+3457	lege deine Regeln mit Beförderungsregeln im Mitgliederverzeichnis fest und wähle dann Zu befördern.
+3458	Gildentexte:
+3459	/wc welcome set und /wc rules set für neue Mitglieder; /wc quote heftet eine Zeile aus dem Gildenchat an Start.

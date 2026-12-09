@@ -108,6 +108,10 @@ local TOPICS = {
     P("Guild settings:", "which alerts the guild hears, who counts as an officer, and whether the guild uses DKP: Settings > Alerts, then Save for whole guild."),
     P("Who has Warcrest:", "who has Warcrest, who's out of date, and Check now to ask everyone online."),
     P("Inactive members:", "Officers > Officer log, Inactive, lists who hasn't logged in for 14, 30, 60 or 90 days, with their rank and last raid."),
+    P("Recruits:", "Officers > Recruit: the shared list, trials with their checklist, Reply to whispers about joining, and the recruiting message."),
+    P("Raids and loot:", "New raid in Raids; on raid night, Start raid, standby and DKP; Loot for awards, auctions, Big changes and the Alts window."),
+    P("Promotions:", "set your rules with Promotion rules on the Roster, then pick Ready for promotion."),
+    P("Guild texts:", "/wc welcome set and /wc rules set for new members; /wc quote pins a guild chat line to Home."),
   }) end },
   { "Commands", function() return join({
     CMD("/warcrest  /wc", "open Warcrest"),

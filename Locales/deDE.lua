@@ -3458,4 +3458,12 @@ ns.LOCALES.deDE = {
   ["This character now keeps its own window size."] = "Dieser Charakter behält jetzt seine eigene Fenstergröße.",
   ["The window size is shared by all your characters again."] = "Die Fenstergröße gilt wieder für alle deine Charaktere.",
   ["this character keeps its own window size (size shared to undo)"] = "dieser Charakter behält seine eigene Fenstergröße (size shared macht es rückgängig)",
+  ["Recruits:"] = "Rekruten:",
+  ["Officers > Recruit: the shared list, trials with their checklist, Reply to whispers about joining, and the recruiting message."] = "Offiziere > Rekrutierung: die gemeinsame Liste, Probezeiten mit ihrer Checkliste, Antworten auf Beitrittsanfragen und die Werbenachricht.",
+  ["Raids and loot:"] = "Schlachtzüge und Beute:",
+  ["New raid in Raids; on raid night, Start raid, standby and DKP; Loot for awards, auctions, Big changes and the Alts window."] = "Neuer Schlachtzug unter Schlachtzüge; am Raidabend Schlachtzug starten, Abruf und DKP; Beute für Vergaben, Auktionen, Große Änderungen und das Twink-Fenster.",
+  ["Promotions:"] = "Beförderungen:",
+  ["set your rules with Promotion rules on the Roster, then pick Ready for promotion."] = "lege deine Regeln mit Beförderungsregeln im Mitgliederverzeichnis fest und wähle dann Zu befördern.",
+  ["Guild texts:"] = "Gildentexte:",
+  ["/wc welcome set and /wc rules set for new members; /wc quote pins a guild chat line to Home."] = "/wc welcome set und /wc rules set für neue Mitglieder; /wc quote heftet eine Zeile aus dem Gildenchat an Start.",
 }

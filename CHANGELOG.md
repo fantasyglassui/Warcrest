@@ -81,6 +81,7 @@
 - **Officer note quick fill:** Main, Alt and Date buttons next to Save notes on the Roster.
 - Officers > Inactive: **pick one rank** to list (and copy) only its members.
 - **Attendance on the Roster:** hover a member for raid nights and guild events in the last 30 days and their last raid; **Copy roster** adds them as columns.
+- **Help > For officers** is now a handover sheet: recruits, raids and loot, promotions and guild texts, and where each one is.
 - Officers > Recruit: **Reply** whispers a ready-made answer to someone who asked about joining.
 - The Alts window shows officers **every alt link still waiting** for its main's OK.
 - Loot > All changes: **Big changes** lists changes of 100 DKP or more this week, for a quick check.

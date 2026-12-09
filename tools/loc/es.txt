@@ -3449,3 +3449,11 @@
 3449	Este personaje ahora conserva su propio tamaño de ventana.
 3450	El tamaño de la ventana vuelve a ser el mismo para todos tus personajes.
 3451	este personaje conserva su propio tamaño de ventana (size shared para deshacerlo)
+3452	Reclutas:
+3453	Oficiales > Reclutamiento: la lista compartida, las pruebas con su lista, Responder a quien pregunta por unirse y el mensaje de reclutamiento.
+3454	Bandas y botín:
+3455	Nueva banda en Bandas; la noche de banda, Iniciar banda, reserva y DKP; Botín para conceder, subastas, Cambios grandes y la ventana de alters.
+3456	Ascensos:
+3457	fija tus reglas con Reglas de ascenso en la lista de miembros y elige Para ascender.
+3458	Textos de la hermandad:
+3459	/wc welcome set y /wc rules set para los nuevos miembros; /wc quote fija una línea del chat de hermandad en Inicio.
