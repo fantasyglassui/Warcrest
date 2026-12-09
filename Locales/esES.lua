@@ -3327,4 +3327,5 @@ ns.LOCALES.esES = {
   ["1 title earned."] = "1 título conseguido.",
   ["%d titles earned."] = "%d títulos conseguidos.",
   ["You both have %d. They have %d you don't; you have %d they don't."] = "Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.",
+  ["The last 8 weeks, oldest first: %s"] = "Las últimas 8 semanas, de la más antigua: %s",
 }

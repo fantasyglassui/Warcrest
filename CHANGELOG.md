@@ -74,6 +74,7 @@
 - Achievements earned by under 5% of the guild are marked **Rare**; hover any for how many guildmates have it.
 - Your Achievements page says which two you're **nearly done** with.
 - **Seasons:** three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec). Achievements > Guild can show **most rep this season**, and whoever tops a season gets a **Season champion** badge on their card.
+- Hover the rep line on a player card for their rep in **each of the last 8 weeks**.
 - Hover a name on **Most rep** for where their rep came from. Within 500 rep of your next rank, you get a **reminder** once a day.
 - Rep tooltips show today's rep by source and roughly how many days to your next rank.
 

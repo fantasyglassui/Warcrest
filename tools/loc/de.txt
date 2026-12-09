@@ -3318,3 +3318,4 @@
 3318	1 Titel verdient.
 3319	%d Titel verdient.
 3320	Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.
+3321	Die letzten 8 Wochen, älteste zuerst: %s

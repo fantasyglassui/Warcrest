@@ -162,7 +162,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 143. [M] **Guild-wide achievements.** Goals the whole guild works toward together, with a bar on Home. · *Skipped: already there as guild goals (officers set them; the bar shows on Home's PvP card)*
 144. [M] **Achievement points.** Points per achievement and a points leaderboard. · *Skipped: with every achievement worth the same, points would only repeat the Most achievements board*
 145. [M] **Achievement compare.** Compare your achievements with a guildmate's on their card. · **Done** (hover the achievements button on a guildmate's card: how many you both have, and each of you has that the other doesn't)
-146. [M] **Rep history graph.** A small bar for each of the last eight weeks on your card. · *To do*
+146. [M] **Rep history graph.** A small bar for each of the last eight weeks on your card. · **Done** (as numbers when you hover the rep line on the card; the card has no room for bars)
 147. [M] **Achievement hints.** A short hint for hidden achievements once someone in the guild has them. · *To do*
 148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *To do*
 149. [M] **New achievements:** Help Arrived (answer 10 calls), Peacekeeper (answer 5 calls in a week), Thanked (10 shout-outs). · *To do*

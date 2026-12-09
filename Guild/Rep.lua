@@ -84,8 +84,27 @@ function ns.RepRewardsText(name)
     else line = "|cff8b95a7" .. line .. "|r" end
     lines[#lines + 1] = line
   end
-  return ns.RepTodayText(name) .. "\n\n" .. ns.T("Rep is earned only by playing together. Each rank gives you something to show:")
+  local weeks = ns.RepWeeks and ns.RepWeeks(name, 8) or {}
+  local history = ""
+  local any = false
+  for _, n in ipairs(weeks) do if n > 0 then any = true end end
+  if any then
+    local parts = {}
+    for _, n in ipairs(weeks) do parts[#parts + 1] = ns.Number(n) end
+    history = "\n\n" .. ns.TF("The last 8 weeks, oldest first: %s", table.concat(parts, " · "))
+  end
+  return ns.RepTodayText(name) .. history .. "\n\n" .. ns.T("Rep is earned only by playing together. Each rank gives you something to show:")
     .. "\n\n" .. table.concat(lines, "\n")
+end
+
+-- Rep earned in each of the last n weeks (weekly reset to reset), oldest first.
+function ns.RepWeeks(name, n)
+  local out = {}
+  for i = (n or 8) - 1, 0, -1 do
+    local fromT, toT = ns.WeekRange(-i)
+    out[#out + 1] = ns.RepEarned(name, fromT, math.min(toT, GetServerTime() + 1))
+  end
+  return out
 end
 ns.EXALTED_TITLE_COLOR = "ff8c1a"
 

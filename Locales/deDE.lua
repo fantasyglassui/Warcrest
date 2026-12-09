@@ -3327,4 +3327,5 @@ ns.LOCALES.deDE = {
   ["1 title earned."] = "1 Titel verdient.",
   ["%d titles earned."] = "%d Titel verdient.",
   ["You both have %d. They have %d you don't; you have %d they don't."] = "Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.",
+  ["The last 8 weeks, oldest first: %s"] = "Die letzten 8 Wochen, älteste zuerst: %s",
 }

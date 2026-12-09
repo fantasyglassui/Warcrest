@@ -3327,4 +3327,5 @@ ns.LOCALES.frFR = {
   ["1 title earned."] = "1 titre obtenu.",
   ["%d titles earned."] = "%d titres obtenus.",
   ["You both have %d. They have %d you don't; you have %d they don't."] = "Vous en avez %d en commun. Ils en ont %d que vous n'avez pas ; vous en avez %d qu'ils n'ont pas.",
+  ["The last 8 weeks, oldest first: %s"] = "Les 8 dernières semaines, de la plus ancienne : %s",
 }
