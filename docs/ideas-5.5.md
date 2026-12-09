@@ -56,8 +56,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 1. [M] **Levelling partners.** Guild > Levelling lists guildmates online within three levels of you (while you're under max level), with Whisper and Invite buttons. · **Done**
 7. [S] **Played together.** A guildmate's player card shows how long you've been grouped with them this month and in all. · **Done**
 8. [M] **Shout-outs.** /wc thanks Name [for what] thanks a guildmate for a carry or a craft. Their player card shows how many thanks they've had and the latest, and the weekly recap lists them. · **Done**
-17. [S] **Who's new this week.** Home lists members who joined in the last seven days, so people can say hello. · *To do*
-23. [S] **Birthdays this week on Home.** Guildmates whose birthday (from profiles) falls in the next seven days. · *To do*
+17. [S] **Who's new this week.** Home lists members who joined in the last seven days, so people can say hello. · **Done**
+23. [S] **Birthdays this week on Home.** Guildmates whose birthday (from profiles) falls in the next seven days. · **Done**
 30. [M] **What I'm doing.** An optional status line ("LF Strat UD") that shows next to your name on the roster and clears itself after an hour. · *To do*
 36. [M] **Guild quotes wall.** Officers pin memorable guild chat lines to a small board on Home. · *To do*
 72. [S] **Profile note on the roster tooltip.** The short note from someone's profile shows when you hover them on the roster. · *To do*

@@ -2982,3 +2982,5 @@
 2982	Deine Zahlen:
 2983	deine eigenen Zahlen im Chat: PvP, Ruf, Schlachtzüge, Beute
 2984	die letzten Alarme noch einmal, falls ein Banner zu schnell vorbei war
+2985	Geburtstag von %s: %s
+2986	morgen

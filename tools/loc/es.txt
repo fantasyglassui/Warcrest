@@ -2982,3 +2982,5 @@
 2982	Tus números:
 2983	tus propios números en el chat: JcJ, reputación, bandas, botín
 2984	las últimas alertas otra vez, si un aviso pasó demasiado rápido
+2985	Cumpleaños de %s: %s
+2986	mañana

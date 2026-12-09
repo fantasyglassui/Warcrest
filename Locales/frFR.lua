@@ -2991,4 +2991,6 @@ ns.LOCALES.frFR = {
   ["Your numbers:"] = "Tes chiffres :",
   ["your own numbers in chat: PvP, rep, raids, loot"] = "tes propres chiffres dans le chat : JcJ, réputation, raids, butin",
   ["the last few alerts again, if a banner went by too fast"] = "les dernières alertes à nouveau, si une bannière est passée trop vite",
+  ["%s's birthday: %s"] = "Anniversaire de %s : %s",
+  ["tomorrow"] = "demain",
 }

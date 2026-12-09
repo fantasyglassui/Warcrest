@@ -2982,3 +2982,5 @@
 2982	Tes chiffres :
 2983	tes propres chiffres dans le chat : JcJ, réputation, raids, butin
 2984	les dernières alertes à nouveau, si une bannière est passée trop vite
+2985	Anniversaire de %s : %s
+2986	demain

@@ -583,7 +583,16 @@ local function RefreshNews()
       items[#items + 1] = { t = a.t, text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r") }
     end
   end
+  -- New members, so people can say hello.
+  for _, n in ipairs(ns.NewMembers and ns.NewMembers(7) or {}) do
+    items[#items + 1] = { t = n.since, text = ns.TF("%s joined the guild", "|cffffffff" .. n.name .. "|r") }
+  end
   table.sort(items, function(a, b) return a.t > b.t end)
+  -- Birthdays coming up go first.
+  for i, b in ipairs(ns.UpcomingBirthdays and ns.UpcomingBirthdays(7) or {}) do
+    local when = b.inDays == 0 and ns.T("today") or b.inDays == 1 and ns.T("tomorrow") or ns.BirthdayText(b.bday)
+    table.insert(items, i, { t = 0, text = UI.Code("accent") .. ns.TF("%s's birthday: %s", b.name, when) .. "|r" })
+  end
   for i, l in ipairs(c.lines) do
     if items[i] then l:SetText(items[i].text)
     elseif i == 1 then l:SetText(UI.Code("muted") .. ns.T("A quiet week so far.") .. "|r")

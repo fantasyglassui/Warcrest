@@ -139,3 +139,27 @@ def test_an_officer_with_fewer_entries_still_fills_the_gaps():
     cara.login()
     guild.run(120)
     assert cara.ns.MemberProfile("Bob") is not None
+
+
+def test_new_members_and_birthdays_this_week_on_home():
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    in_two = bob.lua.eval('date("%m-%d", time() + 2 * 86400)')
+    profile(bob, bday=in_two)
+    guild.run(2)
+    for c in guild.clients.values():
+        c.login()
+    guild.run(30)
+    now = int(alice.lua.eval("GetServerTime()"))
+    alice.lua.eval("""function(ns, now)
+      ns.db.buddiesFrom = now - 30 * 86400
+      ns.db.firstSeen[ns.Key("Bob")] = now - 60 * 86400
+      ns.db.firstSeen[ns.Key("Cara")] = now - 2 * 86400
+      ns.db.ledger = ns.db.ledger
+    end""")(alice.ns, now)
+    new = alice.ns.NewMembers(7)
+    assert [new[i].name for i in range(1, len(new) + 1)] == ["Cara"]
+    bdays = alice.ns.UpcomingBirthdays(7)
+    assert len(bdays) == 1 and bdays[1].name == "Bob" and bdays[1].inDays == 2
+    alice.ns.OpenPanel("home")
+    assert alice.errors() == []
