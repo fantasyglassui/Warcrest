@@ -176,7 +176,32 @@ ns.OnLoad(function() C_Timer.NewTicker(1, scan) end)
 ------------------------------------------------------------------------
 function ns.DescribeSighting(s)
   local times = (s.count and s.count > 0) and (" " .. ns.TF("(killed guild members %d times)", s.count)) or ""
-  return ns.TF("Wanted: %s%s spotted in %s by %s", s.name, times, s.zone, s.by)
+  local text = ns.TF("Wanted: %s%s spotted in %s by %s", s.name, times, s.zone, s.by)
+  local note = ns.EnemyNote(s.name)
+  if note then text = text .. ". " .. ns.TF("Your note: %s", note) end
+  return text
+end
+
+------------------------------------------------------------------------
+-- Your own notes on enemy players ("rogue, waits at the Crossroads").
+-- Kept on this computer only: never sent to anyone.
+------------------------------------------------------------------------
+local NOTE_MAX = 80
+local function noteKey(name) return ns.Key(Ambiguate(name or "", "short")) end
+
+function ns.EnemyNote(name)
+  local notes = ns.db and ns.db.enemyNotes
+  local n = type(notes) == "table" and notes[noteKey(name)]
+  return n and n ~= "" and n or nil
+end
+
+-- Set or clear (empty text) your note on an enemy player.
+function ns.SetEnemyNote(name, text)
+  if not name or name == "" then return end
+  ns.db.enemyNotes = type(ns.db.enemyNotes) == "table" and ns.db.enemyNotes or {}
+  text = strtrim(tostring(text or "")):gsub("[\r\n|]", " "):sub(1, NOTE_MAX)
+  ns.db.enemyNotes[noteKey(name)] = text ~= "" and text or nil
+  if ns.RefreshPanel then ns.RefreshPanel() end
 end
 
 function ns.ShowSighting(s, force)

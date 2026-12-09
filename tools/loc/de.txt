@@ -3008,3 +3008,8 @@
 3008	Alarme über %s sind bis morgen stumm. /warcrest unmute schaltet sie wieder ein.
 3009	Alarme über alle sind wieder an.
 3010	Rechtsklick auf ein Banner über ein Gildenmitglied schaltet es für heute stumm; das hier hebt es auf
+3011	Deine Notiz: %s
+3012	Notiz
+3013	Deine Notiz zu %s (nur du siehst sie):
+3014	Eine kurze Notiz nur für dich („Schurke, wartet am Wegekreuz“). Sie steht hier und in Alarmen, wenn er gesichtet wird. Wird nie geteilt.
+3015	Karte

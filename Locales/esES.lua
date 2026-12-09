@@ -3017,4 +3017,9 @@ ns.LOCALES.esES = {
   ["Alerts about %s are muted until tomorrow. /warcrest unmute brings them back."] = "Las alertas sobre %s están silenciadas hasta mañana. /warcrest unmute las recupera.",
   ["Alerts about everyone are back on."] = "Las alertas sobre todos vuelven a estar activas.",
   ["right-click a banner about a guildmate to mute them for today; this brings them back"] = "clic derecho en un aviso sobre un compañero lo silencia hoy; esto lo recupera",
+  ["Your note: %s"] = "Tu nota: %s",
+  ["note"] = "nota",
+  ["Your note on %s (only you see it):"] = "Tu nota sobre %s (solo tú la ves):",
+  ["A short note just for you (\"rogue, waits at the Crossroads\"). It shows here and in alerts when they're spotted. Never shared."] = "Una nota corta solo para ti («pícaro, espera en el Cruce»). Sale aquí y en las alertas cuando lo avistan. Nunca se comparte.",
+  ["Map"] = "Mapa",
 }

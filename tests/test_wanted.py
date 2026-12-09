@@ -70,3 +70,21 @@ def test_your_own_messages_count_as_yours_whatever_realm_the_game_adds():
     me.ns.Send("ZZ", "x")
     guild.run(2)
     assert me.lua.eval("zzCount") == 1
+
+
+def test_your_own_notes_on_enemies():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    for i, who in enumerate(["Bob", "Alice", "Bob"]):
+        death(bob, who, 3000 - i * 100)
+    sent = len(guild.sent)
+    bob.ns.SetEnemyNote("Ganker-Stormrage", "rogue,\nwaits at the Crossroads")
+    assert bob.ns.EnemyNote("Ganker") == "rogue, waits at the Crossroads"
+    assert len(guild.sent) == sent                  # kept just for you
+    assert guild["Alice"].ns.EnemyNote("Ganker") is None
+    s = bob.lua.eval('{ name = "Ganker", zone = "Duskwood", by = "Alice", count = 3 }')
+    assert bob.ns.DescribeSighting(s).endswith("Your note: rogue, waits at the Crossroads")
+    bob.ns.OpenPanel("wanted")
+    bob.ns.SetEnemyNote("Ganker", "")
+    assert bob.ns.EnemyNote("Ganker") is None
+    assert bob.errors() == []

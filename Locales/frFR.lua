@@ -3017,4 +3017,9 @@ ns.LOCALES.frFR = {
   ["Alerts about %s are muted until tomorrow. /warcrest unmute brings them back."] = "Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.",
   ["Alerts about everyone are back on."] = "Les alertes sur tout le monde sont réactivées.",
   ["right-click a banner about a guildmate to mute them for today; this brings them back"] = "clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive",
+  ["Your note: %s"] = "Ta note : %s",
+  ["note"] = "note",
+  ["Your note on %s (only you see it):"] = "Ta note sur %s (toi seul la vois) :",
+  ["A short note just for you (\"rogue, waits at the Crossroads\"). It shows here and in alerts when they're spotted. Never shared."] = "Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.",
+  ["Map"] = "Carte",
 }

@@ -3008,3 +3008,8 @@
 3008	Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.
 3009	Les alertes sur tout le monde sont réactivées.
 3010	clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive
+3011	Ta note : %s
+3012	note
+3013	Ta note sur %s (toi seul la vois) :
+3014	Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.
+3015	Carte

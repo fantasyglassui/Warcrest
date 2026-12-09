@@ -3008,3 +3008,8 @@
 3008	Las alertas sobre %s están silenciadas hasta mañana. /warcrest unmute las recupera.
 3009	Las alertas sobre todos vuelven a estar activas.
 3010	clic derecho en un aviso sobre un compañero lo silencia hoy; esto lo recupera
+3011	Tu nota: %s
+3012	nota
+3013	Tu nota sobre %s (solo tú la ves):
+3014	Una nota corta solo para ti («pícaro, espera en el Cruce»). Sale aquí y en las alertas cuando lo avistan. Nunca se comparte.
+3015	Mapa

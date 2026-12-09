@@ -37,6 +37,7 @@ local function RefreshDetail(w, list)
   local d = P.detail
   UI.SetEnabled(d.show, w ~= nil and w.seen ~= nil and w.seen.mapID ~= nil)
   UI.SetEnabled(d.hide, w ~= nil)
+  UI.SetEnabled(d.note, w ~= nil)
   if not w then
     d.label:SetText("MOST WANTED")
     d.name:SetText(UI.Code("muted") .. "Nobody|r")
@@ -57,6 +58,8 @@ local function RefreshDetail(w, list)
     w.seen and ns.TF("Last seen: %s by %s, %s.", w.seen.zone, Ambiguate(w.seen.by, "short"), ago(w.seen.t))
       or (UI.Code("muted") .. ns.T("Not seen lately.") .. "|r"),
   }
+  local note = ns.EnemyNote(w.name)
+  if note then lines[#lines + 1] = UI.Code("accent") .. ns.TF("Your note: %s", note) .. "|r" end
   local bounty = ns.BountiesOn() and ns.BountyOn(w.name)
   if bounty then
     lines[#lines + 1] = "|cffffb347" .. ns.TF("Bounty: %s, placed by %s.",
@@ -144,11 +147,14 @@ local function BuildTable(page)
         local w = self.item
         if w.seen and w.seen.mapID and ns.ShowDeathOnMap then ns.ShowDeathOnMap(w.seen) end
       end)
-      UI.Tooltip(row, function() return WANTED .. row.item.name .. "|r" end,
-        "Click to see details. Double-click to see where they were last seen. Right-click to hide them from your list.")
+      UI.Tooltip(row, function() return WANTED .. row.item.name .. "|r" end, function()
+        local note = ns.EnemyNote(row.item.name)
+        return (note and (ns.TF("Your note: %s", note) .. "\n\n") or "")
+          .. ns.T("Click to see details. Double-click to see where they were last seen. Right-click to hide them from your list.")
+      end)
     end,
     function(row, w)
-      row.name:SetText(WANTED .. w.name .. "|r")
+      row.name:SetText(WANTED .. w.name .. "|r" .. (ns.EnemyNote(w.name) and (UI.Code("muted") .. "  ·  " .. ns.T("note") .. "|r") or ""))
       row.count:SetText(w.count)
       row.victims:SetText(w.victimCount)
       row.last:SetText(ago(w.last))
@@ -161,6 +167,31 @@ local function BuildTable(page)
   P.note:SetWidth(TABLE_W)
   P.note:SetWordWrap(false)
 end
+
+StaticPopupDialogs["WARCREST_ENEMY_NOTE"] = {
+  text = "Your note:",
+  button1 = OKAY,
+  button2 = CANCEL,
+  hasEditBox = true,
+  maxLetters = 80,
+  OnShow = function(self, name)
+    local box = self.editBox or self.EditBox
+    if box then box:SetText(ns.EnemyNote(name) or "") end
+  end,
+  OnAccept = function(self, name)
+    local box = self.editBox or self.EditBox
+    if name and box then ns.SetEnemyNote(name, box:GetText()) end
+  end,
+  EditBoxOnEnterPressed = function(self)
+    local parent = self:GetParent()
+    if parent.data then ns.SetEnemyNote(parent.data, self:GetText()) end
+    parent:Hide()
+  end,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
 
 local function BuildSide(page)
   local side = CreateFrame("Frame", nil, page)
@@ -185,8 +216,9 @@ local function BuildSide(page)
   d.lines:SetWidth(INNER)
   d.lines:SetSpacing(5)
 
-  local half = (INNER - 6) / 2
-  d.show = UI.Button(d, "Show on map", half)
+  local NOTE_W = 64
+  local half = INNER - 12 - NOTE_W * 2
+  d.show = UI.Button(d, "Map", NOTE_W)
   d.show:SetHeight(26)
   d.show:SetPoint("BOTTOMLEFT", 14, 14)
   d.show:SetScript("OnClick", function()
@@ -194,9 +226,19 @@ local function BuildSide(page)
     if w and w.seen and w.seen.mapID and ns.ShowDeathOnMap then ns.ShowDeathOnMap(w.seen) end
   end)
   UI.Tooltip(d.show, "Show on map", "Opens the world map where they were last seen.")
+  d.note = UI.Button(d, "Note", NOTE_W)
+  d.note:SetHeight(26)
+  d.note:SetPoint("LEFT", d.show, "RIGHT", 6, 0)
+  d.note:SetScript("OnClick", function()
+    local w = P.current
+    if not w then return end
+    StaticPopupDialogs.WARCREST_ENEMY_NOTE.text = ns.TF("Your note on %s (only you see it):", w.name)
+    StaticPopup_Show("WARCREST_ENEMY_NOTE", nil, nil, w.name)
+  end)
+  UI.Tooltip(d.note, "Note", "A short note just for you (\"rogue, waits at the Crossroads\"). It shows here and in alerts when they're spotted. Never shared.")
   d.hide = UI.Button(d, "Hide", half)
   d.hide:SetHeight(26)
-  d.hide:SetPoint("LEFT", d.show, "RIGHT", 6, 0)
+  d.hide:SetPoint("LEFT", d.note, "RIGHT", 6, 0)
   d.hide:SetScript("OnClick", function()
     if P.current then ns.HideWanted(P.current.name) end
   end)
