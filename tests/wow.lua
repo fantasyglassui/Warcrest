@@ -3,6 +3,8 @@
 -- harness.py sets: now_py() (the clock), send_py(...) (outgoing messages),
 -- and PLAYER (this character's name) before loading this file.
 
+WARCREST_STRICT = true -- ns.Guarded raises errors in tests instead of only noting them
+
 unpack = unpack or table.unpack
 
 ------------------------------------------------------------------------

@@ -391,8 +391,9 @@ function UI.Tooltip(w, title, text)
   if ns.localeSeen then ns.T(type(title) == "string" and title); ns.T(type(text) == "string" and text) end
   w:HookScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
-    GameTooltip:SetText(ns.T(type(title) == "function" and title() or title))
-    local body = ns.T(type(text) == "function" and text() or text)
+    local head = type(title) == "function" and ns.Guarded("tooltip", title) or title
+    GameTooltip:SetText(ns.T(type(head) == "string" and head or ""))
+    local body = ns.T(type(text) == "function" and ns.Guarded("tooltip", text) or text)
     if body then GameTooltip:AddLine(body, 1, 1, 1, true) end
     GameTooltip:Show()
   end)
@@ -664,7 +665,7 @@ function UI.Window(name, width, height, title, keepOnEscape)
   f.close:SetSize(20, 20)
   f.close:SetPoint("TOPRIGHT", -4, -4)
   if name and not keepOnEscape then tinsert(UISpecialFrames, name) end
-  f:SetScale(ns.db and ns.db.panelScale or 1)
+  f:SetScale(ns.db and ns.SizeStore and ns.SizeStore().panelScale or 1)
   UI.windows[#UI.windows + 1] = f
   f:Hide()
   return f

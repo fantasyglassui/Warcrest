@@ -570,7 +570,7 @@
   {
    "n": 15,
    "group": "raids",
-   "status": "next",
+   "status": "progress",
    "title": {
     "en": "Consumables shopping list",
     "de": "Einkaufsliste für Verbrauchsgüter",
@@ -582,12 +582,13 @@
     "de": "Vor dem Schlachtzugsabend, was dir für deine Rolle fehlt und welcher Gildenhandwerker es herstellt.",
     "fr": "Avant le raid, ce qui vous manque pour votre rôle et quel artisan de la guilde le fabrique.",
     "es": "Antes de la banda, lo que te falta para tu rol y qué artesano de la hermandad lo hace."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 16,
    "group": "officers",
-   "status": "next",
+   "status": "progress",
    "title": {
     "en": "Promotion suggestions",
     "de": "Beförderungsvorschläge",
@@ -599,12 +600,13 @@
     "de": "Mitglieder, die die Regeln der Gilde erfüllen, mit einem Klick beförderbar.",
     "fr": "Les membres qui remplissent les règles de la guilde, à promouvoir en un clic.",
     "es": "Los miembros que cumplen las reglas de la hermandad, para ascender con un clic."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 17,
    "group": "pvp",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Escort requests",
     "de": "Geleitschutz anfordern",
@@ -616,12 +618,13 @@
     "de": "Ein niedrigstufiges Gildenmitglied in umkämpftem Gebiet bittet um Geleit; eine Stufe 60 nimmt mit einem Klick an.",
     "fr": "Un membre de bas niveau en zone contestée demande une escorte ; un niveau 60 accepte en un clic.",
     "es": "Un miembro de nivel bajo en zona en disputa pide escolta; un nivel 60 acepta con un clic."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 18,
    "group": "pvp",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Weekly bounty contracts",
     "de": "Wöchentliche Kopfgeldaufträge",
@@ -633,12 +636,13 @@
     "de": "Offiziere setzen ein Wochenziel; der Fortschritt steht auf der Startseite, und die Gilde bekommt Ruf, wenn es erreicht ist.",
     "fr": "Les officiers fixent un objectif pour la semaine ; la progression est sur l'accueil et la guilde gagne de la réputation une fois atteint.",
     "es": "Los oficiales fijan un objetivo semanal; el progreso sale en Inicio y la hermandad gana reputación al cumplirlo."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 19,
    "group": "pvp",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Ganker warning",
     "de": "Warnung vor Gankern",
@@ -650,7 +654,8 @@
     "de": "Wird ein Feind gesichtet, der oft niedrigstufige Gildenmitglieder tötet, werden Mitglieder unter Stufe 40 in der Nähe gewarnt.",
     "fr": "Quand un ennemi connu pour tuer les membres de bas niveau est repéré, les membres de moins de niveau 40 à proximité sont prévenus.",
     "es": "Si se avista a un enemigo conocido por matar a miembros de nivel bajo, se avisa a los de menos de nivel 40 cercanos."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 20,
@@ -672,7 +677,7 @@
   {
    "n": 21,
    "group": "guild",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Shout-outs",
     "de": "Danke sagen",
@@ -684,12 +689,13 @@
     "de": "Danke einem Gildenmitglied für Hilfe oder ein Handwerksstück; der Dank steht auf seiner Spielerkarte.",
     "fr": "Remerciez un membre pour un coup de main ou un objet fabriqué ; les remerciements s'affichent sur sa fiche.",
     "es": "Da las gracias a un miembro por una ayuda o un encargo; se ven en su ficha."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 22,
    "group": "guild",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Leveling partners",
     "de": "Levelpartner",
@@ -701,12 +707,13 @@
     "de": "Gildenmitglieder online, die bis zu drei Stufen von dir entfernt sind, ein Klick zum Flüstern.",
     "fr": "Les membres en ligne à trois niveaux de vous, un clic pour chuchoter.",
     "es": "Miembros conectados a tres niveles de ti, un clic para susurrar."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 23,
    "group": "raids",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Fair bench rotation",
     "de": "Faire Bankrotation",
@@ -718,7 +725,8 @@
     "de": "Wer schon aussetzen musste und wer als Nächstes dran ist, damit es nie dieselben trifft.",
     "fr": "Qui est resté sur le banc et qui devrait y aller, pour que ce ne soit jamais les mêmes.",
     "es": "Quién se ha quedado fuera y a quién le toca, para que nunca sean los mismos."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 24,
@@ -740,7 +748,7 @@
   {
    "n": 25,
    "group": "raids",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Loot history per item",
     "de": "Beuteverlauf pro Gegenstand",
@@ -752,7 +760,8 @@
     "de": "Wer jeden Gegenstand bekam, für wie viel DKP, und wer ihn noch wollte.",
     "fr": "Qui a eu chaque objet, pour combien de DKP, et qui d'autre le voulait.",
     "es": "Quién se llevó cada objeto, por cuánto DKP y quién más lo quería."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 26,
@@ -791,7 +800,7 @@
   {
    "n": 28,
    "group": "officers",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Trial tracker",
     "de": "Probezeit im Blick",
@@ -803,12 +812,13 @@
     "de": "Ein Startdatum, eine Checkliste und eine Erinnerung, wenn die Probezeit endet.",
     "fr": "Une date de début, une liste à cocher et un rappel à la fin de l'essai.",
     "es": "Una fecha de inicio, una lista y un aviso cuando acaba la prueba."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 29,
    "group": "officers",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Guild health card",
     "de": "Gildenzustand auf einen Blick",
@@ -820,12 +830,13 @@
     "de": "Aktive Mitglieder diese und letzte Woche, Beitritte, Austritte und verdienter Ruf auf einer Karte.",
     "fr": "Membres actifs cette semaine et la précédente, arrivées, départs et réputation gagnée, sur une carte.",
     "es": "Miembros activos esta semana y la anterior, altas, bajas y reputación ganada, en una tarjeta."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 30,
    "group": "everyone",
-   "status": "planned",
+   "status": "progress",
    "title": {
     "en": "Settings search",
     "de": "Einstellungen durchsuchen",
@@ -837,7 +848,8 @@
     "de": "Ein Wort eingeben, zur Einstellung springen.",
     "fr": "Tapez un mot, allez au paramètre.",
     "es": "Escribe una palabra y ve al ajuste."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 31,
@@ -893,7 +905,7 @@
   {
    "n": 34,
    "group": "guild",
-   "status": "thinking",
+   "status": "progress",
    "title": {
     "en": "Guild quotes wall",
     "de": "Zitatwand der Gilde",
@@ -905,7 +917,8 @@
     "de": "Offiziere heften denkwürdige Zeilen aus dem Gildenchat an eine kleine Wand.",
     "fr": "Les officiers épinglent des phrases mémorables du chat de guilde.",
     "es": "Los oficiales fijan frases memorables del chat de hermandad."
-   }
+   },
+   "version": "5.5"
   },
   {
    "n": 35,

@@ -3444,3 +3444,8 @@
 3444	Dar las gracias a un compañero
 3445	Siete cosas rápidas para que la hermandad te vea, y tú a la hermandad.
 3446	Da las gracias en su ficha por una ayuda
+3447	, %d en reserva (%s)
+3448	Mejores cazadores de cabezas: %s
+3449	Este personaje ahora conserva su propio tamaño de ventana.
+3450	El tamaño de la ventana vuelve a ser el mismo para todos tus personajes.
+3451	este personaje conserva su propio tamaño de ventana (size shared para deshacerlo)

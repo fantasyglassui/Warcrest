@@ -3444,3 +3444,8 @@
 3444	Remercier un membre de la guilde
 3445	Sept petites choses pour que la guilde te voie, et que tu voies la guilde.
 3446	Dis merci sur sa fiche, pour une aide
+3447	, %d en réserve (%s)
+3448	Meilleurs chasseurs de têtes : %s
+3449	Ce personnage garde maintenant sa propre taille de fenêtre.
+3450	La taille de la fenêtre est de nouveau partagée par tous tes personnages.
+3451	ce personnage garde sa propre taille de fenêtre (size shared pour annuler)

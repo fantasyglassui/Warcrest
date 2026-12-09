@@ -92,6 +92,7 @@
 - `/wc achfriends`: achievement alerts only from your buddy and guildmates you've grouped with this week.
 - **Quiet hours on weekdays only:** `/wc quiet weekdays` keeps Friday and Saturday nights loud.
 - A mistyped `/wc` command suggests the closest real one.
+- `/wc size mine`: this character keeps its **own window size** (`/wc size shared` goes back).
 - `/wc clock` shows times on a **12-hour clock**; `/wc monday` starts the calendar's weeks on **Monday**.
 - Settings > Sounds: **Softer sounds** picks quiet ones for every alert in one click (calls for help keep a clear one).
 - Minimap button: **Shift-right-click mutes alert sounds** for 10 minutes, and hovering it shows the **last three alerts**.
@@ -117,6 +118,9 @@
 - Loot: the search hints and the DKP rules line ("10% decay · open bids") are now translated, and the French "Award DKP" heading no longer runs into its hint.
 - Officers > Recruit: the trial checklist no longer runs into the note box in longer languages, and the table and whisper headings are translated.
 - `/wc report` lists the new 5.5 settings (AFK hold, weekday quiet hours, clock, kill feed and so on).
+- The weekly recap's "Top Head Hunters" and the raid recap's standby count are now translated, and a test checks that no text is missing German, French or Spanish.
+- A test runs 5.0 and 5.5 guildmates together: 5.0 ignores escorts, pull timers and quotes cleanly, and everything else still syncs.
+- A mistake in a page, the player card or a tooltip no longer stops it with a Lua error: it's noted in `/wc report` instead.
 - Wanted sightings older than 90 days are dropped from saved data at login.
 - Player cards: the small facts line wraps onto a second line instead of being cut off in German.
 

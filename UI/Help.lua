@@ -132,6 +132,7 @@ local TOPICS = {
     CMD("/warcrest achfriends", "achievement alerts only from your buddy and guildmates you've grouped with this week, or from everyone"),
     CMD("/warcrest monday", "the calendar's weeks start on Monday, or on Sunday"),
     CMD("/warcrest clock", "times on a 12-hour or a 24-hour clock"),
+    CMD("/warcrest size mine", "this character keeps its own window size (size shared to undo)"),
     CMD("/warcrest afk", "hold alerts while you're away from the keyboard (on), or not"),
     CMD("/warcrest wishtips", "guild wishlists on item tooltips, on or off"),
     CMD("/warcrest rules", "the guild rules, if your officers have written them"),

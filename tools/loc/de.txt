@@ -3444,3 +3444,8 @@
 3444	Bedanke dich bei einem Gildenmitglied
 3445	Sieben kurze Dinge, damit die Gilde dich sieht und du die Gilde.
 3446	Auf der Spielerkarte für Hilfe danken
+3447	, %d auf Abruf (%s)
+3448	Beste Kopfjäger: %s
+3449	Dieser Charakter behält jetzt seine eigene Fenstergröße.
+3450	Die Fenstergröße gilt wieder für alle deine Charaktere.
+3451	dieser Charakter behält seine eigene Fenstergröße (size shared macht es rückgängig)

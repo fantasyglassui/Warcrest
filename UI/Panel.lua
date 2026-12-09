@@ -384,9 +384,10 @@ local function CreatePanel()
   -- Resizable from the corner, back to the size it was left at.
   panel:SetResizable(true)
   panel:SetResizeBounds(WIDTH, HEIGHT, MAX_WIDTH, MAX_HEIGHT)
-  panel:SetSize(math.max(WIDTH, math.min(MAX_WIDTH, ns.db.panelWidth or WIDTH)),
-    math.max(HEIGHT, math.min(MAX_HEIGHT, ns.db.panelHeight or HEIGHT)))
-  panel:SetScale(ns.db.panelScale or 1)
+  local st = ns.SizeStore()
+  panel:SetSize(math.max(WIDTH, math.min(MAX_WIDTH, st.panelWidth or WIDTH)),
+    math.max(HEIGHT, math.min(MAX_HEIGHT, st.panelHeight or HEIGHT)))
+  panel:SetScale(st.panelScale or 1)
   panel:Hide()
   tinsert(UISpecialFrames, "WarcrestPanel") -- Escape closes it
   UI.Fill(panel, C.window)
@@ -477,7 +478,8 @@ local function CreatePanel()
   grip:SetScript("OnMouseDown", function() panel:StartSizing("BOTTOMRIGHT") end)
   grip:SetScript("OnMouseUp", function()
     panel:StopMovingOrSizing()
-    ns.db.panelWidth, ns.db.panelHeight = math.floor(panel:GetWidth() + 0.5), math.floor(panel:GetHeight() + 0.5)
+    local size = ns.SizeStore()
+    size.panelWidth, size.panelHeight = math.floor(panel:GetWidth() + 0.5), math.floor(panel:GetHeight() + 0.5)
   end)
 
   -- One page per tab. In sections with views, pages start under the row of views.
@@ -529,17 +531,49 @@ local function CreatePanel()
   ShowSection(s or SECTIONS[1], i or 1)
 end
 
+-- Where the window's size is kept: for the account, or (/wc size mine) for
+-- this character alone.
+function ns.SizeStore()
+  local db = ns.db
+  if not db.sizePerChar then return db end
+  db.charSizes = db.charSizes or {}
+  local k = ns.Key(UnitName("player") or "")
+  db.charSizes[k] = db.charSizes[k] or {}
+  return db.charSizes[k]
+end
+
+-- /wc size mine | shared: keep the window size for this character, or share it.
+function ns.SetSizePerCharacter(on)
+  local db = ns.db
+  if on and not db.sizePerChar then
+    local cur = { panelWidth = db.panelWidth, panelHeight = db.panelHeight, panelScale = db.panelScale }
+    db.sizePerChar = true
+    local mine = ns.SizeStore()
+    if next(mine) == nil then for k, v in pairs(cur) do mine[k] = v end end
+  elseif not on then
+    db.sizePerChar = nil
+  end
+  local st = ns.SizeStore()
+  if panel then
+    panel:SetSize(math.max(WIDTH, math.min(MAX_WIDTH, st.panelWidth or WIDTH)),
+      math.max(HEIGHT, math.min(MAX_HEIGHT, st.panelHeight or HEIGHT)))
+  end
+  ns.SetPanelScale(st.panelScale or 1)
+  ns.Say(on and ns.T("This character now keeps its own window size.") or ns.T("The window size is shared by all your characters again."))
+end
+
 -- Window size setting: scales the guild window and its pop-ups (text and all).
 function ns.SetPanelScale(scale)
   scale = math.max(MIN_SCALE, math.min(MAX_SCALE, scale or 1))
-  ns.db.panelScale = scale
+  ns.SizeStore().panelScale = scale
   if panel then panel:SetScale(scale) end
   for _, w in ipairs(UI.windows) do w:SetScale(scale) end
 end
 
 -- Back to the normal size, in the middle of the screen.
 function ns.ResetPanelSize()
-  ns.db.panelWidth, ns.db.panelHeight = nil, nil
+  local st = ns.SizeStore()
+  st.panelWidth, st.panelHeight = nil, nil
   ns.SetPanelScale(1)
   if panel then
     panel:SetSize(WIDTH, HEIGHT)
@@ -570,11 +604,11 @@ end
 function refreshNow()
   refreshQueued = false
   lastRefresh = GetTime()
-  if ns.RefreshPlayerCard then ns.RefreshPlayerCard() end
+  if ns.RefreshPlayerCard then ns.Guarded("player card", ns.RefreshPlayerCard) end
   if not (panel and panel:IsShown()) then return end
   UpdateTabVisibility()
   local t, it = currentTab()
-  if t and t.refresh then t.refresh(t.page) end
+  if t and t.refresh then ns.Guarded("page " .. tostring(t.id), t.refresh, t.page) end
   -- A view picked from the section's switch: the tab's own switch isn't needed.
   if it.view and t.view then t.view:Hide() end
   setHeader()

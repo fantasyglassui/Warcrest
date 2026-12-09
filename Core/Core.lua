@@ -137,6 +137,11 @@ local function safely(where, fn, ...)
   end
   local ok, err = pcall(fn, ...)
   if ok then return end
+  ns.NoteError(where, err)
+end
+
+-- Note an error for /warcrest report (and in chat with debug on).
+function ns.NoteError(where, err)
   if #ns.loadErrors < 20 then ns.loadErrors[#ns.loadErrors + 1] = where .. ": " .. tostring(err) end
   -- The last few, for /warcrest report (the same error again counts up instead).
   local text = (where .. ": " .. tostring(err)):sub(1, 300)
@@ -154,6 +159,16 @@ local function safely(where, fn, ...)
 end
 
 ns.SafeCall = safely
+
+-- Run fn and return its result; if it breaks, note the error and return nil,
+-- so a broken tooltip or page shows in /warcrest report instead of a Lua error.
+-- (The tests set WARCREST_STRICT to see the error itself.)
+function ns.Guarded(where, fn, ...)
+  local res = { pcall(fn, ...) }
+  if res[1] then return unpack(res, 2, table.maxn(res)) end
+  ns.NoteError(where, res[2])
+  if WARCREST_STRICT then error(res[2], 0) end
+end
 
 ------------------------------------------------------------------------
 -- Helpers
@@ -880,7 +895,7 @@ local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "qu
   "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
   "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
   "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
-  "feed", "pull", "rules", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach" }
+  "feed", "pull", "rules", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
 
 local function distance(a, b)
   local prev, cur = {}, {}
@@ -1043,6 +1058,8 @@ SlashCmdList.WARCREST = function(input)
     ns.db.weekMonday = not ns.db.weekMonday
     ns.Say(ns.db.weekMonday and ns.T("The calendar's weeks start on Monday.") or ns.T("The calendar's weeks start on Sunday."))
     if ns.RefreshPanel then ns.RefreshPanel() end
+  elseif msg == "size mine" or msg == "size shared" then
+    if ns.SetSizePerCharacter then ns.SetSizePerCharacter(msg == "size mine") end
   elseif msg == "clock" then
     ns.db.clock12 = not ns.db.clock12
     ns.Say(ns.db.clock12 and ns.T("Times are shown on a 12-hour clock (8:30 pm).") or ns.T("Times are shown on a 24-hour clock (20:30)."))

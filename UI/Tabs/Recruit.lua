@@ -236,6 +236,9 @@ local function Build(page)
       row.reply:SetScript("OnClick", function() ns.ReplyToJoiner(row.item.name) end)
       UI.Tooltip(row.reply, "Reply", function() return ns.JoinReplyText() end)
       UI.RowLine(row)
+      UI.Tooltip(row, function() return Ambiguate(row.item.name, "short") end, function()
+        return "\"" .. row.item.text .. "\""
+      end)
     end,
     function(row, w)
       row.name:SetText(Ambiguate(w.name, "short"))

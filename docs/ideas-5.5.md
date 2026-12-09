@@ -227,12 +227,12 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 211. [S] **Did you mean?** A mistyped /wc command suggests the closest real one. · **Done**
 212. [S] **Help topics for Battles, Buddies and Calls for help.** The help window catches up with 5.0. · **Done** (calls for help, escorts and battles under PvP; buddies under Polls and orders)
 213. [S] **Confirm before ending an auction early.** One extra click so an auction isn't ended by accident. · **Done** (Cancel on a running auction asks first)
-214. [S] **Keep the size per character.** Option to remember the window's size and place separately on each character. · *To do*
+214. [S] **Keep the size per character.** Option to remember the window's size and place separately on each character. · *Done: `/wc size mine` (and `size shared` to undo)*
 215. [S] **New loot badge.** The Loot section shows a badge when items were won since you last looked. · **Done** ("2 new" next to Loot until you open the Loot history)
 216. [S] **Credits translated.** The Credits page in German, French and Spanish. · *Skipped: already there (every line of the Credits page is translated)*
 217. [M] **Player card from anywhere.** Right-click a name in guild chat or on a unit frame for "Warcrest card" (without touching how titles show in chat). · *Skipped: adding to the game's right-click menus is what caused the "blocked action" errors fixed in 4.5 and 4.6; clicking any name in Warcrest, or /wc card Name, already opens a card*
 218. [S] **Clearer tooltips on numbers.** Every big number on Home explains what it counts when hovered. · **Done** (the big number on Home's DKP / achievements card explains what it counts; rep, PvP and the reset already had tooltips)
-219. [S] **Wider name columns.** At bigger window sizes, name columns grow so long names aren't cut. · *To do*
+219. [S] **Wider name columns.** At bigger window sizes, name columns grow so long names aren't cut. · *Skipped: WoW names are at most 12 letters and already fit the name columns; a wider window gives the room to the Where and Reason columns, which need it more*
 
 ## Officers
 
@@ -265,17 +265,17 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · **Done** (days on record, and the last comparison with an officer: how many days differed and were asked for)
 235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · **Done**
 236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *Done*
-237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *To do*
-238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · *To do*
+237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *Done: new name labels are single-line and end in "..." when cut; the translated render tests check every page*
+238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · *Done: new lists match by first name through the roster's "Name-Surname"; the test guild's roster uses full names, so every new test checks it*
 239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · *Done*
-240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · *To do*
+240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · *Done*
 241. [M] **Render checks for every new screen.** Each changed screen is drawn by the render test so layout breaks are caught. · **Done**
 242. [S] **Memory for new caches.** New lists build once per change, not on every redraw. · *To do*
 243. [S] **Updates panel for 5.5.** What's new in 5.5 on the Updates page, in all four languages. · **Done**
 244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · *Done*
-245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · *To do*
-246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · *To do*
-247. [S] **Translations complete.** Every new string in German, French and Spanish, with a test that none is missing. · *To do*
+245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · *Done: 13 roadmap ideas built in 5.5 are now In progress for 5.5; switch them to Ready when 5.5.0 is published*
+246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · *Done*
+247. [S] **Translations complete.** Every new string in German, French and Spanish, with a test that none is missing. · *Done*
 248. [M] **Faster first open.** Pages that are slow to build in a big guild are built when first opened, not at login. · *To do*
-249. [S] **Locale-safe numbers.** Every new number uses the player's thousands separator. · *To do*
-250. [S] **Errors caught.** New code runs through Warcrest's error catcher so a mistake shows in /wc report instead of breaking a page. · *To do*
+249. [S] **Locale-safe numbers.** Every new number uses the player's thousands separator. · *Done: checked the new rep, DKP and season numbers; they go through the locale's separator, with a test*
+250. [S] **Errors caught.** New code runs through Warcrest's error catcher so a mistake shows in /wc report instead of breaking a page. · *Done: page refreshes, the player card and every tooltip now run through the error catcher*

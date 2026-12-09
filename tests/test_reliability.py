@@ -85,3 +85,16 @@ def test_report_says_how_the_shared_record_synced():
     line = [l for l in report.splitlines() if l.startswith("5.5 settings:")][0]
     assert "hold while AFK on" in line and "wanted gap 1 min" in line
     assert "sounds muted on" in [l for l in bob.ns.BugReport().splitlines() if l.startswith("5.5 settings:")][0]
+
+
+def test_a_broken_tooltip_or_page_is_noted_not_thrown():
+    guild = Guild([("Alice", 1)])
+    alice = guild["Alice"]
+    alice.run("WARCREST_STRICT = nil")          # as in the game
+    alice.lua.eval("""function(ns)
+      local b = ns.UI.Button(UIParent, "Test", 80)
+      ns.UI.Tooltip(b, "Title", function() error("boom") end)
+      b:GetScript("OnEnter")(b)
+    end""")(alice.ns)
+    assert "tooltip:" in alice.ns.BugReport() and "boom" in alice.ns.BugReport()
+    assert alice.ns.Guarded("x", lambda: None) is None

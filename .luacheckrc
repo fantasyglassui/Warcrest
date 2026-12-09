@@ -22,6 +22,7 @@ globals = {
 read_globals = {
   -- 5.5.0
   "UnitResistance", "UnitIsAFK",
+  "WARCREST_STRICT", -- set by the tests: guarded code still raises its errors there
   -- 4.3.0
   "GetRealmName", "GetSpellCooldown", "C_Container", "GetItemCooldown", "IsPlayerSpell", "GetItemCount",
   "C_UnitAuras", "UnitGUID", "UnitIsDead", "C_PvP", "IsActiveBattlefieldArena", "GetMaxBattlefieldID",

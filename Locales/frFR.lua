@@ -3453,4 +3453,9 @@ ns.LOCALES.frFR = {
   ["Thank a guildmate"] = "Remercier un membre de la guilde",
   ["Seven quick things so the guild sees you, and you see the guild."] = "Sept petites choses pour que la guilde te voie, et que tu voies la guilde.",
   ["Say thanks on their player card, for a carry or a craft"] = "Dis merci sur sa fiche, pour une aide",
+  [", %d on standby (%s)"] = ", %d en réserve (%s)",
+  ["Top Head Hunters: %s"] = "Meilleurs chasseurs de têtes : %s",
+  ["This character now keeps its own window size."] = "Ce personnage garde maintenant sa propre taille de fenêtre.",
+  ["The window size is shared by all your characters again."] = "La taille de la fenêtre est de nouveau partagée par tous tes personnages.",
+  ["this character keeps its own window size (size shared to undo)"] = "ce personnage garde sa propre taille de fenêtre (size shared pour annuler)",
 }
