@@ -76,6 +76,12 @@ function ns.CloseGroup()
   return true
 end
 
+-- A member's open group post, if they have one (shown on the Roster as their status).
+function ns.GroupPostOf(name)
+  local p = posts[ns.Key(Ambiguate(name or "", "short"))]
+  return open(p) and p or nil
+end
+
 function ns.MyGroup()
   local p = posts[ns.Key(UnitName("player"))]
   return open(p) and p or nil
@@ -172,3 +178,43 @@ end)
 ns.OnLoad(function()
   C_Timer.After(15, function() ns.Send("GQ") end)
 end)
+
+------------------------------------------------------------------------
+-- Levelling partners (Guild > Levelling): online guildmates near your level
+------------------------------------------------------------------------
+local MAX_LEVEL = 60
+ns.PARTNER_RANGE = 3
+
+-- Guildmates to level with. Under max level: those online within three levels
+-- of you who are levelling too. At max level: everyone online still levelling,
+-- so you can lend a hand. Same zone first, then the closest level.
+-- { name, level, classFile, className, zone, gap, sameZone }
+function ns.LevellingPartners(myLevel, myZone)
+  myLevel = tonumber(myLevel) or UnitLevel("player") or 0
+  myZone = myZone or GetRealZoneText() or ""
+  local atMax = myLevel >= MAX_LEVEL
+  local out = {}
+  for _, m in ipairs(ns.GetRoster()) do
+    local lvl = m.level or 0
+    if m.online and not m.mobile and lvl > 0 and lvl < MAX_LEVEL and not ns.IsMe(m.name)
+        and (atMax or math.abs(lvl - myLevel) <= ns.PARTNER_RANGE) then
+      out[#out + 1] = { name = Ambiguate(m.name, "short"), level = lvl, classFile = m.classFile,
+        className = m.className, zone = m.zone or "", gap = lvl - myLevel,
+        sameZone = myZone ~= "" and m.zone == myZone }
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.sameZone ~= b.sameZone then return a.sameZone end
+    if math.abs(a.gap) ~= math.abs(b.gap) then return math.abs(a.gap) < math.abs(b.gap) end
+    if a.level ~= b.level then return a.level > b.level end
+    return a.name < b.name
+  end)
+  return out, atMax
+end
+
+-- Invite a guildmate to your group (nothing is said in chat).
+function ns.InviteName(name)
+  local target = ns.WhisperName and ns.WhisperName(name) or name
+  local invite = C_PartyInfo and C_PartyInfo.InviteUnit or InviteUnit
+  return invite ~= nil and pcall(invite, target) or false
+end

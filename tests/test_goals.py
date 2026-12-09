@@ -60,3 +60,23 @@ def test_the_goals_card_renders():
         c.ns.OpenPanel("achievements", "guild")
         guild.run(1)
         assert c.errors() == []
+
+
+def test_a_bounty_contract_counts_kills_in_one_zone():
+    guild = Guild(M)
+    alice, bob, cara = guild["Alice"], guild["Bob"], guild["Cara"]
+    alice.run('GetRealZoneText = function() return "Hillsbrad Foothills" end')
+    assert alice.ns.AddGoal("zone", 2, "week")
+    guild.run(2)
+    g = cara.ns.Goals()[1]
+    assert g.kind == "zone:Hillsbrad Foothills"
+    assert cara.ns.GoalText(g) == "Kill 2 enemy players in Hillsbrad Foothills"
+    assert cara.ns.IsKillGoal(g)
+    t = int(guild.clock)
+    for i, zone in enumerate(["Hillsbrad Foothills", "Duskwood", "Hillsbrad Foothills"]):
+        cara.ns.MergeKill(cara.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc%d", zone = "%s", killers = { "Bob" } }'
+                                        % (t - 100 + i * 40, i, zone)))
+    p = cara.ns.GoalProgress(g, 0)
+    assert p.count == 2 and p.done
+    cara.ns.OpenPanel("home")
+    assert not cara.errors()

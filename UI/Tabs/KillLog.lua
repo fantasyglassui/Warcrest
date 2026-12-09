@@ -57,7 +57,35 @@ local function shownKills()
   elseif period == "week" then
     fromT = time() - 7 * 86400
   end
-  return ns.QueryKills("all", fromT, toT), period, fromT, toT
+  local kills = ns.QueryKills("all", fromT, toT)
+  -- The zones in this period, most kills first, for the zone filter.
+  local counts, zones = {}, {}
+  for _, k in ipairs(kills) do
+    local z = k.zone or ""
+    if z ~= "" then
+      if not counts[z] then zones[#zones + 1] = z end
+      counts[z] = (counts[z] or 0) + 1
+    end
+  end
+  table.sort(zones, function(a, b) if counts[a] ~= counts[b] then return counts[a] > counts[b] end return a < b end)
+  P.zones, P.zoneCounts = zones, counts
+  local zone = P.zoneFilter
+  if zone and zone ~= "" then
+    local only = {}
+    for _, k in ipairs(kills) do if k.zone == zone then only[#only + 1] = k end end
+    kills = only
+  end
+  return kills, period, fromT, toT
+end
+
+-- For tests: the zone picker's choices, and how many kills are listed.
+function ns.KillZoneOptions() return P.zone.options end
+function ns.ShownKillCount() return #(shownKills()) end
+
+-- Kills in one zone only (PvP > Kills, the zone picker under the table).
+function ns.SetKillZone(zone)
+  P.zoneFilter = zone ~= "" and zone or nil
+  ns.RefreshPanel()
 end
 
 -- The second line under a kill's zone.
@@ -77,6 +105,20 @@ local function Refresh()
   end
   local open = ns.HelpCalls()[1]
   P.sos:SetText(ns.T(ns.MyHelpCall() and "Your call" or (open and not ns.IsMe(open.who) and "I'm coming" or "Call for help")))
+  -- The zone picker: every zone with kills in the period (and the one picked, even if empty now).
+  local opts = { { "", ns.T("All zones") } }
+  local picked = P.zoneFilter
+  local found = false
+  for i, z in ipairs(P.zones or {}) do
+    if i > 15 then break end -- the busiest zones; a long list wouldn't fit on screen
+    opts[#opts + 1] = { z, ("%s (%d)"):format(z, P.zoneCounts[z]) }
+    if z == picked then found = true end
+  end
+  if picked and not found then opts[#opts + 1] = { picked, picked .. " (0)" } end
+  P.zone.options = opts
+  for i, o in ipairs(opts) do
+    if o[1] == (picked or "") then P.zone.index, P.zone.value = i, o[1]; P.zone:SetText(o[2]) end
+  end
   P.list:SetEmptyText(ns.EmptyHint(period == "all" and "No kills recorded yet." or "No kills in this period yet."))
   P.list:SetItems(kills)
 
@@ -369,11 +411,24 @@ local function BuildTable(page)
   for i = 1, #COLUMNS do P.handles[i] = makeHandle(head, i) end
   relayout()
 
-  -- Under the table: how kills are credited, and the Guild Master's Clear log.
+  -- Under the table: the zone picker, and the Guild Master's Clear log.
+  P.zone = UI.Dropdown(page, 170, { { "", "All zones" } }, function(v) ns.SetKillZone(v) end)
+  P.zone:SetHeight(22)
+  P.zone:SetPoint("TOPLEFT", 1, -425)
+  -- How kills are credited, on hover over the Killer heading (and in Help).
+  local killerTip = CreateFrame("Frame", nil, P.head)
+  killerTip:SetPoint("LEFT", 8, 0)
+  killerTip:SetSize(80, 24)
+  UI.Tooltip(killerTip, "Killer", "Killer: whoever hit closest to the death (a best guess).")
+  -- Near the bottom of the window: the list opens upwards.
+  P.zone.menu:ClearAllPoints()
+  P.zone.menu:SetPoint("BOTTOMLEFT", P.zone, "TOPLEFT", 0, 2)
+  UI.Tooltip(P.zone, "Zone", "Show only the kills in one zone. The leaderboard on the right follows.")
   local note = UI.Label(page, "Killer: whoever hit closest to the death (a best guess).", "MutedSmall")
   P.note = note
-  note:SetPoint("TOPLEFT", 4, -431)
-  note:SetWidth(TABLE_W - 100)
+  note:SetPoint("TOPLEFT", 180, -431)
+  note:SetWidth(TABLE_W - 270)
+  note:Hide()
   note:SetWordWrap(false)
   P.clear = UI.Button(page, "Clear log", 80)
   P.clear:SetHeight(20)
@@ -530,7 +585,7 @@ local function Build(page)
   -- A bigger window: the table gets the extra room; the cards on the right move over.
   UI.Grow(page, P.card, 1, 1)
   UI.Grow(page, P.list, 1, 1)
-  UI.Follow(page, P.note, 0, 1)
+  UI.Follow(page, P.zone, 0, 1)
   UI.Follow(page, P.clear, 1, 1)
   table.insert(page.growth, relayout) -- a wider table gives Where more room
   UI.FollowAll(page, { P.lead, P.boardCard }, 1, 0)

@@ -86,8 +86,53 @@ function ns.SetPlanGroup(eventId, name, group)
   return ns.LedgerAdd("RG", { ref = eventId, name = Ambiguate(name, "short"), group = group })
 end
 
+------------------------------------------------------------------------
+-- Fair bench rotation: who sat on the bench in the last raids
+------------------------------------------------------------------------
+ns.BENCH_LOOKBACK = 6
+local benchCache, benchStamp = {}, nil
+
+-- For the last few planned raids before beforeT (now if nil): how many times
+-- each person was planned and how many of those on the bench.
+-- { [key] = { bench = n, planned = n } }, and how many raids were looked at.
+function ns.BenchHistory(beforeT)
+  beforeT = beforeT or time()
+  local stamp = ns.LedgerStamp("RG", "EV", "EX")
+  if benchStamp ~= stamp then benchCache, benchStamp = {}, stamp end
+  local cached = benchCache[beforeT]
+  if cached then return cached[1], cached[2] end
+  local out, looked = {}, 0
+  local events = ns.AllRaidEvents()
+  for i = #events, 1, -1 do
+    local ev = events[i]
+    if ev.start < beforeT then
+      local plan = ns.RaidPlan(ev.id)
+      if next(plan) then
+        looked = looked + 1
+        for k, p in pairs(plan) do
+          local h = out[k] or { bench = 0, planned = 0 }
+          out[k] = h
+          h.planned = h.planned + 1
+          if p.group == BENCH then h.bench = h.bench + 1 end
+        end
+        if looked >= ns.BENCH_LOOKBACK then break end
+      end
+    end
+  end
+  benchCache[beforeT] = { out, looked }
+  return out, looked
+end
+
+-- How many of the last raids someone sat on the bench (0 if none).
+function ns.TimesBenched(name, beforeT)
+  local h = ns.BenchHistory(beforeT)[ns.Key(name)]
+  return h and h.bench or 0, h and h.planned or 0
+end
+
 -- Fill the groups from the sign-ups: tanks first, a healer in each group,
 -- then everyone else; anyone who doesn't fit (or said Tentative) goes on the bench.
+-- Within each role, those who sat on the bench most lately are placed first,
+-- so the bench goes round instead of landing on the same people.
 function ns.AutoPlan(eventId, size)
   if not ns.IsAddonOfficer() then ns.Say("Only officers can plan raid groups.") return end
   size = math.max(5, math.min(40, tonumber(size) or 40))
@@ -118,6 +163,16 @@ function ns.AutoPlan(eventId, size)
       end
     end
     ns.SetPlanGroup(eventId, p.name, BENCH)
+  end
+  local ev = ns.RaidEvent(eventId)
+  local history = ns.BenchHistory(ev and ev.start)
+  local function benched(p) local h = history[ns.Key(p.name)]; return h and h.bench or 0 end
+  for _, list in pairs(byRole) do
+    table.sort(list, function(x, y)
+      local bx, by = benched(x), benched(y)
+      if bx ~= by then return bx > by end
+      return x.name < y.name
+    end)
   end
   for _, p in ipairs(byRole.tank) do put(p, 1) end
   for i, p in ipairs(byRole.healer) do put(p, ((i - 1) % groupsNeeded) + 1) end

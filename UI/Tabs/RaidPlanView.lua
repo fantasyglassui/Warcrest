@@ -55,7 +55,10 @@ end
 
 local function styleName(fs, row, p)
   local m = ns.Member(p.name)
-  fs:SetText(nameText(p))
+  -- How often they sat on the bench lately, for a fair rotation.
+  local ev = ns.RaidEvent(eventId)
+  local benched = ns.TimesBenched(p.name, ev and ev.start)
+  fs:SetText(nameText(p) .. (benched > 0 and (UI.Code("faint") .. "  " .. ns.TF("bench %d", benched) .. "|r") or ""))
   if m then
     local r, g, b = UI.ClassColor(m.classFile)
     fs:SetTextColor(r, g, b)
@@ -181,7 +184,8 @@ function M.Build(page)
   M.fill:SetPoint("RIGHT", M.clear, "LEFT", -8, 0)
   M.fill:SetScript("OnClick", function() if eventId then ns.AutoPlan(eventId, M.size.value) end end)
   UI.Tooltip(M.fill, "Auto-fill", "Places everyone who accepted and isn't placed yet: tanks in group 1, a healer in each group, "
-    .. "then everyone else, up to the raid size. Tentative sign-ups and anyone over the size go on the bench.")
+    .. "then everyone else, up to the raid size. Tentative sign-ups and anyone over the size go on the bench. "
+    .. "Those who sat on the bench most in the last raids are placed first, so the bench goes round.")
   M.size = UI.Cycle(f, 100, { { 10, "10 players" }, { 20, "20 players" }, { 25, "25 players" }, { 40, "40 players" } })
   M.size:SetHeight(28)
   M.size:SetPoint("RIGHT", M.fill, "LEFT", -8, 0)

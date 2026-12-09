@@ -76,9 +76,12 @@ Guild\WorldBuffs.lua
 Guild\Groups.lua
 Guild\Rep.lua
 Guild\Buddies.lua
+Guild\Thanks.lua
+Guild\Promotions.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
 Raids\RaidCheck.lua
+Raids\BringList.lua
 
 # 6. Interface: the theme, shared widgets and the guild panel
 UI\Theme.lua
@@ -92,6 +95,7 @@ UI\Panel.lua
 UI\Tabs\Home.lua
 UI\RecapPage.lua
 UI\HelpCall.lua
+UI\AlertLog.lua
 UI\Tabs\Roster.lua
 UI\Tabs\RaidPlanView.lua
 UI\Tabs\RaidCalendar.lua
@@ -117,6 +121,7 @@ UI\Tabs\Crafters.lua
 UI\Tabs\AddonUsers.lua
 UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
+UI\Tabs\Partners.lua
 UI\Tabs\SoundsView.lua
 UI\Tabs\Settings.lua
 UI\Tabs\Credits.lua

@@ -313,3 +313,49 @@ end)
 function ns.SelectGuildEvent(id)
   if ns.UI and ns.UI.ShowGuildEvent then ns.UI.ShowGuildEvent(id) end
 end
+
+------------------------------------------------------------------------
+-- As text for Discord
+------------------------------------------------------------------------
+local function namesWith(id, status)
+  local out = {}
+  for _, s in ipairs((ns.EventSignups(id))) do
+    if s.status == status then out[#out + 1] = Ambiguate(s.name, "short") end
+  end
+  table.sort(out)
+  return out
+end
+ns.EventNamesWith = namesWith
+
+-- One event: "**PvP night** - Fri Jan 22, 20:00 (2 h). Going (3): A, B, C. Maybe: D."
+function ns.EventText(e)
+  local hours = math.max(1, math.floor((tonumber(e.mins) or 120) / 60 + 0.5))
+  local line = ("**%s** - %s (%s)"):format(e.title, ns.Date("%a %b %d, %H:%M", e.start), ns.TF("%d h", hours))
+  local going, maybe = namesWith(e.id, "going"), namesWith(e.id, "maybe")
+  if #going > 0 then line = line .. ". " .. ns.TF("Going (%d): %s", #going, table.concat(going, ", ")) end
+  if #maybe > 0 then line = line .. ". " .. ns.TF("Maybe: %s", table.concat(maybe, ", ")) end
+  if e.notes and e.notes ~= "" then line = line .. ". " .. e.notes end
+  return (line:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
+
+-- The next `days` days of raids and guild events, soonest first, for Discord.
+function ns.ScheduleText(days)
+  local now = time()
+  local to = now + (days or 14) * 86400
+  local items = {}
+  for _, r in ipairs(ns.RaidEvents and ns.RaidEvents() or {}) do
+    if r.start >= now and r.start < to then
+      local c = ns.SignupCounts(r.id)
+      items[#items + 1] = { t = r.start, text = ("**%s** - %s. %s"):format(r.title, ns.Date("%a %b %d, %H:%M", r.start),
+        ns.TF("%d accepted", c.accept)) }
+    end
+  end
+  for _, e in ipairs(ns.GuildEvents()) do
+    if e.start >= now and e.start < to then items[#items + 1] = { t = e.start, text = ns.EventText(e) } end
+  end
+  table.sort(items, function(a, b) return a.t < b.t end)
+  local out = { ("**%s** - %s"):format(ns.GuildName() or "Warcrest", ns.TF("the next %d days", days or 14)) }
+  if #items == 0 then out[#out + 1] = "- " .. ns.T("Nothing planned yet.") end
+  for _, it in ipairs(items) do out[#out + 1] = "- " .. it.text end
+  return table.concat(out, "\n")
+end

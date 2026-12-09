@@ -97,6 +97,36 @@ end
 
 local SCROLL_ROOM = 26 -- rows end this much left of the card's edge, for the scroll bar
 
+-- An item's story in a tooltip: every time it was won this season, and who
+-- still has it on their wishlist.
+local HISTORY_LINES = 6
+function ns.AddItemHistoryLines(tip, item, noWishers)
+  local wins = ns.ItemLootHistory(item)
+  if #wins > 0 then
+    tip:AddLine(" ")
+    tip:AddLine(#wins == 1 and ns.T("Won once this season:") or ns.TF("Won %d times this season:", #wins),
+      C.accent[1], C.accent[2], C.accent[3])
+    for i = 1, math.min(#wins, HISTORY_LINES) do
+      local w = wins[i]
+      local price = w.roll and ns.T("free roll") or (w.council and ns.T("loot council") or ns.TF("%d DKP", w.amount))
+      tip:AddDoubleLine(ns.Date("%b %d", w.t) .. "  " .. w.winner, price, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85)
+    end
+    if #wins > HISTORY_LINES then tip:AddLine(ns.TF("...and %d more", #wins - HISTORY_LINES), 0.6, 0.6, 0.6) end
+  end
+  local wishers = not noWishers and ns.WishersFor and ns.WishersFor(item) or {}
+  if #wishers > 0 then
+    local names = {}
+    for i = 1, math.min(#wishers, 8) do
+      local w = wishers[i]
+      names[#names + 1] = w.name .. (w.prio == "need" and (" (" .. ns.T("Need") .. ")") or "")
+    end
+    if #wishers > 8 then names[#names + 1] = ns.TF("%d more", #wishers - 8) end
+    tip:AddLine(" ")
+    tip:AddLine(ns.T("Still on the wishlist of:"), C.accent[1], C.accent[2], C.accent[3])
+    tip:AddLine(table.concat(names, ", "), 0.85, 0.85, 0.85, true)
+  end
+end
+
 local function RefreshChanges()
   local q, shown = filterText:lower(), {}
   for _, c in ipairs(ns.DKPChanges()) do
@@ -543,19 +573,22 @@ local function Build(page)
       row.winner:SetWidth(92)
       row.winner:SetJustifyH("RIGHT")
       row.winner:SetWordWrap(false)
-      row.item = UI.Label(row, "", "Small")
-      row.item:SetPoint("LEFT", 64, 0)
-      row.item:SetPoint("RIGHT", row.winner, "LEFT", -8, 0)
-      row.item:SetWordWrap(false)
+      row.itemText = UI.Label(row, "", "Small")
+      row.itemText:SetPoint("LEFT", 64, 0)
+      row.itemText:SetPoint("RIGHT", row.winner, "LEFT", -8, 0)
+      row.itemText:SetWordWrap(false)
       row.dkp = UI.Label(row, "", "Number")
       row.dkp:SetPoint("RIGHT", -10, 0)
       row.dkp:SetJustifyH("RIGHT")
       RowLine(row)
-      row:RegisterForClicks("RightButtonUp")
+      row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
       row:SetScript("OnClick", function(self, button)
+        local l = self.item
         if button == "RightButton" and ns.IsAddonOfficer() then
-          local l = self.item
           StaticPopup_Show("IMPERIUM_FIX_LOOT", ("%s won %s for %d DKP."):format(l.winner, l.item, l.amount), nil, l)
+        elseif button == "LeftButton" and P.search then
+          -- Every time this item was won: search for it.
+          P.search:SetText(l.item:gsub("|H.-|h(.-)|h", "%1"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("^%[", ""):gsub("%]$", ""))
         end
       end)
       row:SetScript("OnEnter", function(self)
@@ -567,6 +600,8 @@ local function Build(page)
         GameTooltip:AddLine(("Won by %s for %d DKP"):format(l.winner, l.amount), C.accent[1], C.accent[2], C.accent[3])
         GameTooltip:AddLine(ns.Date("%A %b %d, %H:%M", l.t) .. (l.raid and (" - " .. l.raid) or ""), 0.8, 0.8, 0.8)
         GameTooltip:AddLine((l.roll and "Free roll" or (l.council and "Loot council" or "Auction")) .. " run by " .. l.by, 0.6, 0.6, 0.6)
+        ns.AddItemHistoryLines(GameTooltip, l.item)
+        GameTooltip:AddLine(ns.T("Click to list every time it was won."), 0.6, 0.6, 0.6)
         if ns.IsAddonOfficer() then
           GameTooltip:AddLine("Right-click to refund it or give it to someone else.", 1, 0.5, 0.5)
         end
@@ -576,7 +611,7 @@ local function Build(page)
     end,
     function(row, l)
       row.date:SetText(ns.Date("%b %d", l.t))
-      row.item:SetText(l.item)
+      row.itemText:SetText(l.item)
       row.winner:SetText(l.winner)
       row.dkp:SetText(l.roll and (UI.Code("muted") .. "roll|r") or (l.council and (UI.Code("muted") .. "council|r") or l.amount))
     end, true)

@@ -400,6 +400,8 @@ function ns.DescribeKill(k, titled)
   return line
 end
 
+local function nearTag() return "|cffffd100(" .. ns.T("near you") .. ")|r" end
+
 function ns.ShowKill(k, force)
   if not force then
     local c, show = ns.cfg, ns.db.show
@@ -407,6 +409,11 @@ function ns.ShowKill(k, force)
     if ns.KillHidden(k) then return end
   end
   local text = (ns.AccessChatColor("kill") or KILL_COLOR) .. ns.DescribeKill(k, true) .. "|r"
+  -- In the zone you're in: say so, someone may need a hand.
+  local myZone = GetRealZoneText and GetRealZoneText()
+  if myZone and myZone ~= "" and k.zone == myZone and not ns.IsMe(ns.KillingBlow(k) or "") then
+    text = text .. " " .. nearTag()
+  end
   ns.Notify(KILL_ICON .. " " .. text, KILL_ICON .. " " .. text .. " " .. KILL_ICON, nil, force, "kill", nil,
     ns.KillingBlow(k))
 end

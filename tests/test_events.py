@@ -93,3 +93,23 @@ def test_events_show_on_the_calendar_and_errors_stay_away():
     make(guild, etype="worldboss", title="Kazzak")
     for c in guild.clients.values():
         assert c.errors() == []
+
+
+def test_events_as_text_for_discord():
+    guild = Guild(M)
+    e = make(guild)
+    alice = guild["Alice"]
+    alice.ns.EventSignUp(e.id, "going")
+    guild["Cara"].ns.EventSignUp(e.id, "maybe")
+    guild.run(2)
+    text = alice.ns.EventText(alice.ns.GuildEvent(e.id))
+    assert text.startswith("**Tarren Mill raid** - ") and "(2 h)" in text
+    assert "Going (1): Alice. Maybe: Cara. Bring pots" in text
+    alice.ns.CreateRaid("Molten Core", int(guild.clock) + 5 * 3600, "")
+    guild.run(2)
+    sched = alice.ns.ScheduleText(14).splitlines()
+    assert sched[0].endswith("the next 14 days")
+    assert sched[1].startswith("- **Tarren Mill raid**") and sched[2].startswith("- **Molten Core**")
+    alice.ns.OpenPanel("events")
+    alice.ns.OpenPanel("calendar")
+    assert not alice.errors()

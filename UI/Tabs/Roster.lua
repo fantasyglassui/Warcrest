@@ -101,7 +101,7 @@ end
 ------------------------------------------------------------------------
 local MAX_LEVEL = 60
 ns.ROSTER_SORTS = { "rank", "name", "level", "rep", "where" }
-ns.ROSTER_SHOWS = { "all", "warcrest", "nowarcrest", "max", "officers" }
+ns.ROSTER_SHOWS = { "all", "warcrest", "nowarcrest", "max", "officers", "ready" }
 
 local function view()
   local v = ns.db.rosterView
@@ -133,6 +133,7 @@ local function wanted(m, show)
   if show == "nowarcrest" then return ns.versions[m.full] == nil end
   if show == "max" then return (m.level or 0) >= MAX_LEVEL end
   if show == "officers" then return ns.IsOfficerRank(m.rankIndex) end
+  if show == "ready" then return ns.ReadyForPromotion(m) end
   return true
 end
 
@@ -186,6 +187,53 @@ function ns.RosterRows(roster, q, showOffline)
   return shown
 end
 
+-- Away time as short words: "online", "today", "3 days", "2 months".
+local function awayText(m)
+  if m.online then return ns.T("online") end
+  local d = math.floor(m.offlineDays or 0)
+  if d < 1 then return ns.T("today") end
+  if d < 60 then return ns.TP(d, "1 day", "%d days", d) end
+  return ns.TP(math.floor(d / 30), "1 month", "%d months", math.floor(d / 30))
+end
+
+-- A roster row's tooltip: rep rank, today's rep, and how to open the card.
+function ns.RosterTooltip(m)
+  local total, today, _, rankName, _, nextAt = ns.Rep(m.name)
+  local lines = {}
+  local rep = ns.TF("Guild rep: %s", ns.T(rankName)) .. "  ·  " .. ns.Number(total)
+  if nextAt then rep = rep .. " / " .. ns.Number(nextAt) end
+  lines[#lines + 1] = rep
+  lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
+  if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  -- What they wrote about themselves in their profile.
+  local pf = ns.MemberProfile and ns.MemberProfile(m.name)
+  if pf and pf.note and pf.note ~= "" then lines[#lines + 1] = UI.Code("muted") .. "\"" .. pf.note .. "\"|r" end
+  local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
+  if post then
+    lines[#lines + 1] = UI.Code("accent") .. ns.TF("Looking for %d: %s", post.need, post.what) .. "|r"
+      .. UI.Code("muted") .. "  ·  " .. ns.T("Guild > Groups") .. "|r"
+  end
+  local ready, have = ns.ReadyForPromotion(m)
+  if ready then
+    lines[#lines + 1] = "|cff6fd08c" .. ns.TF("Ready for promotion: %d days in the guild, %d raid nights in 30 days.", have.days, have.raids) .. "|r"
+  end
+  lines[#lines + 1] = ns.T("Double-click for their player card.")
+  return table.concat(lines, "\n")
+end
+
+-- The members shown as plain text, one per line, columns split by tabs (they
+-- paste into a spreadsheet as columns, and read fine in Discord).
+function ns.RosterText(rows)
+  local out = { table.concat({ ns.T("Name"), ns.T("Level"), ns.T("Class"), ns.T("Rank"), ns.T("Guild rep"),
+    ns.T("Last online") }, "\t") }
+  for _, m in ipairs(rows) do
+    local total, _, _, rankName = ns.Rep(m.name)
+    out[#out + 1] = table.concat({ Ambiguate(m.name, "short"), tostring(m.level or ""), m.className or "",
+      m.rankName or "", ns.T(rankName) .. " (" .. ns.Number(total) .. ")", awayText(m) }, "\t")
+  end
+  return table.concat(out, "\n")
+end
+
 local function Refresh()
   local roster = ns.GetRoster()
   local showOffline = P.offline:GetChecked()
@@ -211,7 +259,9 @@ local function Refresh()
     selected = fresh
   end
 
-  P.list:SetEmptyText((q ~= "" or v.show ~= "all") and "Nobody matches your search." or "The guild roster is still loading.")
+  P.rules:SetShown(v.show == "ready")
+  P.list:SetEmptyText(v.show == "ready" and ns.TF("Nobody meets your rules yet: %s.", ns.PromoRulesText())
+    or (q ~= "" or v.show ~= "all") and "Nobody matches your search." or "The guild roster is still loading.")
   P.list:SetItems(shown)
 
   local online, with, outdated = ns.VersionSummary(roster)
@@ -269,10 +319,10 @@ local function BuildTable(page)
   P.offline = UI.Check(page, "Show offline", 158, 0)
   P.offline:SetScript("OnClick", ns.RefreshPanel)
   P.show = UI.Cycle(page, 150, { { "all", "Everyone" }, { "warcrest", "With Warcrest" }, { "nowarcrest", "Without Warcrest" },
-    { "max", "Level 60" }, { "officers", "Officers" } }, ns.ShowRoster)
+    { "max", "Level 60" }, { "officers", "Officers" }, { "ready", "Ready for promotion" } }, ns.ShowRoster)
   P.show:SetHeight(26)
   P.show:SetPoint("TOPLEFT", LEFT_W - 150, -1)
-  UI.Tooltip(P.show, "Show", "Show everyone, or only members with or without Warcrest, at level 60, or officers. "
+  UI.Tooltip(P.show, "Show", "Show everyone, or only members with or without Warcrest, at level 60, officers, or ready for promotion (by your promotion rules). "
     .. "Click a column's heading to sort by it; click it again to turn the order around.")
 
   local card = Card(page, 0, -36, LEFT_W, 390)
@@ -339,6 +389,9 @@ local function BuildTable(page)
         ns.RefreshPanel()
       end)
       row:SetScript("OnDoubleClick", function(self) ns.ShowPlayerCard(self.item.name) end)
+      UI.Tooltip(row, function() return Ambiguate(row.item.name, "short") end, function()
+        return ns.RosterTooltip(row.item)
+      end)
     end,
     function(row, m)
       local r, g, b = UI.ClassColor(m.classFile)
@@ -353,7 +406,10 @@ local function BuildTable(page)
       local _, _, _, repName = ns.Rep(m.name)
       row.rep:SetText(ns.T(repName))
       row.rep:SetAlpha(dim)
-      if m.online then
+      local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
+      if post then
+        row.where:SetText(UI.Code("accent") .. post.what .. "|r")
+      elseif m.online then
         row.where:SetText(m.zone ~= "" and m.zone or "Online")
       else
         row.where:SetText(m.mobile and "On mobile" or (UI.Code("faint") .. "Offline|r"))
@@ -366,6 +422,11 @@ local function BuildTable(page)
 
   P.count = UI.Label(page, "", "MutedSmall")
   P.count:SetPoint("TOPLEFT", 4, -436)
+  P.rules = UI.Button(page, "Promotion rules", 130)
+  P.rules:SetHeight(20)
+  P.rules:SetPoint("TOPRIGHT", page, "TOPLEFT", LEFT_W, -432)
+  P.rules:SetScript("OnClick", ns.ShowPromoRules)
+  UI.Tooltip(P.rules, "Promotion rules", function() return ns.PromoRulesText() end)
 end
 
 local function BuildMember(side)
@@ -508,6 +569,13 @@ local function Build(page)
   check:SetPoint("RIGHT")
   check:SetScript("OnClick", ns.CheckVersions)
   UI.Tooltip(check, "Check addon versions", "Asks every online guildmate which version of Warcrest they have. The list and Guild > Who has Warcrest update as they answer.")
+  local copy = UI.Button(page.headerBar, "Copy roster", 110)
+  copy:SetHeight(26)
+  copy:SetPoint("RIGHT", check, "LEFT", -8, 0)
+  copy:SetScript("OnClick", function()
+    ns.ShowRecapCopy(ns.RosterText(ns.RosterRows(ns.GetRoster(), filterText:lower(), P.offline:GetChecked())))
+  end)
+  UI.Tooltip(copy, "Copy roster", "The members listed (with your search and filters) as text: name, level, class, rank, guild rep and last online. Paste it into a spreadsheet or Discord.")
 
   BuildTable(page)
   local side = CreateFrame("Frame", nil, page)
@@ -520,6 +588,7 @@ local function Build(page)
   UI.Grow(page, P.card, 1, 1)
   UI.Grow(page, P.list, 1, 1)
   UI.Follow(page, P.count, 0, 1)
+  UI.Follow(page, P.rules, 1, 1)
   UI.Follow(page, side, 1, 0)
   UI.Grow(page, side, 0, 1)
 end

@@ -116,6 +116,27 @@ function ns.WantedList()
   return (cache or build()).list
 end
 
+-- The list as shown: by kills (the most wanted first), or by when they were
+-- last seen (the most recent sighting first, never-seen last). Your choice is kept.
+function ns.WantedListSorted()
+  local list = ns.WantedList()
+  if ns.db.wantedSort ~= "seen" then return list end
+  local out = {}
+  for i, w in ipairs(list) do out[i] = w end
+  table.sort(out, function(a, b)
+    local sa, sb = a.seen and a.seen.t or 0, b.seen and b.seen.t or 0
+    if sa ~= sb then return sa > sb end
+    if a.count ~= b.count then return a.count > b.count end
+    return a.key < b.key
+  end)
+  return out
+end
+
+function ns.SetWantedSort(by)
+  ns.db.wantedSort = by == "seen" and "seen" or "kills"
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end
+
 function ns.WantedInfo(name)
   return (cache or build()).byKey[ns.Key(name)]
 end
@@ -176,7 +197,59 @@ ns.OnLoad(function() C_Timer.NewTicker(1, scan) end)
 ------------------------------------------------------------------------
 function ns.DescribeSighting(s)
   local times = (s.count and s.count > 0) and (" " .. ns.TF("(killed guild members %d times)", s.count)) or ""
-  return ns.TF("Wanted: %s%s spotted in %s by %s", s.name, times, s.zone, s.by)
+  local text = ns.TF("Wanted: %s%s spotted in %s by %s", s.name, times, s.zone, s.by)
+  -- The last enemy to kill you: say so.
+  local mine = ns.MyLastKiller and ns.MyLastKiller()
+  if mine and ns.Key(Ambiguate(mine.killer, "short")) == ns.Key(Ambiguate(s.name or "", "short")) then
+    text = text .. ". " .. ns.TF("They killed you %s.", ns.AgoWords(mine.t))
+  end
+  local note = ns.EnemyNote(s.name)
+  if note then text = text .. ". " .. ns.TF("Your note: %s", note) end
+  return text
+end
+
+-- Your last death to an enemy player in the last week: { killer, t }.
+function ns.MyLastKiller()
+  local me, best = ns.Key(UnitName("player")), nil
+  local since = GetServerTime() - 7 * 86400
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.killer and d.killer ~= "" and d.t >= since and ns.Key(d.who or "") == me
+        and (not best or d.t > best.t) then
+      best = d
+    end
+  end
+  return best
+end
+
+-- "earlier today", "yesterday", "3 days ago".
+function ns.AgoWords(t)
+  local today = date("%Y-%m-%d", GetServerTime())
+  if date("%Y-%m-%d", t) == today then return ns.T("earlier today") end
+  if date("%Y-%m-%d", t + 86400) == today then return ns.T("yesterday") end
+  local days = math.max(2, math.floor((GetServerTime() - t) / 86400))
+  return ns.TF("%d days ago", days)
+end
+
+------------------------------------------------------------------------
+-- Your own notes on enemy players ("rogue, waits at the Crossroads").
+-- Kept on this computer only: never sent to anyone.
+------------------------------------------------------------------------
+local NOTE_MAX = 80
+local function noteKey(name) return ns.Key(Ambiguate(name or "", "short")) end
+
+function ns.EnemyNote(name)
+  local notes = ns.db and ns.db.enemyNotes
+  local n = type(notes) == "table" and notes[noteKey(name)]
+  return n and n ~= "" and n or nil
+end
+
+-- Set or clear (empty text) your note on an enemy player.
+function ns.SetEnemyNote(name, text)
+  if not name or name == "" then return end
+  ns.db.enemyNotes = type(ns.db.enemyNotes) == "table" and ns.db.enemyNotes or {}
+  text = strtrim(tostring(text or "")):gsub("[\r\n|]", " "):sub(1, NOTE_MAX)
+  ns.db.enemyNotes[noteKey(name)] = text ~= "" and text or nil
+  if ns.RefreshPanel then ns.RefreshPanel() end
 end
 
 function ns.ShowSighting(s, force)
@@ -186,6 +259,26 @@ function ns.ShowSighting(s, force)
   end
   local text = SPOT_COLOR .. ns.DescribeSighting(s) .. "|r"
   ns.Notify(SPOT_ICON .. " " .. text, SPOT_ICON .. " " .. text .. " " .. SPOT_ICON, nil, force, "wanted")
+end
+
+-- Ganker warning: a Wanted player seen in your zone while you're still low
+-- level is more than news. It always shows on screen (even with alerts set to
+-- chat only, or quiet hours on), with its own heading.
+local GANKER_LEVEL = 40
+function ns.IsGankerWarning(s, myLevel, myZone)
+  myLevel = tonumber(myLevel) or UnitLevel("player") or 0
+  myZone = myZone or GetRealZoneText() or ""
+  return myLevel > 0 and myLevel < GANKER_LEVEL and s.zone ~= "" and s.zone == myZone
+end
+
+function ns.ShowGankerWarning(s)
+  local c, show = ns.cfg, ns.db.show
+  if not (c.enabled and c.types.wanted and show.wanted) then return end
+  local text = (s.count and s.count > 0)
+    and ns.TF("Careful: %s, who has killed guild members %d times, is in %s with you.", s.name, s.count, s.zone)
+    or ns.TF("Careful: %s, a Wanted player, is in %s with you.", s.name, s.zone)
+  ns.Notify(SPOT_ICON .. " |cffff4040" .. text .. "|r", nil, nil, true, "wanted", ns.T("Ganker nearby"))
+  if ns.AlertStyle() == "off" then pcall(RaidWarningUtil.AddMessage, text, ChatTypeInfo["RAID_WARNING"]) end
 end
 
 local SAME_SIGHTING = 60 -- seconds in which another report of the same enemy isn't shown again
@@ -205,7 +298,9 @@ ns.OnMessage("S", function(p, sender)
   while #ns.db.spotted > MAX_SIGHTINGS do table.remove(ns.db.spotted) end
   cache = nil
   -- Two guildmates can spot the same enemy at the same moment: say it once.
-  if not shownAt[k] or GetTime() - shownAt[k] > SAME_SIGHTING then ns.ShowSighting(s) end
+  if not shownAt[k] or GetTime() - shownAt[k] > SAME_SIGHTING then
+    if ns.IsGankerWarning(s) then ns.ShowGankerWarning(s) else ns.ShowSighting(s) end
+  end
   shownAt[k] = GetTime()
   if ns.RefreshPanel then ns.RefreshPanel() end
   if ns.RefreshMapPins then ns.RefreshMapPins() end

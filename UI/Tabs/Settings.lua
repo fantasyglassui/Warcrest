@@ -103,6 +103,7 @@ local function RefreshGeneral()
   UI.SetEnabled(P.quietFrom, db.quietHours)
   UI.SetEnabled(P.quietTo, db.quietHours)
   P.recap:SetChecked(db.weeklyRecap)
+  SyncCycle(P.helpLevel, db.helpBelowLevel or 0)
   P.buddy:SetChecked(ns.IsBuddyVolunteer(UnitName("player")))
   P.lang:Sync()
   local pct = math.floor((db.panelScale or 1) * 100 + 0.5)
@@ -281,6 +282,11 @@ local function BuildAppearCard(parent)
   a:SetSize(SIDE_W - 2, 164)
   UI.Card(a, 1)
   UI.Label(a, "How alerts appear", "Heading"):SetPoint("TOPLEFT", 14, -12)
+  local recent = UI.Button(a, "Recent", 76)
+  recent:SetHeight(26)
+  recent:SetPoint("BOTTOMRIGHT", -14, 14)
+  recent:SetScript("OnClick", function() ns.ShowAlertLog() end)
+  UI.Tooltip(recent, "Recent alerts", "The last 50 alerts with their times, for when a banner went by too fast.")
   P.sound = UI.Check(a, "Play a sound", 10, -36)
   P.sound:SetScript("OnClick", function(self) ns.db.sound = self:GetChecked() and true or false end)
   UI.Tooltip(P.sound, "Play a sound", "Each kind of alert has its own sound. Pick them on the Sounds view at the top.")
@@ -306,7 +312,7 @@ local function BuildAppearCard(parent)
   P.digest:SetScript("OnClick", function(self) ns.db.alertDigest = self:GetChecked() and true or false end)
   UI.Tooltip(P.digest, "One banner that counts up", "When kills or deaths come in quickly, one banner counts them up and shows the latest, instead of one banner (and sound) each. Alerts always go to chat too.")
 
-  local test = UI.Button(a, "Show test alert", INNER)
+  local test = UI.Button(a, "Show test alert", INNER - 82)
   test:SetHeight(26)
   test:SetPoint("BOTTOMLEFT", 14, 14)
   test:SetScript("OnClick", ns.TestAlert)
@@ -338,7 +344,7 @@ local function BuildGeneral(page)
   local inner = COL_W - 30
 
   -- Quiet mode
-  local q = UI.Box(f, 0, 0, COL_W, 138, "Quiet mode")
+  local q = UI.Box(f, 0, 0, COL_W, 152, "Quiet mode")
   P.quietInstances = UI.Check(q, "Hold alerts in dungeons and raids", 10, -36)
   P.quietInstances:SetScript("OnClick", function(self) ns.db.quietInstances = self:GetChecked() and true or false end)
   P.quietCombat = UI.Check(q, "Hold alerts during combat", 10, -62)
@@ -346,6 +352,7 @@ local function BuildGeneral(page)
   P.quietHours = UI.Check(q, "Quiet hours", 10, -88)
   P.quietHours:SetScript("OnClick", function(self) ns.db.quietHours = self:GetChecked() and true or false; ns.RefreshPanel() end)
   UI.Tooltip(P.quietHours, "Quiet hours", "No banners or sounds between these times each day, by your computer's clock. What came in is summed up in chat afterwards.")
+  UI.Tooltip(P.quietInstances, "Hold alerts in dungeons and raids", "Held alerts are summed up in chat once you're out.")
   local hours = {}
   for h = 0, 23 do hours[#hours + 1] = { h, ("%02d:00"):format(h) } end
   P.quietTo = UI.Dropdown(q, 70, hours, function(v) ns.db.quietTo = v end)
@@ -354,25 +361,29 @@ local function BuildGeneral(page)
   toLabel:SetPoint("RIGHT", P.quietTo, "LEFT", -6, 0)
   P.quietFrom = UI.Dropdown(q, 70, hours, function(v) ns.db.quietFrom = v end)
   P.quietFrom:SetPoint("RIGHT", toLabel, "LEFT", -6, 0)
-  local qhint = UI.Label(q, "Held alerts are summed up in chat once you're out.", "MutedSmall")
-  qhint:SetPoint("TOPLEFT", 14, -116)
-  qhint:SetWidth(inner)
+  -- Calls for help: only from guildmates still levelling (for level 60s who don't want every call).
+  local helpLabel = UI.Label(q, "Calls for help from", "Body")
+  helpLabel:SetPoint("TOPLEFT", 14, -120)
+  P.helpLevel = UI.Dropdown(q, 150, { { 0, "Everyone" }, { 60, "Below level 60" }, { 50, "Below level 50" },
+    { 40, "Below level 40" } }, function(v) ns.db.helpBelowLevel = v > 0 and v or nil end)
+  P.helpLevel:SetPoint("TOPRIGHT", -14, -114)
+  UI.Tooltip(P.helpLevel, "Calls for help from", "Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most.")
 
   -- World map
-  local m = UI.Box(f, 0, -152, COL_W, 130, "World map")
+  local m = UI.Box(f, 0, -166, COL_W, 116, "World map")
   P.pins = UI.Check(m, "Mark guild deaths on the world map", 10, -36)
   P.pins:SetScript("OnClick", function(self)
     ns.db.mapPins = self:GetChecked() and true or false
     if ns.RefreshMapPins then ns.RefreshMapPins() end
     ns.RefreshPanel()
   end)
-  P.pinLabel = UI.FieldLabel(m, "Keep marks for", 14, -74)
+  P.pinLabel = UI.FieldLabel(m, "Keep marks for", 14, -68)
   P.pinSlider = UI.Slider(m, inner - 110, 1, MAX_PIN_HOURS, 1, function(h)
     ns.db.pinHours = h
     P.pinValue:SetText(formatHours(h))
     if ns.RefreshMapPins then ns.RefreshMapPins() end
   end)
-  P.pinSlider:SetPoint("TOPLEFT", 14, -94)
+  P.pinSlider:SetPoint("TOPLEFT", 14, -88)
   P.pinValue = UI.Label(m, "", "Small")
   P.pinValue:SetPoint("LEFT", P.pinSlider, "RIGHT", 12, 0)
   UI.Tooltip(P.pinSlider, "How long a guild death stays marked on the map", "Drag, or use the mouse wheel. 1 hour to 7 days.")
@@ -552,15 +563,127 @@ local function BuildAccess(page)
   return f
 end
 
+------------------------------------------------------------------------
+-- Search: every setting's name and help text, noted while the views are
+-- built, so a word finds the setting and a click opens its view.
+------------------------------------------------------------------------
+local index = {} -- { view, title, words }
+local VIEW_NAMES = { alerts = "Alerts", sounds = "Sounds", general = "General", access = "Accessibility" }
+
+local function recording(view, build, ...)
+  local check, box, tip = UI.Check, UI.Box, UI.Tooltip
+  local byTitle = {}
+  local function note(title, words)
+    if type(title) ~= "string" or title == "" then return end
+    local e = byTitle[title]
+    if not e then
+      e = { view = view, title = title, words = "" }
+      byTitle[title] = e
+      index[#index + 1] = e
+    end
+    if type(words) == "string" then e.words = e.words .. " " .. words end
+  end
+  UI.Check = function(parent, text, ...) note(text) return check(parent, text, ...) end
+  UI.Box = function(parent, x, y, w, h, title, ...) note(title) return box(parent, x, y, w, h, title, ...) end
+  UI.Tooltip = function(w, title, text, ...) note(title, text) return tip(w, title, text, ...) end
+  local ok, result = pcall(build, ...)
+  UI.Check, UI.Box, UI.Tooltip = check, box, tip
+  if not ok then error(result, 0) end
+  return result
+end
+
+-- Settings matching a word: names first, then help text. { view, title }.
+function ns.SearchSettings(q)
+  q = strtrim(tostring(q or "")):lower()
+  if #q < 2 then return {} end
+  local names, more = {}, {}
+  for _, e in ipairs(index) do
+    local title = (e.title .. " " .. ns.T(e.title)):lower()
+    if title:find(q, 1, true) then names[#names + 1] = e
+    elseif (e.words .. " " .. ns.T(strtrim(e.words))):lower():find(q, 1, true) then more[#more + 1] = e end
+  end
+  for _, e in ipairs(more) do names[#names + 1] = e end
+  return names
+end
+
+local MAX_RESULTS = 8
+local function BuildSearch(bar)
+  local results = CreateFrame("Frame", nil, bar)
+  P.results = results
+  results:SetFrameStrata("FULLSCREEN_DIALOG")
+  results:SetWidth(320)
+  UI.Fill(results, C.card)
+  UI.Border(results, C.edge[1], C.edge[2], C.edge[3], 1)
+  results:EnableMouse(true)
+  results:Hide()
+  results.rows = {}
+  for i = 1, MAX_RESULTS do
+    local r = CreateFrame("Button", nil, results)
+    r:SetHeight(22)
+    r:SetPoint("TOPLEFT", 1, -1 - (i - 1) * 22)
+    r:SetPoint("RIGHT", -1, 0)
+    r.text = UI.Label(r, "", "Small")
+    r.text:SetPoint("LEFT", 10, 0)
+    r.text:SetPoint("RIGHT", -90, 0)
+    r.text:SetWordWrap(false)
+    r.where = UI.Label(r, "", "MutedSmall")
+    r.where:SetPoint("RIGHT", -10, 0)
+    r.hl = r:CreateTexture(nil, "BACKGROUND")
+    r.hl:SetAllPoints()
+    r.hl:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.12)
+    r.hl:Hide()
+    r:SetScript("OnEnter", function(self) self.hl:Show() end)
+    r:SetScript("OnLeave", function(self) self.hl:Hide() end)
+    r:SetScript("OnClick", function(self)
+      P.search:SetText("")
+      P.search:ClearFocus()
+      results:Hide()
+      P.view:SetValue(self.entry.view)
+      ns.RefreshPanel()
+    end)
+    results.rows[i] = r
+  end
+  P.search = UI.SearchBox(bar, 170, "Find a setting", function(text)
+    local found = ns.SearchSettings(text)
+    for i, r in ipairs(results.rows) do
+      local e = found[i]
+      r.entry = e
+      r:SetShown(e ~= nil)
+      if e then
+        r.text:SetText(ns.T(e.title))
+        r.where:SetText(ns.T(VIEW_NAMES[e.view] or ""))
+      end
+    end
+    local n = math.min(#found, MAX_RESULTS)
+    if strtrim(text) ~= "" and #strtrim(text) >= 2 then
+      results:SetHeight(n > 0 and (n * 22 + 2) or 24)
+      results.empty:SetShown(n == 0)
+      results:Show()
+    else
+      results:Hide()
+    end
+  end)
+  results.empty = UI.Label(results, "Nothing found.", "MutedSmall")
+  results.empty:SetPoint("LEFT", 10, 0)
+  results:SetPoint("TOPRIGHT", P.search, "BOTTOMRIGHT", 0, -2)
+  P.search:SetScript("OnEscapePressed", function(self) self:SetText(""); self:ClearFocus() end)
+  ns.settingsResults = results
+  -- For tests: type into the box.
+  function ns.SettingsSearchFor(text) P.search:SetText(text); P.search:GetScript("OnTextChanged")(P.search) end
+  UI.Tooltip(P.search, "Find a setting", "Type a word (sound, map, quiet, banner...) to find the settings about it. Click one to go to it.")
+end
+
 local function Build(page)
   P.view = UI.Segmented(page.headerBar, { { "alerts", "Alerts" }, { "sounds", "Sounds" }, { "general", "General" }, { "access", "Accessibility" } },
     ns.RefreshPanel)
   P.view:SetPoint("RIGHT")
   TAB.view = P.view
-  local alerts = BuildAlerts(page)
-  local general = BuildGeneral(page)
-  local access = BuildAccess(page)
-  local sounds = UI.SoundsView.Build(page)
+  local alerts = recording("alerts", BuildAlerts, page)
+  local general = recording("general", BuildGeneral, page)
+  local access = recording("access", BuildAccess, page)
+  local sounds = recording("sounds", UI.SoundsView.Build, page)
+  BuildSearch(page.headerBar)
+  P.search:SetPoint("RIGHT", P.view, "LEFT", -10, 0)
   P.views.sounds = sounds
 
   -- A bigger window: the alert table gets the room; the side cards move right.

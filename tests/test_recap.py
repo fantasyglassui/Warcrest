@@ -121,3 +121,49 @@ def test_recap_page_rep_and_discord_text():
     cara.ns.OpenPanel("home")
     cara.ns.RefreshPanel()
     assert cara.errors() == []
+
+
+def test_kill_of_the_week():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+
+    def kill(at, victim, killer, level):
+        bob.ns.MergeKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "%s", zone = "STV", level = %d, killers = { "%s" } }'
+                                      % (at, victim, level, killer)))
+
+    def death(at, who, killer):
+        bob.ns.MergeDeath(bob.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "STV", killer = "%s" }'
+                                       % (at, who, killer)))
+    kill(t + 10, "Bigorc", "Bob", 60)
+    r = bob.ns.WeeklyRecap(0)
+    assert r.killOfWeek.by == "Bob" and r.killOfWeek.ended == 0
+    # Grak kills three guildmates (one before we last got him doesn't count), then Alice ends it.
+    death(t - 400, "Bob", "Grak-Realm")
+    kill(t + 30, "Grak", "Bob", 50)
+    for i in range(3):
+        death(t + 100 + i * 200, "Bob", "Grak-Realm")
+    kill(t + 800, "Grak", "Alice", 50)
+    r = bob.ns.WeeklyRecap(0)
+    assert r.killOfWeek.by == "Alice" and r.killOfWeek.ended == 3
+    lines = bob.ns.RecapLines(r)
+    text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
+    assert "Kill of the week: Alice killed Grak, ending a run of 3 guildmates killed." in text
+
+
+def test_kd_most_fought_guild_and_help_calls_in_the_recap():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    for i in range(3):
+        bob.ns.MergeKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc%d", zone = "STV", vg = "Horde Raiders", killers = { "Bob" } }'
+                                      % (t - 1000 + i * 100, i)))
+    bob.ns.MergeDeath(bob.lua.eval('{ t = %d, who = "Bob", kind = "pvp", sub = "world", zone = "STV", killer = "Grak", kg = "Horde Raiders" }' % (t - 50)))
+    guild["Alice"].ns.LedgerAdd("HL", guild["Alice"].lua.eval('{ ref = "x1", zone = "STV", names = "Bob" }'))
+    guild.run(3)
+    r = bob.ns.WeeklyRecap(0)
+    lines = bob.ns.RecapLines(r)
+    text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
+    assert "Guild K/D: 3.00." in text
+    assert "Most fought: <Horde Raiders>, we killed 3, they killed 1." in text
+    assert "Calls for help answered: 1, by 1 guildmate." in text

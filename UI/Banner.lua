@@ -93,6 +93,17 @@ local function placeAnchor()
   if p then anchor:SetPoint("TOP", UIParent, "TOP", p[1], p[2]) else anchor:SetPoint("TOP", UIParent, "TOP", 0, -110) end
 end
 
+StaticPopupDialogs["WARCREST_MUTE_WHO"] = {
+  text = "Mute alerts about %s for the rest of today?",
+  button1 = YES,
+  button2 = NO,
+  OnAccept = function(_, who) if who then ns.MuteToday(who) end end,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
+
 local function makeBanner()
   local b = CreateFrame("Button", nil, anchor)
   b:SetSize(W, H)
@@ -131,7 +142,13 @@ local function makeBanner()
   b.timer:SetHeight(2)
   b:SetScript("OnClick", function(self, button)
     if button == "LeftButton" and self.onClick then self.onClick()
-    elseif button == "LeftButton" and self.kind.tab and ns.OpenPanel then ns.OpenPanel(self.kind.tab) end
+    elseif button == "LeftButton" and self.kind.tab and ns.OpenPanel then ns.OpenPanel(self.kind.tab)
+    elseif button == "RightButton" and self.who and not ns.IsMe(self.who) and not ns.MutedToday(self.who) then
+      -- Right-click a banner about a guildmate: offer to mute them for the rest of the day.
+      local who = ns.Ambiguate(self.who, "short")
+      StaticPopupDialogs.WARCREST_MUTE_WHO.text = ns.TF("Mute alerts about %s for the rest of today? They still show in chat.", who)
+      StaticPopup_Show("WARCREST_MUTE_WHO", nil, nil, who)
+    end
     self.ends = math.min(self.ends, GetTime())
   end)
   b:SetMovable(true)
@@ -232,6 +249,7 @@ function ns.ShowBanner(kind, text, title, who)
   local k = ns.BANNER_KINDS[kind] or DEFAULT_KIND
   local b = table.remove(pool) or makeBanner()
   b.kind, b.kindKey, b.title, b.count, b.updated, b.onClick = k, kind, title, 1, nil, nil
+  b.who = who
   local c = ns.BannerColor(kind)
   b.bar:SetColorTexture(c[1], c[2], c[3], 1)
   b.iconBg:SetColorTexture(c[1], c[2], c[3], 0.14)

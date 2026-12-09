@@ -48,6 +48,11 @@ def test_a_call_goes_out_and_guildmates_answer():
     assert len(entries) == 1 and entries[0].names == "Alice"
     assert len(list(cara.ns.HelpAnsweredTimes("Alice").values())) == 1
     assert len(list(cara.ns.HelpAnsweredTimes("Cara").values())) == 0
+    # It shows on Alice's player card.
+    cara.ns.ShowPlayerCard("Alice")
+    card = cara.lua.eval("WarcrestPlayerCard")
+    lines = [card.profile[i].GetText(card.profile[i]) for i in range(1, 5)]
+    assert any("answered a call for help" in (x or "") for x in lines)
     for client in (alice, bob, cara):
         assert not client.errors()
 
@@ -104,3 +109,39 @@ def test_ctrl_click_on_the_minimap_button_calls_and_answers():
     assert list(bob.ns.MyHelpCall().coming.values()) == ["Alice"]
     for c in (alice, bob):
         assert not c.errors()
+
+
+def test_how_far_you_are_from_a_call():
+    guild = Guild(M)
+    bob, alice = guild["Bob"], guild["Alice"]
+    for c in (bob, alice):
+        # A zone 1000 yards across: map units to yards.
+        c.run("""
+          CreateVector2D = function(x, y) return { GetXY = function() return x, y end } end
+          C_Map = C_Map or {}
+          C_Map.GetWorldPosFromMapPos = function(mapID, v) local x, y = v:GetXY(); return 0, CreateVector2D(x * 1000, y * 1000) end
+        """)
+    put(bob, 0.50, 0.50)
+    put(alice, 0.80, 0.90)
+    bob.ns.CallForHelp()
+    guild.run(3)
+    shown = list(alice.ns.ShownBanners().values())
+    assert "About 500 yards from you." in shown[0].text.GetText(shown[0].text)
+    assert not alice.errors()
+
+
+def test_only_calls_from_lower_level_guildmates():
+    guild = Guild([("Alice", 1, "MAGE", 60), ("Bob", 3, "PRIEST", 60), ("Cara", 3, "ROGUE", 30)])
+    alice, bob, cara = guild["Alice"], guild["Bob"], guild["Cara"]
+    for c in (alice, bob, cara):
+        put(c, 0.5, 0.5)
+    alice.ns.db.helpBelowLevel = 50
+    bob.ns.CallForHelp()
+    guild.run(3)
+    assert len(list(alice.ns.ShownBanners().values())) == 0      # a level 60's call: quiet
+    assert len(list(alice.ns.HelpCalls().values())) == 1          # (still on the map and list)
+    cara.ns.CallForHelp()
+    guild.run(3)
+    assert len(list(alice.ns.ShownBanners().values())) == 1
+    alice.ns.OpenPanel("settings", "general")
+    assert not alice.errors()

@@ -95,3 +95,23 @@ function ns.PlayerProfile(name)
   end
   return p
 end
+
+-- /warcrest stats: your own numbers in one go, in chat.
+function ns.MyStats(name)
+  name = name or UnitName("player")
+  local p = ns.PlayerProfile(name)
+  local total, today, _, rankName = ns.Rep(name)
+  local kd = p.deaths > 0 and ("%.1f"):format(p.kills / p.deaths) or tostring(p.kills)
+  return {
+    ns.TF("PvP kills: %d this month, %d in all. Deaths: %d. K/D %s. Best streak: %d.", p.monthKills, p.kills, p.deaths, kd, p.bestStreak),
+    ns.TF("Guild rep: %s, %s (%s today).", ns.T(rankName), ns.Number(total), ns.Number(today)),
+    ns.TF("Raid nights in 30 days: %d of %d. Bosses: %d. Items won: %d. DKP: %d.", p.attended or 0, p.raids or 0,
+      p.bossKills, p.itemsWon, p.dkp or 0),
+    ns.TF("Achievements: %d.", ns.AchievementCount and ns.AchievementCount(name) or 0),
+  }
+end
+
+function ns.ShowMyStats()
+  ns.Say(ns.T("Your numbers:"))
+  for _, line in ipairs(ns.MyStats()) do print("   " .. line) end
+end

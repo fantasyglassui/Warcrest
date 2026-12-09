@@ -139,3 +139,43 @@ def test_an_officer_with_fewer_entries_still_fills_the_gaps():
     cara.login()
     guild.run(120)
     assert cara.ns.MemberProfile("Bob") is not None
+
+
+def test_new_members_and_birthdays_this_week_on_home():
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    in_two = bob.lua.eval('date("%m-%d", time() + 2 * 86400)')
+    profile(bob, bday=in_two)
+    guild.run(2)
+    for c in guild.clients.values():
+        c.login()
+    guild.run(30)
+    now = int(alice.lua.eval("GetServerTime()"))
+    alice.lua.eval("""function(ns, now)
+      ns.db.buddiesFrom = now - 30 * 86400
+      ns.db.firstSeen[ns.Key("Bob")] = now - 60 * 86400
+      ns.db.firstSeen[ns.Key("Cara")] = now - 2 * 86400
+      ns.db.ledger = ns.db.ledger
+    end""")(alice.ns, now)
+    new = alice.ns.NewMembers(7)
+    assert [new[i].name for i in range(1, len(new) + 1)] == ["Cara"]
+    bdays = alice.ns.UpcomingBirthdays(7)
+    assert len(bdays) == 1 and bdays[1].name == "Bob" and bdays[1].inDays == 2
+    alice.ns.OpenPanel("home")
+    assert alice.errors() == []
+
+
+def test_shared_play_days_and_profile_note_on_the_roster():
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    profile(alice, days=[False, False, True, True, False, False, True])
+    profile(bob, days=[False, False, True, True, True, False, False], note="Loves Strat")
+    guild.run(3)
+    assert alice.ns.SharedPlayDays("Alice", "Bob") == "Wed, Thu"
+    profile(bob, days=[True, False, False, False, False, False, False], note="Loves Strat")
+    guild.run(3)
+    assert alice.ns.SharedPlayDays("Alice", "Bob") is None
+    m = [x for x in alice.ns.GetRoster().values() if x.name.startswith("Bob")][0]
+    assert '"Loves Strat"' in alice.ns.RosterTooltip(m)
+    alice.ns.ShowPlayerCard("Bob")
+    assert not alice.errors()

@@ -67,6 +67,7 @@ local function create()
     end
     ns.PlaceBid(f.bid:GetText())
   end
+  f.bid:SetScript("OnTextChanged", function() if win then ns.RefreshAuctionWindow() end end)
   f.bid:SetScript("OnEnterPressed", function(self)
     bid()
     self:ClearFocus()
@@ -142,6 +143,29 @@ StaticPopupDialogs["IMPERIUM_BID_UNUSABLE"] = {
   preferredIndex = 3,
 }
 
+-- What your DKP would be if a bid wins: the number typed in the box, else your
+-- standing bid. Hidden bids pay the second-highest + 1, so it's "at least" that.
+-- Returns the bid and what's left, or nil.
+function ns.DKPAfterWin(a, typed, balance)
+  if not a or a.done or a.rolling then return end
+  local amount = tonumber(typed)
+  if not amount or amount <= 0 then
+    if a.hidden then amount = a.myBid
+    elseif a.leader and ns.IsMe(a.leader) then amount = a.high end
+  end
+  if not amount or amount <= 0 then return end
+  return amount, balance - amount
+end
+
+local function afterText(a)
+  local balance = ns.Balance(UnitName("player"))
+  local amount, left = ns.DKPAfterWin(a, win.bid:GetText(), balance)
+  if not amount then return "" end
+  local col = left < 0 and "bad" or "muted"
+  return "     " .. UI.Code(col) .. (a.hidden and ns.TF("If %d wins: at least %d DKP left", amount, left)
+    or ns.TF("If %d wins: %d DKP left", amount, left)) .. "|r"
+end
+
 function ns.RefreshAuctionWindow()
   local a = ns.auction
   if not (win and a) then return end
@@ -157,13 +181,15 @@ function ns.RefreshAuctionWindow()
     win.high:SetText(ns.TF("|cffe0b94cHidden bids|r - minimum %d. Highest wins, pays 2nd-highest + 1.", a.min))
     win.mine:SetText(ns.TF("Your DKP: %d%s", ns.Balance(UnitName("player")),
       a.myBid and ("     " .. ns.TF("Your bid: |cff6fd08c%d|r (you can change it)", a.myBid)) or ""))
+    local after = afterText(a)
+    if after ~= "" and not a.myBid then win.mine:SetText(win.mine:GetText() .. after) end
   else
     if a.leader then
       win.high:SetText(ns.TF("Highest bid: |cffe0b94c%d|r by %s", a.high, a.leader))
     else
       win.high:SetText(ns.TF("No bids yet. Minimum: |cffe0b94c%d|r", a.min))
     end
-    win.mine:SetText(ns.TF("Your DKP: %d", ns.Balance(UnitName("player"))))
+    win.mine:SetText(ns.TF("Your DKP: %d", ns.Balance(UnitName("player"))) .. afterText(a))
   end
   local open = not a.done and not a.rolling and not (a.result and a.result:find("Free roll"))
   for _, w in ipairs({ win.bid, win.bidButton, win.plus1, win.plus5, win.plus10 }) do

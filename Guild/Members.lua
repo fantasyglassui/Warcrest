@@ -91,6 +91,17 @@ function ns.DaysText(days)
   return table.concat(runs, ", ")
 end
 
+-- When two members both usually play, from their profiles: the days in common
+-- as words ("Wed, Thu"), or nil when they share none.
+function ns.SharedPlayDays(a, b)
+  local pa, pb = ns.MemberProfile(a), ns.MemberProfile(b)
+  if not (pa and pb) then return nil end
+  local both = {}
+  for d = 1, 7 do both[d] = pa.days[d] and pb.days[d] or nil end
+  local text = ns.DaysText(both)
+  return text ~= "" and text or nil
+end
+
 -- "Mon-Fri, 19:00-23:00"
 function ns.AvailabilityText(p)
   if not p then return "" end
@@ -213,6 +224,36 @@ function ns.MemberSince(name)
   local seen = ns.db.firstSeen[k]
   if seen and (not best or seen < best) then best = seen end
   return best
+end
+
+-- Members who joined in the last `days` days, newest first: { name, since }.
+-- Only joins after Warcrest was first running here (before that, everyone would look new).
+function ns.NewMembers(days)
+  local out, now = {}, GetServerTime()
+  local from = math.max(now - (days or 7) * 86400, (ns.db.buddiesFrom or now) + 3600)
+  for _, m in ipairs(ns.GetRoster()) do
+    local since = ns.MemberSince(m.name)
+    if since and since >= from and not ns.IsMe(m.name) then
+      out[#out + 1] = { name = Ambiguate(m.name, "short"), since = since, online = m.online }
+    end
+  end
+  table.sort(out, function(a, b) return a.since > b.since end)
+  return out
+end
+
+-- Birthdays (from profiles) in the next `days` days, today first: { name, bday, inDays }.
+function ns.UpcomingBirthdays(days, now)
+  now = now or time()
+  local out = {}
+  local want = {}
+  for i = 0, (days or 7) - 1 do want[date("%m-%d", now + i * 86400)] = i end
+  for _, m in ipairs(ns.GetRoster()) do
+    local p = ns.MemberProfile(m.name)
+    local i = p and p.bday and want[p.bday]
+    if i then out[#out + 1] = { name = Ambiguate(m.name, "short"), bday = p.bday, inDays = i } end
+  end
+  table.sort(out, function(a, b) if a.inDays ~= b.inDays then return a.inDays < b.inDays end return a.name < b.name end)
+  return out
 end
 
 local function today()

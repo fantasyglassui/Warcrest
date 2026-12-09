@@ -664,6 +664,9 @@ end
 -- and the sound; title overrides the heading.
 -- who: the guildmate it's about, for their rep border on the banner.
 function ns.Notify(chat, warning, sound, force, kind, title, who)
+  ns.LogAlert(chat, kind)
+  -- Muted for today (right-click on one of their banners): chat only.
+  if who and not force and ns.MutedToday(who) then ns.Say(chat) return end
   if not force and ns.IsQuiet() then
     if #held < MAX_HELD then held[#held + 1] = { chat = chat, kind = kind } end
     return
@@ -686,6 +689,60 @@ function ns.Notify(chat, warning, sound, force, kind, title, who)
   elseif ns.PlayAlertSound then
     ns.PlayAlertSound(kind)
   end
+end
+
+-- Guildmates whose alerts are muted for the rest of the day (banners and sounds;
+-- the chat line stays). Cleared when the day changes, or with /warcrest unmute.
+local function mutedList()
+  local today = date("%Y-%m-%d")
+  local m = ns.db and ns.db.mutedWho
+  if type(m) ~= "table" or m.day ~= today then
+    m = { day = today, keys = {} }
+    if ns.db then ns.db.mutedWho = m end
+  end
+  return m.keys
+end
+
+function ns.MutedToday(who)
+  if not who or who == "" or not ns.db then return false end
+  return mutedList()[ns.Key(ns.Ambiguate(who, "short"))] == true
+end
+
+function ns.MuteToday(who)
+  if not who or who == "" then return end
+  mutedList()[ns.Key(ns.Ambiguate(who, "short"))] = true
+  ns.Say(ns.TF("Alerts about %s are muted until tomorrow. /warcrest unmute brings them back.", ns.Ambiguate(who, "short")))
+end
+
+function ns.UnmuteAll()
+  if ns.db then ns.db.mutedWho = nil end
+  ns.Say(ns.T("Alerts about everyone are back on."))
+end
+
+-- The last alerts, newest last, so a banner that went by too fast can be read
+-- again (/warcrest last). Kept between sessions.
+local ALERT_LOG_MAX = 50
+function ns.LogAlert(chat, kind)
+  if not ns.db then return end
+  local log = ns.db.alertLog
+  if type(log) ~= "table" then log = {}; ns.db.alertLog = log end
+  log[#log + 1] = { t = GetServerTime(), text = tostring(chat or ""), kind = kind }
+  while #log > ALERT_LOG_MAX do table.remove(log, 1) end
+end
+
+function ns.AlertLog() return type(ns.db.alertLog) == "table" and ns.db.alertLog or {} end
+
+-- Print the last n alerts again, oldest first.
+function ns.ShowLastAlerts(n)
+  local log = ns.AlertLog()
+  if #log == 0 then ns.Say(ns.T("No alerts yet.")) return 0 end
+  n = math.min(#log, n or 5)
+  ns.Say(ns.TP(n, "The last alert:", "The last %d alerts:", n))
+  for i = #log - n + 1, #log do
+    local a = log[i]
+    print("   " .. "|cff8a8f98" .. date("%H:%M", a.t) .. "|r  " .. a.text)
+  end
+  return n
 end
 
 -- "5 guild kills, 2 members down": what came in while you were quiet, by kind.
@@ -893,6 +950,18 @@ SlashCmdList.WARCREST = function(input)
     if ns.ShowAttunements then ns.ShowAttunements() end
   elseif msg == "assign" or msg == "assignments" or msg:find("^assign ") then
     if ns.ShowAssignments then ns.ShowAssignments() end
+  elseif msg == "thanks" or msg == "thank" or msg:find("^thanks? ") or msg:find("^ty ") then
+    -- /warcrest thanks Name [what for]: a shout-out for a guildmate.
+    local who, why = input:match("^%s*%S+%s+(%S+)%s*(.-)%s*$")
+    if ns.Thank then ns.Thank(who, why) end
+  elseif msg == "unmute" then
+    ns.UnmuteAll()
+  elseif msg == "last" or msg:find("^last %d+$") then
+    ns.ShowLastAlerts(tonumber(msg:match("%d+")) or 5)
+  elseif msg == "stats" or msg == "mystats" then
+    if ns.ShowMyStats then ns.ShowMyStats() end
+  elseif msg == "levelling" or msg == "leveling" or msg == "partners" then
+    if ns.OpenPanel then ns.OpenPanel("partners") end
   elseif msg == "polls" or msg == "poll" then
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then

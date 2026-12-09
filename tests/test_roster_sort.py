@@ -45,3 +45,32 @@ def test_show_only_some_members():
     me.ns.ShowRoster("all")
     assert names(me, "priest") == ["Mira"]  # search finds classes too
     assert not me.errors()
+
+
+def test_roster_row_tooltip_shows_rep():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    alice = guild["Alice"]
+    m = [x for x in alice.ns.GetRoster().values() if x.name.startswith("Bob")][0]
+    text = alice.ns.RosterTooltip(m)
+    assert text.startswith("Guild rep: Neutral")
+    assert "No rep earned today yet." in text and "Double-click for their player card." in text
+
+
+def test_group_posts_show_as_status_on_the_roster():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    for c in guild.clients.values():
+        c.login()
+    guild.run(10)
+    assert guild["Bob"].ns.PostGroup("Strat UD", 2, "healer")
+    guild.run(3)
+    alice = guild["Alice"]
+    assert alice.ns.GroupPostOf("Bob").what == "Strat UD"
+    bob = [x for x in alice.ns.GetRoster().values() if x.name.startswith("Bob")][0]
+    assert "Looking for 2: Strat UD" in alice.ns.RosterTooltip(bob)
+    alice.ns.OpenPanel("roster")
+    guild["Bob"].ns.CloseGroup()
+    guild.run(3)
+    assert alice.ns.GroupPostOf("Bob") is None
+    assert not alice.errors()

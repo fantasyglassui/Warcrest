@@ -656,7 +656,13 @@ local function Build(page)
       row.count:SetText(c.accept)
       local cc = c.accept > 0 and C.good or C.faint -- nobody yet: grey, not green
       row.count:SetTextColor(cc[1], cc[2], cc[3])
-      row.mine:SetText(mine and statusText(mine.status) or "")
+      if mine then
+        row.mine:SetText(statusText(mine.status))
+      elseif e.start > time() then
+        row.mine:SetText(UI.Code("accent") .. ns.T("Not answered") .. "|r")
+      else
+        row.mine:SetText("")
+      end
       row.warn:SetShown(c.accept > 0 and #ns.RaidMakeup(e.id).warnings > 0)
     end, true)
   P.list.frame:SetPoint("TOPLEFT", raids, "TOPLEFT", 0, -33)
@@ -755,6 +761,10 @@ local function Subtitle()
   local n = #ns.RaidEvents()
   local text = n == 0 and ns.T("No raids scheduled") or ns.TP(n, "1 raid scheduled", "%d raids scheduled", n)
   if ns.ActiveSession() then text = text .. " · " .. ns.T("raid night in progress") end
+  local open = #ns.UnansweredRaids()
+  if open > 0 then
+    text = text .. " · " .. UI.Code("accent") .. ns.TP(open, "you haven't answered 1", "you haven't answered %d", open) .. "|r"
+  end
   return text
 end
 

@@ -134,7 +134,16 @@ def test_open_auction_and_reassign():
     a = guild["Alice"].ns
     a.StartAuction(LEGS, 5, 20)
     guild.run(2)
-    guild["Bob"].ns.PlaceBid(8)
+    bob = guild["Bob"]
+    auction = bob.ns.auction
+    assert bob.ns.DKPAfterWin(auction, "7", 10) == (7, 3)    # what you typed
+    assert bob.ns.DKPAfterWin(auction, "", 10) is None       # no bid of yours yet
+    bob.ns.PlaceBid(8)
+    guild.run(1)
+    assert bob.ns.DKPAfterWin(bob.ns.auction, "", 10) == (8, 2)   # you lead
+    assert guild["Cara"].ns.DKPAfterWin(guild["Cara"].ns.auction, "", 10) is None
+    bob.ns.ShowAuctionWindow()
+    assert "If 8 wins: 2 DKP left" in bob.lua.eval("WarcrestAuction").mine.GetText(bob.lua.eval("WarcrestAuction").mine)
     guild.run(25)
     assert bal(guild, "Bob") == 2
     won = [l for l in a.LootHistory().values() if "Legguards" in l.item][0]

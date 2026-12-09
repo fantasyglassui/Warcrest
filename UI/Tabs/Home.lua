@@ -94,6 +94,10 @@ local function BuildRaid(page)
   c.jobText:SetPoint("TOPLEFT", 10, -8)
   c.jobText:SetSpacing(4)
   if c.jobText.SetMaxLines then c.jobText:SetMaxLines(2) end
+  -- What to bring, for your role.
+  c.bring = UI.Label(c, "", "Small")
+  c.bring:SetPoint("BOTTOMLEFT", 16, 14)
+  c.bring:SetWordWrap(false)
   c.open = UI.Button(c, "Open raid", 110)
   c.open:SetHeight(26)
   c.open:SetPoint("TOPRIGHT", -14, -36)
@@ -176,9 +180,21 @@ local function BuildPvP(page)
     n:SetPoint("TOPRIGHT", -16, -34 - (i - 1) * 22)
     c.rows[i] = { name = name, n = n }
   end
+  -- Your own week, under the guild's top three.
+  c.mine = UI.Label(c, "", "Small")
+  c.mine:SetPoint("BOTTOMLEFT", 16, 32)
+  c.mine:SetWordWrap(false)
   c.wanted = UI.Label(c, "", "Small")
   c.wanted:SetPoint("BOTTOMLEFT", 16, 14)
   c.wanted:SetWordWrap(false)
+  UI.Tooltip(c, "PvP this week", function()
+    local text = ns.T("The guild's top killers this week, and yours. Click for the kill log.")
+    if c.goal then
+      local p = ns.GoalProgress(c.goal, 0)
+      text = ns.TF("Guild goal: %s (%d so far).", ns.GoalText(c.goal), p.count) .. "\n\n" .. text
+    end
+    return text
+  end)
   P.pvp = c
 end
 
@@ -220,6 +236,7 @@ local function Layout(w, h)
   P.raid.title:SetWidth(rw - 160)
   P.raid.info:SetWidth(rw - 32)
   P.raid.roles:SetWidth(rw - 32)
+  P.raid.bring:SetWidth(rw - 32)
   P.raid.job:SetWidth(rw - 32)
   P.raid.jobText:SetWidth(rw - 52)
   P.poll.q:SetWidth(cw - 32)
@@ -230,6 +247,7 @@ local function Layout(w, h)
     b.text:SetWidth(cw - 90)
   end
   P.pvp.wanted:SetWidth(cw - 32)
+  P.pvp.mine:SetWidth(cw - 32)
   P.dkp.repText:SetWidth(cw - 32)
   P.dkp.repBar:SetWidth(cw - 32)
   P.dkp.repFill:SetWidth(math.max(1, (cw - 32) * (P.repShare or 0)))
@@ -363,6 +381,7 @@ local function RefreshRaid()
   local e = nextRaid()
   c.jobsLabel:SetText("")
   c.roles:SetText("")
+  c.bring:SetText("")
   c.job:Hide()
   if active then
     c.kicker:SetText(ns.Upper(ns.T("Raid night in progress")))
@@ -400,6 +419,9 @@ local function RefreshRaid()
     local mk = ns.RaidMakeup and ns.RaidMakeup(e.id)
     local warn = mk and mk.warnings and mk.warnings[1]
     c.roles:SetText(UI.Code("muted") .. roles .. "|r" .. (warn and ("   " .. UI.Code("warn") .. warn .. "|r") or ""))
+  end
+  if e and not active then
+    c.bring:SetText(UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, ns.MyRaidRole(e.id)), ", ")) .. "|r")
   end
   local jobs = myJobs(e and e.title or (active and active.title))
   if #jobs == 0 and e then
@@ -487,9 +509,33 @@ local function RefreshPoll()
   end
 end
 
+-- Your kills and deaths (to enemy players) between two times.
+function ns.MyPvPWeek(fromT, toT, kills)
+  local key, out = ns.Key(me()), { kills = 0, deaths = 0 }
+  for _, k in ipairs(kills or ns.QueryKills("all", fromT, toT)) do
+    if ns.Key(ns.KillingBlow(k) or "") == key then out.kills = out.kills + 1 end
+  end
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.t >= fromT and d.t < toT and ns.Key(d.who or "") == key then out.deaths = out.deaths + 1 end
+  end
+  return out
+end
+
 local function RefreshPvP()
   local c = P.pvp
-  c.kicker:SetText(ns.Upper(ns.T("PvP this week")))
+  local kicker = ns.Upper(ns.T("PvP this week"))
+  c.goal = nil
+  -- The guild's PvP goal (a bounty contract), if officers set one.
+  for _, g in ipairs(ns.Goals and ns.Goals() or {}) do
+    if ns.IsKillGoal(g) then
+      local p = ns.GoalProgress(g, 0)
+      kicker = kicker .. "  ·  " .. (p.done and UI.Code("good") or UI.Code("accent"))
+        .. ns.Upper(ns.TF("goal %d/%d", math.min(p.count, p.target), p.target)) .. "|r"
+      c.goal = g
+      break
+    end
+  end
+  c.kicker:SetText(kicker)
   local fromT, toT = ns.WeekRange(0)
   local kills = ns.QueryKills("all", fromT, toT)
   local top = ns.KillStats(kills, 3)
@@ -507,6 +553,9 @@ local function RefreshPvP()
       r.n:SetText("")
     end
   end
+  local mine = ns.MyPvPWeek(fromT, toT, kills)
+  c.mine:SetText(UI.Code("muted") .. ns.TF("You: %s, %s", ns.TP(mine.kills, "%d kill", "%d kills", mine.kills),
+    ns.TP(mine.deaths, "%d death", "%d deaths", mine.deaths)) .. "|r")
   local w = ns.WantedList()[1]
   if w then
     local where = w.seen and w.seen.zone or w.lastZone
@@ -563,7 +612,16 @@ local function RefreshNews()
       items[#items + 1] = { t = a.t, text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r") }
     end
   end
+  -- New members, so people can say hello.
+  for _, n in ipairs(ns.NewMembers and ns.NewMembers(7) or {}) do
+    items[#items + 1] = { t = n.since, text = ns.TF("%s joined the guild", "|cffffffff" .. n.name .. "|r") }
+  end
   table.sort(items, function(a, b) return a.t > b.t end)
+  -- Birthdays coming up go first.
+  for i, b in ipairs(ns.UpcomingBirthdays and ns.UpcomingBirthdays(7) or {}) do
+    local when = b.inDays == 0 and ns.T("today") or b.inDays == 1 and ns.T("tomorrow") or ns.BirthdayText(b.bday)
+    table.insert(items, i, { t = 0, text = UI.Code("accent") .. ns.TF("%s's birthday: %s", b.name, when) .. "|r" })
+  end
   for i, l in ipairs(c.lines) do
     if items[i] then l:SetText(items[i].text)
     elseif i == 1 then l:SetText(UI.Code("muted") .. ns.T("A quiet week so far.") .. "|r")
@@ -590,6 +648,23 @@ local function Heading()
   return ns.TF(greet, me())
 end
 
+-- Seconds until the weekly reset: the game's own count when it has one, else the
+-- end of Warcrest's week (Tuesday).
+function ns.SecondsToReset()
+  local api = C_DateAndTime and C_DateAndTime.GetSecondsUntilWeeklyReset
+  local secs = api and tonumber(api())
+  if secs and secs > 0 then return math.floor(secs) end
+  local _, toT = ns.WeekRange(0)
+  return math.max(0, toT - GetServerTime())
+end
+
+-- "2 d 5 h", "5 h 20 min", "40 min".
+function ns.ResetText(secs)
+  local days, hours = math.floor(secs / 86400), math.floor(secs % 86400 / 3600)
+  if days >= 1 then return ns.TF("%d d %d h", days, hours) end
+  return ns.DurationText(secs)
+end
+
 local function Subtitle()
   local online, total = 0, 0
   for _, m in ipairs(ns.GetRoster()) do
@@ -603,6 +678,14 @@ local function Subtitle()
     local e = nextRaid()
     if e and date("%Y-%m-%d", e.start) == date("%Y-%m-%d") then text = text .. "  ·  " .. ns.T("raid tonight") end
   end
+  -- Crafting orders waiting for your answer.
+  local orders = ns.OrdersWaiting and ns.OrdersWaiting() or 0
+  if orders > 0 then
+    text = text .. "  ·  " .. UI.Code("accent") .. ns.TP(orders, "1 order waiting", "%d orders waiting", orders) .. "|r"
+  end
+  -- How long until the weekly reset (raid lockouts, and the week's numbers start over).
+  local left = ns.SecondsToReset()
+  if left > 0 then text = text .. "  ·  " .. ns.TF("reset in %s", ns.ResetText(left)) end
   -- Quiet hours on: say so, so missing banners don't look broken.
   if ns.InQuietHours and ns.InQuietHours() then
     text = text .. "  ·  " .. UI.Code("accent") .. ns.TF("quiet hours until %02d:00", tonumber(ns.db.quietTo) or 7) .. "|r"

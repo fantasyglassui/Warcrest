@@ -56,6 +56,32 @@ def test_inactive_members():
     away = list(alice.ns.InactiveMembers(30).values())
     assert [m.name for m in away] == ["Dan"]
     assert len(list(alice.ns.InactiveMembers(1).values())) == 2
+    text = alice.ns.InactiveText(30)
+    assert text.splitlines()[0] == "Away for 30 days or more (1):"
+    assert text.splitlines()[1].startswith("- Dan (") and "away 2 months" in text
+    # The roster as text: a header row and one row per member, tab-separated.
+    rows = alice.ns.RosterText(alice.ns.GetRoster()).splitlines()
+    assert rows[0] == "Name\tLevel\tClass\tRank\tGuild rep\tLast online"
+    dan = [r for r in rows if r.startswith("Dan\t")][0].split("\t")
+    assert dan[1] == "60" and dan[5] == "2 months"
     alice.ns.OpenPanel("officers", "inactive")
+    alice.ns.OpenPanel("roster")
     guild.run(1)
+    assert not alice.errors()
+
+
+def test_guild_health_card():
+    guild = Guild(MEMBERS)
+    alice = guild["Alice"]
+    guild.set_online("Dan", False)
+    alice.run("""GetGuildRosterLastOnline = function(i)
+      local name, _, _, _, _, _, _, _, online = GetGuildRosterInfo(i)
+      if online then return nil end
+      return 0, 0, 10, 0                                         -- 10 days
+    end""")
+    alice.ns.RosterChanged()
+    h = alice.ns.GuildHealth()
+    assert h.members == len(MEMBERS) and h.loggedIn == len(MEMBERS) - 1
+    assert h.playing == 0 and h.rep == 0
+    alice.ns.OpenPanel("officers")
     assert not alice.errors()

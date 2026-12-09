@@ -29,6 +29,13 @@ ns.GOAL_KINDS = {
 local KIND_BY_KEY = {}
 for _, k in ipairs(ns.GOAL_KINDS) do KIND_BY_KEY[k.key] = k end
 
+-- Kills in one zone (a weekly bounty contract: "50 kills in Hillsbrad"). Stored
+-- as "zone:<zone name>"; older versions don't know it and leave it out.
+ns.ZONE_GOAL = { key = "zone", label = "Enemy players killed in your zone", one = "Kill %d enemy player in %s",
+  many = "Kill %d enemy players in %s" }
+local function zoneOf(kind) return type(kind) == "string" and kind:match("^zone:(.+)$") end
+local function knownKind(kind) return KIND_BY_KEY[kind] ~= nil or zoneOf(kind) ~= nil end
+
 ns.GOAL_PERIODS = { { "week", "Week" }, { "month", "Month" } }
 
 ns.OnLoad(function()
@@ -89,6 +96,14 @@ function COUNTERS.loot(fromT, toT)
   return n
 end
 
+local function zoneKills(zone, fromT, toT)
+  local n = 0
+  for _, k in ipairs(ns.db.killLog or {}) do
+    if inRange(k.t, fromT, toT) and k.zone == zone and not ns.KillHidden(k) then n = n + 1 end
+  end
+  return n
+end
+
 -- A period as a time range. offset 0 = the current one, -1 = the one before.
 function ns.GoalRange(period, offset)
   if period == "month" then
@@ -112,7 +127,7 @@ function ns.Goals()
     if ns.IsOfficerName(q.a) then removed[q.ref] = true end
   end
   for _, g in ipairs(ns.LedgerEntries("GG")) do
-    if not removed[g.id] and KIND_BY_KEY[g.kind] and (g.amount or 0) > 0 and ns.IsOfficerName(g.a) then
+    if not removed[g.id] and knownKind(g.kind) and (g.amount or 0) > 0 and ns.IsOfficerName(g.a) then
       goals[#goals + 1] = { id = g.id, t = g.t, a = g.a, kind = g.kind, target = g.amount,
         period = g.period == "month" and "month" or "week" }
     end
@@ -126,21 +141,37 @@ function ns.GoalsFull() return #ns.Goals() >= MAX_GOALS end
 
 -- The goal's wording: "Kill 100 enemy players".
 function ns.GoalText(g)
+  local zone = zoneOf(g.kind)
+  if zone then return ns.TP(g.target, ns.ZONE_GOAL.one, ns.ZONE_GOAL.many, g.target, zone) end
   local k = KIND_BY_KEY[g.kind]
   return ns.TP(g.target, k.one, k.many, g.target)
+end
+
+-- The zone of a zone goal, or nil.
+function ns.GoalZone(g) return zoneOf(g.kind) end
+
+-- Whether a goal counts PvP kills (for Home's PvP card).
+function ns.IsKillGoal(g)
+  return g.kind == "kills" or g.kind == "rivalkills" or zoneOf(g.kind) ~= nil
 end
 
 -- How far along: { count, target, done, fromT, toT } for the period (offset 0: now).
 function ns.GoalProgress(g, offset)
   local fromT, toT = ns.GoalRange(g.period, offset)
-  local count = COUNTERS[g.kind](fromT, toT)
+  local zone = zoneOf(g.kind)
+  local count = zone and zoneKills(zone, fromT, toT) or COUNTERS[g.kind](fromT, toT)
   return { count = count, target = g.target, done = count >= g.target, fromT = fromT, toT = toT }
 end
 
 function ns.AddGoal(kind, target, period)
   if not ns.IsAddonOfficer() then ns.Say("Only officers can set guild goals.") return end
   target = math.floor(tonumber(target) or 0)
-  if not KIND_BY_KEY[kind] then return end
+  if kind == "zone" then
+    local zone = GetRealZoneText and GetRealZoneText() or ""
+    if zone == "" then return end
+    kind = "zone:" .. zone
+  end
+  if not knownKind(kind) then return end
   if target < 1 or target > TARGET_MAX then ns.Say("Enter how many the guild should reach.") return end
   if ns.GoalsFull() then ns.Say(ns.TF("The guild can have %d goals at a time. Remove one first.", MAX_GOALS)) return end
   period = period == "month" and "month" or "week"

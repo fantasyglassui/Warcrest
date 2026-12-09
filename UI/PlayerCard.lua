@@ -11,9 +11,9 @@ local Ambiguate = ns.Ambiguate
 local UI = ns.UI
 local C = UI.C
 
-local WIDTH, HEIGHT = 420, 580
+local WIDTH, HEIGHT = 420, 598
 local REP_H = 30 -- the guild rep line and its bar
-local DOWN = 64 + REP_H -- room for the rep and the profile under the name
+local DOWN = 82 + REP_H -- room for the rep and the profile under the name
 local card -- the window
 local shownName
 
@@ -90,7 +90,7 @@ local function Build()
 
   -- What they've told the guild about themselves.
   f.profile = {}
-  for i = 1, 3 do
+  for i = 1, 4 do
     local fs = UI.Label(f, "", "Small")
     fs:SetPoint("TOPLEFT", 16, -104 - REP_H - (i - 1) * 18)
     fs:SetWidth(inner)
@@ -148,7 +148,43 @@ local function Build()
     ns.ShowAchievements(name)
   end)
   UI.Tooltip(f.achievements, "Achievements", "Opens their achievements in the guild window.")
+
+  -- A shout-out: thank them for a carry, a craft or a hand in a fight.
+  f.thank = UI.Button(f, "Say thanks", 120)
+  f.thank:SetHeight(22)
+  f.thank:SetPoint("TOPRIGHT", -16, -104)
+  f.thank:SetScript("OnClick", function()
+    if not shownName then return end
+    StaticPopupDialogs.WARCREST_THANKS.text = ns.T("Thank %s. What for? (You can leave it blank.)")
+    StaticPopup_Show("WARCREST_THANKS", shownName, nil, shownName)
+  end)
+  UI.Tooltip(f.thank, "Say thanks", "Thank them for a carry, a craft or a hand in a fight. It shows on their card and in the weekly recap. Once a day each.")
 end
+
+StaticPopupDialogs["WARCREST_THANKS"] = {
+  text = "Thank %s. What for? (You can leave it blank.)",
+  button1 = OKAY,
+  button2 = CANCEL,
+  hasEditBox = true,
+  maxLetters = 80,
+  OnShow = function(self)
+    local box = self.editBox or self.EditBox
+    if box then box:SetText("") end
+  end,
+  OnAccept = function(self, name)
+    local box = self.editBox or self.EditBox
+    if name then ns.Thank(name, box and box:GetText() or "") end
+  end,
+  EditBoxOnEnterPressed = function(self)
+    local parent = self:GetParent()
+    if parent.data then ns.Thank(parent.data, self:GetText()) end
+    parent:Hide()
+  end,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
 
 -- Someone outside your guild: their guild, if the game can tell (they're your
 -- target, mouseover, focus, in your group or on a nameplate).
@@ -218,12 +254,24 @@ local function fill(p)
 
   -- Their guild rep.
   local total, today, _, rankName, floor, nextAt = ns.Rep(p.name)
-  local repText = ns.TF("Guild rep: %s", UI.Code("text") .. ns.T(rankName) .. "|r") .. "  ·  " .. ns.Number(total)
-  if nextAt then repText = repText .. UI.Code("muted") .. " / " .. ns.Number(nextAt) .. "|r" end
-  if today > 0 then repText = repText .. "  ·  " .. ns.TF("%s today", ns.Number(today)) end
-  f.rep:SetText(repText)
+  local base = ns.TF("Guild rep: %s", UI.Code("text") .. ns.T(rankName) .. "|r") .. "  ·  " .. ns.Number(total)
+  local nextPart = nextAt and (UI.Code("muted") .. " / " .. ns.Number(nextAt) .. "|r") or ""
+  local todayPart = today > 0 and ("  ·  " .. ns.TF("%s today", ns.Number(today))) or ""
   local share = nextAt and (total - floor) / (nextAt - floor) or 1
-  f.repFill:SetWidth(math.max(1, (WIDTH - 32) * math.min(1, math.max(0, share))))
+  -- Room for Say thanks on the right, on a guildmate's card.
+  local canThank = m ~= nil and not ns.IsMe(p.name)
+  f.thank:SetShown(canThank)
+  UI.SetEnabled(f.thank, canThank and not (ns.ThankedToday and ns.ThankedToday(p.name)))
+  local barW = canThank and (WIDTH - 32 - 130) or (WIDTH - 32)
+  f.rep:SetWidth(barW)
+  f.repBar:SetWidth(barW)
+  -- When it doesn't fit (longer languages), today's rep goes first, then the next rank.
+  for _, text in ipairs({ base .. nextPart .. todayPart, base .. nextPart, base }) do
+    f.rep:SetText(text)
+    local w = (f.rep.GetUnboundedStringWidth and tonumber(f.rep:GetUnboundedStringWidth())) or f.rep:GetStringWidth()
+    if w <= barW then break end
+  end
+  f.repFill:SetWidth(math.max(1, barW * math.min(1, math.max(0, share))))
 
   -- Their profile.
   local me = ns.IsMe(p.name)
@@ -248,11 +296,30 @@ local function fill(p)
       or "No profile shared yet.") .. "|r"
   end
   local extra = {}
+  -- The days you both usually play.
+  local shared = not me and ns.SharedPlayDays and ns.SharedPlayDays(UnitName("player"), p.name)
+  if shared then extra[#extra + 1] = ns.TF("Plays on your days: %s", shared) end
+  -- Time grouped with you, this month and in all.
+  if not me and ns.PlayedTogether then
+    local month, all = ns.PlayedTogether(p.name)
+    if all >= 600 then
+      extra[#extra + 1] = month >= 60 and ns.TF("Grouped with you: %s this month, %s in all", ns.DurationText(month), ns.DurationText(all))
+        or ns.TF("Grouped with you: %s in all", ns.DurationText(all))
+    end
+  end
   local since = m and ns.MemberSince and ns.MemberSince(p.name)
   if since then extra[#extra + 1] = ns.T("Member since") .. " " .. ns.Date("%b %Y", since) end
   local events = ns.EventsAttended and ns.EventsAttended(p.name, 30) or 0
   if events > 0 then extra[#extra + 1] = ns.TF(events == 1 and "%d guild event in 30 days" or "%d guild events in 30 days", events) end
-  if #extra > 0 and #plines < 3 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
+  local helped = ns.HelpAnsweredTimes and #ns.HelpAnsweredTimes(p.name) or 0
+  if helped > 0 then extra[#extra + 1] = ns.TP(helped, "answered a call for help", "answered %d calls for help", helped) end
+  -- Shout-outs from guildmates.
+  local thanks = ns.ThanksFor and ns.ThanksFor(p.name) or {}
+  if #thanks > 0 and #plines < 4 then
+    plines[#plines + 1] = UI.Code("accent") .. ns.TP(#thanks, "Thanked once", "Thanked %d times", #thanks) .. "|r"
+      .. UI.Code("muted") .. "  ·  " .. ns.ThanksText(thanks[1]) .. "|r"
+  end
+  if #extra > 0 and #plines < 4 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
   for i, fs in ipairs(f.profile) do fs:SetText(plines[i] or "") end
 
   f.monthKills.number:SetText(p.monthKills)

@@ -27,6 +27,43 @@ local function unique(list, value)
   list[#list + 1] = value
 end
 
+-- The kill of the week: the one that ended the longest run of guildmate kills
+-- by one enemy (2 or more), else the kill on the highest-level enemy.
+-- { kill = k, by = killing blow, ended = guildmates they'd killed, level }
+function ns.KillOfTheWeek(fromT, toT, kills)
+  kills = kills or ns.QueryKills("all", fromT, toT)
+  local function key(name) return ns.Key(Ambiguate(name or "", "short")) end
+  -- When we killed each enemy, and when each enemy killed a guildmate.
+  local killedAt, killsBy = {}, {}
+  for _, k in ipairs(ns.db.killLog or {}) do
+    local v = key(k.victim)
+    killedAt[v] = killedAt[v] or {}
+    table.insert(killedAt[v], k.t)
+  end
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.killer and d.killer ~= "" then
+      local v = key(d.killer)
+      killsBy[v] = killsBy[v] or {}
+      table.insert(killsBy[v], d.t)
+    end
+  end
+  local best
+  for _, k in ipairs(kills) do
+    local v = key(k.victim)
+    -- Their run: guildmates they killed since we last killed them.
+    local since = 0
+    for _, t in ipairs(killedAt[v] or {}) do if t < k.t and t > since then since = t end end
+    local ended = 0
+    for _, t in ipairs(killsBy[v] or {}) do if t > since and t < k.t then ended = ended + 1 end end
+    local c = { kill = k, by = ns.KillingBlow(k), ended = ended, level = tonumber(k.level) or 0 }
+    c.score = c.ended >= 2 and (1000 + c.ended) or c.level
+    if c.score > 0 and c.by and (not best or c.score > best.score or (c.score == best.score and k.t > best.kill.t)) then
+      best = c
+    end
+  end
+  return best
+end
+
 -- Everything the recap says about one week. offset -1 = last week, 0 = this week so far.
 function ns.WeeklyRecap(offset)
   local fromT, toT, week = ns.WeekRange(offset or -1)
@@ -36,6 +73,7 @@ function ns.WeeklyRecap(offset)
   local kills = ns.QueryKills("all", fromT, toT)
   r.kills = #kills
   r.hunters = ns.KillStats(kills, 3)
+  r.killOfWeek = ns.KillOfTheWeek(fromT, toT, kills)
 
   -- Guild members killed by enemy players, and who did it most
   r.deaths = 0
@@ -104,7 +142,36 @@ function ns.WeeklyRecap(offset)
   end
 
   r.wars = ns.WarRecapLines and ns.WarRecapLines(fromT, toT) or {}
+  -- The enemy guild we fought most (if it isn't a rival, which has its own line).
+  for _, g in ipairs(ns.GuildWar and ns.GuildWar(fromT, toT) or {}) do
+    local n = g.kills + g.deaths
+    if not g.rival and n >= 3 and (not r.rivalOfWeek or n > r.rivalOfWeek.kills + r.rivalOfWeek.deaths) then
+      r.rivalOfWeek = g
+    end
+  end
+  -- Calls for help answered (only calls someone came to are recorded).
+  r.helpCalls, r.helpers = 0, 0
+  local helpers = {}
+  for _, e in ipairs(ns.LedgerEntries("HL")) do
+    if inRange(e.t, fromT, toT) then
+      r.helpCalls = r.helpCalls + 1
+      for n in (e.names or ""):gmatch("[^,]+") do
+        if not helpers[ns.Key(n)] then helpers[ns.Key(n)] = true; r.helpers = r.helpers + 1 end
+      end
+    end
+  end
+  -- Shout-outs: who was thanked, most first.
+  r.thanks, r.thanked = 0, {}
+  local byWho = {}
+  for _, th in ipairs(ns.ThanksBetween and ns.ThanksBetween(fromT, toT) or {}) do
+    r.thanks = r.thanks + 1
+    local k = ns.Key(th.who)
+    if not byWho[k] then byWho[k] = { name = th.who, count = 0 }; r.thanked[#r.thanked + 1] = byWho[k] end
+    byWho[k].count = byWho[k].count + 1
+  end
+  table.sort(r.thanked, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.name < b.name end)
   r.empty = r.kills == 0 and r.deaths == 0 and r.raidNights == 0 and r.items == 0 and r.rep == 0 and #r.titles == 0
+    and r.thanks == 0
   return r
 end
 
@@ -120,10 +187,30 @@ function ns.RecapLines(r)
     if #places > 0 then line = line .. "  " .. ns.TF("Top Head Hunters: %s", table.concat(places, "  ")) end
     lines[#lines + 1] = line
   end
+  local kw = r.killOfWeek
+  if kw then
+    local by, victim = Ambiguate(kw.by, "short"), Ambiguate(kw.kill.victim, "short")
+    if kw.ended >= 2 then
+      lines[#lines + 1] = ns.TF("Kill of the week: %s killed %s, ending a run of %d guildmates killed.", by, victim, kw.ended)
+    else
+      lines[#lines + 1] = ns.TF("Kill of the week: %s killed %s (level %d).", by, victim, kw.level)
+    end
+  end
   if r.deaths > 0 then
     local line = ns.TF("Guild members killed by enemy players: %d.", r.deaths)
     if r.nemesis then line = line .. "  " .. ns.TF("Most kills on us: %s (%d).", r.nemesis.name, r.nemesis.count) end
     lines[#lines + 1] = line
+  end
+  if r.kills + r.deaths > 0 then
+    lines[#lines + 1] = ns.TF("Guild K/D: %s.", r.deaths > 0 and ("%.2f"):format(r.kills / r.deaths) or tostring(r.kills))
+  end
+  if r.rivalOfWeek then
+    local g = r.rivalOfWeek
+    lines[#lines + 1] = ns.TF("Most fought: <%s>, we killed %d, they killed %d.", g.guild, g.kills, g.deaths)
+  end
+  if (r.helpCalls or 0) > 0 then
+    lines[#lines + 1] = ns.TP(r.helpers, "Calls for help answered: %d, by %d guildmate.",
+      "Calls for help answered: %d, by %d guildmates.", r.helpCalls, r.helpers)
   end
   if (r.battles or 0) > 0 then
     lines[#lines + 1] = ns.TF("Battles: %d, won %d.", r.battles, r.battlesWon)
@@ -158,6 +245,15 @@ function ns.RecapLines(r)
       names[#names + 1] = t.name .. " " .. t.title
     end
     lines[#lines + 1] = ns.TF("New titles: %s.", table.concat(names, ", "))
+  end
+  if (r.thanks or 0) > 0 then
+    local names = {}
+    for i, t in ipairs(r.thanked) do
+      if i > 4 then names[#names + 1] = ns.TF("and %d more", #r.thanked - 4) break end
+      names[#names + 1] = t.count > 1 and ("%s (%d)"):format(t.name, t.count) or t.name
+    end
+    lines[#lines + 1] = ns.TP(r.thanks, "Shout-outs: %d thank-you, to %s.", "Shout-outs: %d thank-yous, to %s.", r.thanks,
+      table.concat(names, ", "))
   end
   return lines
 end

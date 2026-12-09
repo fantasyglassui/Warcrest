@@ -174,6 +174,15 @@ function ns.MySignup(eventId)
   return byKey[ns.Key(UnitName("player"))]
 end
 
+-- Raids still to come that you haven't answered (no sign-up of yours yet).
+function ns.UnansweredRaids()
+  local out, now = {}, time()
+  for _, e in ipairs(ns.RaidEvents()) do
+    if e.start > now and not ns.MySignup(e.id) then out[#out + 1] = e end
+  end
+  return out
+end
+
 function ns.CreateRaid(title, start, notes)
   if title == "" then ns.Say("Give the raid a name.") return end
   if start < time() - 60 then ns.Say("That date and time has already passed.") return end

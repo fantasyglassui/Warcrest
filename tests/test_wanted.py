@@ -70,3 +70,53 @@ def test_your_own_messages_count_as_yours_whatever_realm_the_game_adds():
     me.ns.Send("ZZ", "x")
     guild.run(2)
     assert me.lua.eval("zzCount") == 1
+
+
+def test_your_own_notes_on_enemies():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    for i, who in enumerate(["Bob", "Alice", "Bob"]):
+        death(bob, who, 3000 - i * 100)
+    sent = len(guild.sent)
+    bob.ns.SetEnemyNote("Ganker-Stormrage", "rogue,\nwaits at the Crossroads")
+    assert bob.ns.EnemyNote("Ganker") == "rogue, waits at the Crossroads"
+    assert len(guild.sent) == sent                  # kept just for you
+    assert guild["Alice"].ns.EnemyNote("Ganker") is None
+    s = bob.lua.eval('{ name = "Ganker", zone = "Duskwood", by = "Alice", count = 3 }')
+    assert bob.ns.DescribeSighting(s).endswith("Your note: rogue, waits at the Crossroads")
+    bob.ns.OpenPanel("wanted")
+    bob.ns.SetEnemyNote("Ganker", "")
+    assert bob.ns.EnemyNote("Ganker") is None
+    assert bob.errors() == []
+
+
+def test_sighting_of_the_enemy_who_last_killed_you():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    for i, who in enumerate(["Bob", "Alice", "Bob"]):
+        death(bob, who, 3000 - i * 100)
+    s = bob.lua.eval('{ name = "Ganker", zone = "Duskwood", by = "Alice", count = 3 }')
+    assert "They killed you earlier today" in bob.ns.DescribeSighting(s) or "They killed you yesterday" in bob.ns.DescribeSighting(s)
+    alice = guild["Alice"]
+    s = alice.lua.eval('{ name = "Somebody", zone = "Duskwood", by = "Bob", count = 3 }')
+    assert "They killed you" not in alice.ns.DescribeSighting(s)
+
+
+def test_wanted_sorted_by_last_seen():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    for i, who in enumerate(["Bob", "Alice", "Bob"]):
+        death(bob, who, 3000 - i * 100)
+    for i, who in enumerate(["Bob", "Alice", "Bob", "Alice"]):
+        bob.ns.MergeDeath(bob.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "STV", killer = "Rogue-Realm" }'
+                                       % (t - 2500 + i * 100, who)))
+    assert [n for n, _ in wanted(bob)] == ["Rogue", "Ganker"]          # most kills first
+    bob.lua.eval('function(ns, t) table.insert(ns.db.spotted, 1, { name = "Ganker", zone = "Duskwood", by = "Alice", t = t }) end')(bob.ns, t)
+    bob.ns.SetWantedRemoveOnKill(True)                                  # (forgets the cached list)
+    bob.ns.SetWantedSort("seen")
+    w = bob.ns.WantedListSorted()
+    assert [w[i].name for i in range(1, len(w) + 1)] == ["Ganker", "Rogue"]
+    bob.ns.OpenPanel("wanted")
+    bob.ns.SetWantedSort("kills")
+    assert bob.errors() == []

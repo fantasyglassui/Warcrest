@@ -72,9 +72,18 @@ function M.Build(page)
   d.lines:SetPoint("TOPLEFT", 14, -62)
   d.lines:SetWidth(INNER)
   d.lines:SetSpacing(3)
-  d.copy = UI.Button(d, "Copy for Discord", INNER, "primary")
+  d.copy = UI.Button(d, "Copy for Discord", INNER - 98, "primary")
   d.copy:SetHeight(26)
   d.copy:SetPoint("BOTTOMLEFT", 14, 88)
+  d.line = UI.Button(d, "One line", 92)
+  d.line:SetHeight(26)
+  d.line:SetPoint("LEFT", d.copy, "RIGHT", 6, 0)
+  d.line:SetScript("OnClick", function()
+    for _, b in ipairs(ns.Battles()) do
+      if b.id == selected then ns.ShowRecapCopy(ns.BattleOneLine(b)) end
+    end
+  end)
+  UI.Tooltip(d.line, "One line", "A short line about this battle to paste in guild chat.")
   d.copy:SetScript("OnClick", function()
     for _, b in ipairs(ns.Battles()) do
       if b.id == selected then ns.ShowRecapCopy(ns.BattleDiscordText(b)) end
@@ -116,6 +125,7 @@ function M.Refresh()
   M.list:SetItems(list)
   local d = M.detail
   d.copy:SetShown(found ~= nil)
+  d.line:SetShown(found ~= nil)
   if not found then
     d.label:SetText("")
     d.name:SetText(ns.T("No battle selected"))
@@ -139,7 +149,28 @@ function M.Refresh()
   d.lines:SetText(table.concat(lines, "\n"))
 end
 
+-- This week's battles: won, lost and even.
+function ns.BattlesThisWeek()
+  local fromT, toT = ns.WeekRange(0)
+  local out = { won = 0, lost = 0, even = 0, total = 0 }
+  for _, b in ipairs(ns.Battles()) do
+    if b.from >= fromT and b.from < toT then
+      local r = ns.BattleResult(b)
+      out[r] = (out[r] or 0) + 1
+      out.total = out.total + 1
+    end
+  end
+  return out
+end
+
 function M.Subtitle()
   local n = #ns.Battles()
-  return n == 0 and ns.T("World PvP battles") or ns.TP(n, "1 battle in the last 30 days", "%d battles in the last 30 days", n)
+  if n == 0 then return ns.T("World PvP battles") end
+  local text = ns.TP(n, "1 battle in the last 30 days", "%d battles in the last 30 days", n)
+  local w = ns.BattlesThisWeek()
+  if w.total > 0 then
+    text = text .. "  ·  " .. ns.TF("this week: %s won, %s lost", UI.Code("good") .. w.won .. "|r", UI.Code("bad") .. w.lost .. "|r")
+    if w.even > 0 then text = text .. ", " .. ns.TF("%d even", w.even) end
+  end
+  return text
 end
