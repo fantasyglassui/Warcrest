@@ -342,6 +342,16 @@ local function RefreshStrip()
   if RefreshBuddyStrip(s) then return end
   local step = ns.NextStartedStep and ns.NextStartedStep()
   local show = step and not P.later and not ns.db.started.dismissed
+  if not show and ns.ProfileIsOld() and not P.profileLater then
+    -- A gentle reminder: a profile from two months ago may not be true any more.
+    s:Show()
+    s.label:SetText(ns.T("Your profile"))
+    s.text:SetText(ns.T("Still up to date? Spec, role, play times."))
+    s.go:SetText(ns.T("Check it"))
+    s.go:SetScript("OnClick", function() P.profileLater = true; ns.ShowProfileEditor() end)
+    laterButton("Later", "later", function() P.profileLater = true; ns.RefreshPanel() end)
+    return
+  end
   s:SetShown(show and true or false)
   if not show then return end
   s.label:SetText(ns.T("Next step"))
@@ -349,6 +359,12 @@ local function RefreshStrip()
   s.go:SetText(step.button)
   s.go:SetScript("OnClick", step.go)
   laterButton("Later", "later", function() P.later = true; ns.RefreshPanel() end)
+end
+
+-- Whether your shared profile is more than 60 days old (and you have one).
+function ns.ProfileIsOld(now)
+  local p = ns.MemberProfile and ns.MemberProfile(UnitName("player"))
+  return p ~= nil and p.t ~= nil and (now or GetServerTime()) - p.t > 60 * 86400
 end
 
 -- The next raid that hasn't finished (or tonight's raid night).
@@ -595,11 +611,8 @@ local function RefreshLastWeek(c)
   return true
 end
 
-local function RefreshNews()
-  local c = P.news
-  if RefreshLastWeek(c) then return end
-  c:SetScript("OnClick", nil)
-  c.kicker:SetText(ns.Upper(ns.T("Guild news")))
+-- Home's Guild news, newest first: { t, text }. Birthdays coming up go first.
+function ns.HomeNews()
   local since = GetServerTime() - 7 * 86400
   local items = {}
   for _, k in ipairs(ns.BossKills(since)) do
@@ -612,6 +625,17 @@ local function RefreshNews()
       items[#items + 1] = { t = a.t, text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r") }
     end
   end
+  -- World buffs dropped in the last hour (short names: the card is narrow).
+  local now = GetServerTime()
+  local SHORT = { dragonslayer = "Dragonslayer", warchief = "Rend's head", zandalar = "Zandalar" }
+  local drops = ns.LastWorldBuffs and ns.LastWorldBuffs() or {}
+  for _, wb in ipairs(ns.WORLD_BUFFS or {}) do
+    local d = drops[wb.key]
+    if d and wb.spell and now - d.t < 3600 then
+      items[#items + 1] = { t = now + 1, text = UI.Code("accent") .. ns.TF("%s: %s, %d min ago", ns.T(SHORT[wb.key] or wb.name),
+        d.zone or "?", math.max(1, math.floor((now - d.t) / 60))) .. "|r" }
+    end
+  end
   -- New members, so people can say hello.
   for _, n in ipairs(ns.NewMembers and ns.NewMembers(7) or {}) do
     items[#items + 1] = { t = n.since, text = ns.TF("%s joined the guild", "|cffffffff" .. n.name .. "|r") }
@@ -622,6 +646,15 @@ local function RefreshNews()
     local when = b.inDays == 0 and ns.T("today") or b.inDays == 1 and ns.T("tomorrow") or ns.BirthdayText(b.bday)
     table.insert(items, i, { t = 0, text = UI.Code("accent") .. ns.TF("%s's birthday: %s", b.name, when) .. "|r" })
   end
+  return items
+end
+
+local function RefreshNews()
+  local c = P.news
+  if RefreshLastWeek(c) then return end
+  c:SetScript("OnClick", nil)
+  c.kicker:SetText(ns.Upper(ns.T("Guild news")))
+  local items = ns.HomeNews()
   for i, l in ipairs(c.lines) do
     if items[i] then l:SetText(items[i].text)
     elseif i == 1 then l:SetText(UI.Code("muted") .. ns.T("A quiet week so far.") .. "|r")

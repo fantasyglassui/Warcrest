@@ -46,6 +46,8 @@ function ns.RaidNightRecap(s, endT)
   local kills = ns.BossKills(s.t, to + 60)
   for i = #kills, 1, -1 do r.bosses[#r.bosses + 1] = kills[i] end
 
+  r.wipes = ns.WipesBetween and ns.WipesBetween(s.t, to + 60) or {}
+
   local loot = ns.LootHistory()
   for i = #loot, 1, -1 do
     local l = loot[i]
@@ -82,6 +84,11 @@ function ns.RaidNightRecapLines(r)
     lines[#lines + 1] = ns.TF("Bosses (%d): %s", #r.bosses, table.concat(names, ", "))
   else
     lines[#lines + 1] = ns.T("Bosses: none killed.")
+  end
+  if r.wipes and #r.wipes > 0 then
+    local parts = {}
+    for _, w in ipairs(r.wipes) do parts[#parts + 1] = ("%s %d"):format(w.boss, w.wipes) end
+    lines[#lines + 1] = ns.TF("Wipes: %s.", table.concat(parts, ", "))
   end
   if #r.loot > 0 then
     local items = {}

@@ -74,3 +74,25 @@ def test_group_posts_show_as_status_on_the_roster():
     guild.run(3)
     assert alice.ns.GroupPostOf("Bob") is None
     assert not alice.errors()
+
+
+def test_level_60s_by_class():
+    from harness import Guild
+    guild = Guild([("Alice", 1, "MAGE", 60), ("Bob", 3, "PRIEST", 60), ("Cara", 3, "MAGE", 60), ("Dan", 3, "ROGUE", 30)])
+    alice = guild["Alice"]
+    text = alice.ns.MaxLevelClasses()[0]
+    assert text.startswith("Mage 2, Priest 1") or text.startswith("MAGE 2")
+    alice.ns.OpenPanel("roster")
+    assert not alice.errors()
+
+
+def test_in_my_zone_filter():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)])
+    alice = guild["Alice"]
+    alice.run('GetRealZoneText = function() return "Zone" end')
+    alice.ns.ShowRoster("zone")
+    rows = alice.ns.RosterRows(alice.ns.GetRoster(), "", True)
+    assert sorted(m.name.split("-")[0] for m in rows.values()) == ["Bob", "Cara"]
+    alice.run('GetRealZoneText = function() return "Duskwood" end')
+    assert len(alice.ns.RosterRows(alice.ns.GetRoster(), "", True)) == 0

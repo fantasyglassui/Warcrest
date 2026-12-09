@@ -12,6 +12,7 @@ local P = {}
 local selected = {}       -- name key -> true, for officer awards
 local filterText = ""
 local raidOnly = false
+local mineOnly = false
 local view = "standings"  -- "loot" or "changes"
 
 StaticPopupDialogs["IMPERIUM_DECAY"] = {
@@ -137,13 +138,32 @@ local function RefreshChanges()
   P.changeList:SetItems(shown)
 end
 
-local function RefreshLoot()
-  local q, shown = filterText:lower(), {}
+-- Whether a winner is you, or one of your characters (linked alts count with their main).
+local function isMine(name)
+  local me = UnitName("player")
+  if ns.IsMe(name) then return true end
+  local main = ns.MainOf and ns.MainOf(name)
+  local myMain = ns.MainOf and ns.MainOf(me) or me
+  return main ~= nil and ns.Key(main) == ns.Key(myMain)
+end
+
+function ns.LootShown(q, onlyMine)
+  q = (q or ""):lower()
+  local shown = {}
   for _, l in ipairs(ns.LootHistory()) do
     local itemText = l.item:gsub("|H.-|h(.-)|h", "%1"):lower()
-    if q == "" or l.winner:lower():find(q, 1, true) or itemText:find(q, 1, true) then shown[#shown + 1] = l end
+    if (q == "" or l.winner:lower():find(q, 1, true) or itemText:find(q, 1, true)) and (not onlyMine or isMine(l.winner)) then
+      shown[#shown + 1] = l
+    end
   end
-  P.lootList:SetEmptyText(q == "" and "No loot has been won in an auction yet." or "No loot matches your search.")
+  return shown
+end
+
+local function RefreshLoot()
+  local q = filterText:lower()
+  local shown = ns.LootShown(q, mineOnly)
+  P.lootList:SetEmptyText(mineOnly and "You haven't won any loot yet." or q == "" and "No loot has been won in an auction yet."
+    or "No loot matches your search.")
   P.lootList:SetItems(shown)
 end
 
@@ -157,6 +177,7 @@ local function Refresh()
   P.lootHeads:SetShown(loot)
   P.changeHeads:SetShown(changes)
   P.raidOnly:SetShown(standings)
+  P.mineOnly:SetShown(loot)
   P.search.hint:SetText(SEARCH_HINT[view])
   if loot then RefreshLoot() end
   if changes then RefreshChanges() end
@@ -479,6 +500,10 @@ local function Build(page)
   raid:SetScript("OnClick", function(self) raidOnly = self:GetChecked() and true or false; ns.RefreshPanel() end)
   UI.Tooltip(raid, "Raid only", "Show only the people in your raid group right now.")
   P.raidOnly = raid
+  local mine = UI.Check(page, "Only mine", 290, 0)
+  mine:SetScript("OnClick", function(self) mineOnly = self:GetChecked() and true or false; ns.RefreshPanel() end)
+  UI.Tooltip(mine, "Only mine", "Show only the loot you (or your alts) won.")
+  P.mineOnly = mine
 
   local card = TableCard(page)
   P.card = card

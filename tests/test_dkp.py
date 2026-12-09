@@ -104,6 +104,10 @@ def test_alt_needs_the_mains_confirmation():
     assert guild["Gm"].ns.MainOf("Bobalt") == "Bob"
     assert bal(guild, "Bob") == 40       # 10 + the alt's 30
     assert bal(guild, "Bobalt") == 40    # the alt spends the main's DKP
+    # The roster tooltip names the other characters, and when each was on.
+    gm = guild["Gm"]
+    bobalt = [m for m in gm.ns.GetRoster().values() if m.name.startswith("Bobalt")][0]
+    assert "Also plays: Bob (online)" in gm.ns.RosterTooltip(bobalt)
 
 
 def test_class_check():
@@ -172,3 +176,22 @@ def test_hidden_bids_pay_second_price_plus_one():
     assert bal(guild, "Cara") == 20
     for c in guild.clients.values():
         assert c.errors() == []
+
+
+def test_loot_history_only_mine():
+    guild = raid_night()
+    a = guild["Alice"].ns
+    a.StartAuction(LEGS, 5, 20)
+    guild.run(2)
+    guild["Bob"].ns.PlaceBid(6)
+    guild.run(25)
+    a.StartAuction(CHEST, 5, 20)
+    guild.run(2)
+    guild["Cara"].ns.PlaceBid(6)
+    guild.run(25)
+    bob = guild["Bob"]
+    assert len(bob.ns.LootShown("", False)) == 2
+    mine = bob.ns.LootShown("", True)
+    assert len(mine) == 1 and mine[1].winner == "Bob"
+    bob.ns.OpenPanel("dkp", "loot")
+    assert not bob.errors()

@@ -583,9 +583,39 @@ end
 ------------------------------------------------------------------------
 local MAKEUP_WARN_BEFORE = 60 * 60
 
+-- Who accepted a raid but isn't online (a name per player: an alt online counts).
+function ns.AcceptedOffline(eventId)
+  local online = {}
+  for _, m in ipairs(ns.GetRoster()) do
+    if m.online then
+      online[ns.Key(m.name)] = true
+      local main = ns.MainOf and ns.MainOf(Ambiguate(m.name, "short"))
+      if main then online[ns.Key(main)] = true end
+    end
+  end
+  local out = {}
+  for _, su in ipairs((ns.Signups(eventId))) do
+    local main = ns.MainOf and ns.MainOf(Ambiguate(su.name, "short")) or su.name
+    if su.status == "accept" and not online[ns.Key(su.name)] and not online[ns.Key(main)] then
+      out[#out + 1] = Ambiguate(su.name, "short")
+    end
+  end
+  table.sort(out)
+  return out
+end
+
 local function remind()
   local now = time()
   for _, e in ipairs(ns.RaidEvents()) do
+    -- 15 minutes before, officers hear who accepted but isn't online.
+    if e.start > now and e.start - now <= REMIND_BEFORE and not ns.db.reminded[e.id .. "#offline"]
+        and ns.IsAddonOfficer() then
+      ns.db.reminded[e.id .. "#offline"] = true
+      local away = ns.AcceptedOffline(e.id)
+      if #away > 0 then
+        ns.Say(ns.TF("|cffff9900%s starts soon. Accepted but not online:|r %s.", e.title, table.concat(away, ", ")))
+      end
+    end
     -- An hour before, officers hear about any gaps in the raid's makeup.
     if e.start > now and e.start - now <= MAKEUP_WARN_BEFORE and not ns.db.reminded[e.id .. "#makeup"]
         and ns.IsAddonOfficer() then

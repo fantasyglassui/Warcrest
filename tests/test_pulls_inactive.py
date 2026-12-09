@@ -85,3 +85,20 @@ def test_guild_health_card():
     assert h.playing == 0 and h.rep == 0
     alice.ns.OpenPanel("officers")
     assert not alice.errors()
+
+
+def test_wipes_tonight_in_the_raid_night_recap():
+    guild = Guild(MEMBERS, raid=RAID)
+    in_raid_instance(guild, "Molten Core")
+    alice = guild["Alice"]
+    alice.ns.StartRaidSession("", "Molten Core", 10, 0, 15)
+    guild.run(3)
+    pull(guild, "Lucifron", 40, False)
+    pull(guild, "Lucifron", 70, False)
+    pull(guild, "Lucifron", 95, True)
+    wipes = guild["Cara"].ns.WipesBetween(0, 2 ** 31)
+    assert [(w.boss, w.wipes) for w in wipes.values()] == [("Lucifron", 2)]
+    s = alice.ns.LedgerEntries("RS")[1]
+    r = alice.ns.RaidNightRecap(s)
+    lines = alice.ns.RaidNightRecapLines(r)
+    assert any("Wipes: Lucifron 2." in lines[i] for i in range(1, len(lines) + 1))

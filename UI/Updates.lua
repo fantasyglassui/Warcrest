@@ -11,6 +11,14 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "5.5.0", date = "", items = {
+    "Say thanks: /wc thanks Name, or Say thanks on a player card. Thanks show on the card and in the weekly recap.",
+    "Home: new members, birthdays, world buffs, the weekly reset, orders waiting, and your own PvP week.",
+    "PvP: enemy notes, a zone filter on Kills, bounty contracts, the kill of the week, and help calls that say how far away you are.",
+    "Raids and loot: loot history per item, fair bench rotation, what to bring, and your DKP after a winning bid.",
+    "Officers: guild health, promotion suggestions, and Copy for Discord on the roster and inactive list.",
+    "Settings search, Recent alerts, /wc stats, and right-click a banner to mute one guildmate for the day.",
+  } },
   { version = "5.0.0", date = "Dec 4, 2026", items = {
     "Call for help: /wc sos (or the button on the PvP tab) shows guildmates where you're under attack. Those who come earn rep.",
     "Battle reports: kills and deaths close together become one battle, with a report for everyone in it (PvP > Battles).",
@@ -348,9 +356,13 @@ local win
 local function changesSince(since)
   local out = {}
   for _, c in ipairs(CHANGES) do
-    if since and ns.CompareVersions(c.version, since) <= 0 then break end
-    out[#out + 1] = c
-    if #out >= MAX_SHOWN then break end
+    -- Notes written ahead for a version not released yet stay hidden until it is.
+    local released = ns.CompareVersions(c.version, ns.version) <= 0
+    if released and since and ns.CompareVersions(c.version, since) <= 0 then break end
+    if released then
+      out[#out + 1] = c
+      if #out >= MAX_SHOWN then break end
+    end
   end
   return out
 end
