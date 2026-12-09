@@ -16,8 +16,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 31. [M] **Escort requests.** A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click and gets a map mark. · *To do*
 35. [M] **Weekly bounty contract.** Officers set a target for the week (50 kills in Hillsbrad); progress shows on Home. · **Done**
 41. [S] **Revenge reminder.** When the player who last killed you is spotted by a guildmate, you get a quiet note: "Grak, who killed you yesterday, is in Duskwood". · **Done** (in Wanted sightings: those are the only enemy sightings shared)
-42. [S] **Kill log filter by zone.** Pick a zone in PvP > Kills to see only kills there. · *To do*
-43. [S] **Enemy class on the kill log.** Show the enemy's class colour on kill rows when it's known. · *To do*
+42. [S] **Kill log filter by zone.** Pick a zone in PvP > Kills to see only kills there. · **Done**
+43. [S] **Enemy class on the kill log.** Show the enemy's class colour on kill rows when it's known. · *Skipped: kill records don't carry the enemy's class, and adding it would change what every version shares*
 44. [S] **Longest streak this month on Home.** The guild's best streak of the month, and who holds it. · *To do*
 45. [S] **Most killed enemy.** The player card shows the enemy you've killed most. · *Skipped: already on the player card (Most killed)*
 46. [S] **Nemesis.** The player card shows the enemy who has killed you most. · *Skipped: already on the player card (Nemesis)*

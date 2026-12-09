@@ -3066,3 +3066,6 @@
 3066	heute schon
 3067	gestern
 3068	vor %d Tagen
+3069	Alle Zonen
+3070	Zone
+3071	Nur die Kills in einer Zone zeigen. Die Bestenliste rechts folgt.

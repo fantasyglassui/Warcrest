@@ -3075,4 +3075,7 @@ ns.LOCALES.esES = {
   ["earlier today"] = "hoy mismo",
   ["yesterday"] = "ayer",
   ["%d days ago"] = "hace %d días",
+  ["All zones"] = "Todas las zonas",
+  ["Zone"] = "Zona",
+  ["Show only the kills in one zone. The leaderboard on the right follows."] = "Mostrar solo las muertes de una zona. La clasificación de la derecha la sigue.",
 }

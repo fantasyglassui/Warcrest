@@ -3066,3 +3066,6 @@
 3066	hoy mismo
 3067	ayer
 3068	hace %d días
+3069	Todas las zonas
+3070	Zona
+3071	Mostrar solo las muertes de una zona. La clasificación de la derecha la sigue.

@@ -103,3 +103,23 @@ def test_month_ranges_and_champion_announcement():
     assert len(lines) == 1 and "Bob" in lines[0]
     a.ns.AnnounceChampion()
     assert a.said("Top Head Hunters") == []  # only once per month
+
+
+def test_kill_log_zone_filter():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    for i, zone in enumerate(["Hillsbrad Foothills", "Duskwood", "Hillsbrad Foothills"]):
+        bob.ns.MergeKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc%d", zone = "%s", killers = { "Bob" } }'
+                                      % (t - 500 + i * 100, i, zone)))
+    bob.ns.OpenPanel("kills")
+    opts = bob.ns.KillZoneOptions()
+    assert [opts[i][1] for i in range(1, len(opts) + 1)] == ["", "Hillsbrad Foothills", "Duskwood"]
+    assert opts[2][2] == "Hillsbrad Foothills (2)"
+    assert bob.ns.ShownKillCount() == 3
+    bob.ns.SetKillZone("Hillsbrad Foothills")
+    assert bob.ns.ShownKillCount() == 2
+    bob.ns.SetKillZone("")
+    assert bob.ns.ShownKillCount() == 3
+    assert not bob.errors()

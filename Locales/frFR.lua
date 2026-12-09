@@ -3075,4 +3075,7 @@ ns.LOCALES.frFR = {
   ["earlier today"] = "plus tôt aujourd'hui",
   ["yesterday"] = "hier",
   ["%d days ago"] = "il y a %d jours",
+  ["All zones"] = "Toutes les zones",
+  ["Zone"] = "Zone",
+  ["Show only the kills in one zone. The leaderboard on the right follows."] = "N'afficher que les éliminations d'une zone. Le classement à droite suit.",
 }

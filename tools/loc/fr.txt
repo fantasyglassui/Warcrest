@@ -3066,3 +3066,6 @@
 3066	plus tôt aujourd'hui
 3067	hier
 3068	il y a %d jours
+3069	Toutes les zones
+3070	Zone
+3071	N'afficher que les éliminations d'une zone. Le classement à droite suit.
