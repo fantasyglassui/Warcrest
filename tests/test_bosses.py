@@ -112,3 +112,26 @@ def test_progress_lists_bosses_in_their_usual_order():
     kill(guild, 664, "Magmadar")
     mc = [r for r in guild["Bob"].ns.RaidProgress().values() if r.raid == "Molten Core"][0]
     assert [b.name for b in mc.bosses.values()] == ["Lucifron", "Magmadar", "Ragnaros"]
+
+
+def test_progress_hover_shows_the_bosss_assignments():
+    guild = Guild(MEMBERS, raid=RAID)
+    in_raid_instance(guild)
+    for c in guild.clients.values():
+        c.login()
+    guild.run(12)
+    kill(guild, 2001, "Rage Winterchill")
+    alice = guild["Alice"]
+    alice.ns.SaveAssignment("Hyjal Summit", "Rage Winterchill", "Tank: Bob\nDecurse: Cara")
+    guild.run(3)
+    alice.ns.OpenPanel("raids", "progress")
+    alice.ns.RefreshPanel()
+    got = alice.lua.eval("""function(ns)
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local row = ns.UI.RaidProgress.bosses.rows[1]
+      row:GetScript("OnEnter")(row)
+      return table.concat(out, "\\n")
+    end""")(alice.ns)
+    assert "Tank: Bob" in got and "Decurse: Cara" in got
+    assert not alice.errors()

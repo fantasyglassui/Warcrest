@@ -45,7 +45,7 @@
 - **Pull timer:** `/wc pull 10` counts down to the pull, in big numbers, for everyone in the raid with Warcrest (and once in raid warning for the rest).
 - **Ready check summary:** when a ready check ends, the raid leader gets one line: who wasn't ready, who didn't answer, who's offline.
 - The missing-class warning says what goes missing: "No Priest (Fortitude)".
-- Raids > Progress: **Copy** a raid's bosses, first kills, wipes and best kill times for Discord.
+- Raids > Progress: hover a boss for **its assignments**, and **Copy** a raid's bosses, first kills, wipes and best kill times for Discord.
 - Player cards show **raid nights in a row**.
 - Standings: hover a name for their DKP **after the next weekly decay**.
 - Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.

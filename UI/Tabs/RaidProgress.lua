@@ -142,6 +142,16 @@ function M.Build(parent)
           if p.best then lines[#lines + 1] = ns.TF("Best kill time: %s (%s).", ns.FightTime(p.best), ns.Date("%b %d", p.bestAt)) end
           if p.lastKill then lines[#lines + 1] = ns.TF("Last kill took %s.", ns.FightTime(p.lastKill)) end
         end
+        -- The boss's notes: its assignments, as officers wrote them (the first lines).
+        local plan = selected and ns.Assignment and ns.Assignment(selected, b.name)
+        if plan and plan.text and plan.text ~= "" then
+          local n = 0
+          for line in plan.text:gmatch("[^\n]+") do
+            n = n + 1
+            if n > 4 then lines[#lines + 1] = "..." break end
+            lines[#lines + 1] = UI.Code("muted") .. line .. "|r"
+          end
+        end
         for _, k in ipairs(ns.BossKills()) do
           if b.first and k.boss == b.boss and k.t == b.first then
             lines[#lines + 1] = ns.TF("There: %s", table.concat(k.names, ", "))
