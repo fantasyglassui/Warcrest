@@ -3264,3 +3264,4 @@
 3264	1 wipe
 3265	%d wipes
 3266	Rompedor de rachas: %s · %d
+3267	Sin botín en %d noches: %s

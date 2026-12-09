@@ -193,3 +193,24 @@ def test_attendance_streak_on_the_card():
     card = guild["Alice"].lua.eval("WarcrestPlayerCard")
     assert "4|r raid nights in a row" in card.lootLines.GetText(card.lootLines)
     assert not guild["Alice"].errors()
+
+
+def test_no_loot_lately_for_officers():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)], raid=["Alice", "Bob", "Cara"])
+    a = guild["Alice"].ns
+    bob = guild["Alice"].lua.table_from(["Bob"])
+    for night in range(2):
+        a.StartRaidSession("", "Molten Core", 10, 0, 0)
+        guild.run(2)
+        if night == 1:
+            a.AwardDKP(bob, -5, "Won [Onyxia Tooth Pendant]")
+            guild.run(1)
+        a.EndRaidSession()
+        guild.run(2)
+        guild.jump(3 * DAY)
+    names, nights = a.NoLootLately(4)
+    assert nights == 2 and list(names.values()) == ["Alice", "Cara"]
+    guild["Alice"].ns.OpenPanel("dkp", "loot")
+    panel = guild["Alice"].lua.eval("WarcrestPanel")
+    assert "No loot in 2 nights: Alice, Cara" in panel.subheading.GetText(panel.subheading)
+    assert not guild["Alice"].errors()

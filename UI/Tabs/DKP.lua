@@ -178,6 +178,7 @@ local function Refresh()
   P.changeHeads:SetShown(changes)
   P.raidOnly:SetShown(standings)
   P.mineOnly:SetShown(loot)
+
   P.search.hint:SetText(SEARCH_HINT[view])
   if loot then RefreshLoot() end
   if changes then RefreshChanges() end
@@ -762,6 +763,17 @@ local function Subtitle()
   local text = ns.TF("Your DKP: %d", ns.Balance(UnitName("player")))
   local s = ns.ActiveSession()
   if s then text = text .. " · " .. ns.TF("%s raid night in progress", s.title) end
+  -- Officers, on Loot history: who came to the last raid nights but won nothing.
+  if view == "loot" and ns.IsAddonOfficer() then
+    local names, nights = ns.NoLootLately(4)
+    if nights > 0 and #names > 0 then
+      local shown = {}
+      for i = 1, math.min(3, #names) do shown[i] = names[i] end
+      local list = table.concat(shown, ", ")
+      if #names > 3 then list = list .. " " .. ns.TF("and %d more", #names - 3) end
+      text = text .. " · " .. UI.Code("accent") .. ns.TF("No loot in %d nights: %s", nights, list) .. "|r"
+    end
+  end
   return text
 end
 

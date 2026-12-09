@@ -3273,4 +3273,5 @@ ns.LOCALES.deDE = {
   ["1 wipe"] = "1 Wipe",
   ["%d wipes"] = "%d Wipes",
   ["Streak ender: %s · %d"] = "Serienbrecher: %s · %d",
+  ["No loot in %d nights: %s"] = "Keine Beute in %d Abenden: %s",
 }

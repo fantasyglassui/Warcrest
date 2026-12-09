@@ -119,7 +119,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 113. [S] **Loot I won.** A "Mine" filter on Loot history. · **Done**
 114. [M] **Attendance streaks.** The player card shows how many raid nights in a row someone has made. · **Done** (under Raids and DKP on the card, from 2 in a row)
 115. [M] **DKP projection.** Standings show what everyone will have after this week's decay. · **Done** (hover a name on the standings, when weekly decay is on)
-116. [M] **Loot spread.** Officers see who hasn't won anything in the last four raid nights. · *To do*
+116. [M] **Loot spread.** Officers see who hasn't won anything in the last four raid nights. · **Done** (officers see it in the subtitle of Loot history: who came to the last 4 raid nights but won nothing)
 117. [M] **Soft reserve.** An option for loot by soft reserve, using the wishlist (one item per raid). · *To do*
 118. [M] **Raid composition helper.** The raid plan warns about missing buffs (no Paladin for Blessings, no Priest for Fortitude). · *To do*
 119. [M] **Assignment templates.** Save a boss's assignments to reuse next week. · *To do*

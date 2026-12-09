@@ -476,6 +476,32 @@ function ns.RaidNightsAttended(name)
   return nightsCache[ns.Key(ns.MainOf(name))] or {}
 end
 
+-- Loot spread, for officers: who came to the last few raid nights but won
+-- nothing in them. { names, sorted }, and how many nights were looked at.
+function ns.NoLootLately(nights)
+  nights = nights or 4
+  local starts = ns.LedgerEntries("RS")
+  local first = #starts - nights + 1
+  if first < 1 then first = 1 end
+  if #starts == 0 then return {}, 0 end
+  local came, names = {}, {}
+  for i = first, #starts do
+    for k in pairs(attendedSet(starts[i])) do
+      local m = ns.Member(ns.MainOf(k))
+      local mk = m and ns.Key(m.name)
+      if m and not came[mk] then came[mk] = true; names[mk] = Ambiguate(m.name, "short") end
+    end
+  end
+  local since = starts[first].t
+  for _, l in ipairs(ns.LootHistory and ns.LootHistory() or {}) do
+    if l.t >= since then came[ns.Key(ns.MainOf(l.winner))] = nil end
+  end
+  local out = {}
+  for k in pairs(came) do out[#out + 1] = names[k] end
+  table.sort(out)
+  return out, #starts - first + 1
+end
+
 -- How many raid nights in a row a member has made, counting back from the
 -- latest one (0 if they missed it).
 function ns.AttendanceStreak(name)

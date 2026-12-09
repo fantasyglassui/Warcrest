@@ -3264,3 +3264,4 @@
 3264	1 Wipe
 3265	%d Wipes
 3266	Serienbrecher: %s · %d
+3267	Keine Beute in %d Abenden: %s
