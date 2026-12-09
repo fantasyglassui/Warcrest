@@ -118,3 +118,19 @@ def test_rarest_achievements_showcase_on_the_card():
     lines = [card.profile[i].GetText(card.profile[i]) or "" for i in range(1, 6)]
     assert any(line.startswith("Rarest: ") for line in lines)
     assert not bob.errors()
+
+
+def test_nearly_done_on_your_achievements():
+    guild = Guild(MEMBERS)
+    now = int(guild.clock)
+    day = local_time(14, 3, now)
+    add_kills(guild, [("Alice", "Foe%d" % i, "Duskwood", day + i * 900) for i in range(8)])
+    alice = guild["Alice"]
+    near = list(alice.ns.NearlyDone("Alice", 3).values())
+    assert near and all(n.progress < n.goal for n in near)
+    ratios = [n.progress / n.goal for n in near]
+    assert ratios == sorted(ratios, reverse=True)
+    alice.ns.OpenPanel("achievements")
+    panel = alice.lua.eval("WarcrestPanel")
+    assert panel.subheading.GetText(panel.subheading).startswith("Nearly done: ")
+    assert not alice.errors()

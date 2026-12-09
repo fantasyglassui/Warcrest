@@ -3321,4 +3321,5 @@ ns.LOCALES.deDE = {
   ["%d raid nights"] = "%d Schlachtzugsabende",
   ["Your week: %s."] = "Deine Woche: %s.",
   ["%s rep to %s with the guild. Play together to get there!"] = "Noch %s Ruf bis %s bei der Gilde. Spielt zusammen, um hinzukommen!",
+  ["Nearly done: %s"] = "Fast geschafft: %s",
 }

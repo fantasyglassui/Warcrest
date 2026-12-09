@@ -998,6 +998,26 @@ function ns.AchievementLeaders(n)
   return out
 end
 
+-- The achievements a member is closest to earning (started, not earned, not
+-- secret): { { id, name, progress, goal } }, closest first, at most n.
+function ns.NearlyDone(name, n)
+  local mine, out = ns.MemberAchievements(name), {}
+  for _, a in ipairs(LIST) do
+    local e = mine[a.id]
+    local goal = tonumber(a.goal) or 1
+    if goal > 1 and not a.secret and e and not e.t and (e.progress or 0) > 0 and e.progress < goal then
+      out[#out + 1] = { id = a.id, name = a.name, progress = e.progress, goal = goal }
+    end
+  end
+  table.sort(out, function(x, y)
+    local rx, ry = x.progress / x.goal, y.progress / y.goal
+    if rx ~= ry then return rx > ry end
+    return x.id < y.id
+  end)
+  while #out > (n or 3) do table.remove(out) end
+  return out
+end
+
 -- How many members have each achievement: id -> count. Built once per change.
 local holdersCache, holdersStamp
 local function holderCounts()

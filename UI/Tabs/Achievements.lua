@@ -730,7 +730,16 @@ local function Subtitle()
   end
   local name = who()
   -- Your count is shown under your name already.
-  if isMe() then return ns.T("Earn achievements and titles; click any name to see someone's record.") end
+  if isMe() then
+    -- The ones you're closest to.
+    local near = ns.NearlyDone(name, 2)
+    if #near > 0 then
+      local parts = {}
+      for _, a in ipairs(near) do parts[#parts + 1] = ("%s %d/%d"):format(ns.T(a.name), a.progress, a.goal) end
+      return ns.TF("Nearly done: %s", table.concat(parts, ", "))
+    end
+    return ns.T("Earn achievements and titles; click any name to see someone's record.")
+  end
   return ns.TF("%s: %d of %d earned", Ambiguate(name, "short"), ns.AchievementCount(name), ns.ACHIEVEMENT_TOTAL)
 end
 

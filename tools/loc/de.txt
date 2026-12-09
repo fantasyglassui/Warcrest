@@ -3312,3 +3312,4 @@
 3312	%d Schlachtzugsabende
 3313	Deine Woche: %s.
 3314	Noch %s Ruf bis %s bei der Gilde. Spielt zusammen, um hinzukommen!
+3315	Fast geschafft: %s

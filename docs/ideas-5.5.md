@@ -156,7 +156,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 137. [S] **Rep in the recap per person.** The recap shows your own rep this week. · **Done** (your rep, kills and raid nights, at the top of the recap page and in chat; not in the text for Discord)
 138. [S] **Rep source tooltip on the leaderboard.** Hover a name on Most rep this month to see their sources. · **Done** (on the month and season boards)
 139. [S] **Rank-up countdown banner.** "500 rep to Honored" once a day when close. · **Done** (within 500 rep, once a day)
-140. [S] **Achievements nearly done.** Home lists your three achievements closest to done. · *To do*
+140. [S] **Achievements nearly done.** Home lists your three achievements closest to done. · **Done** (on your Achievements page's heading rather than Home, which has no room: the two closest)
 141. [S] **Rare achievement highlight.** Achievements earned by under 5% of the guild get a small mark. · *To do*
 142. [S] **Title count on card.** How many titles someone has earned. · *To do*
 143. [M] **Guild-wide achievements.** Goals the whole guild works toward together, with a bar on Home. · *To do*
