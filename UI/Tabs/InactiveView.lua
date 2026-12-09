@@ -68,6 +68,19 @@ function ns.InactiveMembers(minDays)
   return out
 end
 
+-- The list as text for Discord: one line per player.
+function ns.InactiveText(minDays)
+  local list = ns.InactiveMembers(minDays)
+  local out = { ns.TF("Away for %d days or more (%d):", minDays, #list) }
+  for _, it in ipairs(list) do
+    local line = ("- %s (%s, %s) %s"):format(it.name, it.rank or "", tostring(it.level or ""), ns.TF("away %s", ago(it.days)))
+    if it.lastRaid then line = line .. ", " .. ns.TF("last raid %s", ns.Date("%b %d, %Y", it.lastRaid)) end
+    if #it.alts > 0 then line = line .. ", " .. ns.TF("alts: %s", table.concat(it.alts, ", ")) end
+    out[#out + 1] = line
+  end
+  return table.concat(out, "\n")
+end
+
 function M.Build(page)
   local f = CreateFrame("Frame", nil, page)
   M.frame = f
@@ -130,12 +143,17 @@ function M.Build(page)
   M.ranks:SetPoint("TOPLEFT", 14, -140)
   M.ranks:SetWidth(INNER)
   M.ranks:SetSpacing(3)
+  M.copy = UI.Button(side, "Copy for Discord", INNER, "primary")
+  M.copy:SetHeight(26)
+  M.copy:SetScript("OnClick", function() ns.ShowRecapCopy(ns.InactiveText(days)) end)
+  UI.Tooltip(M.copy, "Copy for Discord", "The list as text you can paste in Discord or a spreadsheet.")
   local tip = UI.Label(side, "Players who haven't logged in on any of their characters for the time picked, longest gone first. "
     .. "Linked alts are listed with their main (+1, +2). Click one for their player card. To remove or demote someone, "
     .. "use the game's guild window.", "MutedSmall")
   tip:SetPoint("BOTTOMLEFT", 14, 14)
   tip:SetWidth(INNER)
   tip:SetSpacing(2)
+  M.copy:SetPoint("BOTTOMLEFT", tip, "TOPLEFT", 0, 12)
   return f
 end
 
@@ -145,6 +163,7 @@ function M.Refresh()
   M.list:SetEmptyText(ns.TF("Nobody has been away for %d days or more.", days))
   M.list:SetItems(list)
   M.count:SetText(#list)
+  UI.SetEnabled(M.copy, #list > 0)
   local total = #ns.GetRoster()
   M.countLabel:SetText(ns.TF("of %d members", total))
   -- By rank.

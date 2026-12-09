@@ -2986,3 +2986,15 @@
 2986	mañana
 2987	esta semana: %s ganadas, %s perdidas
 2988	%d empatadas
+2989	Nivel
+2990	Clase
+2991	Rango
+2992	Última conexión
+2993	conectado
+2994	Copiar lista
+2995	Los miembros mostrados (con tu búsqueda y filtros) como texto: nombre, nivel, clase, rango, reputación de hermandad y última conexión. Pégalo en una hoja de cálculo o en Discord.
+2996	Ausentes %d días o más (%d):
+2997	ausente %s
+2998	última banda %s
+2999	alters: %s
+3000	La lista como texto para pegar en Discord o en una hoja de cálculo.

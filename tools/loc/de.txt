@@ -2986,3 +2986,15 @@
 2986	morgen
 2987	diese Woche: %s gewonnen, %s verloren
 2988	%d unentschieden
+2989	Stufe
+2990	Klasse
+2991	Rang
+2992	Zuletzt online
+2993	online
+2994	Liste kopieren
+2995	Die angezeigten Mitglieder (mit Suche und Filtern) als Text: Name, Stufe, Klasse, Rang, Gildenruf und zuletzt online. Füge ihn in eine Tabelle oder in Discord ein.
+2996	Seit %d Tagen oder länger weg (%d):
+2997	weg seit %s
+2998	letzter Schlachtzug %s
+2999	Twinks: %s
+3000	Die Liste als Text zum Einfügen in Discord oder eine Tabelle.

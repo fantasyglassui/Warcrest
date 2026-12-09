@@ -56,6 +56,15 @@ def test_inactive_members():
     away = list(alice.ns.InactiveMembers(30).values())
     assert [m.name for m in away] == ["Dan"]
     assert len(list(alice.ns.InactiveMembers(1).values())) == 2
+    text = alice.ns.InactiveText(30)
+    assert text.splitlines()[0] == "Away for 30 days or more (1):"
+    assert text.splitlines()[1].startswith("- Dan (") and "away 2 months" in text
+    # The roster as text: a header row and one row per member, tab-separated.
+    rows = alice.ns.RosterText(alice.ns.GetRoster()).splitlines()
+    assert rows[0] == "Name\tLevel\tClass\tRank\tGuild rep\tLast online"
+    dan = [r for r in rows if r.startswith("Dan\t")][0].split("\t")
+    assert dan[1] == "60" and dan[5] == "2 months"
     alice.ns.OpenPanel("officers", "inactive")
+    alice.ns.OpenPanel("roster")
     guild.run(1)
     assert not alice.errors()

@@ -2986,3 +2986,15 @@
 2986	demain
 2987	cette semaine : %s gagnées, %s perdues
 2988	%d nulles
+2989	Niveau
+2990	Classe
+2991	Rang
+2992	Dernière connexion
+2993	en ligne
+2994	Copier la liste
+2995	Les membres affichés (avec ta recherche et tes filtres) en texte : nom, niveau, classe, rang, réputation de guilde et dernière connexion. Colle-le dans un tableur ou sur Discord.
+2996	Absents depuis %d jours ou plus (%d) :
+2997	absent depuis %s
+2998	dernier raid %s
+2999	rerolls : %s
+3000	La liste en texte à coller sur Discord ou dans un tableur.

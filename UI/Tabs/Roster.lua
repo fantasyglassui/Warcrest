@@ -186,6 +186,28 @@ function ns.RosterRows(roster, q, showOffline)
   return shown
 end
 
+-- Away time as short words: "online", "today", "3 days", "2 months".
+local function awayText(m)
+  if m.online then return ns.T("online") end
+  local d = math.floor(m.offlineDays or 0)
+  if d < 1 then return ns.T("today") end
+  if d < 60 then return ns.TP(d, "1 day", "%d days", d) end
+  return ns.TP(math.floor(d / 30), "1 month", "%d months", math.floor(d / 30))
+end
+
+-- The members shown as plain text, one per line, columns split by tabs (they
+-- paste into a spreadsheet as columns, and read fine in Discord).
+function ns.RosterText(rows)
+  local out = { table.concat({ ns.T("Name"), ns.T("Level"), ns.T("Class"), ns.T("Rank"), ns.T("Guild rep"),
+    ns.T("Last online") }, "\t") }
+  for _, m in ipairs(rows) do
+    local total, _, _, rankName = ns.Rep(m.name)
+    out[#out + 1] = table.concat({ Ambiguate(m.name, "short"), tostring(m.level or ""), m.className or "",
+      m.rankName or "", ns.T(rankName) .. " (" .. ns.Number(total) .. ")", awayText(m) }, "\t")
+  end
+  return table.concat(out, "\n")
+end
+
 local function Refresh()
   local roster = ns.GetRoster()
   local showOffline = P.offline:GetChecked()
@@ -508,6 +530,13 @@ local function Build(page)
   check:SetPoint("RIGHT")
   check:SetScript("OnClick", ns.CheckVersions)
   UI.Tooltip(check, "Check addon versions", "Asks every online guildmate which version of Warcrest they have. The list and Guild > Who has Warcrest update as they answer.")
+  local copy = UI.Button(page.headerBar, "Copy roster", 110)
+  copy:SetHeight(26)
+  copy:SetPoint("RIGHT", check, "LEFT", -8, 0)
+  copy:SetScript("OnClick", function()
+    ns.ShowRecapCopy(ns.RosterText(ns.RosterRows(ns.GetRoster(), filterText:lower(), P.offline:GetChecked())))
+  end)
+  UI.Tooltip(copy, "Copy roster", "The members listed (with your search and filters) as text: name, level, class, rank, guild rep and last online. Paste it into a spreadsheet or Discord.")
 
   BuildTable(page)
   local side = CreateFrame("Frame", nil, page)
