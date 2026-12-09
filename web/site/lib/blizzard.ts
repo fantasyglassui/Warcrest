@@ -53,6 +53,22 @@ async function token() {
   return appToken.value;
 }
 
+// GET a static-namespace path (items and other game data).
+export async function staticApi<T>(region: Region, path: string): Promise<T | null> {
+  if (!blizzardOn()) return null;
+  try {
+    const sep = path.includes("?") ? "&" : "?";
+    const res = await fetch(`https://${region}.api.blizzard.com${path}${sep}namespace=static-${NS_PREFIX()}-${region}&locale=en_US`, {
+      headers: { Authorization: `Bearer ${await token()}` }, cache: "no-store", signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) { if (res.status !== 404) console.error("Blizzard static API", res.status, path); return null; }
+    return (await res.json()) as T;
+  } catch (e) {
+    console.error("Blizzard static API failed", path, e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 // GET a profile-namespace path. null when Blizzard has nothing (404) or isn't set up.
 export async function api<T>(region: Region, path: string, userToken?: string): Promise<T | null> {
   if (!blizzardOn()) return null;
