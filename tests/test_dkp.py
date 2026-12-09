@@ -207,3 +207,22 @@ def test_dkp_after_the_next_weekly_decay():
     assert tuple(b.DKPAfterDecay(100)) == (85, 15)
     assert tuple(b.DKPAfterDecay(7)) == (6, 15)
     assert b.DKPAfterDecay(0) is None
+
+
+def test_standings_search_by_class():
+    guild = Guild([("Alice", 1, "PRIEST"), ("Bob", 3, "WARRIOR"), ("Cara", 3, "PRIEST")])
+    a = guild["Alice"].ns
+    assert a.StandingsMatch("Bob", "bo") and not a.StandingsMatch("Bob", "priest")
+    assert a.StandingsMatch("Cara", "priest") and a.StandingsMatch("Alice", "PRI")
+
+
+def test_copy_loot_history_as_text():
+    guild = raid_night()
+    a = guild["Alice"].ns
+    a.AwardDKP(names(guild["Alice"], "Bob"), -30, "Won " + LEGS)
+    guild.run(3)
+    text = a.LootHistoryText(a.LootShown("", False))
+    assert text.endswith("  [Stormrage Legguards]  Bob  30 DKP")
+    assert "|c" not in text and "|H" not in text
+    a.OpenPanel("dkp", "loot")
+    assert not guild["Alice"].errors()

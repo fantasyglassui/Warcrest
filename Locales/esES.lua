@@ -3304,4 +3304,7 @@ ns.LOCALES.esES = {
   ["Guild wishlists on item tooltips: on."] = "Listas de deseos de la hermandad en las descripciones de objetos: activadas.",
   ["Guild wishlists on item tooltips: off."] = "Listas de deseos de la hermandad en las descripciones de objetos: desactivadas.",
   ["guild wishlists on item tooltips, on or off"] = "listas de deseos de la hermandad en las descripciones de objetos, activar o desactivar",
+  ["Search members or a class"] = "Buscar miembros o una clase",
+  ["Copy loot history"] = "Copiar historial de botín",
+  ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.",
 }

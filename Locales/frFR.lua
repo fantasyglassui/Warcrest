@@ -3304,4 +3304,7 @@ ns.LOCALES.frFR = {
   ["Guild wishlists on item tooltips: on."] = "Listes de souhaits de la guilde dans les infobulles d'objets : activées.",
   ["Guild wishlists on item tooltips: off."] = "Listes de souhaits de la guilde dans les infobulles d'objets : désactivées.",
   ["guild wishlists on item tooltips, on or off"] = "les listes de souhaits de la guilde dans les infobulles d'objets, activer ou désactiver",
+  ["Search members or a class"] = "Chercher un membre ou une classe",
+  ["Copy loot history"] = "Copier l'historique du butin",
+  ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "L'historique du butin affiché (recherche et Seulement les miens compris) en texte : date, objet, gagnant et prix, un par ligne.",
 }

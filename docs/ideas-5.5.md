@@ -131,11 +131,11 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 125. [M] **Which nights suit?** Officers start a ready-made poll with the days of the week as answers before scheduling raids. · **Done** (Which nights? on the new poll form; weekdays plus Weekend, since a poll has at most six answers)
 126. [M] **Boss notes.** A short tactics note per boss, shown when you hover it on Progress. · **Done** (the boss's assignments are its notes: their first lines show when you hover it on Progress)
 127. [M] **Item tooltips.** Hovering an item in the game shows who wishlisted it. · **Done** (a gold line on the game's item tooltip; /wc wishtips turns it off)
-128. [L] **Raid lockout sharing.** Who is saved to which raid this week. · *To do*
-129. [L] **Twenty-man and forty-man split runs.** Two raid groups on the same night, each with its own plan. · *To do*
-130. [L] **DKP auction for multiple copies.** Auction two of the same item at once. · *To do*
-131. [S] **DKP standings by class.** Filter standings by class. · *To do*
-132. [S] **Copy loot history.** Copy the loot history as text. · *To do*
+128. [L] **Raid lockout sharing.** Who is saved to which raid this week. · *Skipped for 5.5: needs every guildmate's saved raids shared, a new message kind; left for later*
+129. [L] **Twenty-man and forty-man split runs.** Two raid groups on the same night, each with its own plan. · *Skipped for 5.5: two raid groups on one night touches the plan, invites, attendance and DKP all at once; too big to do well in this version*
+130. [L] **DKP auction for multiple copies.** Auction two of the same item at once. · *Skipped for 5.5: changes the auction messages every version reads; mixed versions in one raid would disagree on who won*
+131. [S] **DKP standings by class.** Filter standings by class. · **Done** (type a class in the standings search: "priest" lists every priest)
+132. [S] **Copy loot history.** Copy the loot history as text. · **Done** (Copy on Loot history, with the search and Only mine applied)
 133. [S] **Attunement reminder.** Members missing an attunement for the next raid see it on Home. · *To do*
 134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · *To do*
 135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *To do*

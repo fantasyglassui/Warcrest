@@ -3295,3 +3295,6 @@
 3295	Listas de deseos de la hermandad en las descripciones de objetos: activadas.
 3296	Listas de deseos de la hermandad en las descripciones de objetos: desactivadas.
 3297	listas de deseos de la hermandad en las descripciones de objetos, activar o desactivar
+3298	Buscar miembros o una clase
+3299	Copiar historial de botín
+3300	El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.

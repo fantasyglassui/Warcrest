@@ -48,6 +48,7 @@
 - The missing-class warning says what goes missing: "No Priest (Fortitude)".
 - Raids > Progress: hover a boss for **its assignments**, and **Copy** a raid's bosses, first kills, wipes and best kill times for Discord.
 - Player cards show **raid nights in a row**.
+- Standings: type a **class** in the search ("priest") to list only that class. Loot history: **Copy** as text.
 - Standings: hover a name for their DKP **after the next weekly decay**.
 - Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
 - The auction window shows **what your DKP will be** if your bid wins.

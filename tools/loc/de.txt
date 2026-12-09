@@ -3295,3 +3295,6 @@
 3295	Gilden-Wunschlisten in Gegenstands-Tooltips: an.
 3296	Gilden-Wunschlisten in Gegenstands-Tooltips: aus.
 3297	Gilden-Wunschlisten in Gegenstands-Tooltips, an oder aus
+3298	Mitglieder oder eine Klasse suchen
+3299	Beuteverlauf kopieren
+3300	Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.

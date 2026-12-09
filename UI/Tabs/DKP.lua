@@ -81,7 +81,7 @@ local LEFT_W = 420              -- the table; the cards on the right fill the re
 local SIDE_X = LEFT_W + 14
 local SIDE_W = 740 - SIDE_X
 local ROW_H = 26
-local SEARCH_HINT = { standings = "Search members", loot = "Search loot or winners", changes = "Search names or reasons" }
+local SEARCH_HINT = { standings = "Search members or a class", loot = "Search loot or winners", changes = "Search names or reasons" }
 
 -- Heading text for a table column. right: offset from the right edge (the rows'
 -- offset minus the scroll bar's room), else from the left.
@@ -128,6 +128,15 @@ function ns.AddItemHistoryLines(tip, item, noWishers)
   end
 end
 
+-- The standings search matches names, and class names too ("priest" lists every priest).
+function ns.StandingsMatch(name, q)
+  q = (q or ""):lower()
+  if q == "" or name:lower():find(q, 1, true) then return true end
+  local member = ns.Member(name)
+  local class = member and ((member.className or "") .. " " .. (member.classFile or "")):lower() or ""
+  return class:find(q, 1, true) ~= nil
+end
+
 local function RefreshChanges()
   local q, shown = filterText:lower(), {}
   for _, c in ipairs(ns.DKPChanges()) do
@@ -145,6 +154,17 @@ local function isMine(name)
   local main = ns.MainOf and ns.MainOf(name)
   local myMain = ns.MainOf and ns.MainOf(me) or me
   return main ~= nil and ns.Key(main) == ns.Key(myMain)
+end
+
+-- Loot as plain text, one line each: "2026-12-01  Thunderfury  Bob  120 DKP".
+function ns.LootHistoryText(list)
+  local out = {}
+  for _, l in ipairs(list) do
+    local item = l.item:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h(.-)|h", "%1")
+    local how = l.council and ns.T("council") or (l.roll and ns.T("roll")) or (l.amount .. " DKP")
+    out[#out + 1] = ("%s  %s  %s  %s"):format(date("%Y-%m-%d", l.t), item, l.winner, how)
+  end
+  return table.concat(out, "\n")
 end
 
 function ns.LootShown(q, onlyMine)
@@ -178,6 +198,7 @@ local function Refresh()
   P.changeHeads:SetShown(changes)
   P.raidOnly:SetShown(standings)
   P.mineOnly:SetShown(loot)
+  P.copyLoot:SetShown(loot)
 
   P.search.hint:SetText(SEARCH_HINT[view])
   if loot then RefreshLoot() end
@@ -193,7 +214,7 @@ local function Refresh()
   end
   local q, shown = filterText:lower(), {}
   for _, m in ipairs(list) do
-    if (q == "" or m.name:lower():find(q, 1, true)) and (not inRaid or inRaid[m.key]) then
+    if ns.StandingsMatch(m.name, q) and (not inRaid or inRaid[m.key]) then
       shown[#shown + 1] = m
     end
   end
@@ -478,6 +499,12 @@ local function Build(page)
   P.alts:SetPoint("RIGHT")
   P.alts:SetScript("OnClick", function() ns.ShowAltsWindow() end)
   UI.Tooltip(P.alts, "Alts", "Link your alts to your main so they share its DKP. A number in red means alts are waiting for you to confirm them.")
+  -- Loot history as text (what the search shows), for a spreadsheet or Discord.
+  P.copyLoot = UI.Button(bar, "Copy", 70)
+  P.copyLoot:SetHeight(26)
+  P.copyLoot:SetPoint("RIGHT", P.alts, "LEFT", -8, 0)
+  P.copyLoot:SetScript("OnClick", function() ns.ShowRecapCopy(ns.LootHistoryText(ns.LootShown(filterText, mineOnly))) end)
+  UI.Tooltip(P.copyLoot, "Copy loot history", "The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line.")
   P.view = UI.Segmented(bar, { { "standings", "Standings" }, { "loot", "Loot history" }, { "changes", "All changes" } },
     function(v) view = v; ns.RefreshPanel() end)
   P.view:SetPoint("RIGHT", P.alts, "LEFT", -8, 0)
