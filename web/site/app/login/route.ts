@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const next = new URL(request.url).searchParams.get("next") || "/guilds";
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "discord",
-    options: { redirectTo: `${site}/auth/callback?next=${encodeURIComponent(next)}`, scopes: "identify" },
+    options: { redirectTo: `${site}/auth/callback?next=${encodeURIComponent(next)}` },
   });
   if (error || !data.url) return NextResponse.redirect(`${site}/?error=login`);
   return NextResponse.redirect(data.url);
