@@ -25,7 +25,8 @@ export default async function Gear({ params, searchParams }: { params: Promise<{
   const cands = plan?.candidates ?? {};
   const prof = who ? await characterProfile(guild.region, characterSlug(who)) : null;
   const wornBySlot = new Map<string, number>();
-  for (const g of prof?.equipment?.equipped_items ?? []) { const s = SLOT_OF[g.slot?.type ?? ""]; if (s && g.item?.id) wornBySlot.set(s, g.item.id); }
+  const wornName = new Map<string, string>();
+  for (const g of prof?.equipment?.equipped_items ?? []) { const s = SLOT_OF[g.slot?.type ?? ""]; if (s && g.item?.id) { wornBySlot.set(s, g.item.id); wornName.set(s, g.name ?? ""); } }
   const all = await loadItems([...Object.values(cands).flat(), ...wornBySlot.values()]);
   const found = sp.find ? await searchItems(sp.find) : [];
   return (
@@ -50,9 +51,10 @@ export default async function Gear({ params, searchParams }: { params: Promise<{
             return (
               <tr key={s}><td className="muted small" style={{ verticalAlign: "top" }}>{s}</td>
                 <td>
+                  {!wi && wornName.get(s) && <div className="small"><span className="faint">Worn: </span>{wornName.get(s)} <span className="faint">(Blizzard has no stats for it)</span></div>}
                   {wi && <div className="small"><span className="faint">Worn: </span><span style={{ color: QUALITY_COLOR[wi.quality] }}>{wi.name}</span> <span className="faint">{wEp}</span></div>}
                   {ranked.map(({ it, ep: e }, i) => <div key={it.id} className="small"><span style={{ color: QUALITY_COLOR[it.quality], fontWeight: i === 0 ? 700 : 400 }}>{it.name}</span> <b>{e}</b>{wi ? <span className={e > wEp ? "good" : "bad"}> {e > wEp ? "+" : ""}{Math.round((e - wEp) * 10) / 10}</span> : null}</div>)}
-                  {!wi && !ranked.length && <span className="faint small">–</span>}
+                  {!wi && !wornName.get(s) && !ranked.length && <span className="faint small">–</span>}
                 </td></tr>);
           })}</tbody></table>
         </div>
