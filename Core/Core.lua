@@ -966,6 +966,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then
     if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end
+  elseif msg == "export" then
+    if ns.ShowSiteExport then ns.ShowSiteExport() end
   elseif msg == "sos" then
     if ns.CallForHelp then ns.CallForHelp() end
   elseif msg == "sos end" then

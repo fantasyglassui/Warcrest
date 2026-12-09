@@ -2902,200 +2902,204 @@
 2902	Noms complets
 2903	Noms
 2904	Afficher seulement les prénoms, ou prénom et nom (Sathryus Wraithblade), ici et dans les alertes JcJ.
-2905	Montée de niveau
-2906	Des membres avec qui monter de niveau
-2907	membres en ligne proches de votre niveau
-2908	Membres qui montent de niveau
-2909	Proches de votre niveau
-2910	Tous les membres en ligne qui ne sont pas encore niveau 60. Même zone d'abord.
-2911	Membres en ligne à %d niveaux de vous au plus. Même zone d'abord.
-2912	Personne en ligne ne monte de niveau en ce moment.
-2913	Personne de votre niveau n'est en ligne. Réessayez plus tard ou publiez un groupe dans Guilde > Groupes.
-2914	%s invité dans votre groupe.
-2915	Les invite dans votre groupe.
-2916	%s, niveau %d
-2917	dans votre zone
-2918	Attention : %s, qui a tué des membres de la guilde %d fois, est à %s avec vous.
-2919	Attention : %s, un joueur recherché, est à %s avec vous.
-2920	Tueur de bas niveau à proximité
-2921	PRIX DKP
-2922	Gagné une fois cette saison :
-2923	Gagné %d fois cette saison :
-2924	...et %d de plus
-2925	%d de plus
-2926	Encore sur la liste de souhaits de :
-2927	Cliquez pour lister chaque fois qu'il a été gagné.
-2928	réserve %d
-2929	Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve. Ceux qui ont été le plus souvent en réserve lors des derniers raids sont placés en premier, pour que la réserve tourne.
-2930	Aujourd'hui : %s sur %s
-2931	Pas encore de réputation gagnée aujourd'hui.
-2932	Environ un jour avant %s au rythme des deux dernières semaines.
-2933	Environ %d jours avant %s au rythme des deux dernières semaines.
-2934	Boss tués en guilde
-2935	Aide aux victoires
-2936	Commandes d'artisanat
-2937	Appels à l'aide répondus
-2938	En groupe avec des membres
-2939	En groupe avec votre parrain
-2940	En groupe avec vous : %s ce mois-ci, %s en tout
-2941	En groupe avec vous : %s en tout
-2942	%d h
-2943	%d h %d min
-2944	Remercier
-2945	Remercier %s. Pour quoi ? (Tu peux laisser vide.)
-2946	Remercie-le pour un coup de main, un artisanat ou une aide au combat. Ça s'affiche sur sa fiche et dans le récap de la semaine. Une fois par jour par personne.
-2947	remercier un membre de la guilde ; ça s'affiche sur sa fiche
-2948	Qui veux-tu remercier ? Tape /warcrest thanks Nom, et pour quoi si tu veux.
-2949	%s n'est pas dans la guilde.
-2950	Tu ne peux pas te remercier toi-même, mais bien essayé.
-2951	Tu as déjà remercié %s aujourd'hui.
-2952	Tu as remercié %s.
-2953	%s : « %s »
-2954	%s te remercie : « %s »
-2955	%s te remercie.
-2956	Remerciements
-2957	Quelqu'un t'a remercié pendant ton absence.
-2958	Tu as été remercié %d fois pendant ton absence.
-2959	Remercié une fois
-2960	Remercié %d fois
-2961	Remerciements : %d merci, à %s.
-2962	Remerciements : %d mercis, à %s.
-2963	réinitialisation dans %s
-2964	%d j %d h
-2965	Toi : %s, %s
-2966	%d élimination
-2967	%d éliminations
-2968	%d mort
-2969	%d morts
-2970	Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.
-2971	Élimination de la semaine : %s a tué %s (niveau %d).
-2972	Aucune alerte pour l'instant.
-2973	La dernière alerte :
-2974	Les %d dernières alertes :
-2975	Éliminations JcJ : %d ce mois-ci, %d au total. Morts : %d. K/D %s. Meilleure série : %d.
-2976	Réputation de guilde : %s, %s (%s aujourd'hui).
-2977	Soirées de raid en 30 jours : %d sur %d. Boss : %d. Objets gagnés : %d. DKP : %d.
-2978	Hauts faits : %d.
-2979	Tes chiffres :
-2980	tes propres chiffres dans le chat : JcJ, réputation, raids, butin
-2981	les dernières alertes à nouveau, si une bannière est passée trop vite
-2982	Anniversaire de %s : %s
-2983	demain
-2984	cette semaine : %s gagnées, %s perdues
-2985	%d nulles
-2986	Niveau
-2987	Classe
-2988	Rang
-2989	Dernière connexion
-2990	en ligne
-2991	Copier la liste
-2992	Les membres affichés (avec ta recherche et tes filtres) en texte : nom, niveau, classe, rang, réputation de guilde et dernière connexion. Colle-le dans un tableur ou sur Discord.
-2993	Absents depuis %d jours ou plus (%d) :
-2994	absent depuis %s
-2995	dernier raid %s
-2996	rerolls : %s
-2997	La liste en texte à coller sur Discord ou dans un tableur.
-2998	Si %d l'emporte : %d DKP restants
-2999	Si %d l'emporte : au moins %d DKP restants
-3000	Double-clic pour sa fiche de joueur.
-3001	Sans réponse
-3002	1 sans ta réponse
-3003	%d sans ta réponse
-3004	Couper les alertes sur %s pour le reste de la journée ? Elles restent dans le chat.
-3005	Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.
-3006	Les alertes sur tout le monde sont réactivées.
-3007	clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive
-3008	Ta note : %s
-3009	note
-3010	Ta note sur %s (toi seul la vois) :
-3011	Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.
-3012	Carte
-3013	SANTÉ DE LA GUILDE
-3014	Santé de la guilde
-3015	Connectés (7 jours)
-3016	Ont gagné de la rép.
-3017	Cette semaine, la semaine dernière entre parenthèses. Connectés vient de la liste de guilde du jeu, donc compte tout le monde. Ont gagné de la rép. compte les membres avec Warcrest qui ont joué ensemble (groupes, soirées de raid, boss, événements). Les semaines commencent à la réinitialisation du mardi.
-3018	À apporter : %s
-3019	équipement de résistance au feu
-3020	potions de protection contre le feu
-3021	Cape en écailles d'Onyxia
-3022	équipement de résistance à la nature
-3023	résistance au givre pour Viscidus
-3024	équipement de résistance au givre pour Saphiron
-3025	potions de bouclier de pierre
-3026	potions de soins
-3027	élixirs de vie
-3028	potions de mana
-3029	élixirs de régénération de mana
-3030	tes élixirs
-3031	Chercher un réglage
-3032	Rien trouvé.
-3033	Tape un mot (son, carte, calme, bannière...) pour trouver les réglages qui en parlent. Clique sur l'un pour y aller.
-3034	%d+ jours dans la guilde, %d+ soirées de raid en 30 jours, réputation %s ou mieux
-3035	Règles de promotion
-3036	Dans la guilde
-3037	%d+ jours
-3038	%d+
-3039	Soirées de raid (30 jours)
-3040	Les membres qui remplissent les trois apparaissent sous « À promouvoir » dans la liste. Rien que pour toi.
-3041	À promouvoir
-3042	Afficher tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, les officiers, ou prêts pour une promotion (selon tes règles). Clique sur un en-tête pour trier ; reclique pour inverser l'ordre.
-3043	Personne ne remplit encore tes règles : %s.
-3044	Prêt pour une promotion : %d jours dans la guilde, %d soirées de raid en 30 jours.
-3045	Cherche %d : %s
-3046	Guilde > Groupes
-3047	Ennemis tués dans ta zone
-3048	Tuer %d joueur ennemi en %s
-3049	Tuer %d joueurs ennemis en %s
-3050	objectif %d/%d
-3051	Les meilleurs tueurs de la guilde cette semaine, et les tiens. Clique pour le journal des éliminations.
-3052	Objectif de guilde : %s (%d pour l'instant).
-3053	Clique pour changer ce que compte le nouvel objectif, pour toute la guilde. Dans ta zone : les éliminations dans la zone où tu es en l'ajoutant (un contrat de primes : « 50 éliminations à Hillsbrad cette semaine »). Il s'affiche sur l'accueil de chacun.
-3054	Alertes récentes
-3055	Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.
-3056	Récentes
-3057	Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.
-3058	K/D de la guilde : %s.
-3059	Les plus combattus : <%s>, nous en avons tué %d, ils en ont tué %d.
-3060	Appels à l'aide répondus : %d, par %d membre.
-3061	Appels à l'aide répondus : %d, par %d membres.
-3062	a répondu à un appel à l'aide
-3063	a répondu à %d appels à l'aide
-3064	Il t'a tué %s.
-3065	plus tôt aujourd'hui
-3066	hier
-3067	il y a %d jours
-3068	Toutes les zones
-3069	Zone
-3070	N'afficher que les éliminations d'une zone. Le classement à droite suit.
-3071	Par éliminations
-3072	Vus récemment
-3073	Ordre
-3074	Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.
-3075	D'après les morts de la guilde. Masquer ne change que ta liste.
-3076	nous avons gagné
-3077	ils ont gagné
-3078	à égalité
-3079	Bataille à %s : %d à %d, %s.
-3080	Meilleur : %s (%d).
-3081	Une ligne
-3082	Une courte ligne sur cette bataille à coller dans le canal de guilde.
-3083	À environ %d mètres de toi.
-3084	repéré
-3085	près de toi
-3086	Joue les mêmes jours : %s
-3087	Appels à l'aide de
-3088	Sous le niveau 60
-3089	Sous le niveau 50
-3090	Sous le niveau 40
-3091	N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.
-3092	1 commande en attente
-3093	%d commandes en attente
-3094	Présents (%d) : %s
-3095	Peut-être : %s
-3096	les %d prochains jours
-3097	Rien de prévu pour l'instant.
-3098	Personne n'y va encore.
-3099	L'événement choisi, avec qui vient, en texte à coller sur Discord.
-3100	2 semaines pour Discord
-3101	Les raids et événements de guilde des deux prochaines semaines, en texte à coller sur Discord.
+2905	Vous devez être dans une guilde pour exporter vers le site.
+2906	Export pour le site prêt (%d Ko). Collez-le sur la page Upload du site Warcrest.
+2907	Export pour le site
+2908	Cliquez dans la case, appuyez sur Ctrl+C, puis collez-le sur la page Upload du site Warcrest.
+2909	Montée de niveau
+2910	Des membres avec qui monter de niveau
+2911	membres en ligne proches de votre niveau
+2912	Membres qui montent de niveau
+2913	Proches de votre niveau
+2914	Tous les membres en ligne qui ne sont pas encore niveau 60. Même zone d'abord.
+2915	Membres en ligne à %d niveaux de vous au plus. Même zone d'abord.
+2916	Personne en ligne ne monte de niveau en ce moment.
+2917	Personne de votre niveau n'est en ligne. Réessayez plus tard ou publiez un groupe dans Guilde > Groupes.
+2918	%s invité dans votre groupe.
+2919	Les invite dans votre groupe.
+2920	%s, niveau %d
+2921	dans votre zone
+2922	Attention : %s, qui a tué des membres de la guilde %d fois, est à %s avec vous.
+2923	Attention : %s, un joueur recherché, est à %s avec vous.
+2924	Tueur de bas niveau à proximité
+2925	PRIX DKP
+2926	Gagné une fois cette saison :
+2927	Gagné %d fois cette saison :
+2928	...et %d de plus
+2929	%d de plus
+2930	Encore sur la liste de souhaits de :
+2931	Cliquez pour lister chaque fois qu'il a été gagné.
+2932	réserve %d
+2933	Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve. Ceux qui ont été le plus souvent en réserve lors des derniers raids sont placés en premier, pour que la réserve tourne.
+2934	Aujourd'hui : %s sur %s
+2935	Pas encore de réputation gagnée aujourd'hui.
+2936	Environ un jour avant %s au rythme des deux dernières semaines.
+2937	Environ %d jours avant %s au rythme des deux dernières semaines.
+2938	Boss tués en guilde
+2939	Aide aux victoires
+2940	Commandes d'artisanat
+2941	Appels à l'aide répondus
+2942	En groupe avec des membres
+2943	En groupe avec votre parrain
+2944	En groupe avec vous : %s ce mois-ci, %s en tout
+2945	En groupe avec vous : %s en tout
+2946	%d h
+2947	%d h %d min
+2948	Remercier
+2949	Remercier %s. Pour quoi ? (Tu peux laisser vide.)
+2950	Remercie-le pour un coup de main, un artisanat ou une aide au combat. Ça s'affiche sur sa fiche et dans le récap de la semaine. Une fois par jour par personne.
+2951	remercier un membre de la guilde ; ça s'affiche sur sa fiche
+2952	Qui veux-tu remercier ? Tape /warcrest thanks Nom, et pour quoi si tu veux.
+2953	%s n'est pas dans la guilde.
+2954	Tu ne peux pas te remercier toi-même, mais bien essayé.
+2955	Tu as déjà remercié %s aujourd'hui.
+2956	Tu as remercié %s.
+2957	%s : « %s »
+2958	%s te remercie : « %s »
+2959	%s te remercie.
+2960	Remerciements
+2961	Quelqu'un t'a remercié pendant ton absence.
+2962	Tu as été remercié %d fois pendant ton absence.
+2963	Remercié une fois
+2964	Remercié %d fois
+2965	Remerciements : %d merci, à %s.
+2966	Remerciements : %d mercis, à %s.
+2967	réinitialisation dans %s
+2968	%d j %d h
+2969	Toi : %s, %s
+2970	%d élimination
+2971	%d éliminations
+2972	%d mort
+2973	%d morts
+2974	Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.
+2975	Élimination de la semaine : %s a tué %s (niveau %d).
+2976	Aucune alerte pour l'instant.
+2977	La dernière alerte :
+2978	Les %d dernières alertes :
+2979	Éliminations JcJ : %d ce mois-ci, %d au total. Morts : %d. K/D %s. Meilleure série : %d.
+2980	Réputation de guilde : %s, %s (%s aujourd'hui).
+2981	Soirées de raid en 30 jours : %d sur %d. Boss : %d. Objets gagnés : %d. DKP : %d.
+2982	Hauts faits : %d.
+2983	Tes chiffres :
+2984	tes propres chiffres dans le chat : JcJ, réputation, raids, butin
+2985	les dernières alertes à nouveau, si une bannière est passée trop vite
+2986	Anniversaire de %s : %s
+2987	demain
+2988	cette semaine : %s gagnées, %s perdues
+2989	%d nulles
+2990	Niveau
+2991	Classe
+2992	Rang
+2993	Dernière connexion
+2994	en ligne
+2995	Copier la liste
+2996	Les membres affichés (avec ta recherche et tes filtres) en texte : nom, niveau, classe, rang, réputation de guilde et dernière connexion. Colle-le dans un tableur ou sur Discord.
+2997	Absents depuis %d jours ou plus (%d) :
+2998	absent depuis %s
+2999	dernier raid %s
+3000	rerolls : %s
+3001	La liste en texte à coller sur Discord ou dans un tableur.
+3002	Si %d l'emporte : %d DKP restants
+3003	Si %d l'emporte : au moins %d DKP restants
+3004	Double-clic pour sa fiche de joueur.
+3005	Sans réponse
+3006	1 sans ta réponse
+3007	%d sans ta réponse
+3008	Couper les alertes sur %s pour le reste de la journée ? Elles restent dans le chat.
+3009	Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.
+3010	Les alertes sur tout le monde sont réactivées.
+3011	clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive
+3012	Ta note : %s
+3013	note
+3014	Ta note sur %s (toi seul la vois) :
+3015	Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.
+3016	Carte
+3017	SANTÉ DE LA GUILDE
+3018	Santé de la guilde
+3019	Connectés (7 jours)
+3020	Ont gagné de la rép.
+3021	Cette semaine, la semaine dernière entre parenthèses. Connectés vient de la liste de guilde du jeu, donc compte tout le monde. Ont gagné de la rép. compte les membres avec Warcrest qui ont joué ensemble (groupes, soirées de raid, boss, événements). Les semaines commencent à la réinitialisation du mardi.
+3022	À apporter : %s
+3023	équipement de résistance au feu
+3024	potions de protection contre le feu
+3025	Cape en écailles d'Onyxia
+3026	équipement de résistance à la nature
+3027	résistance au givre pour Viscidus
+3028	équipement de résistance au givre pour Saphiron
+3029	potions de bouclier de pierre
+3030	potions de soins
+3031	élixirs de vie
+3032	potions de mana
+3033	élixirs de régénération de mana
+3034	tes élixirs
+3035	Chercher un réglage
+3036	Rien trouvé.
+3037	Tape un mot (son, carte, calme, bannière...) pour trouver les réglages qui en parlent. Clique sur l'un pour y aller.
+3038	%d+ jours dans la guilde, %d+ soirées de raid en 30 jours, réputation %s ou mieux
+3039	Règles de promotion
+3040	Dans la guilde
+3041	%d+ jours
+3042	%d+
+3043	Soirées de raid (30 jours)
+3044	Les membres qui remplissent les trois apparaissent sous « À promouvoir » dans la liste. Rien que pour toi.
+3045	À promouvoir
+3046	Afficher tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, les officiers, ou prêts pour une promotion (selon tes règles). Clique sur un en-tête pour trier ; reclique pour inverser l'ordre.
+3047	Personne ne remplit encore tes règles : %s.
+3048	Prêt pour une promotion : %d jours dans la guilde, %d soirées de raid en 30 jours.
+3049	Cherche %d : %s
+3050	Guilde > Groupes
+3051	Ennemis tués dans ta zone
+3052	Tuer %d joueur ennemi en %s
+3053	Tuer %d joueurs ennemis en %s
+3054	objectif %d/%d
+3055	Les meilleurs tueurs de la guilde cette semaine, et les tiens. Clique pour le journal des éliminations.
+3056	Objectif de guilde : %s (%d pour l'instant).
+3057	Clique pour changer ce que compte le nouvel objectif, pour toute la guilde. Dans ta zone : les éliminations dans la zone où tu es en l'ajoutant (un contrat de primes : « 50 éliminations à Hillsbrad cette semaine »). Il s'affiche sur l'accueil de chacun.
+3058	Alertes récentes
+3059	Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.
+3060	Récentes
+3061	Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.
+3062	K/D de la guilde : %s.
+3063	Les plus combattus : <%s>, nous en avons tué %d, ils en ont tué %d.
+3064	Appels à l'aide répondus : %d, par %d membre.
+3065	Appels à l'aide répondus : %d, par %d membres.
+3066	a répondu à un appel à l'aide
+3067	a répondu à %d appels à l'aide
+3068	Il t'a tué %s.
+3069	plus tôt aujourd'hui
+3070	hier
+3071	il y a %d jours
+3072	Toutes les zones
+3073	Zone
+3074	N'afficher que les éliminations d'une zone. Le classement à droite suit.
+3075	Par éliminations
+3076	Vus récemment
+3077	Ordre
+3078	Ceux qui ont tué le plus de membres d'abord, ou les derniers repérés d'abord.
+3079	D'après les morts de la guilde. Masquer ne change que ta liste.
+3080	nous avons gagné
+3081	ils ont gagné
+3082	à égalité
+3083	Bataille à %s : %d à %d, %s.
+3084	Meilleur : %s (%d).
+3085	Une ligne
+3086	Une courte ligne sur cette bataille à coller dans le canal de guilde.
+3087	À environ %d mètres de toi.
+3088	repéré
+3089	près de toi
+3090	Joue les mêmes jours : %s
+3091	Appels à l'aide de
+3092	Sous le niveau 60
+3093	Sous le niveau 50
+3094	Sous le niveau 40
+3095	N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.
+3096	1 commande en attente
+3097	%d commandes en attente
+3098	Présents (%d) : %s
+3099	Peut-être : %s
+3100	les %d prochains jours
+3101	Rien de prévu pour l'instant.
+3102	Personne n'y va encore.
+3103	L'événement choisi, avec qui vient, en texte à coller sur Discord.
+3104	2 semaines pour Discord
+3105	Les raids et événements de guilde des deux prochaines semaines, en texte à coller sur Discord.

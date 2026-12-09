@@ -29,11 +29,11 @@ end
 
 -- Copy for Discord: the text in a box of several lines, selected when clicked.
 local copyWin
-local function showCopy(text)
+local function showCopy(text, title, hint)
   if not copyWin then
     copyWin = UI.Window("WarcrestRecapCopy", 480, 260, ns.T("Copy for Discord"))
-    local hint = UI.Label(copyWin, "Click the box, press Ctrl+C, then paste it in Discord.", "MutedSmall")
-    hint:SetPoint("TOPLEFT", 16, -42)
+    copyWin.hint = UI.Label(copyWin, "", "MutedSmall")
+    copyWin.hint:SetPoint("TOPLEFT", 16, -42)
     local box = UI.EditBox(copyWin, 448)
     box:SetMultiLine(true)
     box:SetHeight(186)
@@ -45,6 +45,8 @@ local function showCopy(text)
     box:HookScript("OnEditFocusGained", function(self) self:HighlightText() end)
     copyWin.box = box
   end
+  copyWin.title:SetText(ns.T(title or "Copy for Discord"))
+  copyWin.hint:SetText(ns.T(hint or "Click the box, press Ctrl+C, then paste it in Discord."))
   copyWin.box.copyText = text
   copyWin.box:SetText(text)
   copyWin:Show()

@@ -1,0 +1,17 @@
+{
+  "name": "warcrest-bot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "discord.js": "14.28.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

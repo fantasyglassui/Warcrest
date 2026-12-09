@@ -17,3 +17,4 @@ ignore:
   - wiki
   - RELEASE_NOTES.md
   - design
+  - web
