@@ -29,6 +29,8 @@ local ROLES = {
   dps = { "your elixirs", "healing potions" },
 }
 
+local shopRaidOf -- (below)
+
 -- The shopping list: item IDs and how many to have, per role and per raid.
 local POTIONS = {
   stoneshield = { id = 13455, name = "Greater Stoneshield Potion", want = 3 },
@@ -52,12 +54,22 @@ local SHOP_ROLES = {
 }
 local CASTERS = { MAGE = true, WARLOCK = true, PRIEST = true, DRUID = true, SHAMAN = true }
 local SHOP_RAIDS = {
-  { match = { "molten core", "mc" }, all = { "fire" } },
-  { match = { "onyxia", "ony" }, tank = { "fire" } },
+  { match = { "molten core", "mc" }, all = { "fire" }, resist = 2, resistName = "fire" },
+  { match = { "onyxia", "ony" }, tank = { "fire" }, resist = 2, resistName = "fire" },
   { match = { "blackwing", "bwl" }, tank = { "fire" } },
-  { match = { "temple of ahn", "aq40" }, all = { "nature" } },
-  { match = { "naxxramas", "naxx" }, all = { "frost" } },
+  { match = { "temple of ahn", "aq40" }, all = { "nature" }, resist = 3, resistName = "nature" },
+  { match = { "naxxramas", "naxx" }, all = { "frost" }, resist = 4, resistName = "frost" },
 }
+
+-- Your own resistance for a raid that asks for one: amount and school
+-- ("fire", "nature" or "frost"), or nil. (The game only tells you your own.)
+function ns.MyRaidResistance(title)
+  local r = shopRaidOf(title)
+  if not (r and r.resist) then return nil end
+  local ok, _, total = pcall(UnitResistance, "player", r.resist)
+  if not ok then return nil end
+  return tonumber(ns.Usable(total)) or 0, r.resistName
+end
 
 local function raidOf(title)
   title = (title or ""):lower()
@@ -68,7 +80,7 @@ local function raidOf(title)
   end
 end
 
-local function shopRaidOf(title)
+function shopRaidOf(title)
   title = (title or ""):lower()
   for _, r in ipairs(SHOP_RAIDS) do
     for _, word in ipairs(r.match) do
@@ -134,6 +146,11 @@ function ns.ShowShoppingList()
   local e = ns.NextRaid and ns.NextRaid()
   if not e then ns.Say(ns.T("No raid is scheduled yet.")) return end
   local list = ns.ShoppingList(e.title, ns.MyRaidRole(e.id))
+  local resist, school = ns.MyRaidResistance(e.title)
+  if resist then
+    local labels = { fire = "Your fire resistance: %d", nature = "Your nature resistance: %d", frost = "Your frost resistance: %d" }
+    ns.Say(ns.TF(labels[school], resist))
+  end
   if #list == 0 then
     ns.Say(ns.TF("You have everything on the list for %s.", e.title))
     return

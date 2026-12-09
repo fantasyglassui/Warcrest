@@ -107,6 +107,11 @@ local function BuildRaid(page)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
     GameTooltip:SetText(ns.T("Shopping list"))
     local list = c.shopping or {}
+    local resist, school = ns.MyRaidResistance(c.shoppingFor)
+    if resist then
+      local labels = { fire = "Your fire resistance: %d", nature = "Your nature resistance: %d", frost = "Your frost resistance: %d" }
+      GameTooltip:AddLine(ns.TF(labels[school], resist), 1, 0.82, 0)
+    end
     if #list == 0 then
       GameTooltip:AddLine(ns.T("Your bags have the potions and elixirs on the list."), 0.7, 0.7, 0.7, true)
     else
@@ -456,7 +461,7 @@ local function RefreshRaid()
   if e and not active then
     local role = ns.MyRaidRole(e.id)
     local short = ns.ShoppingList(e.title, role)
-    c.shopping = short
+    c.shopping, c.shoppingFor = short, e.title
     local text = UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, role), ", ")) .. "|r"
     if #short > 0 then
       text = UI.Code("warn") .. ns.TF("%d missing", #short) .. "|r  " .. text

@@ -357,6 +357,53 @@ function ns.RepLeaders(fromT, toT, n)
   return out
 end
 
+------------------------------------------------------------------------
+-- Seasons: three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)
+------------------------------------------------------------------------
+-- How many days the month a time falls in has (the time is a month's start).
+local function daysOfMonthAt(t)
+  local d = date("*t", t + 43200)
+  return date("*t", time({ year = d.year, month = d.month + 1, day = 0, hour = 12 })).day
+end
+
+-- A season's start and end, and its name ("Oct-Dec 2026"). offset 0 is this
+-- season, -1 the one before.
+function ns.SeasonRange(offset)
+  local _, _, _, key = ns.MonthRange(0)
+  local month = tonumber(key:sub(6, 7)) or 1
+  local first = -((month - 1) % 3) + 3 * (offset or 0)
+  local fromT = ns.MonthRange(math.min(0, first))
+  if first > 0 then
+    -- A season still to come (MonthRange only goes back): count months forward.
+    for _ = 1, first do fromT = fromT + daysOfMonthAt(fromT) * 86400 end
+  end
+  local toT = fromT
+  for _ = 1, 3 do toT = toT + daysOfMonthAt(toT) * 86400 end
+  local name = ns.Date("%b", fromT) .. "-" .. ns.Date("%b %Y", toT - 1)
+  return fromT, toT, name
+end
+
+-- Seasons a member topped the guild's rep in (of the last four that are
+-- over), newest first: { "Jul-Sep 2026", ... }. From the rep everyone works
+-- out the same way, so the badge needs nothing new shared.
+local champions, championsStamp
+function ns.SeasonChampionships(name)
+  local now = ns.LedgerVersion() .. "/" .. (ns.HistoryVersion and ns.HistoryVersion() or 0)
+    .. "/" .. (GetNumGuildMembers() or 0) .. "/" .. select(3, ns.SeasonRange(0))
+  if not champions or championsStamp ~= now then
+    champions, championsStamp = {}, now
+    for offset = -1, -4, -1 do
+      local fromT, toT, label = ns.SeasonRange(offset)
+      local top = ns.RepLeaders(fromT, toT, 1)[1]
+      if top then
+        local k = ns.Key(top.name)
+        champions[k] = champions[k] or {}
+        table.insert(champions[k], label)
+      end
+    end
+  end
+  return champions[ns.Key(Ambiguate(name or "", "short"))] or {}
+end
 
 ------------------------------------------------------------------------
 -- Noting grouped time

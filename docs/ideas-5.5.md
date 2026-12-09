@@ -106,7 +106,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 22. [S] **Bring list in the raid card.** Home's raid card lists the consumables your role usually needs for that raid (fire resistance for Molten Core, and so on). · **Done**
 26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · **Done**
 32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · **Done** (Home: hover Bring; /wc bring)
-39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · *To do*
+39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · **Done** in part (your own fire, nature or frost resistance shows on the shopping list for raids that need it; the game only tells you your own, and sharing everyone's would need a new message kind)
 104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · **Done**
 105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *Skipped: Warcrest already shows every raid time in your own computer's time*
 106. [S] **Sign-up counts by class.** The raid card shows how many of each class accepted. · *Skipped: already there (the class chips on the raid's page)*
@@ -152,7 +152,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 19. [S] **Days to the next rank.** The rep tooltip says roughly how many days to the next rank at your pace over the last two weeks. · **Done**
 28. [S] **Rep rank in the roster tooltip.** Hovering a roster row shows rep rank and today's rep. · **Done**
 33. [M] **Achievement showcase.** Pin up to three achievements to your player card. · **Done** (picked automatically: their three rarest achievements in the guild, so nothing new is shared)
-38. [L] **Seasons.** Three-month seasons with their own leaderboard and a badge that stays on your card. · *To do*
+38. [L] **Seasons.** Three-month seasons with their own leaderboard and a badge that stays on your card. · **Done** (seasons are calendar quarters: Most rep this season on Achievements > Guild, and a Season champion badge on the card for whoever topped one; worked out from shared rep)
 137. [S] **Rep in the recap per person.** The recap shows your own rep this week. · *To do*
 138. [S] **Rep source tooltip on the leaderboard.** Hover a name on Most rep this month to see their sources. · *To do*
 139. [S] **Rank-up countdown banner.** "500 rep to Honored" once a day when close. · *To do*
@@ -210,7 +210,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · **Done**
 20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · **Done**
 29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *Skipped: already works, the window reopens where you left it*
-37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *To do*
+37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *Skipped: Settings > Accessibility already has a Window size slider (70-150%) and the window can be resized; a second layout for every page would double the upkeep*
 176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · *To do*
 177. [S] **Bigger text on cards.** The text size setting also covers the player card and banners. · *To do*
 200. [S] **Arrow keys in the side menu.** Up and down move between sections when the window has focus. · *To do*

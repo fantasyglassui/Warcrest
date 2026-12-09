@@ -3174,3 +3174,9 @@
 3174	Retirée : %s
 3175	les citations de guilde ; les officiers épinglent une ligne du canal de guilde avec /warcrest quote et son numéro
 3176	Citations de guilde : les officiers épinglent des lignes du canal de guilde avec /wc quote, et l'accueil en montre une par jour.
+3177	Champion de la saison : %s
+3178	Le plus de réputation cette saison
+3179	Cliquez pour passer entre le plus de hauts faits, le plus de réputation de guilde ce mois-ci et cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc). Le premier d'une saison reçoit un badge sur sa fiche.
+3180	Votre résistance au feu : %d
+3181	Votre résistance à la nature : %d
+3182	Votre résistance au givre : %d

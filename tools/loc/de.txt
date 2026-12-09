@@ -3174,3 +3174,9 @@
 3174	Abgenommen: %s
 3175	die Gildenzitate; Offiziere heften eine Gildenchat-Zeile mit /warcrest quote und ihrer Nummer an
 3176	Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.
+3177	Saisonsieger: %s
+3178	Meister Ruf diese Saison
+3179	Klicke, um zwischen den meisten Erfolgen, dem meisten Gildenruf diesen Monat und dieser Saison zu wechseln (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez). Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.
+3180	Deine Feuerresistenz: %d
+3181	Deine Naturresistenz: %d
+3182	Deine Frostresistenz: %d

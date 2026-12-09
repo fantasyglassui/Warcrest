@@ -3183,4 +3183,10 @@ ns.LOCALES.deDE = {
   ["Taken down: %s"] = "Abgenommen: %s",
   ["the guild quotes; officers pin a guild chat line with /warcrest quote and its number"] = "die Gildenzitate; Offiziere heften eine Gildenchat-Zeile mit /warcrest quote und ihrer Nummer an",
   ["Guild quotes: officers pin guild chat lines with /wc quote, and Home shows one a day."] = "Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.",
+  ["Season champion: %s"] = "Saisonsieger: %s",
+  ["Most rep this season"] = "Meister Ruf diese Saison",
+  ["Click to switch between most achievements, most guild rep earned this month, and this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec). Whoever tops a season gets a badge on their player card."] = "Klicke, um zwischen den meisten Erfolgen, dem meisten Gildenruf diesen Monat und dieser Saison zu wechseln (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez). Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.",
+  ["Your fire resistance: %d"] = "Deine Feuerresistenz: %d",
+  ["Your nature resistance: %d"] = "Deine Naturresistenz: %d",
+  ["Your frost resistance: %d"] = "Deine Frostresistenz: %d",
 }

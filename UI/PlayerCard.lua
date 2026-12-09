@@ -308,6 +308,9 @@ local function fill(p)
         or ns.TF("Grouped with you: %s in all", ns.DurationText(all))
     end
   end
+  -- Seasons they topped the guild's rep in.
+  local seasons = ns.SeasonChampionships and ns.SeasonChampionships(p.name) or {}
+  if #seasons > 0 then extra[#extra + 1] = UI.Code("accent") .. ns.TF("Season champion: %s", seasons[1]) .. "|r" .. UI.Code("muted") end
   local since = m and ns.MemberSince and ns.MemberSince(p.name)
   if since then extra[#extra + 1] = ns.T("Member since") .. " " .. ns.Date("%b %Y", since) end
   local events = ns.EventsAttended and ns.EventsAttended(p.name, 30) or 0

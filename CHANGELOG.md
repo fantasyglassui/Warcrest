@@ -24,7 +24,7 @@
 ### Raids and loot
 - **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.
 - **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least. Hover the bench for what standby earns.
-- **Shopping list:** hover **Bring** on Home's raid card (or type `/wc bring`) for the potions and elixirs you're short of, counted in your bags, and who in the guild makes them.
+- **Shopping list:** hover **Bring** on Home's raid card (or type `/wc bring`) for the potions and elixirs you're short of, counted in your bags, and who in the guild makes them. For Molten Core, Onyxia, AQ40 and Naxxramas it also shows your own fire, nature or frost resistance.
 - Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
 - The auction window shows **what your DKP will be** if your bid wins.
 - The raid night recap lists **wipes per boss**; Progress lists bosses in their usual order.
@@ -40,6 +40,7 @@
 - **Settings search:** type a word to find the settings about it.
 - **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
 - **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).
+- **Seasons:** three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec). Achievements > Guild can show **most rep this season**, and whoever tops a season gets a **Season champion** badge on their card.
 - Rep tooltips show today's rep by source and roughly how many days to your next rank.
 
 ## 5.0.0

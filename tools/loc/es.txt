@@ -3174,3 +3174,9 @@
 3174	Quitada: %s
 3175	las citas de la hermandad; los oficiales fijan una línea del chat con /warcrest quote y su número
 3176	Citas de la hermandad: los oficiales fijan líneas del chat con /wc quote y el inicio muestra una al día.
+3177	Campeón de la temporada: %s
+3178	Más reputación esta temporada
+3179	Haz clic para cambiar entre más logros, más reputación de hermandad este mes y esta temporada (tres meses: ene-mar, abr-jun, jul-sep u oct-dic). Quien encabece una temporada recibe una insignia en su ficha.
+3180	Tu resistencia al fuego: %d
+3181	Tu resistencia a la naturaleza: %d
+3182	Tu resistencia a la escarcha: %d

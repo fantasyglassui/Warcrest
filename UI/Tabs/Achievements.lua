@@ -298,10 +298,11 @@ local function RefreshGuild()
   local feed = ns.GuildAchievements()
   P.feed:SetEmptyText("Nobody in the guild has earned an achievement yet.")
   P.feed:SetItems(feed)
-  local byRep = P.leadMode.value == "rep"
+  local byRep = P.leadMode.value == "rep" or P.leadMode.value == "season"
   local leaders
   if byRep then
     local fromT, toT = ns.MonthRange(0)
+    if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
     leaders = ns.RepLeaders(fromT, toT, LEADERS)
   else
     leaders = ns.AchievementLeaders(LEADERS)
@@ -579,11 +580,11 @@ local function BuildGuild(page)
   local lead = UI.Box(f, FEED_W + 14, -(GOALS_H + 14), LEAD_W, 450 - GOALS_H - 14)
   P.leadCard = lead
   -- Most achievements, or most guild rep this month.
-  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" } },
+  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" }, { "season", "Most rep this season" } },
     function() ns.RefreshPanel() end)
   P.leadMode:SetHeight(22)
   P.leadMode:SetPoint("TOPLEFT", 14, -6)
-  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements and most guild rep earned this month.")
+  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements, most guild rep earned this month, and this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec). Whoever tops a season gets a badge on their player card.")
   P.leaders = {}
   for i = 1, LEADERS do
     local row = CreateFrame("Button", nil, lead)

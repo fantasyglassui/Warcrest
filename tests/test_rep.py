@@ -218,3 +218,27 @@ def test_played_together_on_the_card():
     lines = [a.lua.eval("function(i) return WarcrestPlayerCard.profile[i]:GetText() end")(i) for i in (1, 2, 3)]
     assert any(l and "Grouped with you:" in l for l in lines), lines
     assert not a.errors()
+
+
+def test_seasons_leaderboard_and_champion_badge():
+    guild = Guild(M)
+    a = guild["Alice"]
+    a.login()
+    guild.run(5)
+    s_from, s_to, name = a.ns.SeasonRange(0)
+    assert s_to - s_from >= 89 * DAY and s_to - s_from <= 92 * DAY
+    assert s_from <= guild.clock < s_to
+    p_from, p_to, p_name = a.ns.SeasonRange(-1)
+    assert p_to == s_from and p_name != name and "-" in p_name
+    # Alice topped last season's rep: a badge on her card.
+    fake_raid_nights(a, [p_from + 86400 * i for i in range(3)])
+    assert list(a.ns.SeasonChampionships("Alice").values()) == [p_name]
+    assert len(list(a.ns.SeasonChampionships("Bob").values())) == 0
+    a.ns.ShowPlayerCard("Alice")
+    card = a.lua.eval("WarcrestPlayerCard")
+    lines = " ".join(card.profile[i].GetText(card.profile[i]) or "" for i in range(1, 6))
+    assert "Season champion: " + p_name in lines
+    # The leaderboard switches to this season.
+    a.ns.OpenPanel("achievements", "guild")
+    a.ns.RefreshPanel()
+    assert not a.errors()

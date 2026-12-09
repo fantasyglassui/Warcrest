@@ -52,8 +52,10 @@ def test_home_and_slash_command():
     rd = Renderer(alice)
     texts = "\n".join(str(fs["_GetText"] or "") for fs in walk_text(rd, alice.lua.eval("WarcrestPanel")))
     assert "3 missing" in texts and "Bring:" in texts
+    alice.run("resistances[2] = 87")
     alice.run('SlashCmdList.WARCREST("bring")')
     lines = alice.said()
+    assert any("Your fire resistance: 87" in x for x in lines)
     assert any("short of for Molten Core" in x for x in lines)
     assert any("Major Mana Potion: 0 of 5" in x for x in lines)
     for n in (13457, 13444, 20007):
@@ -61,3 +63,11 @@ def test_home_and_slash_command():
     alice.run('SlashCmdList.WARCREST("bring")')
     assert alice.said("You have everything on the list for Molten Core")
     assert not alice.errors()
+
+
+def test_own_resistance_for_raids_that_need_it():
+    guild = Guild(M)
+    alice = guild["Alice"]
+    alice.run("resistances[4] = 120")
+    assert tuple(alice.ns.MyRaidResistance("Naxxramas")) == (120, "frost")
+    assert alice.ns.MyRaidResistance("Zul'Gurub") is None

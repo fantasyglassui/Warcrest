@@ -521,6 +521,12 @@ C_Spell.GetSpellCooldown = function(id)
   return { startTime = c[1], duration = c[2], isEnabled = true }
 end
 function GetItemCount(id) return itemCounts[id] or 0 end
+resistances = {}   -- school index (2 fire, 3 nature, 4 frost) -> total
+function UnitResistance(unit, school)
+  if unit ~= "player" then return 0, 0, 0, 0 end
+  local r = resistances[school] or 0
+  return r, r, 0, 0
+end
 C_Container = { GetItemCooldown = function(id)
   local c = itemCooldowns[id] or { 0, 0 }
   return c[1], c[2], 1

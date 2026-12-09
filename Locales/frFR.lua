@@ -3183,4 +3183,10 @@ ns.LOCALES.frFR = {
   ["Taken down: %s"] = "Retirée : %s",
   ["the guild quotes; officers pin a guild chat line with /warcrest quote and its number"] = "les citations de guilde ; les officiers épinglent une ligne du canal de guilde avec /warcrest quote et son numéro",
   ["Guild quotes: officers pin guild chat lines with /wc quote, and Home shows one a day."] = "Citations de guilde : les officiers épinglent des lignes du canal de guilde avec /wc quote, et l'accueil en montre une par jour.",
+  ["Season champion: %s"] = "Champion de la saison : %s",
+  ["Most rep this season"] = "Le plus de réputation cette saison",
+  ["Click to switch between most achievements, most guild rep earned this month, and this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec). Whoever tops a season gets a badge on their player card."] = "Cliquez pour passer entre le plus de hauts faits, le plus de réputation de guilde ce mois-ci et cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc). Le premier d'une saison reçoit un badge sur sa fiche.",
+  ["Your fire resistance: %d"] = "Votre résistance au feu : %d",
+  ["Your nature resistance: %d"] = "Votre résistance à la nature : %d",
+  ["Your frost resistance: %d"] = "Votre résistance au givre : %d",
 }
