@@ -2911,7 +2911,7 @@
 2911	membres en ligne proches de votre niveau
 2912	Membres qui montent de niveau
 2913	Proches de votre niveau
-2914	Tous les membres en ligne pas encore niveau 60. Même zone d'abord.
+2914	Tous les membres en ligne qui ne sont pas encore niveau 60. Même zone d'abord.
 2915	Membres en ligne à %d niveaux de vous au plus. Même zone d'abord.
 2916	Personne en ligne ne monte de niveau en ce moment.
 2917	Personne de votre niveau n'est en ligne. Réessayez plus tard ou publiez un groupe dans Guilde > Groupes.
@@ -2922,3 +2922,10 @@
 2922	Attention : %s, qui a tué des membres de la guilde %d fois, est à %s avec vous.
 2923	Attention : %s, un joueur recherché, est à %s avec vous.
 2924	Tueur de bas niveau à proximité
+2925	PRIX DKP
+2926	Gagné une fois cette saison :
+2927	Gagné %d fois cette saison :
+2928	...et %d de plus
+2929	%d de plus
+2930	Encore sur la liste de souhaits de :
+2931	Cliquez pour lister chaque fois qu'il a été gagné.

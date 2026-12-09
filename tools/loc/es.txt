@@ -2922,3 +2922,10 @@
 2922	Cuidado: %s, que ha matado a miembros de la hermandad %d veces, está en %s contigo.
 2923	Cuidado: %s, un jugador buscado, está en %s contigo.
 2924	Abusón cerca
+2925	ÚLTIMOS DKP
+2926	Ganado una vez esta temporada:
+2927	Ganado %d veces esta temporada:
+2928	...y %d más
+2929	%d más
+2930	Aún en la lista de deseos de:
+2931	Haz clic para ver cada vez que se ganó.

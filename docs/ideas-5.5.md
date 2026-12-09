@@ -99,8 +99,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## Raids and loot
 
-3. [M] **Loot history per item.** Click an item in Loot > Loot history to see everyone who has won it, for how much, and who still has it on their wishlist. · *To do*
-4. [S] **Last price on the wishlist.** Each item on the guild wishlist shows what it last went for in DKP, so you know what to save. · *To do*
+3. [M] **Loot history per item.** Click an item in Loot > Loot history to see everyone who has won it, for how much, and who still has it on their wishlist. · **Done**
+4. [S] **Last price on the wishlist.** Each item on the guild wishlist shows what it last went for in DKP, so you know what to save. · **Done**
 5. [M] **Fair bench rotation.** The raid plan shows how often each sign-up sat on the bench in the last raid nights, and Auto-fill benches those who've sat out least. · *To do*
 16. [S] **Sign-ups you missed.** The Raids page shows a small "You haven't answered" mark on upcoming raids you haven't signed up for. · *To do*
 22. [S] **Bring list in the raid card.** Home's raid card lists the consumables your role usually needs for that raid (fire resistance for Molten Core, and so on). · *To do*

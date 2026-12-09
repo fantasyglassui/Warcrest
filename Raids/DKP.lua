@@ -373,6 +373,25 @@ function ns.LootHistory()
   return out
 end
 
+-- Every time one item was won this season (any link or item ID for it), newest first.
+function ns.ItemLootHistory(item)
+  local id = ns.ItemID(item)
+  local out = {}
+  if not id then return out end
+  for _, l in ipairs(ns.LootHistory()) do
+    if ns.ItemID(l.item) == id then out[#out + 1] = l end
+  end
+  return out
+end
+
+-- What an item last went for in an auction this season (free rolls and loot
+-- council don't count): amount, when, who. Nil if it hasn't been auctioned.
+function ns.LastPrice(item)
+  for _, l in ipairs(ns.ItemLootHistory(item)) do
+    if not l.roll and not l.council then return l.amount, l.t, l.winner end
+  end
+end
+
 ------------------------------------------------------------------------
 -- Export (a plain-text backup officers can copy out of the game)
 ------------------------------------------------------------------------

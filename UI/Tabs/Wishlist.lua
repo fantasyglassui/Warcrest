@@ -42,6 +42,7 @@ local function raidKeys()
 end
 
 local function Refresh()
+  P.lastHead:SetShown(ns.UsesDKP())
   P.council:SetShown(ns.IsAddonOfficer() or (ns.council ~= nil and not ns.council.done))
   local filter = P.filter.value
   local only = filter == "raid" and raidKeys() or nil
@@ -82,6 +83,10 @@ local function BuildTable(page)
   local card = UI.Box(page, 0, -36, TABLE_W, 412)
   P.card = card
   local y = UI.TableHeads(card, { { "ITEM", 12 }, { "WANTED BY", 196 }, { "NEED", TABLE_W - 14, right = true } })
+  -- What each item last went for, when the guild uses DKP.
+  P.lastHead = UI.Label(card, "LAST DKP", "Label")
+  P.lastHead:SetPoint("TOPRIGHT", card, "TOPLEFT", TABLE_W - 76, -9)
+  P.lastHead:SetJustifyH("RIGHT")
   P.list = UI.List(card, TABLE_W - 24, 412 + y - 2, 26,
     function(row)
       row.itemName = UI.Label(row, "", "Subheading")
@@ -95,6 +100,9 @@ local function BuildTable(page)
       row.need = UI.Label(row, "", "Number")
       row.need:SetPoint("RIGHT", -10, 0)
       row.need:SetJustifyH("RIGHT")
+      row.last = UI.Label(row, "", "Number")
+      row.last:SetPoint("RIGHT", -50, 0)
+      row.last:SetJustifyH("RIGHT")
       UI.RowLine(row)
       row:SetScript("OnEnter", function(self)
         local it = self.item
@@ -104,6 +112,7 @@ local function BuildTable(page)
         for _, w in ipairs(it.wishers) do
           GameTooltip:AddDoubleLine(w.name .. (w.prio == "need" and "  (Need)" or "  (Want)"), w.dkp .. " DKP", 1, 1, 1, 0.8, 0.8, 0.8)
         end
+        if ns.AddItemHistoryLines then ns.AddItemHistoryLines(GameTooltip, it.id, true) end
         GameTooltip:Show()
       end)
       row:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -115,6 +124,9 @@ local function BuildTable(page)
         names[#names + 1] = w.prio == "need" and (UI.Code("text") .. w.name .. "|r") or (UI.Code("muted") .. w.name .. "|r")
       end
       row.who:SetText(table.concat(names, ", "))
+      local price = ns.UsesDKP() and ns.LastPrice(it.id)
+      row.last:SetText(price and ns.Number(price) or "")
+      row.who:SetPoint("RIGHT", ns.UsesDKP() and -104 or -44, 0)
       row.need:SetText(it.need > 0 and it.need or (UI.Code("faint") .. "0|r"))
     end, true)
   P.list.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, y - 1)

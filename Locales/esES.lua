@@ -2931,4 +2931,11 @@ ns.LOCALES.esES = {
   ["Careful: %s, who has killed guild members %d times, is in %s with you."] = "Cuidado: %s, que ha matado a miembros de la hermandad %d veces, está en %s contigo.",
   ["Careful: %s, a Wanted player, is in %s with you."] = "Cuidado: %s, un jugador buscado, está en %s contigo.",
   ["Ganker nearby"] = "Abusón cerca",
+  ["LAST DKP"] = "ÚLTIMOS DKP",
+  ["Won once this season:"] = "Ganado una vez esta temporada:",
+  ["Won %d times this season:"] = "Ganado %d veces esta temporada:",
+  ["...and %d more"] = "...y %d más",
+  ["%d more"] = "%d más",
+  ["Still on the wishlist of:"] = "Aún en la lista de deseos de:",
+  ["Click to list every time it was won."] = "Haz clic para ver cada vez que se ganó.",
 }

@@ -2922,3 +2922,10 @@
 2922	Vorsicht: %s, der schon %d-mal Gildenmitglieder getötet hat, ist mit dir in %s.
 2923	Vorsicht: %s, ein gesuchter Spieler, ist mit dir in %s.
 2924	Ganker in der Nähe
+2925	LETZTE DKP
+2926	Diese Saison einmal gewonnen:
+2927	Diese Saison %d-mal gewonnen:
+2928	...und %d weitere
+2929	%d weitere
+2930	Noch auf der Wunschliste von:
+2931	Klicken, um jedes Mal aufzulisten, wann es gewonnen wurde.
