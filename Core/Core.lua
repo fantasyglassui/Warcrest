@@ -893,6 +893,10 @@ SlashCmdList.WARCREST = function(input)
     if ns.ShowAttunements then ns.ShowAttunements() end
   elseif msg == "assign" or msg == "assignments" or msg:find("^assign ") then
     if ns.ShowAssignments then ns.ShowAssignments() end
+  elseif msg == "thanks" or msg == "thank" or msg:find("^thanks? ") or msg:find("^ty ") then
+    -- /warcrest thanks Name [what for]: a shout-out for a guildmate.
+    local who, why = input:match("^%s*%S+%s+(%S+)%s*(.-)%s*$")
+    if ns.Thank then ns.Thank(who, why) end
   elseif msg == "levelling" or msg == "leveling" or msg == "partners" then
     if ns.OpenPanel then ns.OpenPanel("partners") end
   elseif msg == "polls" or msg == "poll" then

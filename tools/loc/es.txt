@@ -2944,3 +2944,22 @@
 2944	Agrupado contigo: %s en total
 2945	%d h
 2946	%d h %d min
+2947	Dar las gracias
+2948	Dar las gracias a %s. ¿Por qué? (Puedes dejarlo en blanco.)
+2949	Dale las gracias por una ayuda, un objeto fabricado o una mano en combate. Sale en su ficha y en el resumen semanal. Una vez al día por persona.
+2950	dar las gracias a un compañero; sale en su ficha
+2951	¿A quién quieres dar las gracias? Escribe /warcrest thanks Nombre, y por qué si quieres.
+2952	%s no está en la hermandad.
+2953	No puedes darte las gracias a ti mismo, pero buen intento.
+2954	Ya le has dado las gracias a %s hoy.
+2955	Le has dado las gracias a %s.
+2956	%s: «%s»
+2957	%s te da las gracias: «%s»
+2958	%s te da las gracias.
+2959	Agradecimientos
+2960	Alguien te dio las gracias mientras no estabas.
+2961	Te dieron las gracias %d veces mientras no estabas.
+2962	Agradecido una vez
+2963	Agradecido %d veces
+2964	Agradecimientos: %d gracias, para %s.
+2965	Agradecimientos: %d gracias, para %s.

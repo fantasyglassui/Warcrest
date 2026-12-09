@@ -26,7 +26,8 @@ local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, K
 -- be passed along by an officer), so nobody can make one in someone else's name.
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
   GE = true, GX = true, GS = true, GT = true, PF = true, AN = true,
-  PO = true, PV = true, PC = true, CO = true, CU = true, BP = true, GR = true, HL = true, BU = true, BY = true }
+  PO = true, PV = true, PC = true, CO = true, CU = true, BP = true, GR = true, HL = true, BU = true, BY = true,
+  TY = true }
 -- Fields of each kind, in message order.
 local FIELDS = {
   EV = { "title", "start", "notes" },          -- a scheduled raid
@@ -80,6 +81,7 @@ local FIELDS = {
   HL = { "ref", "zone", "names" },             -- a call for help ended: who answered and came (rep for them)
   BU = { "state" },                            -- volunteering as a buddy for new members: "on" or "off"
   BY = { "who" },                              -- becoming a new member's buddy (for their first two weeks)
+  TY = { "who", "why" },                       -- thanking a guildmate (a shout-out), and what for
 }
 local NUMERIC = { start = true, amount = true, onTime = true, hourly = true, decay = true, boss = true,
   parts = true, size = true, when = true, group = true, mins = true, ilvl = true, level = true, part = true,

@@ -104,7 +104,18 @@ function ns.WeeklyRecap(offset)
   end
 
   r.wars = ns.WarRecapLines and ns.WarRecapLines(fromT, toT) or {}
+  -- Shout-outs: who was thanked, most first.
+  r.thanks, r.thanked = 0, {}
+  local byWho = {}
+  for _, th in ipairs(ns.ThanksBetween and ns.ThanksBetween(fromT, toT) or {}) do
+    r.thanks = r.thanks + 1
+    local k = ns.Key(th.who)
+    if not byWho[k] then byWho[k] = { name = th.who, count = 0 }; r.thanked[#r.thanked + 1] = byWho[k] end
+    byWho[k].count = byWho[k].count + 1
+  end
+  table.sort(r.thanked, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.name < b.name end)
   r.empty = r.kills == 0 and r.deaths == 0 and r.raidNights == 0 and r.items == 0 and r.rep == 0 and #r.titles == 0
+    and r.thanks == 0
   return r
 end
 
@@ -158,6 +169,15 @@ function ns.RecapLines(r)
       names[#names + 1] = t.name .. " " .. t.title
     end
     lines[#lines + 1] = ns.TF("New titles: %s.", table.concat(names, ", "))
+  end
+  if (r.thanks or 0) > 0 then
+    local names = {}
+    for i, t in ipairs(r.thanked) do
+      if i > 4 then names[#names + 1] = ns.TF("and %d more", #r.thanked - 4) break end
+      names[#names + 1] = t.count > 1 and ("%s (%d)"):format(t.name, t.count) or t.name
+    end
+    lines[#lines + 1] = ns.TP(r.thanks, "Shout-outs: %d thank-you, to %s.", "Shout-outs: %d thank-yous, to %s.", r.thanks,
+      table.concat(names, ", "))
   end
   return lines
 end

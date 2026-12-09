@@ -2944,3 +2944,22 @@
 2944	Mit dir in der Gruppe: %s insgesamt
 2945	%d Std.
 2946	%d Std. %d Min.
+2947	Danke sagen
+2948	%s danken. Wofür? (Du kannst es leer lassen.)
+2949	Bedank dich für eine Hilfe, ein Handwerk oder Beistand im Kampf. Es steht auf der Karte und im Wochenrückblick. Einmal am Tag pro Person.
+2950	einem Gildenmitglied danken; es steht auf seiner Spielerkarte
+2951	Wem möchtest du danken? Tippe /warcrest thanks Name, und wofür, wenn du magst.
+2952	%s ist nicht in der Gilde.
+2953	Du kannst dir nicht selbst danken, aber netter Versuch.
+2954	Du hast %s heute schon gedankt.
+2955	Du hast %s gedankt.
+2956	%s: „%s“
+2957	%s dankt dir: „%s“
+2958	%s dankt dir.
+2959	Dank
+2960	Während du weg warst, hat dir jemand gedankt.
+2961	Während du weg warst, wurde dir %d-mal gedankt.
+2962	Einmal bedankt
+2963	%d-mal bedankt
+2964	Danksagungen: %d Dank, an %s.
+2965	Danksagungen: %d Danke, an %s.

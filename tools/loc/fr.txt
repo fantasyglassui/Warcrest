@@ -2944,3 +2944,22 @@
 2944	En groupe avec vous : %s en tout
 2945	%d h
 2946	%d h %d min
+2947	Remercier
+2948	Remercier %s. Pour quoi ? (Tu peux laisser vide.)
+2949	Remercie-le pour un coup de main, un artisanat ou une aide au combat. Ça s'affiche sur sa fiche et dans le récap de la semaine. Une fois par jour par personne.
+2950	remercier un membre de la guilde ; ça s'affiche sur sa fiche
+2951	Qui veux-tu remercier ? Tape /warcrest thanks Nom, et pour quoi si tu veux.
+2952	%s n'est pas dans la guilde.
+2953	Tu ne peux pas te remercier toi-même, mais bien essayé.
+2954	Tu as déjà remercié %s aujourd'hui.
+2955	Tu as remercié %s.
+2956	%s : « %s »
+2957	%s te remercie : « %s »
+2958	%s te remercie.
+2959	Remerciements
+2960	Quelqu'un t'a remercié pendant ton absence.
+2961	Tu as été remercié %d fois pendant ton absence.
+2962	Remercié une fois
+2963	Remercié %d fois
+2964	Remerciements : %d merci, à %s.
+2965	Remerciements : %d mercis, à %s.

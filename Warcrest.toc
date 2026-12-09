@@ -76,6 +76,7 @@ Guild\WorldBuffs.lua
 Guild\Groups.lua
 Guild\Rep.lua
 Guild\Buddies.lua
+Guild\Thanks.lua
 Guild\Cooldowns.lua
 Raids\RaidCheck.lua
 
