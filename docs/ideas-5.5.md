@@ -167,9 +167,9 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *Skipped: Home already shows today's rep against the 1,000-a-day cap, which is the goal that matters*
 149. [M] **New achievements:** Help Arrived (answer 10 calls), Peacekeeper (answer 5 calls in a week), Thanked (10 shout-outs). · **Done** (worked out from the help call and thanks records everyone already has)
 150. [M] **Title preview.** See how a title looks on a banner before picking it. · **Done** (hover a title in the chooser: how a kill alert reads with it, joke alerts included)
-151. [M] **Rep for mentoring.** A buddy earns a small bonus when their new member hits level 60 (counted from shared data). · *To do*
-152. [L] **Achievement feed.** A scrolling list of everything earned in the guild today. · *To do*
-153. [S] **Rep rank colours on the roster.** An option to colour roster names by rep rank instead of class. · *To do*
+151. [M] **Rep for mentoring.** A buddy earns a small bonus when their new member hits level 60 (counted from shared data). · *Skipped: when a member reaches level 60 isn't in the shared record, so everyone couldn't date the bonus the same way, and rep must come out the same for everyone*
+152. [L] **Achievement feed.** A scrolling list of everything earned in the guild today. · *Skipped: already there (Achievements > Guild lists everything earned in the guild, newest first)*
+153. [S] **Rep rank colours on the roster.** An option to colour roster names by rep rank instead of class. · **Done** differently (names keep their class colours, which the guild relies on; the REP column is coloured by rank instead)
 154. [S] **Rep earned today on the card.** A guildmate's card shows their rep today under the bar. · *To do*
 155. [S] **Exalted list.** Achievements > Guild lists everyone who has reached Exalted, and when. · *To do*
 156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · *To do*

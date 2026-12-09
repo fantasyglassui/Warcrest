@@ -96,3 +96,18 @@ def test_in_my_zone_filter():
     assert sorted(m.name.split("-")[0] for m in rows.values()) == ["Bob", "Cara"]
     alice.run('GetRealZoneText = function() return "Duskwood" end')
     assert len(alice.ns.RosterRows(alice.ns.GetRoster(), "", True)) == 0
+
+
+def test_rep_column_is_coloured_by_rank():
+    from harness import Guild as G
+    from render import Renderer
+    from test_render import walk_text
+    guild = G([("Alice", 1), ("Bob", 3)])
+    alice = guild["Alice"]
+    alice.ns.OpenPanel("roster")
+    alice.ns.RefreshPanel()
+    rd = Renderer(alice)
+    neutral = [fs for fs in walk_text(rd, alice.lua.eval("WarcrestPanel")) if fs["_GetText"] == "Neutral"]
+    assert neutral
+    tc = neutral[0]["_layout"]["textColor"]
+    assert (round(tc[1], 2), round(tc[2], 2), round(tc[3], 2)) == (0.62, 0.65, 0.70)

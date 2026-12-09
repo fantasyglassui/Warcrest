@@ -20,6 +20,9 @@ local CMD = {
   motd    = _G.SLASH_GUILD_MOTD1 or "/gmotd",
 }
 
+-- The REP column's colour for each rank (Neutral to Exalted).
+local REP_COLORS = { { 0.62, 0.65, 0.70 }, { 0.37, 0.83, 0.42 }, { 0.30, 0.80, 0.75 }, { 0.40, 0.65, 1.00 }, { 1.00, 0.55, 0.10 } }
+
 -- Name as the slash commands expect it: no realm for your own realm.
 local function cmdName(m) return Ambiguate(m.name, "none") end
 
@@ -437,8 +440,11 @@ local function BuildTable(page)
       row.level:SetAlpha(dim)
       row.rank:SetText(m.rankName)
       row.rank:SetAlpha(dim)
-      local _, _, _, repName = ns.Rep(m.name)
+      local _, _, repRank, repName = ns.Rep(m.name)
       row.rep:SetText(ns.T(repName))
+      -- Coloured by rank, like the game's reputation colours.
+      local rc = REP_COLORS[repRank] or REP_COLORS[1]
+      row.rep:SetTextColor(rc[1], rc[2], rc[3])
       row.rep:SetAlpha(dim)
       local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
       if post then
