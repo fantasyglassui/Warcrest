@@ -3315,3 +3315,5 @@
 3315	Fast geschafft: %s
 3316	Selten
 3317	Von %d von %d Gildenmitgliedern verdient.
+3318	1 Titel verdient.
+3319	%d Titel verdient.

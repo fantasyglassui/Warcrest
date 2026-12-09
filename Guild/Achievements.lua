@@ -1033,6 +1033,15 @@ local function holderCounts()
   return counts
 end
 
+-- How many titles a member has earned.
+function ns.TitleCount(name)
+  local n = 0
+  for id, e in pairs(ns.MemberAchievements(name)) do
+    if e.t and BY_ID[id] and BY_ID[id].title then n = n + 1 end
+  end
+  return n
+end
+
 -- How many members have an achievement, and how many members there are.
 function ns.AchievementHolders(id)
   return holderCounts()[id] or 0, #ns.GetRoster()

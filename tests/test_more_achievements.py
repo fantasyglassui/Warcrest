@@ -152,6 +152,17 @@ def test_rare_achievements_are_marked():
     assert (have, members_n) == (1, 22)
     assert alice.ns.IsRareAchievement("double")
     assert not alice.ns.IsRareAchievement("level")       # everyone is level 60
+    n = alice.ns.TitleCount("Alice")
+    assert n >= 1                                        # Max Level gives a title
+    alice.ns.ShowPlayerCard("Alice")
+    got = alice.lua.eval("""function()
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local b = WarcrestPlayerCard.achievements
+      b:GetScript("OnEnter")(b)
+      return table.concat(out, "\\n")
+    end""")()
+    assert ("%d title" % n) in got
     alice.ns.OpenPanel("achievements")
     alice.ns.RefreshPanel()
     assert not alice.errors()

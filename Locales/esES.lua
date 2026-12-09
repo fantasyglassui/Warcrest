@@ -3324,4 +3324,6 @@ ns.LOCALES.esES = {
   ["Nearly done: %s"] = "Casi listo: %s",
   ["Rare"] = "Raro",
   ["Earned by %d of %d guildmates."] = "Conseguido por %d de %d miembros.",
+  ["1 title earned."] = "1 título conseguido.",
+  ["%d titles earned."] = "%d títulos conseguidos.",
 }

@@ -3315,3 +3315,5 @@
 3315	Presque fini : %s
 3316	Rare
 3317	Obtenu par %d membres sur %d.
+3318	1 titre obtenu.
+3319	%d titres obtenus.

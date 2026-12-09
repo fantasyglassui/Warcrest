@@ -148,7 +148,12 @@ local function Build()
     f:Hide()
     ns.ShowAchievements(name)
   end)
-  UI.Tooltip(f.achievements, "Achievements", "Opens their achievements in the guild window.")
+  UI.Tooltip(f.achievements, "Achievements", function()
+    local n = shownName and ns.TitleCount and ns.TitleCount(shownName) or 0
+    local text = ns.T("Opens their achievements in the guild window.")
+    if n > 0 then text = text .. "\n" .. ns.TP(n, "1 title earned.", "%d titles earned.", n) end
+    return text
+  end)
 
   -- A shout-out: thank them for a carry, a craft or a hand in a fight.
   f.thank = UI.Button(f, "Say thanks", 120)

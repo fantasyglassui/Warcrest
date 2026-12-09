@@ -3324,4 +3324,6 @@ ns.LOCALES.deDE = {
   ["Nearly done: %s"] = "Fast geschafft: %s",
   ["Rare"] = "Selten",
   ["Earned by %d of %d guildmates."] = "Von %d von %d Gildenmitgliedern verdient.",
+  ["1 title earned."] = "1 Titel verdient.",
+  ["%d titles earned."] = "%d Titel verdient.",
 }
