@@ -3091,3 +3091,11 @@
 3091	Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.
 3092	1 encargo pendiente
 3093	%d encargos pendientes
+3094	Van (%d): %s
+3095	Quizá: %s
+3096	los próximos %d días
+3097	Todavía no hay nada previsto.
+3098	Todavía no va nadie.
+3099	El evento elegido, con quién va, como texto para pegar en Discord.
+3100	2 semanas para Discord
+3101	Las bandas y eventos de la hermandad de las próximas dos semanas, como texto para pegar en Discord.

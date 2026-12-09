@@ -3091,3 +3091,11 @@
 3091	N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.
 3092	1 commande en attente
 3093	%d commandes en attente
+3094	Présents (%d) : %s
+3095	Peut-être : %s
+3096	les %d prochains jours
+3097	Rien de prévu pour l'instant.
+3098	Personne n'y va encore.
+3099	L'événement choisi, avec qui vient, en texte à coller sur Discord.
+3100	2 semaines pour Discord
+3101	Les raids et événements de guilde des deux prochaines semaines, en texte à coller sur Discord.

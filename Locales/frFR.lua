@@ -3100,4 +3100,12 @@ ns.LOCALES.frFR = {
   ["Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most."] = "N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.",
   ["1 order waiting"] = "1 commande en attente",
   ["%d orders waiting"] = "%d commandes en attente",
+  ["Going (%d): %s"] = "Présents (%d) : %s",
+  ["Maybe: %s"] = "Peut-être : %s",
+  ["the next %d days"] = "les %d prochains jours",
+  ["Nothing planned yet."] = "Rien de prévu pour l'instant.",
+  ["Nobody going yet."] = "Personne n'y va encore.",
+  ["The event picked, with who's going, as text to paste in Discord."] = "L'événement choisi, avec qui vient, en texte à coller sur Discord.",
+  ["Next 2 weeks for Discord"] = "2 semaines pour Discord",
+  ["The raids and guild events of the next two weeks, as text to paste in Discord."] = "Les raids et événements de guilde des deux prochaines semaines, en texte à coller sur Discord.",
 }

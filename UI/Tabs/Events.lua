@@ -128,7 +128,11 @@ local function Refresh()
   P.card:SetShown(tabView == "events")
   P.right:SetShown(tabView == "events")
   UI.PollsView.frame:SetShown(tabView == "polls")
+  P.copy:SetShown(tabView == "events")
+  P.copy:ClearAllPoints()
+  if P.tabView:IsShown() then P.copy:SetPoint("RIGHT", P.tabView, "LEFT", -8, 0) else P.copy:SetPoint("RIGHT") end
   if tabView == "polls" then UI.PollsView.Refresh() return end
+  UI.SetEnabled(P.copy, ns.GuildEvent(selectedId) ~= nil)
   local events = ns.GuildEvents()
   if selectedId and not ns.GuildEvent(selectedId) then selectedId = nil end
   local stillListed = false
@@ -363,6 +367,14 @@ local function Build(page)
     function(v) tabView = v; ns.RefreshPanel() end)
   P.tabView:SetPoint("RIGHT")
   TAB.view = P.tabView
+  P.copy = UI.Button(page.headerBar, "Copy for Discord", 140)
+  P.copy:SetHeight(26)
+  P.copy:SetPoint("RIGHT")
+  P.copy:SetScript("OnClick", function()
+    local e = ns.GuildEvent(selectedId)
+    if e then ns.ShowRecapCopy(ns.EventText(e)) end
+  end)
+  UI.Tooltip(P.copy, "Copy for Discord", "The event picked, with who's going, as text to paste in Discord.")
   UI.PollsView.Build(page)
 
   -- Upcoming events.
@@ -399,6 +411,13 @@ local function Build(page)
       row:SetScript("OnClick", function(self)
         selectedId, view = self.item.id, "event"
         ns.RefreshPanel()
+      end)
+      UI.Tooltip(row, function() return row.item.title end, function()
+        local going, maybe = ns.EventNamesWith(row.item.id, "going"), ns.EventNamesWith(row.item.id, "maybe")
+        local lines = {}
+        lines[#lines + 1] = #going > 0 and ns.TF("Going (%d): %s", #going, table.concat(going, ", ")) or ns.T("Nobody going yet.")
+        if #maybe > 0 then lines[#lines + 1] = ns.TF("Maybe: %s", table.concat(maybe, ", ")) end
+        return table.concat(lines, "\n")
       end)
     end,
     function(row, e)

@@ -3100,4 +3100,12 @@ ns.LOCALES.esES = {
   ["Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most."] = "Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.",
   ["1 order waiting"] = "1 encargo pendiente",
   ["%d orders waiting"] = "%d encargos pendientes",
+  ["Going (%d): %s"] = "Van (%d): %s",
+  ["Maybe: %s"] = "Quizá: %s",
+  ["the next %d days"] = "los próximos %d días",
+  ["Nothing planned yet."] = "Todavía no hay nada previsto.",
+  ["Nobody going yet."] = "Todavía no va nadie.",
+  ["The event picked, with who's going, as text to paste in Discord."] = "El evento elegido, con quién va, como texto para pegar en Discord.",
+  ["Next 2 weeks for Discord"] = "2 semanas para Discord",
+  ["The raids and guild events of the next two weeks, as text to paste in Discord."] = "Las bandas y eventos de la hermandad de las próximas dos semanas, como texto para pegar en Discord.",
 }

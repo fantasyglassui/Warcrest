@@ -3091,3 +3091,11 @@
 3091	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.
 3092	1 Auftrag wartet
 3093	%d Aufträge warten
+3094	Dabei (%d): %s
+3095	Vielleicht: %s
+3096	die nächsten %d Tage
+3097	Noch nichts geplant.
+3098	Noch niemand dabei.
+3099	Die gewählte Veranstaltung mit allen, die dabei sind, als Text für Discord.
+3100	2 Wochen für Discord
+3101	Die Schlachtzüge und Gildenveranstaltungen der nächsten zwei Wochen als Text für Discord.

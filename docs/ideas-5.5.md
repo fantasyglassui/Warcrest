@@ -66,8 +66,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *Skipped: already there (Warcrest celebrates guild anniversaries when the member is online)*
 76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · *To do*
 77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *To do*
-78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · *To do*
-79. [S] **Who's going in the event tooltip.** Hover an event to see who's going and who's maybe. · *To do*
+78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · **Done**
+79. [S] **Who's going in the event tooltip.** Hover an event to see who's going and who's maybe. · **Done**
 80. [S] **Crafter online dot.** In Guild > Crafters, a green dot next to crafters who are online now. · *Skipped: already there (online crafters show in green, listed first)*
 81. [S] **Orders waiting on Home.** Crafters see "2 orders waiting" on Home. · **Done**
 82. [S] **World buff timers on Home.** When a world buff drop is announced, Home shows it for the next hour. · *To do*
@@ -77,7 +77,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 86. [M] **Profession gaps.** Guild > Crafters lists recipes nobody in the guild has shared yet, for common raid needs. · *To do*
 87. [M] **Mentor badge.** Buddies who saw a new member through two weeks get a small badge on their card. · *To do*
 88. [M] **Group board history.** The last few closed groups, so you can repost one quickly. · *To do*
-89. [M] **Guild calendar export.** A text list of the next two weeks of raids and events for Discord. · *To do*
+89. [M] **Guild calendar export.** A text list of the next two weeks of raids and events for Discord. · **Done**
 90. [M] **Welcome message.** Officers write a welcome text new members see once on Home. · *To do*
 91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · *To do*
 92. [M] **Event templates.** Save an event (PvP night, Onyxia run) as a template to repeat it. · *To do*
