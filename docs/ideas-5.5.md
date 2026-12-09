@@ -10,7 +10,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 2. [S] **Ganker warning.** When a Wanted player is spotted in your zone and you're under level 40, you get a red warning that always shows on screen, even with Wanted alerts set to chat only. · **Done**
 13. [S] **Kill of the week.** The weekly recap names one kill: the one that ended the longest enemy streak, or against the highest-level enemy. · *To do*
-15. [S] **Your PvP week on Home.** The PvP card shows your own kills and deaths this week next to the guild's. · *To do*
+15. [S] **Your PvP week on Home.** The PvP card shows your own kills and deaths this week next to the guild's. · **Done**
 21. [S] **Enemy notes.** Write a short private note on a Wanted player ("rogue, waits at the Crossroads"); it shows on their row and in their sighting alerts. Kept just for you. · *To do*
 27. [S] **Battles this week count.** PvP > Battles shows how many battles the guild won and lost this week at the top. · *To do*
 31. [M] **Escort requests.** A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click and gets a map mark. · *To do*
@@ -206,7 +206,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## UI and accessibility
 
-9. [S] **Reset countdown.** Home shows how long until the weekly reset. · *To do*
+9. [S] **Reset countdown.** Home shows how long until the weekly reset. · **Done**
 12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · *To do*
 20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · *To do*
 29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *To do*

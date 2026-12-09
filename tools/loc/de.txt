@@ -2963,3 +2963,10 @@
 2963	%d-mal bedankt
 2964	Danksagungen: %d Dank, an %s.
 2965	Danksagungen: %d Danke, an %s.
+2966	Reset in %s
+2967	%d T. %d Std.
+2968	Du: %s, %s
+2969	%d Kill
+2970	%d Kills
+2971	%d Tod
+2972	%d Tode

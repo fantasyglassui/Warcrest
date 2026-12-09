@@ -176,6 +176,10 @@ local function BuildPvP(page)
     n:SetPoint("TOPRIGHT", -16, -34 - (i - 1) * 22)
     c.rows[i] = { name = name, n = n }
   end
+  -- Your own week, under the guild's top three.
+  c.mine = UI.Label(c, "", "Small")
+  c.mine:SetPoint("BOTTOMLEFT", 16, 32)
+  c.mine:SetWordWrap(false)
   c.wanted = UI.Label(c, "", "Small")
   c.wanted:SetPoint("BOTTOMLEFT", 16, 14)
   c.wanted:SetWordWrap(false)
@@ -230,6 +234,7 @@ local function Layout(w, h)
     b.text:SetWidth(cw - 90)
   end
   P.pvp.wanted:SetWidth(cw - 32)
+  P.pvp.mine:SetWidth(cw - 32)
   P.dkp.repText:SetWidth(cw - 32)
   P.dkp.repBar:SetWidth(cw - 32)
   P.dkp.repFill:SetWidth(math.max(1, (cw - 32) * (P.repShare or 0)))
@@ -487,6 +492,18 @@ local function RefreshPoll()
   end
 end
 
+-- Your kills and deaths (to enemy players) between two times.
+function ns.MyPvPWeek(fromT, toT, kills)
+  local key, out = ns.Key(me()), { kills = 0, deaths = 0 }
+  for _, k in ipairs(kills or ns.QueryKills("all", fromT, toT)) do
+    if ns.Key(ns.KillingBlow(k) or "") == key then out.kills = out.kills + 1 end
+  end
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.t >= fromT and d.t < toT and ns.Key(d.who or "") == key then out.deaths = out.deaths + 1 end
+  end
+  return out
+end
+
 local function RefreshPvP()
   local c = P.pvp
   c.kicker:SetText(ns.Upper(ns.T("PvP this week")))
@@ -507,6 +524,9 @@ local function RefreshPvP()
       r.n:SetText("")
     end
   end
+  local mine = ns.MyPvPWeek(fromT, toT, kills)
+  c.mine:SetText(UI.Code("muted") .. ns.TF("You: %s, %s", ns.TP(mine.kills, "%d kill", "%d kills", mine.kills),
+    ns.TP(mine.deaths, "%d death", "%d deaths", mine.deaths)) .. "|r")
   local w = ns.WantedList()[1]
   if w then
     local where = w.seen and w.seen.zone or w.lastZone
@@ -590,6 +610,23 @@ local function Heading()
   return ns.TF(greet, me())
 end
 
+-- Seconds until the weekly reset: the game's own count when it has one, else the
+-- end of Warcrest's week (Tuesday).
+function ns.SecondsToReset()
+  local api = C_DateAndTime and C_DateAndTime.GetSecondsUntilWeeklyReset
+  local secs = api and tonumber(api())
+  if secs and secs > 0 then return math.floor(secs) end
+  local _, toT = ns.WeekRange(0)
+  return math.max(0, toT - GetServerTime())
+end
+
+-- "2 d 5 h", "5 h 20 min", "40 min".
+function ns.ResetText(secs)
+  local days, hours = math.floor(secs / 86400), math.floor(secs % 86400 / 3600)
+  if days >= 1 then return ns.TF("%d d %d h", days, hours) end
+  return ns.DurationText(secs)
+end
+
 local function Subtitle()
   local online, total = 0, 0
   for _, m in ipairs(ns.GetRoster()) do
@@ -603,6 +640,9 @@ local function Subtitle()
     local e = nextRaid()
     if e and date("%Y-%m-%d", e.start) == date("%Y-%m-%d") then text = text .. "  ·  " .. ns.T("raid tonight") end
   end
+  -- How long until the weekly reset (raid lockouts, and the week's numbers start over).
+  local left = ns.SecondsToReset()
+  if left > 0 then text = text .. "  ·  " .. ns.TF("reset in %s", ns.ResetText(left)) end
   -- Quiet hours on: say so, so missing banners don't look broken.
   if ns.InQuietHours and ns.InQuietHours() then
     text = text .. "  ·  " .. UI.Code("accent") .. ns.TF("quiet hours until %02d:00", tonumber(ns.db.quietTo) or 7) .. "|r"

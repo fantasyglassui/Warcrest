@@ -2963,3 +2963,10 @@
 2963	Agradecido %d veces
 2964	Agradecimientos: %d gracias, para %s.
 2965	Agradecimientos: %d gracias, para %s.
+2966	reinicio en %s
+2967	%d d %d h
+2968	Tú: %s, %s
+2969	%d muerte
+2970	%d muertes
+2971	%d caída
+2972	%d caídas

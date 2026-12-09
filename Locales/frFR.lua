@@ -2972,4 +2972,11 @@ ns.LOCALES.frFR = {
   ["Thanked %d times"] = "Remercié %d fois",
   ["Shout-outs: %d thank-you, to %s."] = "Remerciements : %d merci, à %s.",
   ["Shout-outs: %d thank-yous, to %s."] = "Remerciements : %d mercis, à %s.",
+  ["reset in %s"] = "réinitialisation dans %s",
+  ["%d d %d h"] = "%d j %d h",
+  ["You: %s, %s"] = "Toi : %s, %s",
+  ["%d kill"] = "%d élimination",
+  ["%d kills"] = "%d éliminations",
+  ["%d death"] = "%d mort",
+  ["%d deaths"] = "%d morts",
 }

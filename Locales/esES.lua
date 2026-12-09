@@ -2972,4 +2972,11 @@ ns.LOCALES.esES = {
   ["Thanked %d times"] = "Agradecido %d veces",
   ["Shout-outs: %d thank-you, to %s."] = "Agradecimientos: %d gracias, para %s.",
   ["Shout-outs: %d thank-yous, to %s."] = "Agradecimientos: %d gracias, para %s.",
+  ["reset in %s"] = "reinicio en %s",
+  ["%d d %d h"] = "%d d %d h",
+  ["You: %s, %s"] = "Tú: %s, %s",
+  ["%d kill"] = "%d muerte",
+  ["%d kills"] = "%d muertes",
+  ["%d death"] = "%d caída",
+  ["%d deaths"] = "%d caídas",
 }

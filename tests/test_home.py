@@ -82,3 +82,27 @@ def test_home_cards():
     assert "Which night?" in texts
     assert "Next step" in texts                       # Getting started isn't finished
     assert not bob.errors()
+
+
+def test_reset_countdown_and_your_pvp_week():
+    guild = ready()
+    alice = guild["Alice"]
+    _, to_t, _ = alice.ns.WeekRange(0)
+    now = alice.lua.eval("GetServerTime()")
+    # Without the game's count, the end of the week.
+    assert alice.ns.SecondsToReset() == to_t - now
+    alice.run("C_DateAndTime.GetSecondsUntilWeeklyReset = function() return 2 * 86400 + 5 * 3600 + 30 end")
+    assert alice.ns.SecondsToReset() == 2 * 86400 + 5 * 3600 + 30
+    assert alice.ns.ResetText(alice.ns.SecondsToReset()) == "2 d 5 h"
+    assert alice.ns.ResetText(3 * 3600 + 20 * 60) == "3 h 20 min"
+    from_t = to_t - 7 * 86400
+    for i, killers in enumerate(('"Alice"', '"Alice"', '"Cara"')):
+        alice.ns.MergeKill(alice.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc%d", zone = "Duskwood", killers = { %s } }'
+                                          % (now - 60 * (i + 1), i, killers)))
+    alice.lua.eval('function(ns, t) table.insert(ns.db.deathLog, { t = t, kind = "pvp", who = "Alice", killer = "Grak" }) end')(alice.ns, now - 30)
+    mine = alice.ns.MyPvPWeek(from_t, to_t)
+    assert (mine.kills, mine.deaths) == (2, 1)
+    alice.ns.OpenPanel("home")
+    panel = alice.lua.eval("WarcrestPanel")
+    assert "reset in 2 d 5 h" in panel.subheading.GetText(panel.subheading)
+    assert not alice.errors()

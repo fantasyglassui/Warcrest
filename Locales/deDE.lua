@@ -2972,4 +2972,11 @@ ns.LOCALES.deDE = {
   ["Thanked %d times"] = "%d-mal bedankt",
   ["Shout-outs: %d thank-you, to %s."] = "Danksagungen: %d Dank, an %s.",
   ["Shout-outs: %d thank-yous, to %s."] = "Danksagungen: %d Danke, an %s.",
+  ["reset in %s"] = "Reset in %s",
+  ["%d d %d h"] = "%d T. %d Std.",
+  ["You: %s, %s"] = "Du: %s, %s",
+  ["%d kill"] = "%d Kill",
+  ["%d kills"] = "%d Kills",
+  ["%d death"] = "%d Tod",
+  ["%d deaths"] = "%d Tode",
 }
