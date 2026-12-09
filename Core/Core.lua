@@ -976,6 +976,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.QuoteCommand then ns.QuoteCommand(input:match("^%s*%S+%s+(.-)%s*$")) end
   elseif msg:find("^unquote") then
     if ns.UnquoteCommand then ns.UnquoteCommand(input:match("^%s*%S+%s+(%S+)")) end
+  elseif msg == "feed" or msg == "killfeed" then
+    if ns.ToggleKillFeed then ns.ToggleKillFeed() end
   elseif msg == "bring" or msg == "shopping" then
     if ns.ShowShoppingList then ns.ShowShoppingList() end
   elseif msg == "escort" then

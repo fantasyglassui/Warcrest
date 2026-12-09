@@ -98,6 +98,35 @@ function ns.StreakEnders(fromT, toT, n)
   return out
 end
 
+-- How often a guildmate at max level killed an enemy who had just (within 30
+-- minutes) killed a guildmate under level 40. Levels are today's, from the roster.
+function ns.LowbiesAvenged(fromT, toT, kills)
+  kills = kills or ns.QueryKills("all", fromT, toT)
+  local maxLevel = ns.MaxLevel and ns.MaxLevel() or 60
+  local lowDeaths = {} -- enemy key -> { times they killed a low-level guildmate }
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.killer and d.killer ~= "" and d.t >= fromT - 1800 and d.t < toT then
+      local m = ns.Member(d.who)
+      if m and (m.level or 0) > 0 and m.level < 40 then
+        local k = ns.Key(Ambiguate(d.killer, "short"))
+        lowDeaths[k] = lowDeaths[k] or {}
+        table.insert(lowDeaths[k], d.t)
+      end
+    end
+  end
+  local n = 0
+  for _, k in ipairs(kills) do
+    local kb = ns.KillingBlow(k)
+    local m = kb and ns.Member(kb)
+    if m and (m.level or 0) >= maxLevel then
+      for _, t in ipairs(lowDeaths[ns.Key(Ambiguate(k.victim or "", "short"))] or {}) do
+        if t <= k.t and k.t - t <= 1800 then n = n + 1 break end
+      end
+    end
+  end
+  return n
+end
+
 -- Everything the recap says about one week. offset -1 = last week, 0 = this week so far.
 function ns.WeeklyRecap(offset)
   local fromT, toT, week = ns.WeekRange(offset or -1)
@@ -194,6 +223,9 @@ function ns.WeeklyRecap(offset)
       end
     end
   end
+  -- Lowbies protected: level 60s killing an enemy within 30 minutes of that
+  -- enemy killing a guildmate under level 40.
+  r.lowbies = ns.LowbiesAvenged(fromT, toT, kills)
   -- Shout-outs: who was thanked, most first.
   r.thanks, r.thanked = 0, {}
   local byWho = {}
@@ -241,6 +273,10 @@ function ns.RecapLines(r)
   if r.rivalOfWeek then
     local g = r.rivalOfWeek
     lines[#lines + 1] = ns.TF("Most fought: <%s>, we killed %d, they killed %d.", g.guild, g.kills, g.deaths)
+  end
+  if (r.lowbies or 0) > 0 then
+    lines[#lines + 1] = ns.TP(r.lowbies, "Lowbies avenged: once, a max-level guildmate got the enemy who had just killed someone under level 40.",
+      "Lowbies avenged: %d times, max-level guildmates got the enemy who had just killed someone under level 40.", r.lowbies)
   end
   if (r.helpCalls or 0) > 0 then
     lines[#lines + 1] = ns.TP(r.helpers, "Calls for help answered: %d, by %d guildmate.",

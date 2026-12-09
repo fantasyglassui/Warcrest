@@ -3198,3 +3198,14 @@
 3198	Mató a %d miembros de la hermandad esta semana
 3199	Rompedor de rachas: %s · 1 racha enemiga rota
 3200	Rompedor de rachas: %s · %d rachas enemigas rotas
+3201	%s mató a %s
+3202	Muertes de la hermandad
+3203	Aún no hay muertes de la hermandad.
+3204	Cronología
+3205	Cada muerte de esta batalla en orden, como texto para copiar.
+3206	(con %s)
+3207	%s murió
+3208	La rencilla continúa.
+3209	Novatos vengados: una vez, un miembro de nivel máximo atrapó al enemigo que acababa de matar a alguien por debajo del nivel 40.
+3210	Novatos vengados: %d veces, miembros de nivel máximo atraparon al enemigo que acababa de matar a alguien por debajo del nivel 40.
+3211	una ventanita con las diez últimas muertes de la hermandad; sigue abierta hasta que la cierres

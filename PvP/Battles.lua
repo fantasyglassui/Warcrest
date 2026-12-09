@@ -64,10 +64,11 @@ function ns.Battles()
     local b = open[e.zone]
     if b and e.t - b.to > GAP then close(b); b = nil end
     if not b then
-      b = { zone = e.zone, from = e.t, to = e.t, ours = {}, theirs = {}, ourKills = 0, theirKills = 0, events = 0 }
+      b = { zone = e.zone, from = e.t, to = e.t, ours = {}, theirs = {}, ourKills = 0, theirKills = 0, events = 0, log = {} }
       open[e.zone] = b
     end
     b.to, b.events = e.t, b.events + 1
+    b.log[#b.log + 1] = e
     if e.kill then
       local k = e.kill
       local kb = ns.KillingBlow(k)
@@ -149,6 +150,28 @@ function ns.BattleReportLines(b)
     ns.T(result == "won" and "We won." or (result == "lost" and "They won." or "Dead even.")),
   }
   return lines
+end
+
+-- The battle as a timeline, oldest first: "20:01  Bob killed Grak".
+function ns.BattleTimeline(b)
+  local out = {}
+  for _, e in ipairs(b.log or {}) do
+    local when = date("%H:%M", e.t)
+    if e.kill then
+      local kb = ns.KillingBlow(e.kill) or "?"
+      local line = ns.TF("%s killed %s", Ambiguate(kb, "short"), e.kill.victim or "?")
+      local helpers = {}
+      for _, n in ipairs(e.kill.killers or {}) do if n ~= kb then helpers[#helpers + 1] = Ambiguate(n, "short") end end
+      if #helpers > 0 then line = line .. " " .. ns.TF("(with %s)", table.concat(helpers, ", ")) end
+      out[#out + 1] = when .. "  " .. line
+    else
+      local d = e.death
+      out[#out + 1] = when .. "  " .. (d.killer and d.killer ~= ""
+        and ns.TF("%s killed %s", Ambiguate(d.killer, "short"), Ambiguate(d.who, "short"))
+        or ns.TF("%s died", Ambiguate(d.who, "short")))
+    end
+  end
+  return out
 end
 
 -- The report as plain text to paste in Discord.

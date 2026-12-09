@@ -90,6 +90,16 @@ function M.Build(page)
     end
   end)
   UI.Tooltip(d.copy, "Copy for Discord", "This battle's report as text you can copy and paste in Discord.")
+  -- Every kill and death of the battle, in order.
+  d.timeline = UI.Button(d, "Timeline", INNER)
+  d.timeline:SetHeight(26)
+  d.timeline:SetPoint("BOTTOMLEFT", 14, 120)
+  d.timeline:SetScript("OnClick", function()
+    for _, b in ipairs(ns.Battles()) do
+      if b.id == selected then ns.ShowRecapCopy(table.concat(ns.BattleTimeline(b), "\n")) end
+    end
+  end)
+  UI.Tooltip(d.timeline, "Timeline", "Every kill and death of this battle in order, as text you can copy.")
   d.how = UI.Label(d, "Kills and guild deaths close together in one zone make a battle. Everyone who was in it gets a short report when it's over. Next to each name: kills/deaths.", "MutedSmall")
   d.how:SetPoint("BOTTOMLEFT", 14, 14)
   d.how:SetWidth(INNER)
@@ -126,6 +136,7 @@ function M.Refresh()
   local d = M.detail
   d.copy:SetShown(found ~= nil)
   d.line:SetShown(found ~= nil)
+  d.timeline:SetShown(found ~= nil)
   if not found then
     d.label:SetText("")
     d.name:SetText(ns.T("No battle selected"))

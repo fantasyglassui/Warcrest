@@ -176,3 +176,23 @@ def test_pvp_partner_on_the_player_profile():
     text = re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", card.pvpLines.GetText(card.pvpLines))
     assert "Fights alongside: Bob, 2 kills together" in text
     assert not a.errors()
+
+
+def test_kill_feed_window():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    now = int(guild.clock)
+    for i in range(12):
+        add(a, now - 1000 + i * 60, "Foe%d" % i, ["Bob"])
+    lines = [re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", x) for x in a.ns.KillFeedLines(10).values()]
+    assert len(lines) == 10 and lines[0].endswith("Bob killed Foe11")
+    a.run('SlashCmdList.WARCREST("feed")')
+    win = a.lua.eval("WarcrestKillFeed")
+    assert win.IsShown(win) and a.ns.db.killFeed
+    assert "Foe11" in win.rows[1].GetText(win.rows[1])
+    add(a, now + 5, "Grak", ["Alice"])
+    guild.run(3)
+    assert "Grak" in win.rows[1].GetText(win.rows[1])
+    a.run('SlashCmdList.WARCREST("feed")')
+    assert not win.IsShown(win) and not a.ns.db.killFeed
+    assert not a.errors()

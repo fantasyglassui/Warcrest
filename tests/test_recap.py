@@ -173,3 +173,28 @@ def test_kd_most_fought_guild_and_help_calls_in_the_recap():
     assert "Guild K/D: 3.00." in text
     assert "Most fought: <Horde Raiders>, we killed 3, they killed 1." in text
     assert "Calls for help answered: 1, by 1 guildmate." in text
+
+
+def test_lowbies_avenged_in_the_recap():
+    guild = Guild([("Alice", 1, "WARRIOR", 60), ("Bob", 3, "MAGE", 30), ("Cara", 3, "ROGUE", 60)])
+    alice = guild["Alice"]
+    t = int(guild.clock)
+
+    def kill(at, victim, killer):
+        alice.ns.MergeKill(alice.lua.eval('{ t = %d, kind = "kill_world", victim = "%s", zone = "STV", level = 60, killers = { "%s" } }'
+                                          % (at, victim, killer)))
+
+    def death(at, who, killer):
+        alice.ns.MergeDeath(alice.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "STV", killer = "%s" }'
+                                           % (at, who, killer)))
+    death(t - 600, "Bob", "Grak-Realm")      # Bob (30) is ganked...
+    kill(t - 300, "Grak", "Alice")            # ...and Alice (60) gets him
+    death(t - 600, "Cara", "Zug-Realm")       # Cara is 60: not a lowbie
+    kill(t - 200, "Zug", "Alice")
+    death(t - 9000, "Bob", "Vex-Realm")       # too long before
+    kill(t - 100, "Vex", "Cara")
+    r = alice.ns.WeeklyRecap(0)
+    assert r.lowbies == 1
+    lines = alice.ns.RecapLines(r)
+    text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
+    assert "Lowbies avenged: once" in text

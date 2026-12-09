@@ -96,6 +96,7 @@ UI\Panel.lua
 UI\Tabs\Home.lua
 UI\RecapPage.lua
 UI\HelpCall.lua
+UI\KillFeed.lua
 UI\AlertLog.lua
 UI\Tabs\Roster.lua
 UI\Tabs\RaidPlanView.lua

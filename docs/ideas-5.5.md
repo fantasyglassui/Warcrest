@@ -35,12 +35,12 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 58. [M] **Night watch roster.** Guildmates can tick "on call" for help calls; Home shows how many are on call now. · *Skipped: needs a new shared on-call status for everyone; calls for help already reach every guildmate online with Warcrest, and they can choose to hear only low-level calls*
 59. [M] **Battle MVP.** Battle reports name the guildmate with the most assists, not just the top killer. · **Done** (named for the most assists, 2 or more)
 60. [M] **Wanted reasons.** Officers can add a short public reason to a Wanted player ("camps the Searing Gorge flight path"). · *Skipped: would need a new shared record kind; the bounty note and private enemy notes cover it*
-61. [M] **Kill feed window.** A small movable window with the last ten guild kills, for streamers. · *To do*
-62. [M] **Protect the lowbies.** A weekly count of how many times level 60s killed an enemy that had just killed a low-level guildmate. · *To do*
-63. [M] **War declarations.** Officers write a short reason when marking a rival, shown on the Guild wars row. · *To do*
-64. [M] **Revenge chain.** When a revenge kill is itself avenged, the alert says so ("the feud goes on"). · *To do*
-65. [L] **PvP night planner.** A guild event type with a target zone and a gathering point. · *To do*
-66. [L] **Kill replays.** A short text timeline of a battle: who killed whom, in order. · *To do*
+61. [M] **Kill feed window.** A small movable window with the last ten guild kills, for streamers. · **Done** (/wc feed; it stays where you drag it and reopens after a reload)
+62. [M] **Protect the lowbies.** A weekly count of how many times level 60s killed an enemy that had just killed a low-level guildmate. · **Done** (a line in the weekly recap; levels are today's, from the roster)
+63. [M] **War declarations.** Officers write a short reason when marking a rival, shown on the Guild wars row. · *Skipped: would need a new shared record kind for one line of text; the rival list and the recap's war lines already say who the guild is at war with*
+64. [M] **Revenge chain.** When a revenge kill is itself avenged, the alert says so ("the feud goes on"). · **Done** (the revenge alert adds "The feud goes on." when we'd killed them shortly before)
+65. [L] **PvP night planner.** A guild event type with a target zone and a gathering point. · *Skipped: guild events already have a PvP type, and the target zone and meeting point fit in its notes*
+66. [L] **Kill replays.** A short text timeline of a battle: who killed whom, in order. · **Done** (Timeline button on PvP > Battles)
 67. [S] **K/D in the recap.** The recap shows the guild's K/D for the week. · **Done**
 68. [S] **Help calls in the recap.** How many calls for help there were and how many were answered. · **Done**
 69. [S] **Quiet help calls at max level.** Option to only hear calls for help from guildmates below a level you pick. · **Done**

@@ -3198,3 +3198,14 @@
 3198	Hat diese Woche %d Gildenmitglieder getötet
 3199	Serienbrecher: %s · 1 feindliche Serie beendet
 3200	Serienbrecher: %s · %d feindliche Serien beendet
+3201	%s hat %s getötet
+3202	Gilden-Kills
+3203	Noch keine Gilden-Kills.
+3204	Zeitleiste
+3205	Jeder Kill und Tod dieser Schlacht der Reihe nach, als Text zum Kopieren.
+3206	(mit %s)
+3207	%s ist gestorben
+3208	Die Fehde geht weiter.
+3209	Niedrigstufige gerächt: einmal hat ein Gildenmitglied auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
+3210	Niedrigstufige gerächt: %d-mal haben Gildenmitglieder auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
+3211	ein kleines Fenster mit den letzten zehn Gilden-Kills; es bleibt offen, bis du es schließt

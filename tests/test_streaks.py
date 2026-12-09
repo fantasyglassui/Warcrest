@@ -77,9 +77,23 @@ def test_revenge():
     live_kill(guild, "Alice", "Ganker")
     lines = bob.said("Revenge")
     assert len(lines) == 1 and "Alice killed Ganker, who killed Mira 4 minutes ago" in lines[0]
+    assert "feud" not in lines[0]
     guild.jump(60)
     live_kill(guild, "Bob", "Ganker")          # the same death is only avenged once
     assert bob.said("Revenge") == []
+
+
+def test_a_feud_goes_on():
+    guild = Guild(MEMBERS)
+    bob = guild["Bob"]
+    live_kill(guild, "Alice", "Ganker")            # we kill him...
+    guild.jump(300)
+    live_death(guild, "Mira", "Ganker-Stormrage")  # ...he pays Mira back...
+    guild.jump(120)
+    bob.said()
+    live_kill(guild, "Bob", "Ganker")              # ...and Bob avenges her
+    lines = bob.said("Revenge")
+    assert len(lines) == 1 and lines[0].endswith("The feud goes on.")
 
 
 def test_revenge_on_your_own_killer_and_old_deaths():
