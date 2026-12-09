@@ -2972,3 +2972,13 @@
 2972	%d caídas
 2973	Muerte de la semana: %s mató a %s y acabó con una racha de %d compañeros muertos.
 2974	Muerte de la semana: %s mató a %s (nivel %d).
+2975	Todavía no hay alertas.
+2976	La última alerta:
+2977	Las últimas %d alertas:
+2978	Muertes JcJ: %d este mes, %d en total. Caídas: %d. K/D %s. Mejor racha: %d.
+2979	Reputación de hermandad: %s, %s (%s hoy).
+2980	Noches de banda en 30 días: %d de %d. Jefes: %d. Objetos ganados: %d. DKP: %d.
+2981	Logros: %d.
+2982	Tus números:
+2983	tus propios números en el chat: JcJ, reputación, bandas, botín
+2984	las últimas alertas otra vez, si un aviso pasó demasiado rápido

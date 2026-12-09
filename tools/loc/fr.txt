@@ -2972,3 +2972,13 @@
 2972	%d morts
 2973	Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.
 2974	Élimination de la semaine : %s a tué %s (niveau %d).
+2975	Aucune alerte pour l'instant.
+2976	La dernière alerte :
+2977	Les %d dernières alertes :
+2978	Éliminations JcJ : %d ce mois-ci, %d au total. Morts : %d. K/D %s. Meilleure série : %d.
+2979	Réputation de guilde : %s, %s (%s aujourd'hui).
+2980	Soirées de raid en 30 jours : %d sur %d. Boss : %d. Objets gagnés : %d. DKP : %d.
+2981	Hauts faits : %d.
+2982	Tes chiffres :
+2983	tes propres chiffres dans le chat : JcJ, réputation, raids, butin
+2984	les dernières alertes à nouveau, si une bannière est passée trop vite

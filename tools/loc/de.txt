@@ -2972,3 +2972,13 @@
 2972	%d Tode
 2973	Kill der Woche: %s hat %s getötet und eine Serie von %d getöteten Gildenmitgliedern beendet.
 2974	Kill der Woche: %s hat %s getötet (Stufe %d).
+2975	Noch keine Alarme.
+2976	Der letzte Alarm:
+2977	Die letzten %d Alarme:
+2978	PvP-Kills: %d diesen Monat, %d insgesamt. Tode: %d. K/D %s. Beste Serie: %d.
+2979	Gildenruf: %s, %s (%s heute).
+2980	Schlachtzugsabende in 30 Tagen: %d von %d. Bosse: %d. Gewonnene Gegenstände: %d. DKP: %d.
+2981	Erfolge: %d.
+2982	Deine Zahlen:
+2983	deine eigenen Zahlen im Chat: PvP, Ruf, Schlachtzüge, Beute
+2984	die letzten Alarme noch einmal, falls ein Banner zu schnell vorbei war

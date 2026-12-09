@@ -664,6 +664,7 @@ end
 -- and the sound; title overrides the heading.
 -- who: the guildmate it's about, for their rep border on the banner.
 function ns.Notify(chat, warning, sound, force, kind, title, who)
+  ns.LogAlert(chat, kind)
   if not force and ns.IsQuiet() then
     if #held < MAX_HELD then held[#held + 1] = { chat = chat, kind = kind } end
     return
@@ -686,6 +687,32 @@ function ns.Notify(chat, warning, sound, force, kind, title, who)
   elseif ns.PlayAlertSound then
     ns.PlayAlertSound(kind)
   end
+end
+
+-- The last alerts, newest last, so a banner that went by too fast can be read
+-- again (/warcrest last). Kept between sessions.
+local ALERT_LOG_MAX = 50
+function ns.LogAlert(chat, kind)
+  if not ns.db then return end
+  local log = ns.db.alertLog
+  if type(log) ~= "table" then log = {}; ns.db.alertLog = log end
+  log[#log + 1] = { t = GetServerTime(), text = tostring(chat or ""), kind = kind }
+  while #log > ALERT_LOG_MAX do table.remove(log, 1) end
+end
+
+function ns.AlertLog() return type(ns.db.alertLog) == "table" and ns.db.alertLog or {} end
+
+-- Print the last n alerts again, oldest first.
+function ns.ShowLastAlerts(n)
+  local log = ns.AlertLog()
+  if #log == 0 then ns.Say(ns.T("No alerts yet.")) return 0 end
+  n = math.min(#log, n or 5)
+  ns.Say(ns.TP(n, "The last alert:", "The last %d alerts:", n))
+  for i = #log - n + 1, #log do
+    local a = log[i]
+    print("   " .. "|cff8a8f98" .. date("%H:%M", a.t) .. "|r  " .. a.text)
+  end
+  return n
 end
 
 -- "5 guild kills, 2 members down": what came in while you were quiet, by kind.
@@ -897,6 +924,10 @@ SlashCmdList.WARCREST = function(input)
     -- /warcrest thanks Name [what for]: a shout-out for a guildmate.
     local who, why = input:match("^%s*%S+%s+(%S+)%s*(.-)%s*$")
     if ns.Thank then ns.Thank(who, why) end
+  elseif msg == "last" or msg:find("^last %d+$") then
+    ns.ShowLastAlerts(tonumber(msg:match("%d+")) or 5)
+  elseif msg == "stats" or msg == "mystats" then
+    if ns.ShowMyStats then ns.ShowMyStats() end
   elseif msg == "levelling" or msg == "leveling" or msg == "partners" then
     if ns.OpenPanel then ns.OpenPanel("partners") end
   elseif msg == "polls" or msg == "poll" then

@@ -183,7 +183,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 ## Alerts
 
 14. [S] **Fewer alerts about one player.** Right-click menu on a banner adds "Mute alerts about them for today", for a guildmate who's farming the same enemy all evening. · *To do*
-24. [S] **Repeat the last alert.** /wc last shows the last few alerts again, for when a banner went by too fast. · *To do*
+24. [S] **Repeat the last alert.** /wc last shows the last few alerts again, for when a banner went by too fast. · **Done**
 40. [S] **Alert history page.** Settings > Alerts gets a list of the last 50 alerts with times, so nothing is missed. · *To do*
 178. [S] **Quieter level-ups for alts.** Level-up alerts skip known alts of max-level mains. · *To do*
 183. [S] **Test each alert kind.** A small Test button next to every alert in Settings > Sounds, so you hear and see it before a real one comes. · *To do*
@@ -208,7 +208,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 9. [S] **Reset countdown.** Home shows how long until the weekly reset. · **Done**
 12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · *To do*
-20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · *To do*
+20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · **Done**
 29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *To do*
 37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *To do*
 176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · *To do*

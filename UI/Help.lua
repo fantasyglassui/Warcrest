@@ -114,6 +114,8 @@ local TOPICS = {
     CMD("/warcrest polls", "guild polls"),
     CMD("/warcrest levelling", "guildmates online near your level"),
     CMD("/warcrest thanks Name [what for]", "thank a guildmate; it shows on their player card"),
+    CMD("/warcrest stats", "your own numbers in chat: PvP, rep, raids, loot"),
+    CMD("/warcrest last", "the last few alerts again, if a banner went by too fast"),
     CMD("/warcrest orders", "your crafting orders"),
     CMD("/warcrest flex", "show your title off to everyone nearby"),
     CMD("/warcrest inactive", "members who haven't logged in lately (officers)"),
