@@ -3466,4 +3466,5 @@ ns.LOCALES.esES = {
   ["set your rules with Promotion rules on the Roster, then pick Ready for promotion."] = "fija tus reglas con Reglas de ascenso en la lista de miembros y elige Para ascender.",
   ["Guild texts:"] = "Textos de la hermandad:",
   ["/wc welcome set and /wc rules set for new members; /wc quote pins a guild chat line to Home."] = "/wc welcome set y /wc rules set para los nuevos miembros; /wc quote fija una línea del chat de hermandad en Inicio.",
+  ["The Warcrest website: /wc export makes a code with your guild's roster, DKP, raids and PvP to paste on www.warcrest-addon.com."] = "La web de Warcrest: /wc export crea un código con la lista, los DKP, las bandas y el JcJ de tu hermandad para pegarlo en www.warcrest-addon.com.",
 }

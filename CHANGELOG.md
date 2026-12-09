@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.5.0 (not released yet)
+## 5.5.0
 ### Guild life
 - **Getting started** has a sixth step: thank a guildmate.
 - **Say thanks.** `/wc thanks Name [what for]`, or **Say thanks** on a guildmate's player card. They hear about it, their card shows how many thanks they've had, and the weekly recap lists them.
@@ -114,6 +114,10 @@
 - Hover the rep line on a player card for their rep in **each of the last 8 weeks**.
 - Hover a name on **Most rep** for where their rep came from. Within 500 rep of your next rank, you get a **reminder** once a day.
 - Rep tooltips show today's rep by source and roughly how many days to your next rank.
+
+### The Warcrest website
+- **Your guild on the website** (https://www.warcrest-addon.com): raid sign-ups and groups, loot and DKP, the roster, PvP and each character's gear, plus a Discord bot that posts your raids with sign-up buttons.
+- `/wc export` makes a code with the guild's roster, DKP, rep, titles, raids, events and PvP to paste on the site's **Upload** page. Warcrest also keeps it when you log out, so the optional companion app can upload it for you. Warcrest itself never goes online.
 
 ### Fixes
 - Loot: the search hints and the DKP rules line ("10% decay · open bids") are now translated, and the French "Award DKP" heading no longer runs into its hint.

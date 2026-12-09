@@ -3457,3 +3457,4 @@
 3457	fija tus reglas con Reglas de ascenso en la lista de miembros y elige Para ascender.
 3458	Textos de la hermandad:
 3459	/wc welcome set y /wc rules set para los nuevos miembros; /wc quote fija una línea del chat de hermandad en Inicio.
+3460	La web de Warcrest: /wc export crea un código con la lista, los DKP, las bandas y el JcJ de tu hermandad para pegarlo en www.warcrest-addon.com.

@@ -11,7 +11,8 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
-  { version = "5.5.0", date = "", items = {
+  { version = "5.5.0", date = "Dec 9, 2026", items = {
+    "The Warcrest website: /wc export makes a code with your guild's roster, DKP, raids and PvP to paste on www.warcrest-addon.com.",
     "Say thanks: /wc thanks Name, or Say thanks on a player card. Thanks show on the card and in the weekly recap.",
     "Home: new members, birthdays, world buffs, the weekly reset, orders waiting, and your own PvP week.",
     "Guild quotes: officers pin guild chat lines with /wc quote, and Home shows one a day.",

@@ -3457,3 +3457,4 @@
 3457	fixe tes règles avec Règles de promotion dans la liste des membres, puis choisis À promouvoir.
 3458	Textes de guilde :
 3459	/wc welcome set et /wc rules set pour les nouveaux membres ; /wc quote épingle une ligne du chat de guilde sur l'Accueil.
+3460	Le site Warcrest : /wc export crée un code avec la liste, les DKP, les raids et le JcJ de ta guilde, à coller sur www.warcrest-addon.com.

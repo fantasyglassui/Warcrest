@@ -3466,4 +3466,5 @@ ns.LOCALES.deDE = {
   ["set your rules with Promotion rules on the Roster, then pick Ready for promotion."] = "lege deine Regeln mit Beförderungsregeln im Mitgliederverzeichnis fest und wähle dann Zu befördern.",
   ["Guild texts:"] = "Gildentexte:",
   ["/wc welcome set and /wc rules set for new members; /wc quote pins a guild chat line to Home."] = "/wc welcome set und /wc rules set für neue Mitglieder; /wc quote heftet eine Zeile aus dem Gildenchat an Start.",
+  ["The Warcrest website: /wc export makes a code with your guild's roster, DKP, raids and PvP to paste on www.warcrest-addon.com."] = "Die Warcrest-Website: /wc export erstellt einen Code mit Mitgliederliste, DKP, Schlachtzügen und PvP deiner Gilde, den du auf www.warcrest-addon.com einfügst.",
 }

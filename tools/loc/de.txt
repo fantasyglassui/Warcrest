@@ -3457,3 +3457,4 @@
 3457	lege deine Regeln mit Beförderungsregeln im Mitgliederverzeichnis fest und wähle dann Zu befördern.
 3458	Gildentexte:
 3459	/wc welcome set und /wc rules set für neue Mitglieder; /wc quote heftet eine Zeile aus dem Gildenchat an Start.
+3460	Die Warcrest-Website: /wc export erstellt einen Code mit Mitgliederliste, DKP, Schlachtzügen und PvP deiner Gilde, den du auf www.warcrest-addon.com einfügst.
