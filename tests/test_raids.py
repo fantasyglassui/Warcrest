@@ -138,3 +138,21 @@ def test_new_season_keeps_balances_and_trims_history():
     assert {n: bal(guild, n, "Bob") for n in before} == before
     assert guild["Bob"].ns.CurrentSeason().name == "Season 2"
     assert size(guild["Bob"]) < big / 2
+
+
+def test_raids_you_havent_answered():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"].ns
+    ev = a.CreateRaid("Molten Core", int(guild.clock) + 3600, "")
+    a.CreateRaid("Onyxia", int(guild.clock) + 7200, "")
+    guild.run(3)
+    bob = guild["Bob"]
+    assert len(bob.ns.UnansweredRaids()) == 2
+    bob.ns.SignUp(ev.id, "decline", "dps")
+    guild.run(2)
+    left = bob.ns.UnansweredRaids()
+    assert len(left) == 1 and left[1].title == "Onyxia"
+    bob.ns.OpenPanel("raids")
+    panel = bob.lua.eval("WarcrestPanel")
+    assert "you haven't answered 1" in panel.subheading.GetText(panel.subheading)
+    assert not bob.errors()

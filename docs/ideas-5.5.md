@@ -102,7 +102,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 3. [M] **Loot history per item.** Click an item in Loot > Loot history to see everyone who has won it, for how much, and who still has it on their wishlist. · **Done**
 4. [S] **Last price on the wishlist.** Each item on the guild wishlist shows what it last went for in DKP, so you know what to save. · **Done**
 5. [M] **Fair bench rotation.** The raid plan shows how often each sign-up sat on the bench in the last raid nights, and Auto-fill benches those who've sat out least. · **Done**
-16. [S] **Sign-ups you missed.** The Raids page shows a small "You haven't answered" mark on upcoming raids you haven't signed up for. · *To do*
+16. [S] **Sign-ups you missed.** The Raids page shows a small "You haven't answered" mark on upcoming raids you haven't signed up for. · **Done**
 22. [S] **Bring list in the raid card.** Home's raid card lists the consumables your role usually needs for that raid (fire resistance for Molten Core, and so on). · *To do*
 26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · **Done**
 32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · *To do*
@@ -209,7 +209,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 9. [S] **Reset countdown.** Home shows how long until the weekly reset. · **Done**
 12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · *To do*
 20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · **Done**
-29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *To do*
+29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *Skipped: already works, the window reopens where you left it*
 37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *To do*
 176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · *To do*
 177. [S] **Bigger text on cards.** The text size setting also covers the player card and banners. · *To do*

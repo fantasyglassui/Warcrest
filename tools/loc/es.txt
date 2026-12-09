@@ -3001,3 +3001,6 @@
 3001	Si %d gana: te quedan %d DKP
 3002	Si %d gana: te quedan al menos %d DKP
 3003	Doble clic para ver su ficha de jugador.
+3004	Sin responder
+3005	1 sin tu respuesta
+3006	%d sin tu respuesta

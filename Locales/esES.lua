@@ -3010,4 +3010,7 @@ ns.LOCALES.esES = {
   ["If %d wins: %d DKP left"] = "Si %d gana: te quedan %d DKP",
   ["If %d wins: at least %d DKP left"] = "Si %d gana: te quedan al menos %d DKP",
   ["Double-click for their player card."] = "Doble clic para ver su ficha de jugador.",
+  ["Not answered"] = "Sin responder",
+  ["you haven't answered 1"] = "1 sin tu respuesta",
+  ["you haven't answered %d"] = "%d sin tu respuesta",
 }

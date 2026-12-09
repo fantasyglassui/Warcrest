@@ -3001,3 +3001,6 @@
 3001	Wenn %d gewinnt: %d DKP übrig
 3002	Wenn %d gewinnt: mindestens %d DKP übrig
 3003	Doppelklick für die Spielerkarte.
+3004	Nicht geantwortet
+3005	1 noch nicht beantwortet
+3006	%d noch nicht beantwortet
