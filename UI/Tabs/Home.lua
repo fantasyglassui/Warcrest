@@ -711,7 +711,12 @@ function ns.HomeNews()
     if a.t < since or i > 20 then break end
     local def = ns.Achievement(a.id)
     if def then
-      items[#items + 1] = { t = a.t, text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r") }
+      local text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r")
+      -- A new title in the last three days: say so.
+      if def.title and GetServerTime() - a.t < 3 * 86400 then
+        text = ns.TF("%s earned the title %s", a.name, UI.Code("accent") .. ns.T(def.title) .. "|r")
+      end
+      items[#items + 1] = { t = a.t, text = text }
     end
   end
   -- World buffs dropped in the last hour (short names: the card is narrow).

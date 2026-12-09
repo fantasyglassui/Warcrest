@@ -175,8 +175,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · *To do*
 157. [S] **Share progress.** Shift-click an achievement to put its name and your progress in the chat box. · **Done** (it goes in the chat box; nothing is sent until you press Enter)
 158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · **Done** (all time joins this month and this season)
-159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · *To do*
-160. [S] **New titles on Home.** Titles earned in the last three days show on Home's news. · *To do*
+159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · **Done** (how many have earned it and how many wear it)
+160. [S] **New titles on Home.** Titles earned in the last three days show on Home's news. · **Done** ("Cara earned the title Should Be Asleep" for three days)
 172. [S] **Help calls as a rep source.** Answered calls for help show as their own line in the rep breakdown. · *To do*
 173. [M] **Weekly rep winner.** The weekly recap names the guildmate who earned the most rep. · *To do*
 

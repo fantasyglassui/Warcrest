@@ -3341,4 +3341,6 @@ ns.LOCALES.esES = {
   ["earned %s"] = "conseguido el %s",
   ["earned"] = "conseguido",
   ["not yet"] = "aún no",
+  ["Earned by %d, worn by %d."] = "Conseguido por %d, lo lleva %d.",
+  ["%s earned the title %s"] = "%s consiguió el título %s",
 }

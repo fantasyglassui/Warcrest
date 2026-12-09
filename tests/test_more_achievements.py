@@ -213,3 +213,13 @@ def test_share_an_achievement_in_chat():
     alice.run("chatOpened = nil; ChatFrame_OpenChat = function(t) chatOpened = t end; ChatEdit_InsertLink = nil")
     assert alice.ns.ShareAchievement("kill5")
     assert alice.lua.eval("chatOpened").endswith("4 / 10")
+
+
+def test_new_titles_on_homes_news():
+    guild = Guild(MEMBERS)
+    now = int(guild.clock)
+    add_kills(guild, [("Cara", "Skarn", "Westfall", now - 3600)])     # First Blood; then a night kill
+    add_kills(guild, [("Cara", "Grim", "Westfall", local_time(2, 1, now))])
+    news = [n.text for n in guild["Bob"].ns.HomeNews().values()]
+    text = "\n".join(news)
+    assert "Cara earned the title |cffe0b94cShould Be Asleep|r" in text

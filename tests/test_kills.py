@@ -206,3 +206,20 @@ def test_title_preview_for_kill_alerts():
     assert a.KillPreview("Bob", None, None) == "Bob killed Grak in Duskwood"
     a.ShowTitleChooser()
     assert not guild["Alice"].errors()
+
+
+def test_title_chooser_hover_says_how_rare():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    a.ns.ShowTitleChooser()
+    got = a.lua.eval("""function(ns)
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local list = WarcrestTitles and WarcrestTitles.list
+      for _, row in ipairs(list and list.rows or {}) do
+        if row.item and row.item.id == "level" then row:GetScript("OnEnter")(row) end
+      end
+      return table.concat(out, "\\\\n")
+    end""")(a.ns)
+    assert "Really Did kill Grak" in got and "Earned by 2, worn by 0." in got
+    assert not a.errors()

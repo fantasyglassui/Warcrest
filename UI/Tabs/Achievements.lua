@@ -112,6 +112,12 @@ local function BuildChooser()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(ns.T("On a kill alert"))
         GameTooltip:AddLine(ns.KillPreview(me, r.id ~= "" and r.id or nil, r.id ~= "" and ns.T(r.title) or nil), 1, 0.82, 0, true)
+        -- How rare it is in the guild.
+        for _, w in ipairs(r.id ~= "" and ns.TitleWall() or {}) do
+          if w.id == r.id then
+            GameTooltip:AddLine(ns.TF("Earned by %d, worn by %d.", #w.holders, #w.wearers), 0.7, 0.7, 0.7)
+          end
+        end
         GameTooltip:Show()
       end)
       row:SetScript("OnLeave", function() GameTooltip:Hide() end)

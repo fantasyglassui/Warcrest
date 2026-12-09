@@ -3332,3 +3332,5 @@
 3332	conseguido el %s
 3333	conseguido
 3334	aún no
+3335	Conseguido por %d, lo lleva %d.
+3336	%s consiguió el título %s

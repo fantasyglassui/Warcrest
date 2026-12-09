@@ -3341,4 +3341,6 @@ ns.LOCALES.deDE = {
   ["earned %s"] = "verdient am %s",
   ["earned"] = "verdient",
   ["not yet"] = "noch nicht",
+  ["Earned by %d, worn by %d."] = "Verdient von %d, getragen von %d.",
+  ["%s earned the title %s"] = "%s hat den Titel %s verdient",
 }

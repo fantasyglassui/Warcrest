@@ -72,7 +72,8 @@
 - **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
 - **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).
 - Player cards: hover the achievements button to **compare** with yours, and for their titles earned.
-- Title chooser: hover a title to **preview** how a kill alert reads with it.
+- Home's news says when someone earns a **new title**.
+- Title chooser: hover a title to see how many have it and wear it, and **preview** how a kill alert reads with it.
 - **3 new achievements:** Help Arrived (answer 10 calls for help), Peacekeeper (5 in one week) and Thanked (10 shout-outs).
 - Achievements earned by under 5% of the guild are marked **Rare**; hover any for how many guildmates have it.
 - **Shift-click an achievement** to put it, with your progress, in the chat box.

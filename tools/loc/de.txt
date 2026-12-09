@@ -3332,3 +3332,5 @@
 3332	verdient am %s
 3333	verdient
 3334	noch nicht
+3335	Verdient von %d, getragen von %d.
+3336	%s hat den Titel %s verdient

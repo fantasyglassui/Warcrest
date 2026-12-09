@@ -3341,4 +3341,6 @@ ns.LOCALES.frFR = {
   ["earned %s"] = "obtenu le %s",
   ["earned"] = "obtenu",
   ["not yet"] = "pas encore",
+  ["Earned by %d, worn by %d."] = "Obtenu par %d, porté par %d.",
+  ["%s earned the title %s"] = "%s a obtenu le titre %s",
 }
