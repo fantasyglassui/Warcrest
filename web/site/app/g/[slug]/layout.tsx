@@ -24,7 +24,12 @@ export default async function GuildLayout({ children, params }: { children: Reac
         </div>
       </header>
       <main className="main">
-        {!role && <p className="notice" style={{ marginBottom: 16 }}>You're looking at {guild.name}'s public page.{user ? "" : " Sign in to sign up for raids."}</p>}
+        {guild.slug === "demo" ? (
+          <p className="notice" style={{ marginBottom: 16, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+            <span style={{ flex: 1 }}><b>This is the demo guild.</b> The people, raids, loot and PvP are made up and look the same every day. Click around; nothing here can be changed.</span>
+            <Link className="btn primary small" href={user ? "/guilds" : "/signin"}>{user ? "Add your guild" : "Sign in to bring your guild"}</Link>
+          </p>
+        ) : !role && <p className="notice" style={{ marginBottom: 16 }}>You're looking at {guild.name}'s public page.{user ? "" : " Sign in to sign up for raids."}</p>}
         <GuildSubnav base={base} officer={officer} />
         {children}
       </main>
