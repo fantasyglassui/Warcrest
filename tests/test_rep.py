@@ -238,7 +238,7 @@ def test_seasons_leaderboard_and_champion_badge():
     p_from, p_to, p_name = a.ns.SeasonRange(-1)
     assert p_to == s_from and p_name != name and "-" in p_name
     # Alice topped last season's rep: a badge on her card.
-    fake_raid_nights(a, [p_from + 86400 * i for i in range(3)])
+    fake_raid_nights(a, [p_from + 43200 + 86400 * i for i in range(3)])  # midday: rep is kept by the computer's date
     assert list(a.ns.SeasonChampionships("Alice").values()) == [p_name]
     assert len(list(a.ns.SeasonChampionships("Bob").values())) == 0
     a.ns.ShowPlayerCard("Alice")

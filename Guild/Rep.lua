@@ -397,6 +397,11 @@ function ns.RepTotals(n)
 end
 
 -- Who earned the most rep between two times: { { name, rep, classFile }, ... }, most first.
+-- Rep is kept by day on the computer's clock, but months and seasons start at
+-- the realm's midnight, which can be hours apart. A month or season range moved
+-- in by half a day covers exactly its own days on either clock.
+function ns.RealmDays(fromT, toT) return fromT + 43200, toT - 43200 end
+
 function ns.RepLeaders(fromT, toT, n)
   local out = {}
   for _, mem in ipairs(ns.GetRoster()) do
@@ -431,7 +436,9 @@ function ns.SeasonRange(offset)
   end
   local toT = fromT
   for _ = 1, 3 do toT = toT + daysOfMonthAt(toT) * 86400 end
-  local name = ns.Date("%b", fromT) .. "-" .. ns.Date("%b %Y", toT - 1)
+  -- Named from the middle of its first and last months: the range is in realm
+  -- time, but ns.Date uses the computer's clock, which can be hours apart.
+  local name = ns.Date("%b", fromT + 15 * 86400) .. "-" .. ns.Date("%b %Y", toT - 15 * 86400)
   return fromT, toT, name
 end
 
@@ -446,7 +453,8 @@ function ns.SeasonChampionships(name)
     champions, championsStamp = {}, now
     for offset = -1, -4, -1 do
       local fromT, toT, label = ns.SeasonRange(offset)
-      local top = ns.RepLeaders(fromT, toT, 1)[1]
+      local dayFrom, dayTo = ns.RealmDays(fromT, toT)
+      local top = ns.RepLeaders(dayFrom, dayTo, 1)[1]
       if top then
         local k = ns.Key(top.name)
         champions[k] = champions[k] or {}

@@ -331,6 +331,7 @@ local function RefreshGuild()
   elseif byRep then
     local fromT, toT = ns.MonthRange(0)
     if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
+    fromT, toT = ns.RealmDays(fromT, toT)
     leaders = ns.RepLeaders(fromT, toT, LEADERS)
   else
     leaders = ns.AchievementLeaders(LEADERS)
