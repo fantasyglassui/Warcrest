@@ -28,7 +28,13 @@ How data gets from the game to the site: in game, `/wc export` makes a code to p
 2. The service: Settings > Root Directory = `web/site`. Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_URL`. Settings > Networking > Generate Domain (that address is `SITE_URL`).
 3. New > GitHub repo again (same repo) for the bot: Root Directory = `web/bot`. Variables: `DISCORD_TOKEN`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_URL`.
 
-### 4. First use
+### 4. Blizzard (optional: Battle.net linking, rosters, character pages)
+1. develop.battle.net > API Access > Create Client. Redirect URL: `<site address>/bnet/callback`.
+2. Run `supabase/migrations/002_blizzard.sql` in the SQL Editor.
+3. Site variables: `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET`, `BLIZZARD_REGION` (`us` or `eu`).
+WoW: Forever uses the undocumented `profile-forever-{region}` namespace (`BLIZZARD_NAMESPACE_PREFIX` changes it). Characters are `first-surname`; there are no realms.
+
+### 5. First use
 1. Open the site, sign in with Discord, Add your guild (its exact in-game name).
 2. In game: `/wc export`, copy, paste on the Upload page.
 3. Settings: share the join code with the guild; in Discord, run `/warcrest link <join code>` in your raid channel.

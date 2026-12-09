@@ -1,17 +1,52 @@
+import Link from "next/link";
 import { guildFor, latestExport } from "@/lib/auth";
-import { className, num } from "@/lib/format";
+import { className, num, ago } from "@/lib/format";
+import { characterSlug } from "@/lib/blizzard";
+import { syncRoster, blizzardRoster } from "@/lib/characters";
 import Name from "@/components/Name";
 import NoData from "@/components/NoData";
 
 const SORTS = { name: "Name", rank: "Rank", level: "Level", dkp: "DKP", rep: "Rep", seen: "Last seen" } as const;
 
+const charLink = (slug: string, name: string, surname?: string) => `/g/${slug}/c/${encodeURIComponent(characterSlug(surname ? `${name}-${surname}` : name))}`;
+
 export default async function Roster({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ q?: string; sort?: string }> }) {
   const { slug } = await params;
   const { q = "", sort = "rank" } = await searchParams;
   const { guild } = await guildFor(slug);
-  const ex = await latestExport(guild);
-  if (!ex) return <NoData slug={slug} />;
+  await syncRoster(guild);
+  const [ex, bz] = await Promise.all([latestExport(guild), blizzardRoster(guild.id)]);
   const needle = q.toLowerCase();
+
+  // No add-on upload yet: show Blizzard's roster.
+  if (!ex) {
+    if (!bz) return <NoData slug={slug} />;
+    const list = bz.members.filter((m) => !needle || m.name.toLowerCase().includes(needle) || m.class.toLowerCase().includes(needle))
+      .sort(sort === "level" ? (a, b) => b.level - a.level : sort === "name" ? (a, b) => a.name.localeCompare(b.name) : (a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+    return (
+      <>
+        <div className="head"><div><div className="label">Guild</div><h1>Roster</h1></div><span className="muted">{bz.members.length} members · from Blizzard {ago(bz.fetched_at)}</span></div>
+        <p className="notice">This roster is from Blizzard's armory. Upload from the add-on (<code>/wc export</code>) for DKP, rep, titles and who's online.</p>
+        <form className="row" style={{ margin: "12px 0" }}>
+          <input name="q" defaultValue={q} placeholder="Search name or class" />
+          <select name="sort" defaultValue={sort}><option value="rank">Sort: Rank</option><option value="name">Sort: Name</option><option value="level">Sort: Level</option></select>
+          <button className="btn">Show</button>
+        </form>
+        <div className="card scroll" style={{ padding: 0 }}>
+          <table>
+            <thead><tr><th>Name</th><th>Class</th><th className="num">Level</th><th className="num">Rank</th></tr></thead>
+            <tbody>{list.map((m) => (
+              <tr key={m.slug}>
+                <td><Link href={`/g/${slug}/c/${encodeURIComponent(m.slug)}`}><Name name={m.name} cls={m.class} /></Link></td>
+                <td className="muted">{className(m.class)}</td><td className="num">{m.level}</td><td className="num">{m.rank === 0 ? "Guild Master" : m.rank}</td>
+              </tr>))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    );
+  }
+
   const list = ex.data.roster.filter((m) => !needle || m.name.toLowerCase().includes(needle) || m.rank.toLowerCase().includes(needle) || m.class.toLowerCase().includes(needle));
   const by: Record<string, (a: typeof list[0], b: typeof list[0]) => number> = {
     name: (a, b) => a.name.localeCompare(b.name), rank: (a, b) => a.rankIndex - b.rankIndex || a.name.localeCompare(b.name),
@@ -19,6 +54,9 @@ export default async function Roster({ params, searchParams }: { params: Promise
     seen: (a, b) => Number(b.online) - Number(a.online) || a.offlineDays - b.offlineDays,
   };
   list.sort(by[sort] ?? by.rank);
+  // Blizzard knows some members the last upload doesn't (joined since, or the uploader's roster was filtered).
+  const known = new Set(ex.data.roster.map((m) => characterSlug(m.surname ? `${m.name}-${m.surname}` : m.name)));
+  const extra = (bz?.members ?? []).filter((m) => !known.has(m.slug) && !known.has(m.slug.split("-")[0]));
   return (
     <>
       <div className="head"><div><div className="label">Guild</div><h1>Roster</h1></div><span className="muted">{ex.data.roster.length} members</span></div>
@@ -33,7 +71,7 @@ export default async function Roster({ params, searchParams }: { params: Promise
           <tbody>
             {list.map((m) => (
               <tr key={m.name}>
-                <td><Name name={m.name} cls={m.class} title={m.title} />{m.main && m.main !== m.name && <div className="faint small">alt of {m.main}</div>}</td>
+                <td><Link href={charLink(slug, m.name, m.surname)}><Name name={m.name} cls={m.class} title={m.title} /></Link>{m.main && m.main !== m.name && <div className="faint small">alt of {m.main}</div>}</td>
                 <td className="muted">{className(m.class)}</td>
                 <td className="num">{m.level}</td>
                 <td>{m.rank}</td>
@@ -45,6 +83,13 @@ export default async function Roster({ params, searchParams }: { params: Promise
           </tbody>
         </table>
       </div>
+      {extra.length > 0 && (
+        <div className="card" style={{ marginTop: 14 }}>
+          <h2>Also on Blizzard's roster</h2>
+          <p className="muted small">In the guild on the armory but not in the last upload.</p>
+          <p>{extra.map((m, i) => <span key={m.slug}>{i > 0 && ", "}<Link href={`/g/${slug}/c/${encodeURIComponent(m.slug)}`}><Name name={m.name} cls={m.class} /></Link></span>)}</p>
+        </div>
+      )}
     </>
   );
 }

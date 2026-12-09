@@ -27,6 +27,7 @@ export default async function GuildLayout({ children, params }: { children: Reac
           <div className="group label">Data</div>
           <NavLink href={`${base}/upload`}>Upload</NavLink>
           {role && atLeast(role, "officer") && <NavLink href={`${base}/settings`}>Settings</NavLink>}
+          <NavLink href="/me" exact>Your characters</NavLink>
           <NavLink href="/guilds" exact>All guilds</NavLink>
         </nav>
         <div className="foot">{role ? `You: ${role}` : "Public page"}</div>

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { admin } from "@/lib/supabase/admin";
 import { guildFor, requireUser, type Role } from "@/lib/auth";
 import { decodeExport, sameGuild, ExportError } from "@/lib/exportCode";
+import { syncRoster } from "@/lib/characters";
 
 const text = (f: FormData, k: string, max = 60) => String(f.get(k) ?? "").trim().slice(0, max);
 const back = (slug: string, page: string, msg?: string, ok = false) =>
@@ -133,4 +134,46 @@ export async function setPublic(form: FormData) {
   const { guild } = await member(slug, "officer");
   await admin().from("guilds").update({ public: form.get("public") === "on" }).eq("id", guild.id);
   back(slug, "settings", "Saved.", true);
+}
+
+// Where the guild is on Blizzard's armory, and whether linked players join on their own.
+export async function saveBlizzard(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  const region = form.get("region") === "eu" ? "eu" : "us";
+  const blizzardSlug = text(form, "blizzard_slug", 80).toLowerCase() || null;
+  const autoJoin = form.get("auto_join") === "on";
+  await admin().from("guilds").update({ region, blizzard_slug: blizzardSlug, auto_join: autoJoin, roster_synced_at: null }).eq("id", guild.id);
+  const r = await syncRoster({ ...guild, region, blizzard_slug: blizzardSlug, auto_join: autoJoin, roster_synced_at: null }, true);
+  revalidatePath(`/g/${slug}`, "layout");
+  back(slug, "settings", rosterMessage(r), r.ok);
+}
+
+export async function syncNow(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  const r = await syncRoster(guild, true);
+  revalidatePath(`/g/${slug}`, "layout");
+  back(slug, "settings", rosterMessage(r), r.ok);
+}
+
+function rosterMessage(r: Awaited<ReturnType<typeof syncRoster>>) {
+  if (r.reason === "off") return "Blizzard's API isn't set up on this site yet.";
+  if (r.reason === "missing") return "Blizzard's armory didn't find the guild. Check its name, region and armory name.";
+  return `Roster updated from Blizzard${"count" in r && r.count != null ? `: ${r.count} members` : ""}.`;
+}
+
+// Let in (or turn away) someone who typed their character's name.
+export async function answerRequest(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  const id = Number(form.get("id"));
+  const yes = form.get("answer") === "approve";
+  const db = admin();
+  const { data: req } = await db.from("join_requests").select("user_id, character").eq("id", id).eq("guild_id", guild.id).maybeSingle<{ user_id: string; character: string }>();
+  if (!req) back(slug, "settings");
+  await db.from("join_requests").update({ status: yes ? "approved" : "declined" }).eq("id", id);
+  if (yes) await db.from("guild_members").upsert({ guild_id: guild.id, user_id: req!.user_id, role: "member", character: req!.character }, { onConflict: "guild_id,user_id", ignoreDuplicates: true });
+  revalidatePath(`/g/${slug}`, "layout");
+  back(slug, "settings", yes ? `${req!.character} joined.` : `Turned away ${req!.character}.`, true);
 }

@@ -8,6 +8,7 @@ export type Guild = {
   id: string; slug: string; name: string; realm: string; owner: string; join_code: string;
   discord_server_id: string | null; discord_channel_id: string | null; latest_upload_id: number | null;
   public: boolean; upload_token_hash: string | null;
+  region: "us" | "eu"; blizzard_slug: string | null; auto_join: boolean; roster_synced_at: string | null;
 };
 
 // The signed-in person, or null.

@@ -12,7 +12,10 @@ export default async function Guilds({ searchParams }: { searchParams: Promise<{
     <main className="main" style={{ margin: "0 auto" }}>
       <div className="head">
         <div><div className="label">Warcrest</div><h1>Your guilds</h1></div>
-        <form action="/logout" method="post"><button className="btn small">Sign out</button></form>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Link className="btn small" href="/me">Your characters</Link>
+          <form action="/logout" method="post"><button className="btn small">Sign out</button></form>
+        </div>
       </div>
       {error && <p className="notice error">{error}</p>}
       <div className="grid cols-3" style={{ marginBottom: 24 }}>
@@ -22,7 +25,7 @@ export default async function Guilds({ searchParams }: { searchParams: Promise<{
             <div className="muted small">{m.character} · {m.role}</div>
           </Link>
         ))}
-        {mine.length === 0 && <p className="muted">You're not in a guild on the site yet. Join with a code from an officer, or add yours.</p>}
+        {mine.length === 0 && <p className="muted">You're not in a guild on the site yet. <Link href="/me">Link Battle.net</Link> to join your guild on your own, join with a code from an officer, or add yours.</p>}
       </div>
       <div className="grid cols-2">
         <div className="card">
@@ -39,7 +42,7 @@ export default async function Guilds({ searchParams }: { searchParams: Promise<{
           <p className="muted small">For the Guild Master or an officer. Use the guild's name exactly as in game: exports from other guilds are turned away.</p>
           <form action={createGuild} className="list">
             <input name="name" placeholder="Guild name, as in game" required />
-            <input name="realm" placeholder="Realm" />
+            <select name="region" defaultValue="us"><option value="us">Americas</option><option value="eu">Europe</option></select>
             <input name="character" placeholder="Your main character" required />
             <button className="btn primary">Add guild</button>
           </form>
