@@ -25,7 +25,7 @@ export default async function Me({ searchParams }: { searchParams: Promise<Q> })
     <main className="main" style={{ margin: "0 auto" }}>
       <div className="head">
         <div><div className="label">Warcrest</div><h1>Your characters</h1></div>
-        <Link className="btn small" href="/guilds">Your guilds</Link>
+        <Link className="btn small" href="/my-guilds">Your guilds</Link>
       </div>
       {q.error && <p className="notice error">{q.error}</p>}
       {q.linked && <p className="notice">Battle.net linked: {q.linked} character{q.linked === "1" ? "" : "s"} found.{q.joined ? ` You joined ${q.joined}.` : ""}{q.nolist ? " Blizzard didn't list your WoW: Forever characters, so add them below by name." : ""}</p>}

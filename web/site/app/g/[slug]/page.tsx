@@ -118,7 +118,7 @@ export default async function GuildHome({ params }: { params: Promise<{ slug: st
                   <Link href={`/g/${slug}/r/${r.id}`} style={{ flex: 1, color: "var(--text)", fontWeight: 600 }}>{r.title}{r.split ? <span className="faint" style={{ fontWeight: 500 }}> · {r.split}</span> : null}</Link>
                   <span className="muted">{n}/{r.size}</span>
                   {s ? <span className={`small ${s.status === "signed" ? "good" : s.status === "absent" ? "bad" : ""}`} style={{ fontWeight: 700, width: 74, textAlign: "right" }}>{s.status === "signed" ? "You're in" : s.status[0].toUpperCase() + s.status.slice(1)}</span>
-                    : <Link href={`/g/${slug}/r/${r.id}`} className="small" style={{ fontWeight: 700, width: 74, textAlign: "right" }}>Sign up</Link>}
+                    : <Link href={`/g/${slug}/r/${r.id}`} className="small" style={{ fontWeight: 700, width: 74, textAlign: "right" }}>{role ? "Sign up" : "View"}</Link>}
                 </div>);
             })}
           </section>

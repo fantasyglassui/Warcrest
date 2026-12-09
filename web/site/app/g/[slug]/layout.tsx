@@ -14,7 +14,7 @@ export default async function GuildLayout({ children, params }: { children: Reac
       <header className="topbar">
         <div className="in">
           <Link href="/" className="wordmark">WARCREST</Link>
-          <Link href="/guilds" className="btn" style={{ minHeight: 38, padding: "0 12px" }} title="Your guilds">
+          <Link href="/my-guilds" className="btn" style={{ minHeight: 38, padding: "0 12px" }} title="Your guilds">
             <span className="crestbox sm">{guild.name.charAt(0)}</span>{guild.name}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </Link>
@@ -24,7 +24,12 @@ export default async function GuildLayout({ children, params }: { children: Reac
         </div>
       </header>
       <main className="main">
-        {!role && <p className="notice" style={{ marginBottom: 16 }}>You're looking at {guild.name}'s public page.{user ? "" : " Sign in to sign up for raids."}</p>}
+        {guild.slug === "demo" ? (
+          <p className="notice" style={{ marginBottom: 16, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+            <span style={{ flex: 1 }}><b>This is the demo guild.</b> The people, raids, loot and PvP are made up and look the same every day. Click around; nothing here can be changed.</span>
+            <Link className="btn primary small" href={user ? "/my-guilds" : "/signin"}>{user ? "Add your guild" : "Sign in to bring your guild"}</Link>
+          </p>
+        ) : !role && <p className="notice" style={{ marginBottom: 16 }}>You're looking at {guild.name}'s public page.{user ? "" : " Sign in to sign up for raids."}</p>}
         <GuildSubnav base={base} officer={officer} />
         {children}
       </main>

@@ -55,8 +55,8 @@ export async function GET(request: Request) {
   const site = process.env.SITE_URL || url.origin;
   const store = await cookies();
   const mode = store.get("bnet_mode")?.value === "login" ? "login" : "link";
-  let next = store.get("bnet_next")?.value || "/guilds";
-  if (!next.startsWith("/") || next.startsWith("//")) next = "/guilds";
+  let next = store.get("bnet_next")?.value || "/my-guilds";
+  if (!next.startsWith("/") || next.startsWith("//")) next = "/my-guilds";
   const finish = (path: string) => {
     const res = NextResponse.redirect(`${site}${path}`);
     for (const k of ["bnet_state", "bnet_mode", "bnet_next"]) res.cookies.delete(k);
