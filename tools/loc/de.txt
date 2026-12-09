@@ -3299,3 +3299,8 @@
 3299	Beuteverlauf kopieren
 3300	Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.
 3301	du bist nicht eingestimmt für %s
+3302	%d gewünscht
+3303	%d gewonnen
+3304	%d gewonnen (ausgeblendet)
+3305	Gewonnene Gegenstände
+3306	Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.

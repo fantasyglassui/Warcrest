@@ -137,7 +137,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 131. [S] **DKP standings by class.** Filter standings by class. · **Done** (type a class in the standings search: "priest" lists every priest)
 132. [S] **Copy loot history.** Copy the loot history as text. · **Done** (Copy on Loot history, with the search and Only mine applied)
 133. [S] **Attunement reminder.** Members missing an attunement for the next raid see it on Home. · **Done** (on Home's raid card, only when the game can tell)
-134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · *To do*
+134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · **Done** (click the "won" count on My wishlist)
 135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *To do*
 136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · *To do*
 168. [S] **Last items won on the card.** The player card lists the last three items someone won. · *Skipped: already on the player card (Recent loot)*

@@ -38,6 +38,7 @@
 - The weekly recap adds the **kill of the week**, the guild's K/D, the enemy guild fought most and calls for help answered.
 
 ### Raids and loot
+- My wishlist: click the "won" count to **hide items you've won**.
 - **Item tooltips** anywhere in the game say which guildmates have the item on their wishlist (`/wc wishtips` turns it off).
 - Guild wishlist: hover an item to see who wants it **by attendance** (Need first), with raids attended.
 - **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.

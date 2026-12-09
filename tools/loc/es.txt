@@ -3299,3 +3299,8 @@
 3299	Copiar historial de botín
 3300	El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.
 3301	no estás armonizado para %s
+3302	%d deseados
+3303	%d ganados
+3304	%d ganados (ocultos)
+3305	Objetos ganados
+3306	Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.

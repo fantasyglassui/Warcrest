@@ -119,6 +119,15 @@ function ns.WishersFor(link)
   return out
 end
 
+-- Your wishlist as shown: without the items you've won, if you chose to hide them.
+function ns.MyWishlistShown()
+  local mine = ns.Wishes(UnitName("player"))
+  if not ns.db.wishHideWon then return mine end
+  local out = {}
+  for _, w in ipairs(mine) do if not w.won then out[#out + 1] = w end end
+  return out
+end
+
 -- Wishers in loot order without DKP: Need first, then the best raid
 -- attendance in the last 30 days. { { w = wisher, att, total } }.
 function ns.WishersByAttendance(wishers)

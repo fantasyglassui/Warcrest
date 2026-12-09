@@ -3299,3 +3299,8 @@
 3299	Copier l'historique du butin
 3300	L'historique du butin affiché (recherche et Seulement les miens compris) en texte : date, objet, gagnant et prix, un par ligne.
 3301	vous n'êtes pas harmonisé pour %s
+3302	%d souhaité(s)
+3303	%d gagné(s)
+3304	%d gagné(s) (masqués)
+3305	Objets gagnés
+3306	Cliquez pour masquer ou afficher les objets gagnés dans votre liste de souhaits.

@@ -3308,4 +3308,9 @@ ns.LOCALES.esES = {
   ["Copy loot history"] = "Copiar historial de botín",
   ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.",
   ["you're not attuned for %s"] = "no estás armonizado para %s",
+  ["%d wanted"] = "%d deseados",
+  ["%d won"] = "%d ganados",
+  ["%d won (hidden)"] = "%d ganados (ocultos)",
+  ["Items you've won"] = "Objetos ganados",
+  ["Click to hide or show the items you've won on your wishlist."] = "Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.",
 }

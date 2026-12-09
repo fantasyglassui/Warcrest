@@ -3308,4 +3308,9 @@ ns.LOCALES.frFR = {
   ["Copy loot history"] = "Copier l'historique du butin",
   ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "L'historique du butin affiché (recherche et Seulement les miens compris) en texte : date, objet, gagnant et prix, un par ligne.",
   ["you're not attuned for %s"] = "vous n'êtes pas harmonisé pour %s",
+  ["%d wanted"] = "%d souhaité(s)",
+  ["%d won"] = "%d gagné(s)",
+  ["%d won (hidden)"] = "%d gagné(s) (masqués)",
+  ["Items you've won"] = "Objets gagnés",
+  ["Click to hide or show the items you've won on your wishlist."] = "Cliquez pour masquer ou afficher les objets gagnés dans votre liste de souhaits.",
 }

@@ -64,6 +64,14 @@ def test_won_items_leave_the_wishers_but_stay_on_your_list():
     assert [w.name for w in dan.WishersFor(LEGS).values()] == ["Cara"]
     mine = list(guild["Bob"].ns.Wishes("Bob").values())
     assert mine[0].won
+    # Bob can hide what he's won.
+    guild["Bob"].ns.WishlistAdd(CHEST, "want")
+    guild.run(2)
+    assert len(list(guild["Bob"].ns.MyWishlistShown().values())) == 2
+    guild["Bob"].ns.db.wishHideWon = True
+    assert [w.name for w in guild["Bob"].ns.MyWishlistShown().values()] == ["Plate Chest"]
+    guild["Bob"].ns.OpenPanel("wishlist")
+    guild["Bob"].ns.RefreshPanel()
     assert not guild["Bob"].errors() and not guild["Alice"].errors()
 
 

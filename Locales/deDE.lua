@@ -3308,4 +3308,9 @@ ns.LOCALES.deDE = {
   ["Copy loot history"] = "Beuteverlauf kopieren",
   ["The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line."] = "Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.",
   ["you're not attuned for %s"] = "du bist nicht eingestimmt für %s",
+  ["%d wanted"] = "%d gewünscht",
+  ["%d won"] = "%d gewonnen",
+  ["%d won (hidden)"] = "%d gewonnen (ausgeblendet)",
+  ["Items you've won"] = "Gewonnene Gegenstände",
+  ["Click to hide or show the items you've won on your wishlist."] = "Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.",
 }

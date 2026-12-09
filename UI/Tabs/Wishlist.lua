@@ -64,10 +64,18 @@ local function Refresh()
   P.count:SetText(#rows == 1 and "1 item" or (#rows .. " items"))
 
   local mine = ns.Wishes(UnitName("player"))
-  P.mine:SetItems(mine)
   local open = 0
   for _, w in ipairs(mine) do if not w.won then open = open + 1 end end
-  P.mineCount:SetText(#mine > 0 and (open .. " wanted" .. (#mine > open and (" · " .. (#mine - open) .. " won") or "")) or "")
+  -- Items you've won can be hidden (click the count).
+  local hide = ns.db.wishHideWon
+  P.mine:SetItems(ns.MyWishlistShown())
+  local won = #mine - open
+  local text = #mine > 0 and ns.TF("%d wanted", open) or ""
+  if won > 0 then
+    text = text .. " · " .. (hide and ns.TF("%d won (hidden)", won) or ns.TF("%d won", won))
+  end
+  P.mineCount:SetText(text)
+  P.mineToggle:SetShown(won > 0)
 end
 
 local function BuildTable(page)
@@ -183,6 +191,14 @@ local function BuildMine(side)
   P.mineCount = UI.Label(m, "", "MutedSmall")
   P.mineCount:SetPoint("TOPRIGHT", -14, -15)
   P.mineCount:SetJustifyH("RIGHT")
+  P.mineToggle = CreateFrame("Button", nil, m)
+  P.mineToggle:SetPoint("TOPLEFT", P.mineCount, "TOPLEFT", -4, 4)
+  P.mineToggle:SetPoint("BOTTOMRIGHT", P.mineCount, "BOTTOMRIGHT", 4, -4)
+  P.mineToggle:SetScript("OnClick", function()
+    ns.db.wishHideWon = not ns.db.wishHideWon or nil
+    ns.RefreshPanel()
+  end)
+  UI.Tooltip(P.mineToggle, "Items you've won", "Click to hide or show the items you've won on your wishlist.")
 
   P.mine = UI.List(m, SIDE_W - 26, 450 - ADD_H - 16 - 42, 26,
     function(row)
