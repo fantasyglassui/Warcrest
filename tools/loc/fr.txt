@@ -3328,3 +3328,7 @@
 3328	Bois de la Pénombre
 3329	Le plus de réputation de tous les temps
 3330	Cliquez pour passer entre le plus de hauts faits et le plus de réputation de guilde ce mois-ci, cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc) et de tous les temps. Le premier d'une saison reçoit un badge sur sa fiche.
+3331	Maj-clic pour le mettre dans la zone de discussion.
+3332	obtenu le %s
+3333	obtenu
+3334	pas encore

@@ -1064,6 +1064,32 @@ function ns.CompareAchievements(a, b)
   return both, onlyA, onlyB
 end
 
+-- An achievement and someone's progress as one line for chat:
+-- "[Warcrest] Rampage: 4 / 5" or "[Warcrest] Rampage: earned Dec 3".
+function ns.AchievementShareText(id, name)
+  local a = BY_ID[id]
+  if not a then return nil end
+  local e = ns.MemberAchievements(name or UnitName("player"))[id]
+  local state
+  if e and e.t then
+    state = e.t > 0 and ns.TF("earned %s", date("%b %d", e.t)) or ns.T("earned")
+  elseif a.goal > 1 then
+    state = ("%d / %d"):format(math.min(e and e.progress or 0, a.goal), a.goal)
+  else
+    state = ns.T("not yet")
+  end
+  return ("[%s] %s: %s"):format(ns.BRAND or "Warcrest", ns.T(a.name), state)
+end
+
+-- Shift-click an achievement: its line goes in the chat box (nothing is sent).
+function ns.ShareAchievement(id, name)
+  local text = ns.AchievementShareText(id, name)
+  if not text then return false end
+  if ChatEdit_InsertLink and ChatEdit_InsertLink(text) then return true end
+  if ChatFrame_OpenChat then ChatFrame_OpenChat(text) return true end
+  return false
+end
+
 -- How many titles a member has earned.
 function ns.TitleCount(name)
   local n = 0

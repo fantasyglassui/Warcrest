@@ -3337,4 +3337,8 @@ ns.LOCALES.esES = {
   ["Duskwood"] = "Bosque del Ocaso",
   ["Most rep of all time"] = "Más reputación de todos los tiempos",
   ["Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card."] = "Haz clic para cambiar entre más logros y más reputación de hermandad este mes, esta temporada (tres meses: ene-mar, abr-jun, jul-sep u oct-dic) y de todos los tiempos. Quien encabece una temporada recibe una insignia en su ficha.",
+  ["Shift-click to put it in the chat box."] = "Mayús-clic para ponerlo en el chat.",
+  ["earned %s"] = "conseguido el %s",
+  ["earned"] = "conseguido",
+  ["not yet"] = "aún no",
 }

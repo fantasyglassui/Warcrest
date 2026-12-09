@@ -3328,3 +3328,7 @@
 3328	Dämmerwald
 3329	Meister Ruf aller Zeiten
 3330	Klicke, um zwischen den meisten Erfolgen und dem meisten Gildenruf diesen Monat, diese Saison (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez) und aller Zeiten zu wechseln. Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.
+3331	Umschalt-Klick fügt es ins Chatfeld ein.
+3332	verdient am %s
+3333	verdient
+3334	noch nicht

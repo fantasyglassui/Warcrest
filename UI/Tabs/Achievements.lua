@@ -225,11 +225,16 @@ local function Tile(parent, i)
   t.fill:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.7)
   t.edge = UI.Border(t, C.accent[1], C.accent[2], C.accent[3], 0.6, 1)
   t:EnableMouse(true)
+  -- Shift-click: put its name and your progress in the chat box.
+  t:SetScript("OnMouseUp", function(self)
+    if self.a and IsShiftKeyDown() then ns.ShareAchievement(self.a.id, who()) end
+  end)
   UI.Tooltip(t, function() return t.a and t.a.name or "" end, function()
     local a = t.a
     if not a then return end
     local lines = { a.desc }
     if a.title then lines[#lines + 1] = "Title: " .. who() .. " " .. a.title end
+    lines[#lines + 1] = UI.Code("muted") .. ns.T("Shift-click to put it in the chat box.") .. "|r"
     local have, members = ns.AchievementHolders(a.id)
     if members > 0 then lines[#lines + 1] = ns.TF("Earned by %d of %d guildmates.", have, members) end
     return table.concat(lines, "\n")

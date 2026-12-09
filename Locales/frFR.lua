@@ -3337,4 +3337,8 @@ ns.LOCALES.frFR = {
   ["Duskwood"] = "Bois de la Pénombre",
   ["Most rep of all time"] = "Le plus de réputation de tous les temps",
   ["Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card."] = "Cliquez pour passer entre le plus de hauts faits et le plus de réputation de guilde ce mois-ci, cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc) et de tous les temps. Le premier d'une saison reçoit un badge sur sa fiche.",
+  ["Shift-click to put it in the chat box."] = "Maj-clic pour le mettre dans la zone de discussion.",
+  ["earned %s"] = "obtenu le %s",
+  ["earned"] = "obtenu",
+  ["not yet"] = "pas encore",
 }

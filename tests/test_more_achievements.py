@@ -199,3 +199,17 @@ def test_help_and_thanks_achievements():
         guild.jump(86400)
     guild.run(3)
     assert "thanked10" in earned(guild["Dan"], "Bob")
+
+
+def test_share_an_achievement_in_chat():
+    guild = Guild(MEMBERS)
+    now = int(guild.clock)
+    day = local_time(14, 3, now)
+    add_kills(guild, [("Alice", "Foe%d" % i, "Duskwood", day + i * 900) for i in range(4)])
+    alice = guild["Alice"]
+    assert alice.ns.AchievementShareText("kills3", "Alice").startswith("[")
+    assert ": earned " in alice.ns.AchievementShareText("kills3", "Alice")
+    assert alice.ns.AchievementShareText("kill5", "Alice").endswith(": 4 / 10")
+    alice.run("chatOpened = nil; ChatFrame_OpenChat = function(t) chatOpened = t end; ChatEdit_InsertLink = nil")
+    assert alice.ns.ShareAchievement("kill5")
+    assert alice.lua.eval("chatOpened").endswith("4 / 10")

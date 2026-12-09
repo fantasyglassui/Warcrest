@@ -3337,4 +3337,8 @@ ns.LOCALES.deDE = {
   ["Duskwood"] = "Dämmerwald",
   ["Most rep of all time"] = "Meister Ruf aller Zeiten",
   ["Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card."] = "Klicke, um zwischen den meisten Erfolgen und dem meisten Gildenruf diesen Monat, diese Saison (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez) und aller Zeiten zu wechseln. Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.",
+  ["Shift-click to put it in the chat box."] = "Umschalt-Klick fügt es ins Chatfeld ein.",
+  ["earned %s"] = "verdient am %s",
+  ["earned"] = "verdient",
+  ["not yet"] = "noch nicht",
 }

@@ -173,7 +173,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 154. [S] **Rep earned today on the card.** A guildmate's card shows their rep today under the bar. · *Skipped: already there (today's rep shows on the card's rep line)*
 155. [S] **Exalted list.** Achievements > Guild lists everyone who has reached Exalted, and when. · **Done** differently (Most rep of all time on Achievements > Guild puts Exalted members first; when they got there isn't recorded)
 156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · *To do*
-157. [S] **Share progress.** Shift-click an achievement to put its name and your progress in the chat box. · *To do*
+157. [S] **Share progress.** Shift-click an achievement to put its name and your progress in the chat box. · **Done** (it goes in the chat box; nothing is sent until you press Enter)
 158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · **Done** (all time joins this month and this season)
 159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · *To do*
 160. [S] **New titles on Home.** Titles earned in the last three days show on Home's news. · *To do*

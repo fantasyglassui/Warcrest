@@ -3328,3 +3328,7 @@
 3328	Bosque del Ocaso
 3329	Más reputación de todos los tiempos
 3330	Haz clic para cambiar entre más logros y más reputación de hermandad este mes, esta temporada (tres meses: ene-mar, abr-jun, jul-sep u oct-dic) y de todos los tiempos. Quien encabece una temporada recibe una insignia en su ficha.
+3331	Mayús-clic para ponerlo en el chat.
+3332	conseguido el %s
+3333	conseguido
+3334	aún no
