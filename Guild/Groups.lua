@@ -63,8 +63,17 @@ function ns.PostGroup(what, need, roles)
   wipe(asks)
   local mine = posts[ns.Key(UnitName("player"))]
   ns.Send("GP", mine.what, mine.need, mine.roles, t)
+  -- Kept (on this computer) so you can post it again with one click.
+  local hist = ns.db.groupHistory or {}
+  for i = #hist, 1, -1 do if hist[i].what == mine.what then table.remove(hist, i) end end
+  table.insert(hist, 1, { what = mine.what, need = mine.need, roles = mine.roles })
+  while #hist > 5 do table.remove(hist) end
+  ns.db.groupHistory = hist
   return true
 end
+
+-- Your last few groups, newest first: { { what, need, roles } }.
+function ns.MyGroupHistory() return ns.db.groupHistory or {} end
 
 function ns.CloseGroup()
   local k = ns.Key(UnitName("player"))

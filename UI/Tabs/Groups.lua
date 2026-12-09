@@ -28,6 +28,15 @@ local function Refresh()
   local mine = ns.MyGroup()
   P.post:SetText(mine and "Update my group" or "Post my group")
   P.close:SetShown(mine ~= nil)
+  -- No group open: post one of your last ones again.
+  local hist = ns.MyGroupHistory()
+  P.again:SetShown(mine == nil and #hist > 0)
+  if hist[1] then
+    local opts = {}
+    for i, h in ipairs(hist) do opts[#opts + 1] = { i, h.what } end
+    P.again.options = opts
+    P.again:SetText(ns.T("Post one of your last groups"))
+  end
   if mine and not P.what:HasFocus() and (P.what:GetText() or "") == "" then P.what:SetText(mine.what) end
   local asks = ns.GroupAsks()
   P.asks:SetEmptyText(mine and "Nobody has asked yet." or "Post your group, and guildmates who ask to join show here.")
@@ -116,6 +125,19 @@ local function Build(page)
   P.close:SetHeight(26)
   P.close:SetPoint("TOPLEFT", 14, -208)
   P.close:SetScript("OnClick", function() ns.CloseGroup(); P.what:SetText("") end)
+  -- In the same place while no group is open: your last groups, to post again.
+  P.again = UI.Dropdown(side, INNER, { { 1, "" } }, function(v)
+    local h = ns.MyGroupHistory()[v]
+    if not h then return end
+    P.what:SetText(h.what)
+    for i, o in ipairs(P.need.options) do
+      if o[1] == h.need then P.need.index, P.need.value = i, o[1]; P.need:SetText(o[2]) end
+    end
+    for _, r in ipairs(ns.GROUP_ROLES) do P.roles[r]:SetChecked((("," .. h.roles .. ","):find("," .. r .. ",", 1, true)) ~= nil) end
+  end)
+  P.again:SetHeight(26)
+  P.again:SetPoint("TOPLEFT", 14, -208)
+  UI.Tooltip(P.again, "Your last groups", "Pick one to fill in the form with it, then press Post my group.")
 
   UI.FieldLabel(side, "Asking to join", 14, -246)
   P.asks = UI.List(side, SIDE_W - 16, 140, 34,

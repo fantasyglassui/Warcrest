@@ -3211,3 +3211,18 @@
 3211	une petite fenêtre avec les dix dernières victoires de la guilde ; elle reste ouverte jusqu'à ce que vous la fermiez
 3212	Me prévenir
 3213	Un son discret quand un membre publie un groupe qui cherche votre rôle (choisi juste à côté). Désactivé tant que vous ne cochez pas, et muet pendant les heures calmes.
+3214	Personne dans la guilde n'a encore partagé ceci
+3215	Potions et flacons de raid. Si vous savez en fabriquer un, ouvrez votre fenêtre de métier pour le partager.
+3216	Republier un de vos derniers groupes
+3217	Vos derniers groupes
+3218	Choisissez-en un pour remplir le formulaire, puis cliquez sur Publier mon groupe.
+3219	Le saviez-vous ?
+3220	Le plus de victoires en un jour : %s, %d le %s.
+3221	L'ennemi que nous avons le plus tué : %s, %d fois.
+3222	Plus longue soirée de raid : %s, %s le %s.
+3223	un raid
+3224	Objet le plus gagné : %s, %d fois.
+3225	Mentor d'1 nouveau membre
+3226	Mentor de %d nouveaux membres
+3227	1 potion ou flacon de raid que personne dans la guilde n'a encore partagé (survolez).
+3228	%d potions et flacons de raid que personne dans la guilde n'a encore partagés (survolez).

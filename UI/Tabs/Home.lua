@@ -543,6 +543,15 @@ local function RefreshPoll()
       c.empty:Hide()
       return
     end
+    -- Or a fun fact from the guild's own history.
+    local fact = ns.TriviaOfTheDay and ns.TriviaOfTheDay()
+    if fact then
+      c.kicker:SetText(ns.Upper(ns.T("Did you know?")))
+      if c.q.SetMaxLines then c.q:SetMaxLines(3) end
+      c.q:SetText(fact)
+      c.empty:Hide()
+      return
+    end
     c.kicker:SetText(ns.Upper(ns.T("Polls")))
     c.q:SetText("")
     c.empty:SetText(ns.T("No open polls."))

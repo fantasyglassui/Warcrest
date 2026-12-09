@@ -53,6 +53,21 @@ def test_group_ping_for_your_role_only_when_ticked():
     assert not bob.errors()
 
 
+def test_your_last_groups_to_post_again():
+    guild = setup()
+    alice = guild["Alice"]
+    alice.ns.PostGroup("Scholomance", 2, "healer")
+    alice.ns.CloseGroup()
+    alice.ns.PostGroup("Stratholme", 4, "")
+    alice.ns.PostGroup("Scholomance", 3, "tank")     # again: moves to the top, once
+    hist = list(alice.ns.MyGroupHistory().values())
+    assert [h.what for h in hist] == ["Scholomance", "Stratholme"] and hist[0].need == 3
+    alice.ns.CloseGroup()
+    alice.ns.OpenPanel("guild", "groups")
+    alice.ns.RefreshPanel()
+    assert not alice.errors()
+
+
 def test_closing_or_an_hour_ends_a_post():
     guild = setup()
     alice, bob = guild["Alice"], guild["Bob"]

@@ -308,6 +308,12 @@ local function fill(p)
         or ns.TF("Grouped with you: %s in all", ns.DurationText(all))
     end
   end
+  -- Mentor: new members they saw through their first two weeks as a buddy.
+  local mentored = ns.MentoredBy and ns.MentoredBy(p.name) or {}
+  if #mentored > 0 then
+    extra[#extra + 1] = UI.Code("accent") .. ns.TP(#mentored, "Mentor of 1 new member", "Mentor of %d new members", #mentored)
+      .. "|r" .. UI.Code("muted")
+  end
   -- Seasons they topped the guild's rep in.
   local seasons = ns.SeasonChampionships and ns.SeasonChampionships(p.name) or {}
   if #seasons > 0 then extra[#extra + 1] = UI.Code("accent") .. ns.TF("Season champion: %s", seasons[1]) .. "|r" .. UI.Code("muted") end

@@ -72,11 +72,11 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 81. [S] **Orders waiting on Home.** Crafters see "2 orders waiting" on Home. · **Done**
 82. [S] **World buff timers on Home.** When a world buff drop is announced, Home shows it for the next hour. · **Done**
 83. [S] **Poll ends soon.** Polls you haven't voted in show on Home in their last day. · *Skipped: Home's poll card already shows the open poll and its days left*
-84. [M] **Guild trivia.** Fun facts on Home: most kills in one night, longest raid night, most-won item. · *To do*
-85. [M] **Dungeon run log.** Grouped runs with guildmates in dungeons are listed on the player card (from grouped time). · *To do*
-86. [M] **Profession gaps.** Guild > Crafters lists recipes nobody in the guild has shared yet, for common raid needs. · *To do*
-87. [M] **Mentor badge.** Buddies who saw a new member through two weeks get a small badge on their card. · *To do*
-88. [M] **Group board history.** The last few closed groups, so you can repost one quickly. · *To do*
+84. [M] **Guild trivia.** Fun facts on Home: most kills in one night, longest raid night, most-won item. · **Done** (on Home's poll card when there's no poll or quote: most kills in a day, the enemy killed most, the longest raid night, the most won item)
+85. [M] **Dungeon run log.** Grouped runs with guildmates in dungeons are listed on the player card (from grouped time). · *Skipped: grouped time doesn't record where it was spent, so dungeon runs can't be told apart without sharing more*
+86. [M] **Profession gaps.** Guild > Crafters lists recipes nobody in the guild has shared yet, for common raid needs. · **Done** (raid potions and flasks nobody has shared, under the recipe list; hover for the list)
+87. [M] **Mentor badge.** Buddies who saw a new member through two weeks get a small badge on their card. · **Done**
+88. [M] **Group board history.** The last few closed groups, so you can repost one quickly. · **Done** (your last five groups, kept on your computer)
 89. [M] **Guild calendar export.** A text list of the next two weeks of raids and events for Discord. · **Done**
 90. [M] **Welcome message.** Officers write a welcome text new members see once on Home. · *To do*
 91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · *To do*

@@ -45,9 +45,15 @@ def test_volunteers_are_asked_and_the_first_yes_wins():
     assert dan.ns.MyBuddy().nudge
     dan.ns.OpenPanel("home")
     dan.ns.RefreshPanel()
-    # After two weeks it's over.
+    assert len(list(cara.ns.MentoredBy("Bob").values())) == 0       # not yet
+    # After two weeks it's over, and Bob is Dan's mentor.
     guild.jump(11 * DAY)
     assert dan.ns.MyBuddy() is None
+    assert list(cara.ns.MentoredBy("Bob").values()) == ["Dan"]
+    cara.ns.ShowPlayerCard("Bob")
+    card = cara.lua.eval("WarcrestPlayerCard")
+    lines = " ".join(card.profile[i].GetText(card.profile[i]) or "" for i in range(1, 6))
+    assert "Mentor of 1 new member" in lines
     for c in (alice, bob, cara, dan):
         assert not c.errors()
 

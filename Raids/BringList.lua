@@ -46,6 +46,29 @@ local POTIONS = {
   nature = { id = 13458, name = "Greater Nature Protection Potion", want = 2 },
   frost = { id = 13456, name = "Greater Frost Protection Potion", want = 2 },
 }
+-- What a raiding guild wants someone to make: the potions above, and flasks.
+local RAID_MADE = { "stoneshield", "healing", "defense", "fortitude", "mana", "mageblood", "mongoose", "giants",
+  "arcane", "fire", "nature", "frost" }
+local FLASKS = {
+  { id = 13510, name = "Flask of the Titans" },
+  { id = 13511, name = "Flask of Distilled Wisdom" },
+  { id = 13512, name = "Flask of Supreme Power" },
+}
+
+-- Raid consumables nobody in the guild has shared a recipe for:
+-- { { id, name } }. Empty until someone has shared recipes at all.
+function ns.ProfessionGaps()
+  local people = ns.CraftStats and ns.CraftStats() or 0
+  if people == 0 or not ns.CraftersOf then return {} end
+  local out = {}
+  local function check(id, name)
+    if #ns.CraftersOf(id) == 0 then out[#out + 1] = { id = id, name = ns.GetItemInfo(id) or name } end
+  end
+  for _, f in ipairs(FLASKS) do check(f.id, f.name) end
+  for _, k in ipairs(RAID_MADE) do check(POTIONS[k].id, POTIONS[k].name) end
+  return out
+end
+
 local SHOP_ROLES = {
   tank = { "stoneshield", "healing", "defense", "fortitude" },
   healer = { "mana", "mageblood" },

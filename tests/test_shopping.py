@@ -71,3 +71,16 @@ def test_own_resistance_for_raids_that_need_it():
     alice.run("resistances[4] = 120")
     assert tuple(alice.ns.MyRaidResistance("Naxxramas")) == (120, "frost")
     assert alice.ns.MyRaidResistance("Zul'Gurub") is None
+
+
+def test_profession_gaps_on_crafters():
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    assert len(list(alice.ns.ProfessionGaps().values())) == 0      # nothing shared yet: nothing to say
+    open_window(bob, "tradeSkill = " + ALCHEMY, "TRADE_SKILL_SHOW")
+    guild.run(35)
+    gaps = [g.name for g in alice.ns.ProfessionGaps().values()]
+    assert "Flask of the Titans" in gaps and "Major Mana Potion" not in gaps
+    assert "Greater Fire Protection Potion" not in gaps
+    alice.ns.ShowCrafters()
+    assert not alice.errors()
