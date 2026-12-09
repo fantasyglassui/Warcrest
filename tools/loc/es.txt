@@ -3056,3 +3056,9 @@
 3056	Las últimas 50 alertas, las más recientes primero. También quedan en el chat. /warcrest last muestra allí las últimas.
 3057	Recientes
 3058	Las últimas 50 alertas con la hora, por si un aviso pasó demasiado rápido.
+3059	K/D de la hermandad: %s.
+3060	Los más combatidos: <%s>, matamos a %d, nos mataron a %d.
+3061	Llamadas de ayuda atendidas: %d, por %d compañero.
+3062	Llamadas de ayuda atendidas: %d, por %d compañeros.
+3063	atendió una llamada de ayuda
+3064	atendió %d llamadas de ayuda

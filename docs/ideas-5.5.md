@@ -23,8 +23,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 46. [S] **Nemesis.** The player card shows the enemy who has killed you most. · *Skipped: already on the player card (Nemesis)*
 47. [S] **Wanted sort by last seen.** Sort the Wanted list by when they were last spotted. · *To do*
 48. [S] **Help call distance.** The call-for-help banner says how far you are from the caller when you're in the same zone. · *To do*
-49. [S] **Help call count on the card.** The player card shows how many calls for help someone answered. · *To do*
-50. [S] **Rival guild of the week.** The recap names the enemy guild the guild fought most. · *To do*
+49. [S] **Help call count on the card.** The player card shows how many calls for help someone answered. · **Done**
+50. [S] **Rival guild of the week.** The recap names the enemy guild the guild fought most. · **Done**
 51. [S] **Battles: copy one line.** A short one-line summary of a battle to paste in guild chat. · *To do*
 52. [M] **Kill milestones.** A banner at the guild's 100th, 500th and 1,000th kill of the month. · *To do*
 53. [M] **Guild war score this week.** Each rival on PvP > Guild wars shows this week's score next to the all-time one. · *To do*
@@ -41,8 +41,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 64. [M] **Revenge chain.** When a revenge kill is itself avenged, the alert says so ("the feud goes on"). · *To do*
 65. [L] **PvP night planner.** A guild event type with a target zone and a gathering point. · *To do*
 66. [L] **Kill replays.** A short text timeline of a battle: who killed whom, in order. · *To do*
-67. [S] **K/D in the recap.** The recap shows the guild's K/D for the week. · *To do*
-68. [S] **Help calls in the recap.** How many calls for help there were and how many were answered. · *To do*
+67. [S] **K/D in the recap.** The recap shows the guild's K/D for the week. · **Done**
+68. [S] **Help calls in the recap.** How many calls for help there were and how many were answered. · **Done**
 69. [S] **Quiet help calls at max level.** Option to only hear calls for help from guildmates below a level you pick. · *To do*
 70. [S] **Wanted count on the sidebar.** The PvP section shows a badge when a Wanted player was seen in the last 10 minutes. · *To do*
 71. [S] **Kill alert with your zone.** When a guildmate gets a kill in the zone you're in, the banner says "near you". · *To do*

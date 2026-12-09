@@ -3056,3 +3056,9 @@
 3056	Die letzten 50 Alarme, die neuesten zuerst. Sie bleiben auch im Chat. /warcrest last zeigt die letzten dort.
 3057	Letzte
 3058	Die letzten 50 Alarme mit Uhrzeit, falls ein Banner zu schnell vorbei war.
+3059	Gilden-K/D: %s.
+3060	Am meisten bekämpft: <%s>, wir töteten %d, sie töteten %d.
+3061	Beantwortete Hilferufe: %d, von %d Gildenmitglied.
+3062	Beantwortete Hilferufe: %d, von %d Gildenmitgliedern.
+3063	hat einen Hilferuf beantwortet
+3064	hat %d Hilferufe beantwortet

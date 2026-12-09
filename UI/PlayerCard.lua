@@ -308,6 +308,8 @@ local function fill(p)
   if since then extra[#extra + 1] = ns.T("Member since") .. " " .. ns.Date("%b %Y", since) end
   local events = ns.EventsAttended and ns.EventsAttended(p.name, 30) or 0
   if events > 0 then extra[#extra + 1] = ns.TF(events == 1 and "%d guild event in 30 days" or "%d guild events in 30 days", events) end
+  local helped = ns.HelpAnsweredTimes and #ns.HelpAnsweredTimes(p.name) or 0
+  if helped > 0 then extra[#extra + 1] = ns.TP(helped, "answered a call for help", "answered %d calls for help", helped) end
   -- Shout-outs from guildmates.
   local thanks = ns.ThanksFor and ns.ThanksFor(p.name) or {}
   if #thanks > 0 and #plines < 4 then

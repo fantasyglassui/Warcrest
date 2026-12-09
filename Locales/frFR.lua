@@ -3065,4 +3065,10 @@ ns.LOCALES.frFR = {
   ["The last 50 alerts, newest first. They also stay in chat. /warcrest last prints the last few there."] = "Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.",
   ["Recent"] = "Récentes",
   ["The last 50 alerts with their times, for when a banner went by too fast."] = "Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.",
+  ["Guild K/D: %s."] = "K/D de la guilde : %s.",
+  ["Most fought: <%s>, we killed %d, they killed %d."] = "Les plus combattus : <%s>, nous en avons tué %d, ils en ont tué %d.",
+  ["Calls for help answered: %d, by %d guildmate."] = "Appels à l'aide répondus : %d, par %d membre.",
+  ["Calls for help answered: %d, by %d guildmates."] = "Appels à l'aide répondus : %d, par %d membres.",
+  ["answered a call for help"] = "a répondu à un appel à l'aide",
+  ["answered %d calls for help"] = "a répondu à %d appels à l'aide",
 }

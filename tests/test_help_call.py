@@ -48,6 +48,11 @@ def test_a_call_goes_out_and_guildmates_answer():
     assert len(entries) == 1 and entries[0].names == "Alice"
     assert len(list(cara.ns.HelpAnsweredTimes("Alice").values())) == 1
     assert len(list(cara.ns.HelpAnsweredTimes("Cara").values())) == 0
+    # It shows on Alice's player card.
+    cara.ns.ShowPlayerCard("Alice")
+    card = cara.lua.eval("WarcrestPlayerCard")
+    lines = [card.profile[i].GetText(card.profile[i]) for i in range(1, 5)]
+    assert any("answered a call for help" in (x or "") for x in lines)
     for client in (alice, bob, cara):
         assert not client.errors()
 

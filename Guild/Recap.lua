@@ -142,6 +142,24 @@ function ns.WeeklyRecap(offset)
   end
 
   r.wars = ns.WarRecapLines and ns.WarRecapLines(fromT, toT) or {}
+  -- The enemy guild we fought most (if it isn't a rival, which has its own line).
+  for _, g in ipairs(ns.GuildWar and ns.GuildWar(fromT, toT) or {}) do
+    local n = g.kills + g.deaths
+    if not g.rival and n >= 3 and (not r.rivalOfWeek or n > r.rivalOfWeek.kills + r.rivalOfWeek.deaths) then
+      r.rivalOfWeek = g
+    end
+  end
+  -- Calls for help answered (only calls someone came to are recorded).
+  r.helpCalls, r.helpers = 0, 0
+  local helpers = {}
+  for _, e in ipairs(ns.LedgerEntries("HL")) do
+    if inRange(e.t, fromT, toT) then
+      r.helpCalls = r.helpCalls + 1
+      for n in (e.names or ""):gmatch("[^,]+") do
+        if not helpers[ns.Key(n)] then helpers[ns.Key(n)] = true; r.helpers = r.helpers + 1 end
+      end
+    end
+  end
   -- Shout-outs: who was thanked, most first.
   r.thanks, r.thanked = 0, {}
   local byWho = {}
@@ -182,6 +200,17 @@ function ns.RecapLines(r)
     local line = ns.TF("Guild members killed by enemy players: %d.", r.deaths)
     if r.nemesis then line = line .. "  " .. ns.TF("Most kills on us: %s (%d).", r.nemesis.name, r.nemesis.count) end
     lines[#lines + 1] = line
+  end
+  if r.kills + r.deaths > 0 then
+    lines[#lines + 1] = ns.TF("Guild K/D: %s.", r.deaths > 0 and ("%.2f"):format(r.kills / r.deaths) or tostring(r.kills))
+  end
+  if r.rivalOfWeek then
+    local g = r.rivalOfWeek
+    lines[#lines + 1] = ns.TF("Most fought: <%s>, we killed %d, they killed %d.", g.guild, g.kills, g.deaths)
+  end
+  if (r.helpCalls or 0) > 0 then
+    lines[#lines + 1] = ns.TP(r.helpers, "Calls for help answered: %d, by %d guildmate.",
+      "Calls for help answered: %d, by %d guildmates.", r.helpCalls, r.helpers)
   end
   if (r.battles or 0) > 0 then
     lines[#lines + 1] = ns.TF("Battles: %d, won %d.", r.battles, r.battlesWon)
