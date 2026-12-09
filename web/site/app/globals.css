@@ -81,6 +81,10 @@ code { font-family: ui-monospace, Menlo, monospace; background: var(--control); 
 .cal-raid.locked { border-left-color: var(--warn); } .cal-raid.cancelled { border-left-color: var(--bad); text-decoration: line-through; opacity: .7; }
 .cal-pick { cursor: pointer; user-select: none; }
 
+.chip { background: var(--control); border-left: 3px solid var(--edge); border-radius: 3px; padding: 3px 8px; margin: 3px 0; font-size: 13px; cursor: grab; user-select: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; } .chips .chip { margin: 0; }
+.zone { min-height: 120px; } .zone.target { border-color: var(--accent); cursor: pointer; }
+
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
   .side { flex-direction: row; flex-wrap: wrap; padding: 10px; gap: 2px; }

@@ -43,7 +43,11 @@ export default async function RaidPage({ params, searchParams }: { params: Promi
           <h1>{raid.title}{raid.split ? <span className="muted"> · {raid.split}</span> : null}</h1>
           <div className="muted">{dateIn(raid.starts_at, tz)} at {localTime} · {raid.duration_min / 60} h · {raid.size}-man{raid.instance ? ` · ${raid.instance}` : ""}</div>
         </div>
+        <div className="row" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <Link className="btn small" href={`/g/${slug}/r/${raid.id}/groups`}>Parties</Link>
+          <Link className="btn small" href={`/g/${slug}/r/${raid.id}/plan`}>Boss plans</Link>
         <span className={`pill ${raid.status === "open" ? "accept" : raid.status === "locked" ? "tentative" : "decline"}`}>{raid.status === "open" ? "Sign-ups open" : raid.status === "locked" ? "Sign-ups closed" : "Cancelled"}</span>
+        </div>
       </div>
       {q.ok && <p className="notice">{q.ok}</p>}
       {q.error && <p className="notice error">{q.error}</p>}
