@@ -1,0 +1,136 @@
+"use server";
+import { createHash, randomBytes } from "node:crypto";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { admin } from "@/lib/supabase/admin";
+import { guildFor, requireUser, type Role } from "@/lib/auth";
+import { decodeExport, sameGuild, ExportError } from "@/lib/exportCode";
+
+const text = (f: FormData, k: string, max = 60) => String(f.get(k) ?? "").trim().slice(0, max);
+const back = (slug: string, page: string, msg?: string, ok = false) =>
+  redirect(`/g/${slug}/${page}${msg ? `?${ok ? "ok" : "error"}=${encodeURIComponent(msg)}` : ""}`);
+
+async function member(slug: string, need: Role = "member") {
+  const user = await requireUser();
+  const ctx = await guildFor(slug, need);
+  if (!ctx.role) redirect(`/g/${slug}`);
+  const { data } = await admin().from("guild_members").select("character").eq("guild_id", ctx.guild.id).eq("user_id", user.id).single<{ character: string }>();
+  return { ...ctx, user, character: data?.character ?? "" };
+}
+
+// Paste a /wc export code.
+export async function uploadCode(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user, character } = await member(slug);
+  let data;
+  try {
+    data = decodeExport(String(form.get("code") ?? ""));
+  } catch (e) {
+    back(slug, "upload", e instanceof ExportError ? e.message : "That export couldn't be read.");
+  }
+  if (!sameGuild(data!.guild, guild.name)) back(slug, "upload", `That export is from <${data!.guild}>, not <${guild.name}>.`);
+  const db = admin();
+  const { data: up, error } = await db.from("uploads").insert({
+    guild_id: guild.id, user_id: user.id, character: data!.by || character, source: "code", addon_version: data!.addon,
+    exported_at: new Date((data!.t || Date.now() / 1000) * 1000).toISOString(), data: data!,
+  }).select("id").single<{ id: number }>();
+  if (error || !up) back(slug, "upload", "Saving the upload didn't work. Try again.");
+  await db.from("guilds").update({ latest_upload_id: up!.id }).eq("id", guild.id);
+  revalidatePath(`/g/${slug}`, "layout");
+  back(slug, "upload", `Uploaded: ${data!.roster.length} members, ${data!.kills.length} kills, ${data!.raids.length} raids.`, true);
+}
+
+// Sign up for a raid from the site.
+export async function signUp(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user, character } = await member(slug);
+  const status = text(form, "status");
+  const role = text(form, "role");
+  if (!["accept", "tentative", "decline"].includes(status) || !["tank", "healer", "dps"].includes(role)) back(slug, "raids");
+  await admin().from("web_signups").upsert({
+    guild_id: guild.id, raid_id: text(form, "raid", 80), user_id: user.id, character: text(form, "character", 40) || character,
+    status, role, note: text(form, "note", 120), source: "web", updated_at: new Date().toISOString(),
+  }, { onConflict: "guild_id,raid_id,character" });
+  revalidatePath(`/g/${slug}/raids`);
+  back(slug, "raids", "Signed up.", true);
+}
+
+// Soft reserve an item (two per raid).
+export async function reserve(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user, character } = await member(slug);
+  const raid = text(form, "raid", 80);
+  const item = text(form, "item", 80);
+  if (!item) back(slug, "raids");
+  const db = admin();
+  const { count } = await db.from("soft_reserves").select("id", { count: "exact", head: true })
+    .eq("guild_id", guild.id).eq("raid_id", raid).eq("character", character);
+  if ((count ?? 0) >= 2) back(slug, "raids", "You've already reserved two items for this raid. Remove one first.");
+  await db.from("soft_reserves").insert({ guild_id: guild.id, raid_id: raid, user_id: user.id, character, item });
+  revalidatePath(`/g/${slug}/raids`);
+  back(slug, "raids", `Reserved ${item}.`, true);
+}
+
+export async function unreserve(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user, role } = await member(slug);
+  const q = admin().from("soft_reserves").delete().eq("guild_id", guild.id).eq("id", Number(form.get("id")));
+  await (role === "member" ? q.eq("user_id", user.id) : q);
+  revalidatePath(`/g/${slug}/raids`);
+  back(slug, "raids");
+}
+
+// "Away from ... to ...".
+export async function addAbsence(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user, character } = await member(slug);
+  const from = text(form, "from", 10), to = text(form, "to", 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to) || to < from) back(slug, "absences", "Pick a start and end date (the end on or after the start).");
+  await admin().from("absences").insert({ guild_id: guild.id, user_id: user.id, character, from_date: from, to_date: to, note: text(form, "note", 120) });
+  revalidatePath(`/g/${slug}/absences`);
+  back(slug, "absences", "Saved.", true);
+}
+
+export async function removeAbsence(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user, role } = await member(slug);
+  const q = admin().from("absences").delete().eq("guild_id", guild.id).eq("id", Number(form.get("id")));
+  await (role === "member" ? q.eq("user_id", user.id) : q);
+  revalidatePath(`/g/${slug}/absences`);
+  back(slug, "absences");
+}
+
+// Officer: a new upload key for the companion app (shown once).
+export async function newUploadKey(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  const key = `wck_${randomBytes(24).toString("base64url")}`;
+  await admin().from("guilds").update({ upload_token_hash: createHash("sha256").update(key).digest("hex") }).eq("id", guild.id);
+  redirect(`/g/${slug}/upload?key=${encodeURIComponent(key)}`);
+}
+
+export async function newJoinCode(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  await admin().from("guilds").update({ join_code: randomBytes(6).toString("hex") }).eq("id", guild.id);
+  back(slug, "settings", "New join code made. The old one no longer works.", true);
+}
+
+export async function setRole(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, user } = await member(slug, "owner");
+  const target = text(form, "user", 64);
+  const role = text(form, "role");
+  if (target === user.id || !["officer", "member", "remove"].includes(role)) back(slug, "settings");
+  const q = admin().from("guild_members");
+  if (role === "remove") await q.delete().eq("guild_id", guild.id).eq("user_id", target);
+  else await q.update({ role }).eq("guild_id", guild.id).eq("user_id", target).neq("role", "owner");
+  back(slug, "settings", "Saved.", true);
+}
+
+export async function setPublic(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  await admin().from("guilds").update({ public: form.get("public") === "on" }).eq("id", guild.id);
+  back(slug, "settings", "Saved.", true);
+}

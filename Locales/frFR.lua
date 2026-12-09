@@ -2915,4 +2915,8 @@ ns.LOCALES.frFR = {
   ["Full names"] = "Noms complets",
   ["Names"] = "Noms",
   ["Show first names only, or first name and surname (Sathryus Wraithblade), here and in PvP alerts."] = "Afficher seulement les prénoms, ou prénom et nom (Sathryus Wraithblade), ici et dans les alertes JcJ.",
+  ["You need to be in a guild to export for the website."] = "Vous devez être dans une guilde pour exporter vers le site.",
+  ["Website export ready (%d KB). Paste it on the Warcrest site's Upload page."] = "Export pour le site prêt (%d Ko). Collez-le sur la page Upload du site Warcrest.",
+  ["Export for the website"] = "Export pour le site",
+  ["Click the box, press Ctrl+C, then paste it on the Warcrest site's Upload page."] = "Cliquez dans la case, appuyez sur Ctrl+C, puis collez-le sur la page Upload du site Warcrest.",
 }

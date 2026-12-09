@@ -2906,3 +2906,7 @@
 2906	Ganze Namen
 2907	Namen
 2908	Nur Vornamen zeigen, oder Vor- und Nachname (Sathryus Wraithblade), hier und in PvP-Meldungen.
+2909	Du musst in einer Gilde sein, um für die Website zu exportieren.
+2910	Website-Export bereit (%d KB). Füge ihn auf der Upload-Seite der Warcrest-Website ein.
+2911	Export für die Website
+2912	Klicke in das Feld, drücke Strg+C und füge es auf der Upload-Seite der Warcrest-Website ein.

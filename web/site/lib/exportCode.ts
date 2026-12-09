@@ -1,0 +1,89 @@
+// The add-on's website export: "WCX1:" then base64 of JSON (see Guild/SiteExport.lua).
+
+export type Member = {
+  name: string; surname?: string; class: string; level: number; rank: string; rankIndex: number;
+  online: boolean; offlineDays: number; main: string; dkp: number; rep: number; repRank: string;
+  title?: string; since?: number;
+};
+export type Kill = { t: number; victim: string; killers: string[]; killingBlow: string; zone: string; kind: string; level?: number; guild?: string };
+export type Death = { t: number; who: string; kind: string; sub?: string; killer?: string; zone: string };
+export type Battle = { from: number; to: number; zone: string; ourKills: number; theirKills: number; result: string; top?: string; guilds: string };
+export type Signup = { name: string; status: "accept" | "tentative" | "decline"; role: "tank" | "healer" | "dps" };
+export type Raid = { id: string; title: string; start: number; notes: string; by: string; signups: Signup[] };
+export type GuildEvent = { id: string; title: string; start: number; type: string; mins: number; notes: string; by: string; going: { name: string; status: string }[] };
+export type Achievement = { t: number; name: string; id: string; achievement: string; title?: string };
+export type Export = {
+  v: number; addon: string; t: number; guild: string; realm: string; by: string;
+  roster: Member[]; kills: Kill[]; deaths: Death[]; battles: Battle[]; raids: Raid[]; events: GuildEvent[];
+  achievements: Achievement[];
+};
+
+export const PREFIX = "WCX1:";
+const MAX_CODE = 3_000_000;
+
+export class ExportError extends Error {}
+
+const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+const s = (v: unknown, max = 200) => (typeof v === "string" ? v.slice(0, max) : "");
+const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+
+// Read a code; throws ExportError with a message for people if it isn't one.
+export function decodeExport(code: string): Export {
+  const text = (code || "").trim();
+  if (!text.startsWith(PREFIX)) throw new ExportError("That isn't a Warcrest export. In game, type /wc export and copy the whole box.");
+  if (text.length > MAX_CODE) throw new ExportError("That export is too big.");
+  let raw: any;
+  try {
+    raw = JSON.parse(Buffer.from(text.slice(PREFIX.length).replace(/\s+/g, ""), "base64").toString("utf8"));
+  } catch {
+    throw new ExportError("That export is incomplete. Copy the whole box (click it, then Ctrl+A, Ctrl+C).");
+  }
+  if (!raw || raw.v !== 1) throw new ExportError("This export is from a newer Warcrest than the site knows. Update the site.");
+  const guild = s(raw.guild, 60);
+  if (!guild) throw new ExportError("This export has no guild in it.");
+  return {
+    v: 1, addon: s(raw.addon, 20), t: n(raw.t), guild, realm: s(raw.realm, 60), by: s(raw.by, 40),
+    roster: arr(raw.roster).slice(0, 1000).map((m: any) => ({
+      name: s(m.name, 40), surname: m.surname ? s(m.surname, 40) : undefined, class: s(m.class, 20), level: n(m.level),
+      rank: s(m.rank, 40), rankIndex: n(m.rankIndex), online: !!m.online, offlineDays: n(m.offlineDays),
+      main: s(m.main, 40) || s(m.name, 40), dkp: n(m.dkp), rep: n(m.rep), repRank: s(m.repRank, 20),
+      title: m.title ? s(m.title, 60) : undefined, since: m.since ? n(m.since) : undefined,
+    })).filter((m: Member) => m.name),
+    kills: arr(raw.kills).slice(0, 1000).map((k: any) => ({
+      t: n(k.t), victim: s(k.victim, 40), killers: arr(k.killers).slice(0, 40).map((x: any) => s(x, 40)),
+      killingBlow: s(k.killingBlow, 40), zone: s(k.zone, 80), kind: s(k.kind, 20), level: n(k.level) || undefined,
+      guild: k.guild ? s(k.guild, 60) : undefined,
+    })),
+    deaths: arr(raw.deaths).slice(0, 1000).map((d: any) => ({
+      t: n(d.t), who: s(d.who, 40), kind: s(d.kind, 20), sub: d.sub ? s(d.sub, 20) : undefined,
+      killer: d.killer ? s(d.killer, 40) : undefined, zone: s(d.zone, 80),
+    })),
+    battles: arr(raw.battles).slice(0, 200).map((b: any) => ({
+      from: n(b.from), to: n(b.to), zone: s(b.zone, 80), ourKills: n(b.ourKills), theirKills: n(b.theirKills),
+      result: s(b.result, 10), top: b.top ? s(b.top, 40) : undefined, guilds: s(b.guilds, 300),
+    })),
+    raids: arr(raw.raids).slice(0, 100).map((r: any) => ({
+      id: s(r.id, 80), title: s(r.title, 120), start: n(r.start), notes: s(r.notes, 1000), by: s(r.by, 40),
+      signups: arr(r.signups).slice(0, 200).map((x: any) => ({
+        name: s(x.name, 40),
+        status: ["accept", "tentative", "decline"].includes(x.status) ? x.status : "tentative",
+        role: ["tank", "healer", "dps"].includes(x.role) ? x.role : "dps",
+      })),
+    })).filter((r: Raid) => r.id),
+    events: arr(raw.events).slice(0, 100).map((e: any) => ({
+      id: s(e.id, 80), title: s(e.title, 120), start: n(e.start), type: s(e.type, 20), mins: n(e.mins) || 120,
+      notes: s(e.notes, 1000), by: s(e.by, 40),
+      going: arr(e.going).slice(0, 200).map((g: any) => ({ name: s(g.name, 40), status: s(g.status, 10) })),
+    })).filter((e: GuildEvent) => e.id),
+    achievements: arr(raw.achievements).slice(0, 1000).map((a: any) => ({
+      t: n(a.t), name: s(a.name, 40), id: s(a.id, 40), achievement: s(a.achievement, 80),
+      title: a.title ? s(a.title, 60) : undefined,
+    })),
+  };
+}
+
+// Whether an export's guild is this site guild (names compared without case or spaces).
+export function sameGuild(a: string, b: string) {
+  const norm = (x: string) => x.toLowerCase().replace(/\s+/g, "");
+  return norm(a) === norm(b);
+}

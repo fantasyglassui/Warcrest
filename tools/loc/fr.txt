@@ -2906,3 +2906,7 @@
 2906	Noms complets
 2907	Noms
 2908	Afficher seulement les prénoms, ou prénom et nom (Sathryus Wraithblade), ici et dans les alertes JcJ.
+2909	Vous devez être dans une guilde pour exporter vers le site.
+2910	Export pour le site prêt (%d Ko). Collez-le sur la page Upload du site Warcrest.
+2911	Export pour le site
+2912	Cliquez dans la case, appuyez sur Ctrl+C, puis collez-le sur la page Upload du site Warcrest.

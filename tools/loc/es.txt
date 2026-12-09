@@ -2906,3 +2906,7 @@
 2906	Nombres completos
 2907	Nombres
 2908	Mostrar solo el nombre, o nombre y apellido (Sathryus Wraithblade), aquí y en los avisos JcJ.
+2909	Debes estar en una hermandad para exportar a la web.
+2910	Exportación para la web lista (%d KB). Pégala en la página Upload de la web de Warcrest.
+2911	Exportar para la web
+2912	Haz clic en el cuadro, pulsa Ctrl+C y pégalo en la página Upload de la web de Warcrest.
