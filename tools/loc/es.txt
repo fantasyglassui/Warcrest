@@ -3304,3 +3304,5 @@
 3304	%d ganados (ocultos)
 3305	Objetos ganados
 3306	Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.
+3307	Estás en reserva para %s y ganas los DKP de la banda. Sigue conectado y listo por si te llaman.
+3308	la banda

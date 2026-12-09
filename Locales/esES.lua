@@ -3313,4 +3313,6 @@ ns.LOCALES.esES = {
   ["%d won (hidden)"] = "%d ganados (ocultos)",
   ["Items you've won"] = "Objetos ganados",
   ["Click to hide or show the items you've won on your wishlist."] = "Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.",
+  ["You're on standby for %s and earn the raid's DKP. Stay online and ready in case you're called in."] = "Estás en reserva para %s y ganas los DKP de la banda. Sigue conectado y listo por si te llaman.",
+  ["the raid"] = "la banda",
 }

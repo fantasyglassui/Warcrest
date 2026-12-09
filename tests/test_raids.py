@@ -26,9 +26,14 @@ def test_raid_night():
     assert guild["Dan"].said("raid has started")       # signed up but not there
     assert not guild["Eve"].said("raid has started")   # never signed up
 
+    guild["Eve"].said()
     a.AddStandby("Eve")
     guild.run(3)
     assert list(a.StandbyList(a.ActiveSession().id).values()) == ["Eve"]
+    told = guild["Eve"].said("on standby for Molten Core")
+    assert len(told) == 1 and "Stay online" in told[0]
+    guild.run(5)
+    assert not guild["Eve"].said("on standby for")       # once
 
     for _ in range(37):
         guild.jump(100)

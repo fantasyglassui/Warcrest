@@ -138,8 +138,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 132. [S] **Copy loot history.** Copy the loot history as text. · **Done** (Copy on Loot history, with the search and Only mine applied)
 133. [S] **Attunement reminder.** Members missing an attunement for the next raid see it on Home. · **Done** (on Home's raid card, only when the game can tell)
 134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · **Done** (click the "won" count on My wishlist)
-135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *To do*
-136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · *To do*
+135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *Skipped: already there: everyone who signed up and isn't in the raid gets a banner (with the raid sound) when it starts*
+136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · **Done** (a banner once, when an officer puts you on standby)
 168. [S] **Last items won on the card.** The player card lists the last three items someone won. · *Skipped: already on the player card (Recent loot)*
 169. [S] **Who needs this boss.** Raid progress hover lists wishlisted items from that boss and who wants them. · *To do*
 170. [M] **Boss kill DKP preview.** The raid card shows how much DKP tonight is worth if every planned boss dies. · *To do*

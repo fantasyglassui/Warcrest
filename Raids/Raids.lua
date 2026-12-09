@@ -306,6 +306,18 @@ function ns.AddStandby(name)
   ns.Say(name .. " is on standby and gets the raid's DKP.")
 end
 
+-- Standby reminder: when an officer puts you on standby, you're told once,
+-- so you stay online and ready in case you're called in.
+local function standbyReminder()
+  local s = ns.ActiveSession and ns.ActiveSession()
+  if not (s and ns.db) or ns.db.standbyTold == s.id then return end
+  if not ns.Standby(s.id)[ns.Key(UnitName("player"))] then return end
+  ns.db.standbyTold = s.id
+  ns.Notify("|cff66ccff" .. ns.TF("You're on standby for %s and earn the raid's DKP. Stay online and ready in case you're called in.",
+    s.title ~= "" and s.title or ns.T("the raid")) .. "|r", nil, nil, nil, "raid", ns.T("Standby"))
+end
+ns.OnLoad(function() ns.OnLedgerChanged(standbyReminder) end)
+
 function ns.RemoveStandby(name)
   local s = ns.ActiveSession()
   if not s then return end

@@ -42,6 +42,7 @@
 - **Item tooltips** anywhere in the game say which guildmates have the item on their wishlist (`/wc wishtips` turns it off).
 - Guild wishlist: hover an item to see who wants it **by attendance** (Need first), with raids attended.
 - **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.
+- **Standby reminder:** when an officer puts you on standby, you're told to stay online and ready.
 - **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least. Hover the bench for what standby earns.
 - **Shopping list:** hover **Bring** on Home's raid card (or type `/wc bring`) for the potions and elixirs you're short of, counted in your bags, and who in the guild makes them. For Molten Core, Onyxia, AQ40 and Naxxramas it also shows your own fire, nature or frost resistance.
 - **Pull timer:** `/wc pull 10` counts down to the pull, in big numbers, for everyone in the raid with Warcrest (and once in raid warning for the rest).

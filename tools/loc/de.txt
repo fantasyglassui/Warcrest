@@ -3304,3 +3304,5 @@
 3304	%d gewonnen (ausgeblendet)
 3305	Gewonnene Gegenstände
 3306	Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.
+3307	Du bist auf Abruf für %s und bekommst die DKP des Schlachtzugs. Bleib online und bereit, falls du gerufen wirst.
+3308	den Schlachtzug
