@@ -58,7 +58,7 @@ def test_gaps_in_a_full_raid():
         "Only 1 tank (2 wanted for 10 players), 1 tentative",
         "Only 1 healer (2 wanted for 10 players)",
         # Paladin (tentative), Druid (declined) and Shaman have nobody accepted; the level 30 Death Knight isn't counted.
-        "No Druid, Paladin or Shaman signed up",
+        "No Druid (Mark of the Wild), Paladin (Blessings) or Shaman (totems) signed up",
     ]
 
     # Filling the gaps clears the warnings.

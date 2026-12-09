@@ -3265,3 +3265,18 @@
 3265	%d wipes
 3266	Briseur de séries : %s · %d
 3267	Pas de butin en %d soirées : %s
+3268	Robustesse
+3269	Intelligence
+3270	Marque du fauve
+3271	Bénédictions
+3272	totems
+3273	pierres de soins et invocations
+3274	Cri de guerre
+3275	Pull dans %d
+3276	Pull !
+3277	Le compte à rebours de pull est pour les raids.
+3278	Seuls le chef de raid, un assistant ou un officier peuvent lancer le compte à rebours.
+3279	Choisissez un compte à rebours entre 1 et %d secondes.
+3280	Pull dans %d secondes
+3281	Pull annulé
+3282	un compte à rebours de pull pour tout le raid avec Warcrest (chef de raid, assistants, officiers) ; 0 l'annule

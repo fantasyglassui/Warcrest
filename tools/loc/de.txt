@@ -3265,3 +3265,18 @@
 3265	%d Wipes
 3266	Serienbrecher: %s · %d
 3267	Keine Beute in %d Abenden: %s
+3268	Seelenstärke
+3269	Intelligenz
+3270	Mal der Wildnis
+3271	Segen
+3272	Totems
+3273	Gesundheitssteine und Beschwörungen
+3274	Schlachtruf
+3275	Pull in %d
+3276	Pull!
+3277	Der Pull-Timer ist für Schlachtzüge.
+3278	Nur der Schlachtzugsleiter, ein Assistent oder ein Offizier kann den Pull-Timer starten.
+3279	Wähle einen Pull-Timer zwischen 1 und %d Sekunden.
+3280	Pull in %d Sekunden
+3281	Pull abgebrochen
+3282	ein Pull-Countdown für alle im Schlachtzug mit Warcrest (Schlachtzugsleiter, Assistenten, Offiziere); 0 bricht ab

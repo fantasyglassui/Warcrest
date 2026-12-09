@@ -105,6 +105,10 @@ local function shortOf(role, have)
   return ns.TF(t[3], have)
 end
 
+-- What a raid misses without each class (for the missing-class warning).
+local CLASS_BUFFS = { PRIEST = "Fortitude", MAGE = "Intellect", DRUID = "Mark of the Wild", PALADIN = "Blessings",
+  SHAMAN = "totems", WARLOCK = "healthstones and summons", WARRIOR = "Battle Shout" }
+
 -- How many tanks and healers a raid of this size wants.
 function ns.RolesWanted(players)
   return players >= 10 and 2 or 1, math.max(1, math.ceil(players / 5))
@@ -161,7 +165,11 @@ function ns.RaidMakeup(eventId)
   if mk.accept >= CLASS_CHECK_FROM then
     local missing = {}
     for cls in pairs(inGuild) do
-      if not byClass[cls] then missing[#missing + 1] = classNames[cls] end
+      if not byClass[cls] then
+        -- What the raid goes without: "Priest (Fortitude)".
+        local buff = CLASS_BUFFS[cls]
+        missing[#missing + 1] = classNames[cls] .. (buff and (" (" .. ns.T(buff) .. ")") or "")
+      end
     end
     table.sort(missing)
     if #missing > 0 then mk.warnings[#mk.warnings + 1] = ns.TF("No %s signed up", joinOr(missing)) end

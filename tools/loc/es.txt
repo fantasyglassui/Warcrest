@@ -3265,3 +3265,18 @@
 3265	%d wipes
 3266	Rompedor de rachas: %s · %d
 3267	Sin botín en %d noches: %s
+3268	Entereza
+3269	Intelecto
+3270	Marca de lo Salvaje
+3271	Bendiciones
+3272	tótems
+3273	piedras de salud e invocaciones
+3274	Grito de batalla
+3275	Pull en %d
+3276	¡Pull!
+3277	El temporizador de pull es para bandas.
+3278	Solo el líder de banda, un asistente o un oficial pueden iniciar el temporizador de pull.
+3279	Elige un temporizador de pull entre 1 y %d segundos.
+3280	Pull en %d segundos
+3281	Pull cancelado
+3282	una cuenta atrás de pull para toda la banda con Warcrest (líder, asistentes, oficiales); 0 la cancela

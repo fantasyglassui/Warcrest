@@ -981,6 +981,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.GuildTextCommand then ns.GuildTextCommand("welcome", input:match("^%s*%S+%s+(.-)%s*$")) end
   elseif msg == "rules" or msg:find("^rules ") then
     if ns.GuildTextCommand then ns.GuildTextCommand("rules", input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "pull" or msg:find("^pull %d") then
+    if ns.StartPullTimer then ns.StartPullTimer(msg:match("%d+")) end
   elseif msg == "feed" or msg == "killfeed" then
     if ns.ToggleKillFeed then ns.ToggleKillFeed() end
   elseif msg == "bring" or msg == "shopping" then
