@@ -3098,4 +3098,6 @@ ns.LOCALES.frFR = {
   ["Below level 50"] = "Sous le niveau 50",
   ["Below level 40"] = "Sous le niveau 40",
   ["Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most."] = "N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.",
+  ["1 order waiting"] = "1 commande en attente",
+  ["%d orders waiting"] = "%d commandes en attente",
 }

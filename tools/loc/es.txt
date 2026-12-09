@@ -3089,3 +3089,5 @@
 3089	Bajo nivel 50
 3090	Bajo nivel 40
 3091	Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.
+3092	1 encargo pendiente
+3093	%d encargos pendientes

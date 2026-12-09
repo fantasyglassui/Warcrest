@@ -68,10 +68,10 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *To do*
 78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · *To do*
 79. [S] **Who's going in the event tooltip.** Hover an event to see who's going and who's maybe. · *To do*
-80. [S] **Crafter online dot.** In Guild > Crafters, a green dot next to crafters who are online now. · *To do*
-81. [S] **Orders waiting on Home.** Crafters see "2 orders waiting" on Home. · *To do*
+80. [S] **Crafter online dot.** In Guild > Crafters, a green dot next to crafters who are online now. · *Skipped: already there (online crafters show in green, listed first)*
+81. [S] **Orders waiting on Home.** Crafters see "2 orders waiting" on Home. · **Done**
 82. [S] **World buff timers on Home.** When a world buff drop is announced, Home shows it for the next hour. · *To do*
-83. [S] **Poll ends soon.** Polls you haven't voted in show on Home in their last day. · *To do*
+83. [S] **Poll ends soon.** Polls you haven't voted in show on Home in their last day. · *Skipped: Home's poll card already shows the open poll and its days left*
 84. [M] **Guild trivia.** Fun facts on Home: most kills in one night, longest raid night, most-won item. · *To do*
 85. [M] **Dungeon run log.** Grouped runs with guildmates in dungeons are listed on the player card (from grouped time). · *To do*
 86. [M] **Profession gaps.** Guild > Crafters lists recipes nobody in the guild has shared yet, for common raid needs. · *To do*
@@ -89,7 +89,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 98. [L] **Guild stories.** A tab of short posts by officers (news, plans), kept in the ledger. · *To do*
 99. [S] **Last online for alts.** The roster shows when someone's main or any alt was last on. · *To do*
 100. [S] **Class counts.** The roster header shows how many of each class the guild has at max level. · *To do*
-101. [S] **Level-up in the recap.** The weekly recap lists who reached 60. · *To do*
+101. [S] **Level-up in the recap.** The weekly recap lists who reached 60. · *Skipped: the game gives no date for reaching 60, so the recap can't tell which week it was*
 102. [S] **Hello wave.** One click on a new member's row on Home waves at them in guild chat. · *To do*
 103. [S] **Profile reminders.** If your profile is older than 60 days, Home gently asks you to check it. · *To do*
 164. [S] **Online count by level.** The Guild section badge hover splits who's online into max level and levelling. · *To do*
@@ -109,7 +109,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · *To do*
 104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · *To do*
 105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *To do*
-106. [S] **Sign-up counts by class.** The raid card shows how many of each class accepted. · *To do*
+106. [S] **Sign-up counts by class.** The raid card shows how many of each class accepted. · *Skipped: already there (the class chips on the raid's page)*
 107. [S] **Items won this season.** The player card shows items won this DKP season. · *Skipped: already on the player card (Items won)*
 108. [S] **Bench DKP shown.** The raid plan shows what standby DKP the bench gets. · *To do*
 109. [S] **Boss order.** Raid progress shows bosses in their usual kill order. · *To do*

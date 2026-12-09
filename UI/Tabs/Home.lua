@@ -678,6 +678,11 @@ local function Subtitle()
     local e = nextRaid()
     if e and date("%Y-%m-%d", e.start) == date("%Y-%m-%d") then text = text .. "  ·  " .. ns.T("raid tonight") end
   end
+  -- Crafting orders waiting for your answer.
+  local orders = ns.OrdersWaiting and ns.OrdersWaiting() or 0
+  if orders > 0 then
+    text = text .. "  ·  " .. UI.Code("accent") .. ns.TP(orders, "1 order waiting", "%d orders waiting", orders) .. "|r"
+  end
   -- How long until the weekly reset (raid lockouts, and the week's numbers start over).
   local left = ns.SecondsToReset()
   if left > 0 then text = text .. "  ·  " .. ns.TF("reset in %s", ns.ResetText(left)) end

@@ -3098,4 +3098,6 @@ ns.LOCALES.esES = {
   ["Below level 50"] = "Bajo nivel 50",
   ["Below level 40"] = "Bajo nivel 40",
   ["Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most."] = "Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.",
+  ["1 order waiting"] = "1 encargo pendiente",
+  ["%d orders waiting"] = "%d encargos pendientes",
 }

@@ -3089,3 +3089,5 @@
 3089	Unter Stufe 50
 3090	Unter Stufe 40
 3091	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.
+3092	1 Auftrag wartet
+3093	%d Aufträge warten

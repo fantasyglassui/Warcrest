@@ -20,6 +20,9 @@ def test_an_order_from_start_to_finish():
     assert bob.said("Cara asks you to craft")
     forMe = list(bob.ns.MyCraftOrders()[0].values())
     assert len(forMe) == 1 and forMe[0].status == "open" and forMe[0].mats and forMe[0].note == "for my alt"
+    bob.ns.OpenPanel("home")
+    panel = bob.lua.eval("WarcrestPanel")
+    assert "1 order waiting" in panel.subheading.GetText(panel.subheading)
     assert cara.ns.UpdateCraftOrder(e.id, "accepted") is None                 # only Bob can
     assert bob.ns.UpdateCraftOrder(e.id, "accepted")
     guild.run(5)

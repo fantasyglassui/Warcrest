@@ -3098,4 +3098,6 @@ ns.LOCALES.deDE = {
   ["Below level 50"] = "Unter Stufe 50",
   ["Below level 40"] = "Unter Stufe 40",
   ["Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most."] = "Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.",
+  ["1 order waiting"] = "1 Auftrag wartet",
+  ["%d orders waiting"] = "%d Aufträge warten",
 }
