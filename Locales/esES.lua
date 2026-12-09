@@ -3294,4 +3294,5 @@ ns.LOCALES.esES = {
   ["no answer (away?): %s"] = "sin respuesta (¿ausentes?): %s",
   ["offline: %s"] = "desconectados: %s",
   ["Ready check: %s."] = "Comprobación: %s.",
+  ["came late: %s"] = "llegaron tarde: %s",
 }

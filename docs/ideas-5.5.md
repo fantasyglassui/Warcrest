@@ -125,7 +125,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 119. [M] **Assignment templates.** Save a boss's assignments to reuse next week. · *To do*
 120. [M] **Pull timer.** /wc pull 10 counts down in raid warning for everyone with Warcrest. · **Done** (big countdown for everyone in the raid with Warcrest, said once in raid warning; one new message kind, PT)
 121. [M] **Ready check summary.** After a ready check, who wasn't ready and why (afk, not answering). · **Done** (one line in chat for the leader, assistants and whoever started it)
-122. [M] **Late arrivals.** The raid night recap lists who came late. · *To do*
+122. [M] **Late arrivals.** The raid night recap lists who came late. · **Done** (who joined after the start, as the hourly attendance notes them)
 123. [M] **Loot council notes.** Officers leave a short private reason on council decisions. · *To do*
 124. [M] **Wishlist priority by attendance.** Wishlist shows need sorted by attendance. · *To do*
 125. [M] **Which nights suit?** Officers start a ready-made poll with the days of the week as answers before scheduling raids. · *To do*

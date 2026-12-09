@@ -3285,3 +3285,4 @@
 3285	sin respuesta (¿ausentes?): %s
 3286	desconectados: %s
 3287	Comprobación: %s.
+3288	llegaron tarde: %s

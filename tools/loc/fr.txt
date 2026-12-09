@@ -3285,3 +3285,4 @@
 3285	pas de réponse (absents ?) : %s
 3286	hors ligne : %s
 3287	Appel : %s.
+3288	arrivés en retard : %s

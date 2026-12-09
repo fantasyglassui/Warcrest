@@ -48,7 +48,7 @@
 - Standings: hover a name for their DKP **after the next weekly decay**.
 - Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
 - The auction window shows **what your DKP will be** if your bid wins.
-- The raid night recap lists **wipes per boss**; Progress lists bosses in their usual order.
+- The raid night recap lists **wipes per boss** and **who came late**; Progress lists bosses in their usual order.
 - Officers see on Loot history **who came to the last four raid nights but won nothing**.
 - Officers hear, 15 minutes before a raid, **who accepted but isn't online**.
 

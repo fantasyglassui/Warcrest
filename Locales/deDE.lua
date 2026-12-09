@@ -3294,4 +3294,5 @@ ns.LOCALES.deDE = {
   ["no answer (away?): %s"] = "keine Antwort (abwesend?): %s",
   ["offline: %s"] = "offline: %s",
   ["Ready check: %s."] = "Bereitschaftscheck: %s.",
+  ["came late: %s"] = "kam zu spät: %s",
 }

@@ -3294,4 +3294,5 @@ ns.LOCALES.frFR = {
   ["no answer (away?): %s"] = "pas de réponse (absents ?) : %s",
   ["offline: %s"] = "hors ligne : %s",
   ["Ready check: %s."] = "Appel : %s.",
+  ["came late: %s"] = "arrivés en retard : %s",
 }
