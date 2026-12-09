@@ -59,7 +59,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 17. [S] **Who's new this week.** Home lists members who joined in the last seven days, so people can say hello. · **Done**
 23. [S] **Birthdays this week on Home.** Guildmates whose birthday (from profiles) falls in the next seven days. · **Done**
 30. [M] **What I'm doing.** An optional status line ("LF Strat UD") that shows next to your name on the roster and clears itself after an hour. · **Done** (as Guild > Groups posts: an open post shows on the Roster in place of the zone, so no new message kind)
-36. [M] **Guild quotes wall.** Officers pin memorable guild chat lines to a small board on Home. · *To do*
+36. [M] **Guild quotes wall.** Officers pin memorable guild chat lines to a small board on Home. · **Done** (/wc quote; today's quote shows on Home's poll card when no poll is open. One new officer record kind, QT)
 72. [S] **Profile note on the roster tooltip.** The short note from someone's profile shows when you hover them on the roster. · **Done**
 73. [S] **Main and alts on the card.** The player card lists a member's alts and main. · *Skipped: already on the player card (alt of / alts)*
 74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · **Done**

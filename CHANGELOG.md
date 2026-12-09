@@ -4,9 +4,12 @@
 ### Guild life
 - **Say thanks.** `/wc thanks Name [what for]`, or **Say thanks** on a guildmate's player card. They hear about it, their card shows how many thanks they've had, and the weekly recap lists them.
 - **Levelling partners** (Guild > Levelling): guildmates online near your level, with Whisper and Invite.
+- **Ask for an escort:** while levelling, `/wc escort` (or the button on Guild > Levelling) asks guildmates at max level to come and see you through a dangerous zone. It works like a call for help, lasts 10 minutes, and whoever comes earns rep.
+- Player cards show their **rarest achievements** in the guild.
 - Player cards show **time grouped with you**, the days you both usually play, and calls for help they answered.
 - Home's news lists **new members** and **birthdays** coming up, and **world buffs** dropped in the last hour. Home also counts down to the **weekly reset**, shows crafting **orders waiting** for you, and asks once in a while whether your profile is still right.
 - The Roster: hover a member for their **rep**, today's rep, their other characters and their profile note; an open group post shows as their status; **In my zone** and **Copy roster** (for a spreadsheet or Discord); hover the count line for level 60s by class.
+- **Guild quotes:** officers pin memorable guild chat lines with `/wc quote` (it lists the last few lines to pick from). Home shows one a day on the poll card when no poll is open.
 - Events: **Copy for Discord**, who's going on hover, and the **next two weeks** of raids and events from the Calendar.
 
 ### PvP
@@ -21,6 +24,7 @@
 ### Raids and loot
 - **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.
 - **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least. Hover the bench for what standby earns.
+- **Shopping list:** hover **Bring** on Home's raid card (or type `/wc bring`) for the potions and elixirs you're short of, counted in your bags, and who in the guild makes them.
 - Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
 - The auction window shows **what your DKP will be** if your bid wins.
 - The raid night recap lists **wipes per boss**; Progress lists bosses in their usual order.
@@ -28,6 +32,7 @@
 
 ### Officers
 - **Guild health** on Officers > Officer log: who logged in this week, who earned rep, and rep earned, this week and last.
+- **Trial checklist** on Officers > Recruit: met an officer, came to a raid night and a guild event, shared a profile. It ticks itself.
 - **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and pick **Ready for promotion** on the Roster.
 - **Copy for Discord** on Officers > Inactive.
 

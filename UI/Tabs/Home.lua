@@ -184,6 +184,9 @@ local function BuildPoll(page)
   end
   c.empty = UI.Label(c, "", "Small")
   c.empty:SetPoint("TOPLEFT", 16, -34)
+  -- Who said today's guild quote, under it.
+  c.by = UI.Label(c, "", "MutedSmall")
+  c.by:SetPoint("TOPLEFT", c.q, "BOTTOMLEFT", 0, -8)
   P.poll = c
 end
 
@@ -522,7 +525,19 @@ local function RefreshPoll()
   local poll
   for _, p in ipairs(ns.Polls()) do if p.open then poll = p break end end
   for _, b in ipairs(c.opts) do b:Hide() end
+  c.by:SetText("")
+  if c.q.SetMaxLines then c.q:SetMaxLines(2) end
   if not poll then
+    -- No poll open: today's guild quote, when officers have pinned some.
+    local q = ns.QuoteOfTheDay and ns.QuoteOfTheDay()
+    if q then
+      c.kicker:SetText(ns.Upper(ns.T("Guild quote")))
+      if c.q.SetMaxLines then c.q:SetMaxLines(4) end
+      c.q:SetText("\"" .. q.text .. "\"")
+      c.by:SetText("- " .. q.who)
+      c.empty:Hide()
+      return
+    end
     c.kicker:SetText(ns.Upper(ns.T("Polls")))
     c.q:SetText("")
     c.empty:SetText(ns.T("No open polls."))

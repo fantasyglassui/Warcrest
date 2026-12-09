@@ -3158,3 +3158,19 @@
 3158	Ce qu'il vous manque pour %s :
 3159	A rencontré un officier
 3160	ce qu'il vous manque pour le prochain raid, et qui dans la guilde le fabrique
+3161	Citation de guilde
+3162	« %s » - %s
+3163	Seuls les officiers peuvent épingler des citations.
+3164	Tapez /wc quote Nom: ce qui a été dit, ou /wc quote et un numéro de la liste.
+3165	Cette citation est déjà épinglée.
+3166	Épinglée aux citations de guilde : %s
+3167	Aucune ligne du canal de guilde ne porte ce numéro. Tapez /wc quote pour les voir.
+3168	Aucune citation de guilde épinglée pour l'instant.
+3169	1 citation de guilde :
+3170	%d citations de guilde :
+3171	Les lignes du canal de guilde que vous pouvez épingler s'affichent ici dès qu'elles sont dites.
+3172	Épinglez-en une avec /wc quote et son numéro :
+3173	Aucune citation épinglée ne porte ce numéro. Tapez /wc quote pour les voir.
+3174	Retirée : %s
+3175	les citations de guilde ; les officiers épinglent une ligne du canal de guilde avec /warcrest quote et son numéro
+3176	Citations de guilde : les officiers épinglent des lignes du canal de guilde avec /wc quote, et l'accueil en montre une par jour.

@@ -14,6 +14,7 @@ local CHANGES = {
   { version = "5.5.0", date = "", items = {
     "Say thanks: /wc thanks Name, or Say thanks on a player card. Thanks show on the card and in the weekly recap.",
     "Home: new members, birthdays, world buffs, the weekly reset, orders waiting, and your own PvP week.",
+    "Guild quotes: officers pin guild chat lines with /wc quote, and Home shows one a day.",
     "Escorts: while levelling, /wc escort (or Guild > Levelling) asks guildmates at max level to come and see you through.",
     "PvP: enemy notes, a zone filter on Kills, bounty contracts, the kill of the week, and help calls that say how far away you are.",
     "Raids and loot: loot history per item, fair bench rotation, what to bring, and your DKP after a winning bid.",

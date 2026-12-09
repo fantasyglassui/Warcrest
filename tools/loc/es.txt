@@ -3158,3 +3158,19 @@
 3158	Lo que te falta para %s:
 3159	Conoció a un oficial
 3160	lo que te falta para la próxima banda y quién de la hermandad lo fabrica
+3161	Cita de la hermandad
+3162	«%s» - %s
+3163	Solo los oficiales pueden fijar citas.
+3164	Escribe /wc quote Nombre: lo que dijo, o /wc quote y un número de la lista.
+3165	Esa cita ya está fijada.
+3166	Fijada en las citas de la hermandad: %s
+3167	No hay ninguna línea del chat de hermandad con ese número. Escribe /wc quote para verlas.
+3168	Aún no hay citas de la hermandad fijadas.
+3169	1 cita de la hermandad:
+3170	%d citas de la hermandad:
+3171	Las líneas del chat de hermandad que puedes fijar aparecen aquí según se dicen.
+3172	Fija una con /wc quote y su número:
+3173	No hay ninguna cita fijada con ese número. Escribe /wc quote para verlas.
+3174	Quitada: %s
+3175	las citas de la hermandad; los oficiales fijan una línea del chat con /warcrest quote y su número
+3176	Citas de la hermandad: los oficiales fijan líneas del chat con /wc quote y el inicio muestra una al día.

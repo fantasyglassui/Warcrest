@@ -21,7 +21,7 @@ local _, ns = ...
 local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, KD = true,
   AT = true, SB = true, DS = true, UN = true, SN = true, SS = true, BO = true, BX = true, BC = true,
   RG = true, AG = true, RC = true, RM = true, WR = true,
-  GG = true, GQ = true, RA = true }
+  GG = true, GQ = true, RA = true, QT = true }
 -- Member entries that must come straight from the player who made them (or
 -- be passed along by an officer), so nobody can make one in someone else's name.
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
@@ -82,6 +82,7 @@ local FIELDS = {
   BU = { "state" },                            -- volunteering as a buddy for new members: "on" or "off"
   BY = { "who" },                              -- becoming a new member's buddy (for their first two weeks)
   TY = { "who", "why" },                       -- thanking a guildmate (a shout-out), and what for
+  QT = { "who", "text", "ref" },               -- officer: a guild quote pinned (ref "") or taken down (ref = its id)
 }
 local NUMERIC = { start = true, amount = true, onTime = true, hourly = true, decay = true, boss = true,
   parts = true, size = true, when = true, group = true, mins = true, ilvl = true, level = true, part = true,

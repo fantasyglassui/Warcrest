@@ -3158,3 +3158,19 @@
 3158	Was dir für %s noch fehlt:
 3159	Offizier getroffen
 3160	was dir für den nächsten Schlachtzug fehlt und wer in der Gilde es herstellt
+3161	Gildenzitat
+3162	„%s“ - %s
+3163	Nur Offiziere können Zitate anheften.
+3164	Tippe /wc quote Name: was gesagt wurde, oder /wc quote und eine Nummer aus der Liste.
+3165	Dieses Zitat ist schon angeheftet.
+3166	An die Gildenzitate geheftet: %s
+3167	Es gibt keine Gildenchat-Zeile mit dieser Nummer. Tippe /wc quote, um sie zu sehen.
+3168	Noch keine Gildenzitate angeheftet.
+3169	1 Gildenzitat:
+3170	%d Gildenzitate:
+3171	Gildenchat-Zeilen, die du anheften kannst, erscheinen hier, sobald sie gesagt werden.
+3172	Hefte eine davon mit /wc quote und ihrer Nummer an:
+3173	Es gibt kein angeheftetes Zitat mit dieser Nummer. Tippe /wc quote, um sie zu sehen.
+3174	Abgenommen: %s
+3175	die Gildenzitate; Offiziere heften eine Gildenchat-Zeile mit /warcrest quote und ihrer Nummer an
+3176	Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.

@@ -114,6 +114,7 @@ local TOPICS = {
     CMD("/warcrest polls", "guild polls"),
     CMD("/warcrest levelling", "guildmates online near your level"),
     CMD("/warcrest sos", "call guildmates for help where you are; /warcrest coming answers a call"),
+    CMD("/warcrest quote", "the guild quotes; officers pin a guild chat line with /warcrest quote and its number"),
     CMD("/warcrest bring", "what you're short of for the next raid, and who in the guild makes it"),
     CMD("/warcrest escort", "while levelling, ask guildmates at max level to escort you"),
     CMD("/warcrest thanks Name [what for]", "thank a guildmate; it shows on their player card"),

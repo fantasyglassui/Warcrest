@@ -77,6 +77,7 @@ Guild\Groups.lua
 Guild\Rep.lua
 Guild\Buddies.lua
 Guild\Thanks.lua
+Guild\Quotes.lua
 Guild\Promotions.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
