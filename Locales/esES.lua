@@ -3320,4 +3320,5 @@ ns.LOCALES.esES = {
   ["1 raid night"] = "1 noche de banda",
   ["%d raid nights"] = "%d noches de banda",
   ["Your week: %s."] = "Tu semana: %s.",
+  ["%s rep to %s with the guild. Play together to get there!"] = "Faltan %s de reputación para %s con la hermandad. ¡Jugad juntos para llegar!",
 }

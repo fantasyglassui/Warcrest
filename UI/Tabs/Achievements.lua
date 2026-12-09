@@ -605,6 +605,20 @@ local function BuildGuild(page)
     hover:SetAllPoints()
     hover:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.08)
     row:SetScript("OnClick", function(self) if self.entry then ns.ShowAchievements(self.entry.name) end end)
+    -- On the rep boards: where their rep came from.
+    row:SetScript("OnEnter", function(self)
+      local e = self.entry
+      if not (e and e.rep) then return end
+      local fromT, toT = ns.MonthRange(0)
+      if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:SetText(e.name .. ": " .. ns.Number(e.rep))
+      for _, src in ipairs(ns.RepSourcesBetween(e.name, fromT, toT)) do
+        GameTooltip:AddDoubleLine(ns.T(src.label), ns.Number(src.rep), 1, 1, 1, 1, 0.82, 0)
+      end
+      GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     P.leaders[i] = row
   end
   P.leadersEmpty = UI.Label(lead, "Nobody yet.", "Muted")

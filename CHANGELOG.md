@@ -71,6 +71,7 @@
 - **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
 - **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).
 - **Seasons:** three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec). Achievements > Guild can show **most rep this season**, and whoever tops a season gets a **Season champion** badge on their card.
+- Hover a name on **Most rep** for where their rep came from. Within 500 rep of your next rank, you get a **reminder** once a day.
 - Rep tooltips show today's rep by source and roughly how many days to your next rank.
 
 ## 5.0.0

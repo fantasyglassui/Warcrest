@@ -160,6 +160,8 @@ def test_most_rep_this_month():
     top = a.ns.RepLeaders(start, end, 4)
     assert top[1].name == "Alice" and top[1].rep == 300
     assert a.ns.RepEarned("Alice", now - DAY, now + 60) == 300
+    src = list(a.ns.RepSourcesBetween("Alice", start, end).values())
+    assert (src[0].source, src[0].rep) == ("raids", 300)
     a.ns.OpenPanel("achievements", "guild")
     a.ns.RefreshPanel()
     assert not a.errors()
@@ -242,3 +244,20 @@ def test_seasons_leaderboard_and_champion_badge():
     a.ns.OpenPanel("achievements", "guild")
     a.ns.RefreshPanel()
     assert not a.errors()
+
+
+def test_close_to_the_next_rank_a_reminder_once_a_day():
+    guild = Guild(M)
+    a = guild["Alice"]
+    a.login()
+    guild.run(10)
+    a.said()
+    now = int(guild.clock)
+    fake_raid_nights(a, [now - DAY * i for i in range(26)])     # 2,600: 400 to Friendly
+    a.ns.OnHistoryChanged()
+    guild.run(5)
+    said = a.said("rep to Friendly")
+    assert said and "400 rep to Friendly" in said[0]
+    a.ns.OnHistoryChanged()
+    guild.run(5)
+    assert not a.said("rep to Friendly")                         # once a day

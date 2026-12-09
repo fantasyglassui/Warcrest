@@ -3320,4 +3320,5 @@ ns.LOCALES.frFR = {
   ["1 raid night"] = "1 soirée de raid",
   ["%d raid nights"] = "%d soirées de raid",
   ["Your week: %s."] = "Votre semaine : %s.",
+  ["%s rep to %s with the guild. Play together to get there!"] = "Plus que %s de réputation avant %s auprès de la guilde. Jouez ensemble pour y arriver !",
 }

@@ -314,6 +314,25 @@ end
 -- Roughly how many days to the next rank at the pace of the last two weeks
 -- (nil at Exalted or with no rep lately).
 local PACE_DAYS = 14
+-- Where someone's rep came from between two times (by day), most first:
+-- { { source, label, rep } }.
+function ns.RepSourcesBetween(name, fromT, toT)
+  if not name or name == "" then return {} end
+  ns.Rep(name)
+  local m = memo[ns.Key(Ambiguate(name, "short"))]
+  local fromDay, toDay = date("%Y-%m-%d", fromT), date("%Y-%m-%d", toT - 1)
+  local by = {}
+  for day, sources in pairs(m and m[4] or {}) do
+    if day >= fromDay and day <= toDay then
+      for src, n in pairs(sources) do by[src] = (by[src] or 0) + n end
+    end
+  end
+  local out = {}
+  for src, n in pairs(by) do out[#out + 1] = { source = src, label = SOURCE_LABELS[src] or src, rep = n } end
+  table.sort(out, function(a, b) if a.rep ~= b.rep then return a.rep > b.rep end return a.source < b.source end)
+  return out
+end
+
 function ns.RepDaysToNext(name, now)
   local total, _, _, _, _, nextAt = ns.Rep(name)
   if not nextAt then return nil end
@@ -473,13 +492,25 @@ end)
 -- Ranking up
 ------------------------------------------------------------------------
 local checking = false
+local RANK_NUDGE = 500
 local function checkRank()
   checking = false
   local me = UnitName("player")
   local total, _, rank, rankName = ns.Rep(me)
   local seen = ns.db.repRank
   ns.db.repRank = math.max(seen or 1, rank)
-  if not seen or rank <= seen then return end
+  if not seen or rank <= seen then
+    -- Close to the next rank (500 rep or less): a reminder, once a day.
+    local _, _, _, _, _, nextAt = ns.Rep(me)
+    local today = date("%Y-%m-%d", GetServerTime())
+    if seen and nextAt and nextAt - total <= RANK_NUDGE and nextAt > total and ns.db.repNudgeDay ~= today then
+      ns.db.repNudgeDay = today
+      local _, nextName = ns.RepRank(nextAt)
+      local nudge = ns.TF("%s rep to %s with the guild. Play together to get there!", ns.Number(nextAt - total), ns.T(nextName))
+      ns.Notify(ns.COLOR .. nudge .. "|r", nil, nil, nil, "rep")
+    end
+    return
+  end
   local text = ns.TF("You're now %s with the guild (%s rep).", ns.T(rankName), ns.Number(total))
   ns.Notify(ns.COLOR .. text .. "|r", ns.COLOR .. text .. "|r", nil, nil, "rep")
   local c, show = ns.cfg, ns.db.show

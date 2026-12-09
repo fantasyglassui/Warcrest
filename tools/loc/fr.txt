@@ -3311,3 +3311,4 @@
 3311	1 soirée de raid
 3312	%d soirées de raid
 3313	Votre semaine : %s.
+3314	Plus que %s de réputation avant %s auprès de la guilde. Jouez ensemble pour y arriver !
