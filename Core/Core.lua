@@ -972,6 +972,12 @@ SlashCmdList.WARCREST = function(input)
     if ns.CallForHelp then ns.CallForHelp() end
   elseif msg == "sos end" then
     if ns.EndHelpCall and not ns.EndHelpCall() then ns.Say(ns.T("You haven't called for help.")) end
+  elseif msg == "bring" or msg == "shopping" then
+    if ns.ShowShoppingList then ns.ShowShoppingList() end
+  elseif msg == "escort" then
+    if ns.AskForEscort then ns.AskForEscort() end
+  elseif msg == "escort end" then
+    if ns.EndHelpCall and not ns.EndHelpCall() then ns.Say(ns.T("You haven't called for help.")) end
   elseif msg == "coming" then
     if ns.AnswerHelpCall then ns.AnswerHelpCall() end
   elseif msg == "flex" or msg == "title" then

@@ -1,7 +1,7 @@
 --[[
   Warcrest
-  Your call for help, while it's open: where, time left, and who's on the
-  way or already there. End call closes it early.
+  Your call for help (or escort request), while it's open: where, time
+  left, and who's on the way or already there. End call closes it early.
 ]]
 
 local _, ns = ...
@@ -39,7 +39,8 @@ function ns.RefreshHelpWindow()
     if ticker then ticker:Cancel(); ticker = nil end
     return
   end
-  win.what:SetText(ns.TF("Help called in %s", c.zone))
+  win.title:SetText(c.escort and ns.T("Escort") or ns.T("Call for help"))
+  win.what:SetText(c.escort and ns.TF("Escort asked for in %s", c.zone) or ns.TF("Help called in %s", c.zone))
   local left = math.max(0, c.ends - GetServerTime())
   win.left:SetText(ns.TF("%d:%02d left", math.floor(left / 60), left % 60))
   local coming, here = ns.HelpNames(c.coming), ns.HelpNames(c.here)

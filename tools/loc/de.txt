@@ -3130,3 +3130,31 @@
 3130	Schlachtzüge und Beute: Beuteverlauf pro Gegenstand, faire Bankrotation, was mitzubringen ist, und deine DKP nach einem gewonnenen Gebot.
 3131	Offiziere: Gildenzustand, Beförderungsvorschläge und Für Discord kopieren bei Mitgliederliste und Inaktiven.
 3132	Einstellungssuche, letzte Alarme, /wc stats und Rechtsklick auf ein Banner, um ein Gildenmitglied für heute stummzuschalten.
+3133	Begleitschutz
+3134	Begleitschutz angefragt in %s
+3135	Begleitschutz anfragen
+3136	Bittet Gildenmitglieder auf Höchststufe, dich durch ein gefährliches Gebiet zu bringen. Sie bekommen ein Banner und eine Markierung auf der Karte. Oder tippe /wc escort.
+3137	%s (Stufe %d) bittet um Begleitschutz in %s
+3138	%s bittet um Begleitschutz in %s
+3139	Du musst in einer Gilde sein, um Begleitschutz anzufragen.
+3140	Begleitschutz gibt es in der offenen Welt, nicht in Dungeons, Schlachtzügen oder Schlachtfeldern.
+3141	Begleitschutz ist für Gildenmitglieder, die noch leveln. Auf Höchststufe rufst du stattdessen um Hilfe (/wc sos).
+3142	Begleitschutz angefragt in %s. Gildenmitglieder auf Höchststufe mit Warcrest sehen es.
+3143	Bedank dich für den Begleitschutz mit /wc thanks Name.
+3144	Gildenmitglieder dorthin um Hilfe rufen, wo du bist; /warcrest coming antwortet auf einen Ruf
+3145	beim Leveln Gildenmitglieder auf Höchststufe um Begleitschutz bitten
+3146	Begleitschutz: Beim Leveln bittet /wc escort (oder Gilde > Leveln) Gildenmitglieder auf Höchststufe, dich sicher durchzubringen.
+3147	Am seltensten: %s
+3148	Einkaufsliste
+3149	Deine Taschen haben die Tränke und Elixiere von der Liste.
+3150	In deinen Taschen gezählt. Tippe /wc bring für diese Liste im Chat.
+3151	%d fehlen
+3152	Checkliste %d von %d:
+3153	%s: %d von %d
+3154	%s stellt es her
+3155	%s und %d weitere stellen es her
+3156	Es ist noch kein Schlachtzug geplant.
+3157	Du hast alles von der Liste für %s.
+3158	Was dir für %s noch fehlt:
+3159	Offizier getroffen
+3160	was dir für den nächsten Schlachtzug fehlt und wer in der Gilde es herstellt

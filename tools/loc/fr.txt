@@ -3130,3 +3130,31 @@
 3130	Raids et butin : historique par objet, rotation équitable du banc, quoi apporter, et tes DKP après une enchère gagnée.
 3131	Officiers : santé de la guilde, suggestions de promotion, et Copier pour Discord sur la liste et les inactifs.
 3132	Recherche dans les réglages, alertes récentes, /wc stats, et clic droit sur une bannière pour couper un membre pour la journée.
+3133	Escorte
+3134	Escorte demandée à %s
+3135	Demander une escorte
+3136	Demande aux membres de la guilde au niveau maximum de vous accompagner dans une zone dangereuse. Ils reçoivent une bannière et une marque sur la carte. Ou tapez /wc escort.
+3137	%s (niveau %d) demande une escorte à %s
+3138	%s demande une escorte à %s
+3139	Vous devez être dans une guilde pour demander une escorte.
+3140	Les escortes, c'est pour le monde ouvert, pas les donjons, raids ou champs de bataille.
+3141	Les escortes sont pour les membres qui montent encore de niveau. Au niveau maximum, appelez plutôt à l'aide (/wc sos).
+3142	Escorte demandée à %s. Les membres au niveau maximum avec Warcrest la voient.
+3143	Remerciez pour l'escorte avec /wc thanks Nom.
+3144	appeler la guilde à l'aide là où vous êtes ; /warcrest coming répond à un appel
+3145	en montant de niveau, demander une escorte aux membres au niveau maximum
+3146	Escortes : en montant de niveau, /wc escort (ou Guilde > Montée de niveau) demande aux membres au niveau maximum de venir vous accompagner.
+3147	Les plus rares : %s
+3148	Liste de courses
+3149	Vos sacs contiennent les potions et élixirs de la liste.
+3150	Compté dans vos sacs. Tapez /wc bring pour avoir cette liste dans le chat.
+3151	%d manquant(s)
+3152	Liste %d sur %d :
+3153	%s : %d sur %d
+3154	%s le fabrique
+3155	%s et %d autres le fabriquent
+3156	Aucun raid n'est encore prévu.
+3157	Vous avez tout ce qu'il faut sur la liste pour %s.
+3158	Ce qu'il vous manque pour %s :
+3159	A rencontré un officier
+3160	ce qu'il vous manque pour le prochain raid, et qui dans la guilde le fabrique

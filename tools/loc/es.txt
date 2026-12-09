@@ -3130,3 +3130,31 @@
 3130	Bandas y botín: historial por objeto, rotación justa del banquillo, qué llevar y tus DKP tras una puja ganada.
 3131	Oficiales: salud de la hermandad, sugerencias de ascenso y Copiar para Discord en la lista y los inactivos.
 3132	Búsqueda de ajustes, alertas recientes, /wc stats y clic derecho en un aviso para silenciar a un compañero ese día.
+3133	Escolta
+3134	Escolta pedida en %s
+3135	Pedir escolta
+3136	Pide a los miembros de la hermandad de nivel máximo que te acompañen por una zona peligrosa. Reciben un aviso y una marca en el mapa. O escribe /wc escort.
+3137	%s (nivel %d) pide escolta en %s
+3138	%s pide escolta en %s
+3139	Necesitas estar en una hermandad para pedir escolta.
+3140	Las escoltas son para el mundo abierto, no para mazmorras, bandas ni campos de batalla.
+3141	Las escoltas son para quienes aún suben de nivel. A nivel máximo, pide ayuda en su lugar (/wc sos).
+3142	Escolta pedida en %s. Los miembros de nivel máximo con Warcrest pueden verla.
+3143	Da las gracias por la escolta con /wc thanks Nombre.
+3144	pedir ayuda a la hermandad donde estás; /warcrest coming responde a una llamada
+3145	mientras subes de nivel, pedir escolta a los miembros de nivel máximo
+3146	Escoltas: mientras subes de nivel, /wc escort (o Hermandad > Subir de nivel) pide a los miembros de nivel máximo que vengan a acompañarte.
+3147	Los más raros: %s
+3148	Lista de la compra
+3149	Tus bolsas tienen las pociones y elixires de la lista.
+3150	Contado en tus bolsas. Escribe /wc bring para ver esta lista en el chat.
+3151	faltan %d
+3152	Lista %d de %d:
+3153	%s: %d de %d
+3154	%s lo fabrica
+3155	%s y %d más lo fabrican
+3156	Todavía no hay ninguna banda programada.
+3157	Tienes todo lo de la lista para %s.
+3158	Lo que te falta para %s:
+3159	Conoció a un oficial
+3160	lo que te falta para la próxima banda y quién de la hermandad lo fabrica

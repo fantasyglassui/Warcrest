@@ -998,6 +998,39 @@ function ns.AchievementLeaders(n)
   return out
 end
 
+-- How many members have each achievement: id -> count. Built once per change.
+local holdersCache, holdersStamp
+local function holderCounts()
+  local stamp = freshness() .. ":" .. (GetNumGuildMembers() or 0)
+  if holdersCache and holdersStamp == stamp then return holdersCache end
+  local counts = {}
+  for _, m in ipairs(ns.GetRoster()) do
+    for id, e in pairs(ns.MemberAchievements(Ambiguate(m.name, "short"))) do
+      if e.t then counts[id] = (counts[id] or 0) + 1 end
+    end
+  end
+  holdersCache, holdersStamp = counts, stamp
+  return counts
+end
+
+-- A member's showcase: their rarest achievements in the guild (fewest holders
+-- first, then the newest): { { id, name, holders }, ... }, at most n. Worked out
+-- from what the guild already shares, so nothing new is sent.
+function ns.RarestAchievements(name, n)
+  local counts, out = holderCounts(), {}
+  for id, e in pairs(ns.MemberAchievements(name)) do
+    local a = BY_ID[id]
+    if e.t and a then out[#out + 1] = { id = id, name = a.name, holders = counts[id] or 1, t = e.t } end
+  end
+  table.sort(out, function(x, y)
+    if x.holders ~= y.holders then return x.holders < y.holders end
+    if x.t ~= y.t then return x.t > y.t end
+    return x.id < y.id
+  end)
+  while #out > (n or 3) do table.remove(out) end
+  return out
+end
+
 ------------------------------------------------------------------------
 -- Titles
 ------------------------------------------------------------------------

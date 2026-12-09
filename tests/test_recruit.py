@@ -68,3 +68,27 @@ def test_whispers_about_joining_are_noted_for_officers():
     alice.ns.InviteRecruit("Jaina")
     assert alice.lua.eval("guildInvites[1]") == "Jaina"
     assert all(c.errors() == [] for c in guild.clients.values())
+
+
+def test_trial_checklist_ticks_itself_from_shared_data():
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    alice.ns.SetRecruit("Bob", alice.lua.eval('{ status = "trial" }'))
+    guild.run(2)
+
+    def checklist():
+        return {c.label: c.done for c in alice.ns.TrialChecklist(alice.ns.Recruit("Bob")).values()}
+    assert checklist() == {"Met an officer": False, "Raid night": False, "Guild event": False, "Profile": False}
+    # Bob grouped with Olga (an officer) for 20 minutes, and shared a profile.
+    start = int(guild.clock)
+    guild.clock += 1500
+    bob.ns.LedgerAdd("GR", bob.lua.eval('{ from = %d, mins = 20, names = "Olga" }' % start))
+    bob.ns.SaveMyProfile(bob.lua.eval('{ spec = "Arms", role = "dps" }'))
+    guild.run(3)
+    got = checklist()
+    assert got["Met an officer"] and got["Profile"] and not got["Raid night"]
+    # Not on trial: no checklist.
+    assert alice.ns.TrialChecklist(alice.ns.Recruit("Alice")) is None
+    alice.ns.OpenPanel("recruit")
+    alice.ns.RefreshPanel()
+    assert not alice.errors() and not bob.errors()

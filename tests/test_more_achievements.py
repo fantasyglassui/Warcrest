@@ -96,3 +96,25 @@ def test_new_tabs_show_without_errors():
         me.ns.OpenPanel("achievements", view)
     assert len(me.ns.ACHIEVEMENTS) == 316
     assert not me.errors()
+
+
+def test_rarest_achievements_showcase_on_the_card():
+    guild = Guild(MEMBERS)
+    now = int(guild.clock)
+    day = local_time(14, 3, now)
+    # Everyone gets a first kill; only Alice has a double kill and a night kill.
+    add_kills(guild, [(n, "Foe" + n, "Duskwood", day + i * 900) for i, n in enumerate(["Bob", "Cara", "Dan", "Eve"])]
+              + [("Alice", "Grim", "Duskwood", day), ("Alice", "Vex", "Duskwood", day + 8),
+                 ("Alice", "Skarn", "Westfall", local_time(2, 2, now))])
+    bob = guild["Bob"]
+    rare = list(bob.ns.RarestAchievements("Alice", 3).values())
+    assert len(rare) == 3
+    ids = [a.id for a in rare]
+    assert "double" in ids and "night" in ids
+    assert all(a.holders == 1 for a in rare[:2])
+    assert len(list(bob.ns.RarestAchievements("Bob", 2).values())) <= 2
+    bob.ns.ShowPlayerCard("Alice")
+    card = bob.lua.eval("WarcrestPlayerCard")
+    lines = [card.profile[i].GetText(card.profile[i]) or "" for i in range(1, 6)]
+    assert any(line.startswith("Rarest: ") for line in lines)
+    assert not bob.errors()

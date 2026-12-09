@@ -2,7 +2,8 @@
   Warcrest
   Player card: one guild member at a glance. Their profile (spec, when they
   play, birthday), PvP this month and overall, streaks, nemesis, DKP,
-  attendance and recent loot. Opened by clicking a
+  attendance and recent loot, and a showcase of their rarest achievements.
+  Opened by clicking a
   name on the Roster, Kills, DKP or Raids tabs, or with /warcrest card Name.
 ]]
 
@@ -11,9 +12,9 @@ local Ambiguate = ns.Ambiguate
 local UI = ns.UI
 local C = UI.C
 
-local WIDTH, HEIGHT = 420, 598
+local WIDTH, HEIGHT = 420, 616
 local REP_H = 30 -- the guild rep line and its bar
-local DOWN = 82 + REP_H -- room for the rep and the profile under the name
+local DOWN = 100 + REP_H -- room for the rep and the profile under the name
 local card -- the window
 local shownName
 
@@ -90,7 +91,7 @@ local function Build()
 
   -- What they've told the guild about themselves.
   f.profile = {}
-  for i = 1, 4 do
+  for i = 1, 5 do
     local fs = UI.Label(f, "", "Small")
     fs:SetPoint("TOPLEFT", 16, -104 - REP_H - (i - 1) * 18)
     fs:SetWidth(inner)
@@ -315,11 +316,18 @@ local function fill(p)
   if helped > 0 then extra[#extra + 1] = ns.TP(helped, "answered a call for help", "answered %d calls for help", helped) end
   -- Shout-outs from guildmates.
   local thanks = ns.ThanksFor and ns.ThanksFor(p.name) or {}
-  if #thanks > 0 and #plines < 4 then
+  if #thanks > 0 and #plines < 5 then
     plines[#plines + 1] = UI.Code("accent") .. ns.TP(#thanks, "Thanked once", "Thanked %d times", #thanks) .. "|r"
       .. UI.Code("muted") .. "  ·  " .. ns.ThanksText(thanks[1]) .. "|r"
   end
-  if #extra > 0 and #plines < 4 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
+  -- Their showcase: the rarest achievements they've earned in the guild.
+  local rare = ns.RarestAchievements and ns.RarestAchievements(p.name, 3) or {}
+  if #rare > 0 and #plines < 5 then
+    local names = {}
+    for _, a in ipairs(rare) do names[#names + 1] = UI.Code("text") .. ns.T(a.name) .. "|r" end
+    plines[#plines + 1] = ns.TF("Rarest: %s", table.concat(names, UI.Code("muted") .. ", |r"))
+  end
+  if #extra > 0 and #plines < 5 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
   for i, fs in ipairs(f.profile) do fs:SetText(plines[i] or "") end
 
   f.monthKills.number:SetText(p.monthKills)

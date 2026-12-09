@@ -13,7 +13,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 15. [S] **Your PvP week on Home.** The PvP card shows your own kills and deaths this week next to the guild's. · **Done**
 21. [S] **Enemy notes.** Write a short private note on a Wanted player ("rogue, waits at the Crossroads"); it shows on their row and in their sighting alerts. Kept just for you. · **Done**
 27. [S] **Battles this week count.** PvP > Battles shows how many battles the guild won and lost this week at the top. · **Done**
-31. [M] **Escort requests.** A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click and gets a map mark. · *To do*
+31. [M] **Escort requests.** A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click and gets a map mark. · **Done** (/wc escort or Guild > Levelling; lasts 10 minutes, banners only for guildmates at max level)
 35. [M] **Weekly bounty contract.** Officers set a target for the week (50 kills in Hillsbrad); progress shows on Home. · **Done**
 41. [S] **Revenge reminder.** When the player who last killed you is spotted by a guildmate, you get a quiet note: "Grak, who killed you yesterday, is in Duskwood". · **Done** (in Wanted sightings: those are the only enemy sightings shared)
 42. [S] **Kill log filter by zone.** Pick a zone in PvP > Kills to see only kills there. · **Done**
@@ -105,7 +105,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 16. [S] **Sign-ups you missed.** The Raids page shows a small "You haven't answered" mark on upcoming raids you haven't signed up for. · **Done**
 22. [S] **Bring list in the raid card.** Home's raid card lists the consumables your role usually needs for that raid (fire resistance for Molten Core, and so on). · **Done**
 26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · **Done**
-32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · *To do*
+32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · **Done** (Home: hover Bring; /wc bring)
 39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · *To do*
 104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · **Done**
 105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *Skipped: Warcrest already shows every raid time in your own computer's time*
@@ -151,7 +151,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 6. [S] **Where today's rep came from.** Hover your rep on Home to see today's rep by source: grouped time, raid nights, bosses, events, kills and orders. · **Done**
 19. [S] **Days to the next rank.** The rep tooltip says roughly how many days to the next rank at your pace over the last two weeks. · **Done**
 28. [S] **Rep rank in the roster tooltip.** Hovering a roster row shows rep rank and today's rep. · **Done**
-33. [M] **Achievement showcase.** Pin up to three achievements to your player card. · *To do*
+33. [M] **Achievement showcase.** Pin up to three achievements to your player card. · **Done** (picked automatically: their three rarest achievements in the guild, so nothing new is shared)
 38. [L] **Seasons.** Three-month seasons with their own leaderboard and a badge that stays on your card. · *To do*
 137. [S] **Rep in the recap per person.** The recap shows your own rep this week. · *To do*
 138. [S] **Rep source tooltip on the leaderboard.** Hover a name on Most rep this month to see their sources. · *To do*
@@ -240,7 +240,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 11. [M] **Promotion suggestions.** Officers write simple rules (days in the guild, raid nights, rep rank), and members who meet them are listed with a Promote button. · **Done**
 18. [S] **Copy the roster.** A Copy button on the Roster gives name, level, class, rank, rep and last online as plain text for a spreadsheet or Discord. · **Done**
 25. [S] **Inactive members to Discord.** Copy the inactive list as text from Officers > Inactive. · **Done**
-34. [M] **Trial checklist.** Officers tick off what a trial has done (met an officer, raid night, gear check) on the recruit's row. · *To do*
+34. [M] **Trial checklist.** Officers tick off what a trial has done (met an officer, raid night, gear check) on the recruit's row. · **Done** (ticks itself from shared data: met an officer, raid night, guild event, profile)
 174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · *To do*
 175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · *To do*
 220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *To do*

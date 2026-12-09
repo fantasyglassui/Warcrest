@@ -122,6 +122,36 @@ function ns.TrialProgress(r)
   return { days = days, length = length, over = days >= length, nights = nights, events = events }
 end
 
+-- Has a trial grouped with an officer (10 minutes or more) since their trial
+-- started? From the grouped time guildmates already share.
+local function groupedWithOfficer(name, since)
+  local key = ns.Key(Ambiguate(name, "short"))
+  for _, e in ipairs(ns.LedgerEntries("GR")) do
+    if (tonumber(e.from) or 0) >= since and (tonumber(e.mins) or 0) >= 10 then
+      local author = ns.Key(Ambiguate(e.a, "short"))
+      for n in (e.names or ""):gmatch("[^,]+") do
+        local k = ns.Key(n)
+        if author == key and k ~= key and ns.IsOfficerName(n) then return true end
+        if k == key and author ~= key and ns.IsOfficerName(e.a) then return true end
+      end
+    end
+  end
+  return false
+end
+
+-- A trial's checklist, ticked from what the guild already shares:
+-- { { label, done }, ... }. nil when they aren't on trial.
+function ns.TrialChecklist(r)
+  local p = ns.TrialProgress(r)
+  if not p then return nil end
+  return {
+    { label = "Met an officer", done = groupedWithOfficer(r.name, r.trialStart) },
+    { label = "Raid night", done = p.nights > 0 },
+    { label = "Guild event", done = p.events > 0 },
+    { label = "Profile", done = ns.MemberProfile and ns.MemberProfile(r.name) ~= nil or false },
+  }
+end
+
 ------------------------------------------------------------------------
 -- The recruiting message
 ------------------------------------------------------------------------

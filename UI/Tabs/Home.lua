@@ -98,6 +98,24 @@ local function BuildRaid(page)
   c.bring = UI.Label(c, "", "Small")
   c.bring:SetPoint("BOTTOMLEFT", 16, 14)
   c.bring:SetWordWrap(false)
+  -- Hover Bring for what you're short of, and who in the guild makes it.
+  c.bringHit = CreateFrame("Frame", nil, c)
+  c.bringHit:SetPoint("TOPLEFT", c.bring, "TOPLEFT")
+  c.bringHit:SetPoint("BOTTOMRIGHT", c.bring, "BOTTOMRIGHT")
+  c.bringHit:EnableMouse(true)
+  c.bringHit:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText(ns.T("Shopping list"))
+    local list = c.shopping or {}
+    if #list == 0 then
+      GameTooltip:AddLine(ns.T("Your bags have the potions and elixirs on the list."), 0.7, 0.7, 0.7, true)
+    else
+      for _, it in ipairs(list) do GameTooltip:AddLine(ns.ShoppingLine(it), 1, 1, 1, true) end
+      GameTooltip:AddLine(ns.T("Counted in your bags. Type /wc bring for this list in chat."), 0.7, 0.7, 0.7, true)
+    end
+    GameTooltip:Show()
+  end)
+  c.bringHit:SetScript("OnLeave", function() GameTooltip:Hide() end)
   c.open = UI.Button(c, "Open raid", 110)
   c.open:SetHeight(26)
   c.open:SetPoint("TOPRIGHT", -14, -36)
@@ -368,12 +386,7 @@ function ns.ProfileIsOld(now)
 end
 
 -- The next raid that hasn't finished (or tonight's raid night).
-local function nextRaid()
-  local now = time()
-  for _, e in ipairs(ns.RaidEvents()) do
-    if e.start >= now - 4 * 3600 then return e end
-  end
-end
+local function nextRaid() return ns.NextRaid() end
 
 -- Your jobs in a raid's assignments: "Boss: job" lines.
 local function myJobs(raid)
@@ -398,6 +411,7 @@ local function RefreshRaid()
   c.jobsLabel:SetText("")
   c.roles:SetText("")
   c.bring:SetText("")
+  c.shopping = nil
   c.job:Hide()
   if active then
     c.kicker:SetText(ns.Upper(ns.T("Raid night in progress")))
@@ -437,7 +451,14 @@ local function RefreshRaid()
     c.roles:SetText(UI.Code("muted") .. roles .. "|r" .. (warn and ("   " .. UI.Code("warn") .. warn .. "|r") or ""))
   end
   if e and not active then
-    c.bring:SetText(UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, ns.MyRaidRole(e.id)), ", ")) .. "|r")
+    local role = ns.MyRaidRole(e.id)
+    local short = ns.ShoppingList(e.title, role)
+    c.shopping = short
+    local text = UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, role), ", ")) .. "|r"
+    if #short > 0 then
+      text = UI.Code("warn") .. ns.TF("%d missing", #short) .. "|r  " .. text
+    end
+    c.bring:SetText(text)
   end
   local jobs = myJobs(e and e.title or (active and active.title))
   if #jobs == 0 and e then
