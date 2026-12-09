@@ -3291,3 +3291,7 @@
 3291	¿Qué noches?
 3292	¿Qué noches te vienen bien para bandas?
 3293	Rellena una encuesta sobre qué noches le vienen bien a la hermandad para bandas, antes de programarlas.
+3294	Lista de deseos de la hermandad: %s
+3295	Listas de deseos de la hermandad en las descripciones de objetos: activadas.
+3296	Listas de deseos de la hermandad en las descripciones de objetos: desactivadas.
+3297	listas de deseos de la hermandad en las descripciones de objetos, activar o desactivar

@@ -3291,3 +3291,7 @@
 3291	Quels soirs ?
 3292	Quels soirs vous conviennent pour les raids ?
 3293	Remplit un sondage sur les soirs qui conviennent à la guilde pour les raids, avant de les planifier.
+3294	Liste de souhaits de la guilde : %s
+3295	Listes de souhaits de la guilde dans les infobulles d'objets : activées.
+3296	Listes de souhaits de la guilde dans les infobulles d'objets : désactivées.
+3297	les listes de souhaits de la guilde dans les infobulles d'objets, activer ou désactiver

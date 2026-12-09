@@ -3300,4 +3300,8 @@ ns.LOCALES.deDE = {
   ["Which nights?"] = "Welche Abende?",
   ["Which nights suit you for raids?"] = "Welche Abende passen dir für Schlachtzüge?",
   ["Fills in a poll asking which nights suit the guild for raids, before you schedule them."] = "Füllt eine Umfrage aus, welche Abende der Gilde für Schlachtzüge passen, bevor du sie planst.",
+  ["Guild wishlist: %s"] = "Gilden-Wunschliste: %s",
+  ["Guild wishlists on item tooltips: on."] = "Gilden-Wunschlisten in Gegenstands-Tooltips: an.",
+  ["Guild wishlists on item tooltips: off."] = "Gilden-Wunschlisten in Gegenstands-Tooltips: aus.",
+  ["guild wishlists on item tooltips, on or off"] = "Gilden-Wunschlisten in Gegenstands-Tooltips, an oder aus",
 }

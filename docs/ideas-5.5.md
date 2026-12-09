@@ -130,7 +130,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 124. [M] **Wishlist priority by attendance.** Wishlist shows need sorted by attendance. · **Done** (hover an item on the guild wishlist: Need first, then the best attendance, with raids attended)
 125. [M] **Which nights suit?** Officers start a ready-made poll with the days of the week as answers before scheduling raids. · **Done** (Which nights? on the new poll form; weekdays plus Weekend, since a poll has at most six answers)
 126. [M] **Boss notes.** A short tactics note per boss, shown when you hover it on Progress. · **Done** (the boss's assignments are its notes: their first lines show when you hover it on Progress)
-127. [M] **Item tooltips.** Hovering an item in the game shows who wishlisted it. · *To do*
+127. [M] **Item tooltips.** Hovering an item in the game shows who wishlisted it. · **Done** (a gold line on the game's item tooltip; /wc wishtips turns it off)
 128. [L] **Raid lockout sharing.** Who is saved to which raid this week. · *To do*
 129. [L] **Twenty-man and forty-man split runs.** Two raid groups on the same night, each with its own plan. · *To do*
 130. [L] **DKP auction for multiple copies.** Auction two of the same item at once. · *To do*

@@ -3300,4 +3300,8 @@ ns.LOCALES.esES = {
   ["Which nights?"] = "¿Qué noches?",
   ["Which nights suit you for raids?"] = "¿Qué noches te vienen bien para bandas?",
   ["Fills in a poll asking which nights suit the guild for raids, before you schedule them."] = "Rellena una encuesta sobre qué noches le vienen bien a la hermandad para bandas, antes de programarlas.",
+  ["Guild wishlist: %s"] = "Lista de deseos de la hermandad: %s",
+  ["Guild wishlists on item tooltips: on."] = "Listas de deseos de la hermandad en las descripciones de objetos: activadas.",
+  ["Guild wishlists on item tooltips: off."] = "Listas de deseos de la hermandad en las descripciones de objetos: desactivadas.",
+  ["guild wishlists on item tooltips, on or off"] = "listas de deseos de la hermandad en las descripciones de objetos, activar o desactivar",
 }

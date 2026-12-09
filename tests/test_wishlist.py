@@ -76,3 +76,17 @@ def test_wishers_by_attendance():
     gm = guild["Gm"].ns
     rows = list(gm.WishersByAttendance(gm.WishersFor(LEGS)).values())
     assert [(r.w.name, r.att) for r in rows] == [("Bob", 1), ("Dan", 0), ("Cara", 1)]
+
+
+def test_wishlist_line_on_item_tooltips():
+    guild = Guild(MEMBERS)
+    guild["Bob"].ns.WishlistAdd(LEGS, "want")
+    guild["Cara"].ns.WishlistAdd(LEGS, "need")
+    guild.run(3)
+    dan = guild["Dan"]
+    line = dan.ns.WishTooltipLine(LEGS)
+    assert "Guild wishlist: Cara (Need), Bob" in line
+    assert dan.ns.WishTooltipLine(CHEST) is None
+    dan.run('SlashCmdList.WARCREST("wishtips")')
+    assert dan.ns.WishTooltipLine(LEGS) is None
+    assert not dan.errors()

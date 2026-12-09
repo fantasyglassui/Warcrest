@@ -3291,3 +3291,7 @@
 3291	Welche Abende?
 3292	Welche Abende passen dir für Schlachtzüge?
 3293	Füllt eine Umfrage aus, welche Abende der Gilde für Schlachtzüge passen, bevor du sie planst.
+3294	Gilden-Wunschliste: %s
+3295	Gilden-Wunschlisten in Gegenstands-Tooltips: an.
+3296	Gilden-Wunschlisten in Gegenstands-Tooltips: aus.
+3297	Gilden-Wunschlisten in Gegenstands-Tooltips, an oder aus
