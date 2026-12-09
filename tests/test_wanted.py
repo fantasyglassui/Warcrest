@@ -88,3 +88,15 @@ def test_your_own_notes_on_enemies():
     bob.ns.SetEnemyNote("Ganker", "")
     assert bob.ns.EnemyNote("Ganker") is None
     assert bob.errors() == []
+
+
+def test_sighting_of_the_enemy_who_last_killed_you():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    for i, who in enumerate(["Bob", "Alice", "Bob"]):
+        death(bob, who, 3000 - i * 100)
+    s = bob.lua.eval('{ name = "Ganker", zone = "Duskwood", by = "Alice", count = 3 }')
+    assert "They killed you earlier today" in bob.ns.DescribeSighting(s) or "They killed you yesterday" in bob.ns.DescribeSighting(s)
+    alice = guild["Alice"]
+    s = alice.lua.eval('{ name = "Somebody", zone = "Duskwood", by = "Bob", count = 3 }')
+    assert "They killed you" not in alice.ns.DescribeSighting(s)

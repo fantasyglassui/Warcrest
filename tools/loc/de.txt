@@ -3062,3 +3062,7 @@
 3062	Beantwortete Hilferufe: %d, von %d Gildenmitgliedern.
 3063	hat einen Hilferuf beantwortet
 3064	hat %d Hilferufe beantwortet
+3065	Er hat dich %s getötet.
+3066	heute schon
+3067	gestern
+3068	vor %d Tagen

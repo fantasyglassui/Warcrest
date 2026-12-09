@@ -3071,4 +3071,8 @@ ns.LOCALES.frFR = {
   ["Calls for help answered: %d, by %d guildmates."] = "Appels à l'aide répondus : %d, par %d membres.",
   ["answered a call for help"] = "a répondu à un appel à l'aide",
   ["answered %d calls for help"] = "a répondu à %d appels à l'aide",
+  ["They killed you %s."] = "Il t'a tué %s.",
+  ["earlier today"] = "plus tôt aujourd'hui",
+  ["yesterday"] = "hier",
+  ["%d days ago"] = "il y a %d jours",
 }

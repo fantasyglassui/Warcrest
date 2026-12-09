@@ -177,9 +177,36 @@ ns.OnLoad(function() C_Timer.NewTicker(1, scan) end)
 function ns.DescribeSighting(s)
   local times = (s.count and s.count > 0) and (" " .. ns.TF("(killed guild members %d times)", s.count)) or ""
   local text = ns.TF("Wanted: %s%s spotted in %s by %s", s.name, times, s.zone, s.by)
+  -- The last enemy to kill you: say so.
+  local mine = ns.MyLastKiller and ns.MyLastKiller()
+  if mine and ns.Key(Ambiguate(mine.killer, "short")) == ns.Key(Ambiguate(s.name or "", "short")) then
+    text = text .. ". " .. ns.TF("They killed you %s.", ns.AgoWords(mine.t))
+  end
   local note = ns.EnemyNote(s.name)
   if note then text = text .. ". " .. ns.TF("Your note: %s", note) end
   return text
+end
+
+-- Your last death to an enemy player in the last week: { killer, t }.
+function ns.MyLastKiller()
+  local me, best = ns.Key(UnitName("player")), nil
+  local since = GetServerTime() - 7 * 86400
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.killer and d.killer ~= "" and d.t >= since and ns.Key(d.who or "") == me
+        and (not best or d.t > best.t) then
+      best = d
+    end
+  end
+  return best
+end
+
+-- "earlier today", "yesterday", "3 days ago".
+function ns.AgoWords(t)
+  local today = date("%Y-%m-%d", GetServerTime())
+  if date("%Y-%m-%d", t) == today then return ns.T("earlier today") end
+  if date("%Y-%m-%d", t + 86400) == today then return ns.T("yesterday") end
+  local days = math.max(2, math.floor((GetServerTime() - t) / 86400))
+  return ns.TF("%d days ago", days)
 end
 
 ------------------------------------------------------------------------

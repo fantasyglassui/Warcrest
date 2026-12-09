@@ -3062,3 +3062,7 @@
 3062	Appels à l'aide répondus : %d, par %d membres.
 3063	a répondu à un appel à l'aide
 3064	a répondu à %d appels à l'aide
+3065	Il t'a tué %s.
+3066	plus tôt aujourd'hui
+3067	hier
+3068	il y a %d jours

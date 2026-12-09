@@ -3071,4 +3071,8 @@ ns.LOCALES.esES = {
   ["Calls for help answered: %d, by %d guildmates."] = "Llamadas de ayuda atendidas: %d, por %d compañeros.",
   ["answered a call for help"] = "atendió una llamada de ayuda",
   ["answered %d calls for help"] = "atendió %d llamadas de ayuda",
+  ["They killed you %s."] = "Te mató %s.",
+  ["earlier today"] = "hoy mismo",
+  ["yesterday"] = "ayer",
+  ["%d days ago"] = "hace %d días",
 }

@@ -3062,3 +3062,7 @@
 3062	Llamadas de ayuda atendidas: %d, por %d compañeros.
 3063	atendió una llamada de ayuda
 3064	atendió %d llamadas de ayuda
+3065	Te mató %s.
+3066	hoy mismo
+3067	ayer
+3068	hace %d días
