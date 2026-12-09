@@ -5,8 +5,8 @@ import { className, num, ago, when } from "@/lib/format";
 import { characterSlug, classToken, displayName } from "@/lib/blizzard";
 import { characterProfile, type Character } from "@/lib/characters";
 import Name from "@/components/Name";
-
-const QUALITY: Record<string, string> = { POOR: "#9d9d9d", COMMON: "#e6e6e6", UNCOMMON: "#1eff00", RARE: "#0070dd", EPIC: "#a335ee", LEGENDARY: "#ff8000", ARTIFACT: "#e6cc80", HEIRLOOM: "#00ccff" };
+import PaperDoll from "@/components/PaperDoll";
+import { picturesFor, iconsFor } from "@/lib/armory";
 
 export default async function CharacterPage({ params }: { params: Promise<{ slug: string; char: string }> }) {
   const { slug, char } = await params;
@@ -20,6 +20,10 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
   ]);
   const s = prof?.summary ?? null;
   const gear = prof?.equipment?.equipped_items ?? [];
+  const [pics, icons] = await Promise.all([
+    s || known ? picturesFor(guild.region, [cslug]) : Promise.resolve(new Map()),
+    iconsFor(gear.map((g) => g.item?.id ?? 0)),
+  ]);
   const member = ex?.data.roster.find((m) => characterSlug(m.surname ? `${m.name}-${m.surname}` : m.name) === cslug)
     ?? ex?.data.roster.find((m) => m.name.toLowerCase() === first && !m.surname);
   const short = member?.name ?? displayName(first);
@@ -50,19 +54,15 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
         <div className="card"><div className="label">DKP</div><div style={{ fontSize: 26, fontWeight: 700 }}>{member ? num(member.dkp) : "–"}</div><div className="muted small">{member ? `${member.rank} · ${member.repRank}` : "Not in the last upload"}</div></div>
         <div className="card"><div className="label">PvP</div><div style={{ fontSize: 26, fontWeight: 700 }}>{kills.length} / {deaths.length}</div><div className="muted small">killing blows / deaths (last upload)</div></div>
       </div>
+      <div style={{ marginBottom: 14 }}>
+        <PaperDoll gear={gear} pictures={pics.get(cslug)} cls={cls} icons={icons} name={name} />
+        <p className="faint small" style={{ marginTop: 6 }}>
+          {gear.length ? null : s ? "No gear on Blizzard's armory. " : "Blizzard's armory has nothing for this character (it shows characters from level 10). "}
+          {prof?.fetched_at ? `From Blizzard ${ago(prof.fetched_at)}. ` : ""}Hover an item for its details.
+        </p>
+      </div>
       <div className="grid cols-2">
-        <div className="card" style={{ padding: 0 }}>
-          <h2 style={{ padding: "14px 18px 0" }}>Gear</h2>
-          {gear.length ? (
-            <table><tbody>{gear.map((g, i) => (
-              <tr key={i}><td className="muted small">{g.slot?.name}</td>
-                <td><span style={{ color: QUALITY[g.quality?.type ?? ""] ?? "inherit", fontWeight: 600 }}>{g.name}</span>
-                  {g.enchantments?.map((e, j) => <div key={j} className="good small">{e.display_string}</div>)}</td>
-                <td className="num muted">{g.level?.value ?? ""}</td></tr>))}</tbody></table>
-          ) : <p className="muted" style={{ padding: "0 18px 14px" }}>{s ? "No gear on the armory." : "Blizzard's armory has nothing for this character (it shows characters from level 10)."}</p>}
-          {prof?.fetched_at && <p className="faint small" style={{ padding: "0 18px 12px" }}>From Blizzard {ago(prof.fetched_at)}</p>}
-        </div>
-        <div className="list">
+        <>
           <div className="card">
             <h2>Recent achievements</h2>
             {achievements.length ? <ul>{achievements.map((a, i) => <li key={i}>{a.achievement}{a.title ? <span className="muted"> (title: {a.title})</span> : null} <span className="faint small">{when(a.t)}</span></li>)}</ul> : <p className="muted small">None in the last upload.</p>}
@@ -74,7 +74,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
               <p className="small">Rep <b>{num(member.rep)}</b> ({member.repRank}) · {member.online ? <span className="good">Online</span> : `seen ${member.offlineDays < 1 ? "today" : `${Math.floor(member.offlineDays)} days ago`}`}</p>
             </div>
           )}
-        </div>
+        </>
       </div>
     </>
   );

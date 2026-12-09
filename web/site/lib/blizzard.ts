@@ -146,3 +146,24 @@ export async function exchangeCode(code: string, redirectUri: string) {
   const info = who.ok ? ((await who.json()) as { id: number; battletag?: string }) : null;
   return { token: j.access_token, id: info?.id ?? null, battletag: info?.battletag ?? "" };
 }
+
+// A character's pictures (Blizzard renders them wearing their gear). Two shapes exist:
+// assets [{key, value}] and the older avatar_url / bust_url / render_url.
+type MediaRes = { assets?: { key?: string; value?: string }[]; avatar_url?: string; bust_url?: string; render_url?: string };
+export type CharacterPictures = { avatar: string | null; inset: string | null; main: string | null };
+export async function characterPictures(region: Region, slug: string): Promise<CharacterPictures | null> {
+  const r = await api<MediaRes>(region, `/profile/wow/character/${encodeURIComponent(slug)}/character-media`);
+  if (!r) return null;
+  const a = new Map((r.assets ?? []).map((x) => [x.key ?? "", x.value ?? ""]));
+  return {
+    avatar: a.get("avatar") || r.avatar_url || null,
+    inset: a.get("inset") || r.bust_url || null,
+    main: a.get("main-raw") || a.get("main") || r.render_url || null,
+  };
+}
+
+// An item's icon picture.
+export async function itemIcon(region: Region, id: number): Promise<string | null> {
+  const r = await staticApi<{ assets?: { key?: string; value?: string }[] }>(region, `/data/wow/media/item/${id}`);
+  return r?.assets?.find((x) => x.key === "icon")?.value ?? null;
+}

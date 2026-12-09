@@ -6,6 +6,8 @@ import type { Character } from "@/lib/characters";
 import Name from "@/components/Name";
 import { className } from "@/lib/format";
 import { addCharacter, removeCharacter, refreshMine } from "./actions";
+import { picturesFor } from "@/lib/armory";
+import { classColor } from "@/lib/format";
 
 type Q = { discord?: string; error?: string; linked?: string; nolist?: string; joined?: string; added?: string; noguild?: string; notonsite?: string; requested?: string; removed?: string; refreshed?: string };
 
@@ -21,6 +23,11 @@ export default async function Me({ searchParams }: { searchParams: Promise<Q> })
   const mine = (chars ?? []) as Character[];
   const requests = (reqs ?? []) as unknown as { character: string; status: string; guilds: { name: string } | null }[];
   const on = blizzardOn();
+  const pics = new Map<string, string | null>();
+  for (const region of [...new Set(mine.map((c) => c.region))]) {
+    const got = await picturesFor(region, mine.filter((c) => c.region === region).map((c) => c.slug));
+    for (const [slug, p] of got) pics.set(`${region}:${slug}`, p.avatar);
+  }
   return (
     <main className="main" style={{ margin: "0 auto" }}>
       <div className="head">
@@ -71,7 +78,15 @@ export default async function Me({ searchParams }: { searchParams: Promise<Q> })
           <tbody>
             {mine.map((c) => (
               <tr key={c.id}>
-                <td><Name name={c.name} cls={c.class} /> <span className="faint small">{c.region.toUpperCase()}</span></td>
+                <td>
+                  <Link href={`/armory/${c.region}/${c.slug}`} style={{ textDecoration: "none" }}>
+                    {pics.get(`${c.region}:${c.slug}`)
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img className="avatar" src={pics.get(`${c.region}:${c.slug}`)!} alt="" />
+                      : <span className="avatar none" style={{ color: classColor(c.class) }}>{(c.class || "?").charAt(0)}</span>}
+                    <Name name={c.name} cls={c.class} />
+                  </Link> <span className="faint small">{c.region.toUpperCase()}</span>
+                </td>
                 <td className="muted">{className(c.class)}</td>
                 <td className="num">{c.level || ""}</td>
                 <td>{c.guild_name || <span className="faint">None</span>}</td>
