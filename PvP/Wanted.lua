@@ -188,6 +188,26 @@ function ns.ShowSighting(s, force)
   ns.Notify(SPOT_ICON .. " " .. text, SPOT_ICON .. " " .. text .. " " .. SPOT_ICON, nil, force, "wanted")
 end
 
+-- Ganker warning: a Wanted player seen in your zone while you're still low
+-- level is more than news. It always shows on screen (even with alerts set to
+-- chat only, or quiet hours on), with its own heading.
+local GANKER_LEVEL = 40
+function ns.IsGankerWarning(s, myLevel, myZone)
+  myLevel = tonumber(myLevel) or UnitLevel("player") or 0
+  myZone = myZone or GetRealZoneText() or ""
+  return myLevel > 0 and myLevel < GANKER_LEVEL and s.zone ~= "" and s.zone == myZone
+end
+
+function ns.ShowGankerWarning(s)
+  local c, show = ns.cfg, ns.db.show
+  if not (c.enabled and c.types.wanted and show.wanted) then return end
+  local text = (s.count and s.count > 0)
+    and ns.TF("Careful: %s, who has killed guild members %d times, is in %s with you.", s.name, s.count, s.zone)
+    or ns.TF("Careful: %s, a Wanted player, is in %s with you.", s.name, s.zone)
+  ns.Notify(SPOT_ICON .. " |cffff4040" .. text .. "|r", nil, nil, true, "wanted", ns.T("Ganker nearby"))
+  if ns.AlertStyle() == "off" then pcall(RaidWarningUtil.AddMessage, text, ChatTypeInfo["RAID_WARNING"]) end
+end
+
 local SAME_SIGHTING = 60 -- seconds in which another report of the same enemy isn't shown again
 local shownAt = {}      -- enemy key -> GetTime() of the last sighting shown
 ns.OnMessage("S", function(p, sender)
@@ -205,7 +225,9 @@ ns.OnMessage("S", function(p, sender)
   while #ns.db.spotted > MAX_SIGHTINGS do table.remove(ns.db.spotted) end
   cache = nil
   -- Two guildmates can spot the same enemy at the same moment: say it once.
-  if not shownAt[k] or GetTime() - shownAt[k] > SAME_SIGHTING then ns.ShowSighting(s) end
+  if not shownAt[k] or GetTime() - shownAt[k] > SAME_SIGHTING then
+    if ns.IsGankerWarning(s) then ns.ShowGankerWarning(s) else ns.ShowSighting(s) end
+  end
   shownAt[k] = GetTime()
   if ns.RefreshPanel then ns.RefreshPanel() end
   if ns.RefreshMapPins then ns.RefreshMapPins() end

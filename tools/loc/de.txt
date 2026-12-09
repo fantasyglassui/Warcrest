@@ -2906,3 +2906,19 @@
 2906	Ganze Namen
 2907	Namen
 2908	Nur Vornamen zeigen, oder Vor- und Nachname (Sathryus Wraithblade), hier und in PvP-Meldungen.
+2909	Leveln
+2910	Gildenmitglieder zum gemeinsamen Leveln
+2911	Gildenmitglieder online in deiner Stufe
+2912	Gildenmitglieder, die gerade leveln
+2913	In deiner Stufe
+2914	Alle Online-Mitglieder, die noch nicht Stufe 60 sind. Gleiches Gebiet zuerst.
+2915	Online-Gildenmitglieder bis zu %d Stufen von dir entfernt. Gleiches Gebiet zuerst.
+2916	Gerade levelt niemand, der online ist.
+2917	Gerade ist niemand in deiner Stufe online. Versuch es später oder poste eine Gruppe unter Gilde > Gruppen.
+2918	%s in deine Gruppe eingeladen.
+2919	Lädt sie in deine Gruppe ein.
+2920	%s, Stufe %d
+2921	in deinem Gebiet
+2922	Vorsicht: %s, der schon %d-mal Gildenmitglieder getötet hat, ist mit dir in %s.
+2923	Vorsicht: %s, ein gesuchter Spieler, ist mit dir in %s.
+2924	Ganker in der Nähe

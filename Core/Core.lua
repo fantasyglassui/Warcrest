@@ -893,6 +893,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.ShowAttunements then ns.ShowAttunements() end
   elseif msg == "assign" or msg == "assignments" or msg:find("^assign ") then
     if ns.ShowAssignments then ns.ShowAssignments() end
+  elseif msg == "levelling" or msg == "leveling" or msg == "partners" then
+    if ns.OpenPanel then ns.OpenPanel("partners") end
   elseif msg == "polls" or msg == "poll" then
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then

@@ -112,6 +112,7 @@ local TOPICS = {
     CMD("/warcrest attune", "who in the guild is attuned for each raid"),
     CMD("/warcrest assign", "raid assignments for each boss"),
     CMD("/warcrest polls", "guild polls"),
+    CMD("/warcrest levelling", "guildmates online near your level"),
     CMD("/warcrest orders", "your crafting orders"),
     CMD("/warcrest flex", "show your title off to everyone nearby"),
     CMD("/warcrest inactive", "members who haven't logged in lately (officers)"),

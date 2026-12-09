@@ -2906,3 +2906,19 @@
 2906	Noms complets
 2907	Noms
 2908	Afficher seulement les prénoms, ou prénom et nom (Sathryus Wraithblade), ici et dans les alertes JcJ.
+2909	Montée de niveau
+2910	Des membres avec qui monter de niveau
+2911	membres en ligne proches de votre niveau
+2912	Membres qui montent de niveau
+2913	Proches de votre niveau
+2914	Tous les membres en ligne pas encore niveau 60. Même zone d'abord.
+2915	Membres en ligne à %d niveaux de vous au plus. Même zone d'abord.
+2916	Personne en ligne ne monte de niveau en ce moment.
+2917	Personne de votre niveau n'est en ligne. Réessayez plus tard ou publiez un groupe dans Guilde > Groupes.
+2918	%s invité dans votre groupe.
+2919	Les invite dans votre groupe.
+2920	%s, niveau %d
+2921	dans votre zone
+2922	Attention : %s, qui a tué des membres de la guilde %d fois, est à %s avec vous.
+2923	Attention : %s, un joueur recherché, est à %s avec vous.
+2924	Tueur de bas niveau à proximité

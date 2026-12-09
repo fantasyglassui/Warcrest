@@ -8,7 +8,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## PvP
 
-2. [S] **Ganker warning.** When a Wanted player is spotted in your zone and you're under level 40, you get a red warning that always shows on screen, even with Wanted alerts set to chat only. · *To do*
+2. [S] **Ganker warning.** When a Wanted player is spotted in your zone and you're under level 40, you get a red warning that always shows on screen, even with Wanted alerts set to chat only. · **Done**
 13. [S] **Kill of the week.** The weekly recap names one kill: the one that ended the longest enemy streak, or against the highest-level enemy. · *To do*
 15. [S] **Your PvP week on Home.** The PvP card shows your own kills and deaths this week next to the guild's. · *To do*
 21. [S] **Enemy notes.** Write a short private note on a Wanted player ("rogue, waits at the Crossroads"); it shows on their row and in their sighting alerts. Kept just for you. · *To do*
@@ -53,7 +53,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## Guild life
 
-1. [M] **Levelling partners.** Guild > Groups lists guildmates online within three levels of you (while you're under max level), with Whisper and Invite buttons. · *To do*
+1. [M] **Levelling partners.** Guild > Levelling lists guildmates online within three levels of you (while you're under max level), with Whisper and Invite buttons. · **Done**
 7. [S] **Played together.** A guildmate's player card shows how long you've been grouped with them this month and in all. · *To do*
 8. [M] **Shout-outs.** /wc thanks Name [for what] thanks a guildmate for a carry or a craft. Their player card shows how many thanks they've had and the latest, and the weekly recap lists them. · *To do*
 17. [S] **Who's new this week.** Home lists members who joined in the last seven days, so people can say hello. · *To do*

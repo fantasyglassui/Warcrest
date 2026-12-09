@@ -2906,3 +2906,19 @@
 2906	Nombres completos
 2907	Nombres
 2908	Mostrar solo el nombre, o nombre y apellido (Sathryus Wraithblade), aquí y en los avisos JcJ.
+2909	Subir de nivel
+2910	Compañeros de hermandad para subir de nivel
+2911	miembros conectados de tu nivel
+2912	Miembros subiendo de nivel ahora
+2913	Cerca de tu nivel
+2914	Todos los conectados que aún no son nivel 60. Misma zona primero.
+2915	Miembros conectados a %d niveles de ti como mucho. Misma zona primero.
+2916	Ahora mismo nadie conectado está subiendo de nivel.
+2917	Ahora no hay nadie de tu nivel conectado. Vuelve a probar más tarde o publica un grupo en Hermandad > Grupos.
+2918	Has invitado a %s a tu grupo.
+2919	Lo invita a tu grupo.
+2920	%s, nivel %d
+2921	en tu zona
+2922	Cuidado: %s, que ha matado a miembros de la hermandad %d veces, está en %s contigo.
+2923	Cuidado: %s, un jugador buscado, está en %s contigo.
+2924	Abusón cerca
