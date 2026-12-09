@@ -3253,3 +3253,7 @@
 3253	Une seule fois
 3254	Chaque semaine, 4 semaines
 3255	Chaque semaine, 8 semaines
+3256	Dire bonjour à %s
+3257	Dire bonjour
+3258	Dit bonjour dans le canal de guilde : « Bienvenue dans la guilde, Nom ! » Une fois par personne.
+3259	Bienvenue dans la guilde, %s !

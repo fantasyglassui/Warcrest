@@ -3262,4 +3262,8 @@ ns.LOCALES.esES = {
   ["Just once"] = "Solo una vez",
   ["Weekly, 4 weeks"] = "Semanal, 4 semanas",
   ["Weekly, 8 weeks"] = "Semanal, 8 semanas",
+  ["Say hello to %s"] = "Saludar a %s",
+  ["Say hello"] = "Saludar",
+  ["Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each."] = "Saluda en el chat de hermandad: «¡Bienvenido a la hermandad, Nombre!» Una vez por persona.",
+  ["Welcome to the guild, %s!"] = "¡Bienvenido a la hermandad, %s!",
 }

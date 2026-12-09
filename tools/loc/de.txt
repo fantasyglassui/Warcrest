@@ -3253,3 +3253,7 @@
 3253	Nur einmal
 3254	Wöchentlich, 4 Wochen
 3255	Wöchentlich, 8 Wochen
+3256	Sag %s Hallo
+3257	Hallo sagen
+3258	Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.
+3259	Willkommen in der Gilde, %s!

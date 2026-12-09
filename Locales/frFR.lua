@@ -3262,4 +3262,8 @@ ns.LOCALES.frFR = {
   ["Just once"] = "Une seule fois",
   ["Weekly, 4 weeks"] = "Chaque semaine, 4 semaines",
   ["Weekly, 8 weeks"] = "Chaque semaine, 8 semaines",
+  ["Say hello to %s"] = "Dire bonjour à %s",
+  ["Say hello"] = "Dire bonjour",
+  ["Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each."] = "Dit bonjour dans le canal de guilde : « Bienvenue dans la guilde, Nom ! » Une fois par personne.",
+  ["Welcome to the guild, %s!"] = "Bienvenue dans la guilde, %s !",
 }

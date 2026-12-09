@@ -81,3 +81,21 @@ def test_buddies_grouping_earns_twice_the_rep():
     total = guild["Dan"].ns.Rep("Dan")[0]
     assert total == 2 * 30
     assert guild["Dan"].ns.Rep("Bob")[0] == guild["Bob"].ns.Rep("Bob")[0] == 2 * 30   # both of them, same everywhere
+
+
+def test_say_hello_to_a_new_member_once():
+    guild = setup()
+    cara = guild["Cara"]
+    # Dan has written something to the guild's record: he shows as new.
+    guild["Dan"].ns.SetBuddyVolunteer(True)
+    guild.run(5)
+    assert cara.ns.HelloCandidate() == "Dan"
+    cara.ns.db.welcomed = True
+    cara.ns.OpenPanel("home")
+    cara.ns.RefreshPanel()
+    assert cara.ns.WaveHello("Dan")
+    sent = cara.lua.eval("chatSent")
+    assert sent[1][1] == "Welcome to the guild, Dan!" and sent[1][2] == "GUILD"
+    assert cara.ns.HelloCandidate() is None
+    cara.ns.RefreshPanel()
+    assert not cara.errors()

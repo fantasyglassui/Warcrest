@@ -3253,3 +3253,7 @@
 3253	Solo una vez
 3254	Semanal, 4 semanas
 3255	Semanal, 8 semanas
+3256	Saludar a %s
+3257	Saludar
+3258	Saluda en el chat de hermandad: «¡Bienvenido a la hermandad, Nombre!» Una vez por persona.
+3259	¡Bienvenido a la hermandad, %s!

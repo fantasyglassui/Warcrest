@@ -232,6 +232,15 @@ local function BuildNews(page)
   c.recap:SetPoint("TOPRIGHT", -12, -10)
   c.recap:SetScript("OnClick", function() ns.ShowRecapPage(-1) end)
   UI.Tooltip(c.recap, "Weekly recap", "Last week at a glance, older weeks, and the recap as text for Discord.")
+  -- Say hello to the newest member, in guild chat, with one click.
+  c.hello = UI.Button(c, "", 190)
+  c.hello:SetHeight(22)
+  c.hello:SetPoint("BOTTOMLEFT", 14, 12)
+  c.hello:SetScript("OnClick", function(self)
+    if self.who and ns.WaveHello(self.who) then ns.RefreshPanel() end
+  end)
+  UI.Tooltip(c.hello, "Say hello", "Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each.")
+  c.hello:Hide()
   P.news = c
 end
 
@@ -724,8 +733,31 @@ function ns.HomeNews()
   return items
 end
 
+-- The newest member (in the last three days) you haven't said hello to.
+function ns.HelloCandidate()
+  local waved = ns.db.waved or {}
+  for _, n in ipairs(ns.NewMembers and ns.NewMembers(3) or {}) do
+    if not waved[ns.Key(n.name)] then return n.name end
+  end
+end
+
+-- Say hello to a new member in guild chat (from a click).
+function ns.WaveHello(name)
+  if not name then return false end
+  ns.db.waved = ns.db.waved or {}
+  ns.db.waved[ns.Key(name)] = GetServerTime()
+  ns.SendChat(ns.TF("Welcome to the guild, %s!", Ambiguate(name, "short")), "GUILD")
+  return true
+end
+
 local function RefreshNews()
   local c = P.news
+  local hello = ns.HelloCandidate()
+  c.hello.who = hello
+  c.hello:SetShown(hello ~= nil)
+  if hello then
+    c.hello:SetText(ns.TF("Say hello to %s", hello))
+  end
   if RefreshLastWeek(c) then return end
   c:SetScript("OnClick", nil)
   c.kicker:SetText(ns.Upper(ns.T("Guild news")))

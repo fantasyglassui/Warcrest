@@ -3262,4 +3262,8 @@ ns.LOCALES.deDE = {
   ["Just once"] = "Nur einmal",
   ["Weekly, 4 weeks"] = "Wöchentlich, 4 Wochen",
   ["Weekly, 8 weeks"] = "Wöchentlich, 8 Wochen",
+  ["Say hello to %s"] = "Sag %s Hallo",
+  ["Say hello"] = "Hallo sagen",
+  ["Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each."] = "Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.",
+  ["Welcome to the guild, %s!"] = "Willkommen in der Gilde, %s!",
 }

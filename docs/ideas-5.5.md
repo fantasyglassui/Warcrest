@@ -84,13 +84,13 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 93. [M] **Repeating events.** Make a guild event repeat weekly. · **Done** (Repeat: weekly for 4 or 8 weeks; each week is its own event, so answers stay separate)
 94. [M] **Who's in my zone.** Guild > Roster filter: guildmates in the same zone as you. · **Done**
 95. [M] **Same zone, same level.** Guild > Groups marks guildmates in your zone within five levels, for questing together. · *Skipped: Guild > Levelling already lists guildmates near your level, the ones in your zone first*
-96. [M] **Main-change requests.** A member asks officers to swap which character counts as main for DKP. · *To do*
-97. [L] **Guild bank wishlist.** Members list mats they need, crafters see them. · *To do*
-98. [L] **Guild stories.** A tab of short posts by officers (news, plans), kept in the ledger. · *To do*
+96. [M] **Main-change requests.** A member asks officers to swap which character counts as main for DKP. · *Skipped: alt links already do this: a character asks to be linked as an alt of a main, the main says yes, and officers can set or undo links*
+97. [L] **Guild bank wishlist.** Members list mats they need, crafters see them. · *Skipped: crafting orders (with "bringing materials") already cover asking a crafter; a separate mats list would need a new shared record kind*
+98. [L] **Guild stories.** A tab of short posts by officers (news, plans), kept in the ledger. · *Skipped: the welcome message, guild rules and quotes (5.5) and the message of the day cover short officer news; longer posts belong on Discord or the guild site*
 99. [S] **Last online for alts.** The roster shows when someone's main or any alt was last on. · **Done**
 100. [S] **Class counts.** The roster header shows how many of each class the guild has at max level. · **Done**
 101. [S] **Level-up in the recap.** The weekly recap lists who reached 60. · *Skipped: the game gives no date for reaching 60, so the recap can't tell which week it was*
-102. [S] **Hello wave.** One click on a new member's row on Home waves at them in guild chat. · *To do*
+102. [S] **Hello wave.** One click on a new member's row on Home waves at them in guild chat. · **Done** (a Say hello button on Home's news card for the newest member of the last three days; once each)
 103. [S] **Profile reminders.** If your profile is older than 60 days, Home gently asks you to check it. · **Done**
 164. [S] **Online count by level.** The Guild section badge hover splits who's online into max level and levelling. · *To do*
 165. [S] **Profiles: who plays now.** Guild > Profiles filter: people who usually play at this hour. · *To do*

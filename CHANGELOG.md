@@ -7,6 +7,7 @@
 - **Ask for an escort:** while levelling, `/wc escort` (or the button on Guild > Levelling) asks guildmates at max level to come and see you through a dangerous zone. It works like a call for help, lasts 10 minutes, and whoever comes earns rep.
 - Player cards show their **rarest achievements** in the guild.
 - Player cards show **time grouped with you**, the days you both usually play, and calls for help they answered.
+- **Say hello:** one click on Home welcomes the newest member in guild chat.
 - Home's news lists **new members** and **birthdays** coming up, and **world buffs** dropped in the last hour. Home also counts down to the **weekly reset**, shows crafting **orders waiting** for you, and asks once in a while whether your profile is still right.
 - The Roster: hover a member for their **rep**, today's rep, their other characters and their profile note; an open group post shows as their status; **In my zone** and **Copy roster** (for a spreadsheet or Discord); hover the count line for level 60s by class.
 - **Did you know?** Home's poll card shows a fun fact from the guild's history when there's no poll: most kills in a day, the enemy killed most, the longest raid night, the most won item.
