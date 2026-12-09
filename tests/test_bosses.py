@@ -99,3 +99,13 @@ def test_a_boss_with_no_id_still_counts():
     guild.run(8)
     kills = list(guild["Bob"].ns.BossKills().values())
     assert len(kills) == 1 and kills[0].name == "Mystery Boss" and kills[0].boss > 0
+
+
+def test_progress_lists_bosses_in_their_usual_order():
+    guild = Guild(MEMBERS, raid=RAID)
+    in_raid_instance(guild, "Molten Core")
+    kill(guild, 672, "Ragnaros")
+    kill(guild, 663, "Lucifron")
+    kill(guild, 664, "Magmadar")
+    mc = [r for r in guild["Bob"].ns.RaidProgress().values() if r.raid == "Molten Core"][0]
+    assert [b.name for b in mc.bosses.values()] == ["Lucifron", "Magmadar", "Ragnaros"]

@@ -66,6 +66,17 @@ local function styleName(fs, row, p)
   UI.SetRowSelected(row, (picked and ns.Key(picked) == ns.Key(p.name)) or (not ns.IsAddonOfficer() and isMe(p.name)))
 end
 
+-- What the bench earns: standby members get the raid's DKP.
+function ns.BenchDKPText()
+  if not ns.UsesDKP() then return ns.T("The bench waits in case someone can't make it.") end
+  local s = ns.ActiveSession and ns.ActiveSession()
+  if s then
+    return ns.TF("Standby gets the raid's DKP: %d on time, %d an hour, %d a boss. An officer adds them under Raids > Raid night.",
+      s.onTime or 0, s.hourly or 0, s.boss or 0)
+  end
+  return ns.T("Standby gets the raid's DKP (on time, every hour and each boss), once an officer adds them under Raids > Raid night.")
+end
+
 local function SideList(parent, y, h, title, group)
   local box = CreateFrame("Button", nil, parent)
   box:SetPoint("TOPLEFT", 1, y - 1)
@@ -193,6 +204,7 @@ function M.Build(page)
 
   M.unplaced = SideList(f, -TOP, 200, "NOT PLACED", -1)
   M.bench = SideList(f, -TOP - 200 - GAP, H - TOP - 200 - GAP - 2, "BENCH", 0)
+  UI.Tooltip(M.bench, "Bench", function() return ns.BenchDKPText() end)
   M.groups = {}
   for g = 1, ns.PLAN_GROUPS do M.groups[g] = GroupBox(f, g) end
   layout(W, H)

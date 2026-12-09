@@ -106,3 +106,13 @@ def test_bench_goes_round():
     assert sorted(p.name for p in bench.values() if p.name != "Maybe") == ["Dps3", "Dps4", "Dps5"]
     alice.ns.OpenPanel("raids", "plan")
     assert alice.errors() == []
+
+
+def test_bench_dkp_text():
+    from harness import Guild
+    guild = Guild([("Alice", 1), ("Bob", 3)], raid=["Alice", "Bob"])
+    alice = guild["Alice"]
+    assert "Standby gets the raid's DKP" in alice.ns.BenchDKPText()
+    alice.ns.StartRaidSession("", "Molten Core", 10, 5, 15)
+    guild.run(3)
+    assert alice.ns.BenchDKPText().startswith("Standby gets the raid's DKP: 10 on time, 5 an hour, 15 a boss.")

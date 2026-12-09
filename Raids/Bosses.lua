@@ -144,6 +144,15 @@ function ns.RaidProgress()
   end
   for _, r in ipairs(order) do
     if r.total and r.killed > r.total then r.total = r.killed end
+    -- The usual kill order (Lucifron before Ragnaros); bosses Warcrest doesn't
+    -- know keep the order they were first killed in, after the known ones.
+    local known = {}
+    for i, name in ipairs(ns.RAID_BOSS_LIST and ns.RAID_BOSS_LIST[r.raid] or {}) do known[name] = i end
+    for i, b in ipairs(r.bosses) do b.seen = i end
+    table.sort(r.bosses, function(a, b)
+      local x, y = known[a.name] or (1000 + a.seen), known[b.name] or (1000 + b.seen)
+      return x < y
+    end)
   end
   table.sort(order, function(a, b) return a.last > b.last end)
   return order

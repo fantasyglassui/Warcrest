@@ -156,3 +156,19 @@ def test_raids_you_havent_answered():
     panel = bob.lua.eval("WarcrestPanel")
     assert "you haven't answered 1" in panel.subheading.GetText(panel.subheading)
     assert not bob.errors()
+
+
+def test_officers_hear_who_accepted_but_isnt_online():
+    guild = Guild(MEMBERS)
+    a = guild["Alice"].ns
+    ev = a.CreateRaid("Molten Core", int(guild.clock) + 20 * 60, "")
+    guild.run(2)
+    for n in ("Bob", "Cara"):
+        guild[n].ns.SignUp(ev.id, "accept", "dps")
+    guild.run(2)
+    guild.set_online("Cara", False)
+    assert list(a.AcceptedOffline(ev.id).values()) == ["Cara"]
+    guild["Alice"].said()
+    guild.run(6 * 60, step=1)
+    assert any("Accepted but not online: Cara." in x for x in guild["Alice"].said("Accepted but not online"))
+    assert guild["Bob"].said("Accepted but not online") == []      # officers only

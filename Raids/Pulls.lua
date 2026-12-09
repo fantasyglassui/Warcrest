@@ -58,6 +58,29 @@ local function build()
 end
 
 -- One boss: { pulls, wipes, kills, best, bestAt, lastKill, lastWipeAt, wipesBeforeFirst }, or nil.
+-- Wipes between two times, per boss, most first: { { boss, wipes }, ... }.
+function ns.WipesBetween(fromT, toT)
+  local list = {}
+  for _, e in ipairs(ns.LedgerEntries("BP")) do
+    if e.t >= fromT and e.t <= toT then list[#list + 1] = e end
+  end
+  table.sort(list, function(a, b) return a.t < b.t end)
+  local lastOf, by, out = {}, {}, {}
+  for _, e in ipairs(list) do
+    local key = (e.raid or "") .. "\0" .. (e.enc or "")
+    local prev = lastOf[key]
+    if not (prev and e.t - prev.t <= SAME_PULL) then
+      lastOf[key] = e
+      if e.ok ~= "1" then
+        if not by[e.enc] then by[e.enc] = { boss = e.enc, wipes = 0 }; out[#out + 1] = by[e.enc] end
+        by[e.enc].wipes = by[e.enc].wipes + 1
+      end
+    end
+  end
+  table.sort(out, function(a, b) if a.wipes ~= b.wipes then return a.wipes > b.wipes end return a.boss < b.boss end)
+  return out
+end
+
 function ns.BossPulls(raid, boss)
   return build()[(raid or "") .. "\0" .. (boss or "")]
 end
