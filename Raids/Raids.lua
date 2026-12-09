@@ -476,6 +476,20 @@ function ns.RaidNightsAttended(name)
   return nightsCache[ns.Key(ns.MainOf(name))] or {}
 end
 
+-- How many raid nights in a row a member has made, counting back from the
+-- latest one (0 if they missed it).
+function ns.AttendanceStreak(name)
+  local mine = {}
+  for _, t in ipairs(ns.RaidNightsAttended(name)) do mine[t] = true end
+  local starts = ns.LedgerEntries("RS")
+  local n = 0
+  for i = #starts, 1, -1 do
+    if not mine[starts[i].t] then break end
+    n = n + 1
+  end
+  return n
+end
+
 -- attended, total sessions, and the raids they accepted but didn't show for.
 function ns.Attendance(name)
   local a = attendanceCache or buildAttendance()

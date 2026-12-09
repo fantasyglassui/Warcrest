@@ -172,3 +172,24 @@ def test_officers_hear_who_accepted_but_isnt_online():
     guild.run(6 * 60, step=1)
     assert any("Accepted but not online: Cara." in x for x in guild["Alice"].said("Accepted but not online"))
     assert guild["Bob"].said("Accepted but not online") == []      # officers only
+
+
+def test_attendance_streak_on_the_card():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)], raid=["Alice", "Bob", "Cara"])
+    a = guild["Alice"].ns
+    for night in range(4):
+        if night == 1:
+            guild.set_raid(["Alice", "Bob"])          # Cara misses the second night
+        else:
+            guild.set_raid(["Alice", "Bob", "Cara"])
+        a.StartRaidSession("", "Molten Core", 10, 0, 0)
+        guild.run(2)
+        a.EndRaidSession()
+        guild.run(2)
+        guild.jump(3 * DAY)
+    assert a.AttendanceStreak("Bob") == 4
+    assert a.AttendanceStreak("Cara") == 2
+    guild["Alice"].ns.ShowPlayerCard("Bob")
+    card = guild["Alice"].lua.eval("WarcrestPlayerCard")
+    assert "4|r raid nights in a row" in card.lootLines.GetText(card.lootLines)
+    assert not guild["Alice"].errors()

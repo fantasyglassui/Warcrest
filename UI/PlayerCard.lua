@@ -388,6 +388,15 @@ local function fill(p)
     end
     loot[#loot + 1] = kills
   end
+  -- Raid nights in a row.
+  local streak = ns.AttendanceStreak and ns.AttendanceStreak(p.name) or 0
+  if streak >= 2 then
+    if #loot > 0 then
+      loot[#loot] = loot[#loot] .. "  ·  " .. ns.TF("%s raid nights in a row", col("text", streak))
+    else
+      loot[#loot + 1] = ns.TF("%s raid nights in a row", col("text", streak))
+    end
+  end
   -- Attunements and keys, when their addon has shared them.
   local set = ns.AttunementsOf and ns.AttunementsOf(p.name)
   if set then

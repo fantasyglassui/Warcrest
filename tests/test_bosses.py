@@ -62,6 +62,9 @@ def test_progress_and_guild_first():
     assert (hyjal.raid, hyjal.killed, hyjal.total) == ("Hyjal Summit", 2, 13)
     rage = [b for b in hyjal.bosses.values() if b.name == "Rage Winterchill"][0]
     assert rage.kills == 2
+    text = bob.ns.ProgressDiscordText("Hyjal Summit")
+    assert text.startswith("**Hyjal Summit** - 2 / 13 bosses\n- Rage Winterchill: first kill ")
+    assert "\n- Anetheron: first kill " in text and "|c" not in text
 
 
 def test_boss_achievements():

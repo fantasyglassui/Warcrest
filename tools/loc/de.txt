@@ -3257,3 +3257,12 @@
 3257	Hallo sagen
 3258	Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.
 3259	Willkommen in der Gilde, %s!
+3260	%s Schlachtzugsabende in Folge
+3261	Nach dem nächsten wöchentlichen Verfall (%d%%): %d DKP
+3262	Kopieren
+3263	Die Bosse dieses Schlachtzugs, Erstkills, Wipes und Bestzeiten, als Text zum Einfügen in Discord.
+3264	Erstkill %s
+3265	noch nicht besiegt
+3266	Bestzeit %s
+3267	1 Wipe
+3268	%d Wipes

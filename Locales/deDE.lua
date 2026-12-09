@@ -3266,4 +3266,13 @@ ns.LOCALES.deDE = {
   ["Say hello"] = "Hallo sagen",
   ["Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each."] = "Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.",
   ["Welcome to the guild, %s!"] = "Willkommen in der Gilde, %s!",
+  ["%s raid nights in a row"] = "%s Schlachtzugsabende in Folge",
+  ["After the next weekly decay (%d%%): %d DKP"] = "Nach dem nächsten wöchentlichen Verfall (%d%%): %d DKP",
+  ["Copy"] = "Kopieren",
+  ["This raid's bosses, first kills, wipes and best kill times, as text to paste in Discord."] = "Die Bosse dieses Schlachtzugs, Erstkills, Wipes und Bestzeiten, als Text zum Einfügen in Discord.",
+  ["first kill %s"] = "Erstkill %s",
+  ["not killed yet"] = "noch nicht besiegt",
+  ["best %s"] = "Bestzeit %s",
+  ["1 wipe"] = "1 Wipe",
+  ["%d wipes"] = "%d Wipes",
 }

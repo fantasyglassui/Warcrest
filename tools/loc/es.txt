@@ -3257,3 +3257,12 @@
 3257	Saludar
 3258	Saluda en el chat de hermandad: «¡Bienvenido a la hermandad, Nombre!» Una vez por persona.
 3259	¡Bienvenido a la hermandad, %s!
+3260	%s noches de banda seguidas
+3261	Tras el próximo desgaste semanal (%d%%): %d DKP
+3262	Copiar
+3263	Los jefes de esta banda, primeras muertes, wipes y mejores tiempos, como texto para pegar en Discord.
+3264	primera muerte %s
+3265	aún no derrotado
+3266	mejor tiempo %s
+3267	1 wipe
+3268	%d wipes

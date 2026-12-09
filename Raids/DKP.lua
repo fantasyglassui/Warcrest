@@ -613,6 +613,14 @@ function ns.ApplyDecay(percent, automatic)
   ns.Say(ns.TP(members, "DKP decayed by %d%% for %d member.", "DKP decayed by %d%% for %d members.", percent, members))
 end
 
+-- What a balance will be after the next weekly decay, when weekly decay is on
+-- (nil when it's off): the amount, and the percent.
+function ns.DKPAfterDecay(dkp)
+  local rules = ns.DKPRules()
+  if not rules.auto or (tonumber(dkp) or 0) <= 0 then return nil end
+  return dkp - math.floor(dkp * rules.decay / 100), rules.decay
+end
+
 -- Weekly decay: an online officer applies it once the new week has started.
 local function autoDecay()
   if not ns.IsAddonOfficer() then return end

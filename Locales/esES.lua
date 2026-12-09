@@ -3266,4 +3266,13 @@ ns.LOCALES.esES = {
   ["Say hello"] = "Saludar",
   ["Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each."] = "Saluda en el chat de hermandad: «¡Bienvenido a la hermandad, Nombre!» Una vez por persona.",
   ["Welcome to the guild, %s!"] = "¡Bienvenido a la hermandad, %s!",
+  ["%s raid nights in a row"] = "%s noches de banda seguidas",
+  ["After the next weekly decay (%d%%): %d DKP"] = "Tras el próximo desgaste semanal (%d%%): %d DKP",
+  ["Copy"] = "Copiar",
+  ["This raid's bosses, first kills, wipes and best kill times, as text to paste in Discord."] = "Los jefes de esta banda, primeras muertes, wipes y mejores tiempos, como texto para pegar en Discord.",
+  ["first kill %s"] = "primera muerte %s",
+  ["not killed yet"] = "aún no derrotado",
+  ["best %s"] = "mejor tiempo %s",
+  ["1 wipe"] = "1 wipe",
+  ["%d wipes"] = "%d wipes",
 }

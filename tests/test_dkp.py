@@ -195,3 +195,15 @@ def test_loot_history_only_mine():
     assert len(mine) == 1 and mine[1].winner == "Bob"
     bob.ns.OpenPanel("dkp", "loot")
     assert not bob.errors()
+
+
+def test_dkp_after_the_next_weekly_decay():
+    guild = raid_night()
+    a = guild["Alice"].ns
+    assert a.DKPAfterDecay(100) is None                 # weekly decay off
+    a.SetDKPRules(15, True, False)
+    guild.run(3)
+    b = guild["Bob"].ns
+    assert tuple(b.DKPAfterDecay(100)) == (85, 15)
+    assert tuple(b.DKPAfterDecay(7)) == (6, 15)
+    assert b.DKPAfterDecay(0) is None

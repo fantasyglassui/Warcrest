@@ -3266,4 +3266,13 @@ ns.LOCALES.frFR = {
   ["Say hello"] = "Dire bonjour",
   ["Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each."] = "Dit bonjour dans le canal de guilde : « Bienvenue dans la guilde, Nom ! » Une fois par personne.",
   ["Welcome to the guild, %s!"] = "Bienvenue dans la guilde, %s !",
+  ["%s raid nights in a row"] = "%s soirées de raid d'affilée",
+  ["After the next weekly decay (%d%%): %d DKP"] = "Après la prochaine dégradation hebdomadaire (%d%%) : %d DKP",
+  ["Copy"] = "Copier",
+  ["This raid's bosses, first kills, wipes and best kill times, as text to paste in Discord."] = "Les boss de ce raid, premières victoires, wipes et meilleurs temps, en texte à coller dans Discord.",
+  ["first kill %s"] = "première victoire %s",
+  ["not killed yet"] = "pas encore tué",
+  ["best %s"] = "meilleur temps %s",
+  ["1 wipe"] = "1 wipe",
+  ["%d wipes"] = "%d wipes",
 }

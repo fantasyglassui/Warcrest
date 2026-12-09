@@ -537,6 +537,8 @@ local function Build(page)
       row:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(self.item.name .. ": " .. self.item.dkp .. " DKP")
+        local after, pct = ns.DKPAfterDecay(self.item.dkp)
+        if after then GameTooltip:AddLine(ns.TF("After the next weekly decay (%d%%): %d DKP", pct, after), 1, 0.82, 0) end
         if self.item.alts and #self.item.alts > 0 then
           GameTooltip:AddLine("Alts: " .. table.concat(self.item.alts, ", "), 0.7, 0.7, 1, true)
         end

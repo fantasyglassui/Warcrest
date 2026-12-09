@@ -17,6 +17,8 @@ local TABLE_X = LIST_W + 14
 local TABLE_W = 740 - TABLE_X
 local selected -- raid name
 
+local bossRows -- (below)
+
 local function progressText(r)
   if r.total and r.killed >= r.total then
     return UI.Code("good") .. ns.T("Cleared") .. "|r · " .. ns.TP(r.total, "1 boss", "%d bosses", r.total)
@@ -91,8 +93,14 @@ function M.Build(parent)
   M.raidName:SetWidth(TABLE_W - 200)
   M.raidName:SetWordWrap(false)
   M.summary = UI.Label(card, "", "Small")
-  M.summary:SetPoint("TOPRIGHT", -16, -20)
+  M.summary:SetPoint("TOPRIGHT", -108, -20)
   M.summary:SetJustifyH("RIGHT")
+  -- The raid's bosses, first kills and best kill times as text for Discord.
+  M.copy = UI.Button(card, "Copy", 84)
+  M.copy:SetHeight(24)
+  M.copy:SetPoint("TOPRIGHT", -14, -14)
+  M.copy:SetScript("OnClick", function() if selected then ns.ShowRecapCopy(ns.ProgressDiscordText(selected)) end end)
+  UI.Tooltip(M.copy, "Copy for Discord", "This raid's bosses, first kills, wipes and best kill times, as text to paste in Discord.")
 
   local heads = CreateFrame("Frame", nil, card)
   heads:SetPoint("TOPLEFT", 0, -48)
@@ -162,6 +170,43 @@ function M.Build(parent)
   return f
 end
 
+-- Bosses killed, then ones the guild has only wiped on; pulls from the wipe tracking.
+function bossRows(current)
+  local rows, seen = {}, {}
+  for _, b in ipairs(current.bosses) do
+    rows[#rows + 1] = { boss = b.boss, name = b.name, first = b.first, kills = b.kills, last = b.last,
+      pulls = ns.BossPulls(current.raid, b.name) }
+    seen[b.name] = true
+  end
+  for _, p in ipairs(ns.RaidPulls(current.raid)) do
+    if not seen[p.boss] then rows[#rows + 1] = { boss = p.boss, name = p.boss, kills = 0, pulls = p } end
+  end
+  return rows
+end
+
+-- A raid's progress as plain text for Discord.
+function ns.ProgressDiscordText(raid)
+  local current
+  for _, r in ipairs(ns.RaidProgress()) do if r.raid == raid then current = r end end
+  current = current or { raid = raid, total = ns.RAID_BOSSES[raid], bosses = {}, killed = 0 }
+  local head = current.total and ns.TF("%d / %d bosses", current.killed, current.total)
+    or ns.TP(current.killed, "1 boss", "%d bosses", current.killed)
+  local out = { ("**%s** - %s"):format(raid, head) }
+  for _, b in ipairs(bossRows(current)) do
+    local bits = {}
+    local p = b.pulls
+    if b.first then
+      bits[#bits + 1] = ns.TF("first kill %s", ns.Date("%b %d, %Y", b.first))
+    elseif not (p and (p.kills or 0) > 0) then
+      bits[#bits + 1] = ns.T("not killed yet")
+    end
+    if p and p.best then bits[#bits + 1] = ns.TF("best %s", ns.FightTime(p.best)) end
+    if p and p.wipes and p.wipes > 0 then bits[#bits + 1] = ns.TP(p.wipes, "1 wipe", "%d wipes", p.wipes) end
+    out[#out + 1] = "- " .. b.name .. ": " .. table.concat(bits, ", ")
+  end
+  return (table.concat(out, "\n"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
+
 function M.Refresh()
   local progress = ns.RaidProgress()
   -- Raids the guild has only wiped in so far.
@@ -181,18 +226,7 @@ function M.Refresh()
   if current then
     M.raidName:SetText(current.raid)
     M.summary:SetText(progressText(current))
-    -- Bosses killed, then ones the guild has only wiped on; pulls from the wipe tracking.
-    local rows, seen = {}, {}
-    for _, b in ipairs(current.bosses) do
-      local r = { boss = b.boss, name = b.name, first = b.first, kills = b.kills, last = b.last,
-        pulls = ns.BossPulls(current.raid, b.name) }
-      rows[#rows + 1] = r
-      seen[b.name] = true
-    end
-    for _, p in ipairs(ns.RaidPulls(current.raid)) do
-      if not seen[p.boss] then rows[#rows + 1] = { boss = p.boss, name = p.boss, kills = 0, pulls = p } end
-    end
-    M.bosses:SetItems(rows)
+    M.bosses:SetItems(bossRows(current))
   else
     M.raidName:SetText("Raid progress")
     M.summary:SetText("")

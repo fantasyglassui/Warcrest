@@ -3257,3 +3257,12 @@
 3257	Dire bonjour
 3258	Dit bonjour dans le canal de guilde : « Bienvenue dans la guilde, Nom ! » Une fois par personne.
 3259	Bienvenue dans la guilde, %s !
+3260	%s soirées de raid d'affilée
+3261	Après la prochaine dégradation hebdomadaire (%d%%) : %d DKP
+3262	Copier
+3263	Les boss de ce raid, premières victoires, wipes et meilleurs temps, en texte à coller dans Discord.
+3264	première victoire %s
+3265	pas encore tué
+3266	meilleur temps %s
+3267	1 wipe
+3268	%d wipes
