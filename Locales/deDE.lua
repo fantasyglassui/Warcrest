@@ -3296,4 +3296,8 @@ ns.LOCALES.deDE = {
   ["Ready check: %s."] = "Bereitschaftscheck: %s.",
   ["came late: %s"] = "kam zu spät: %s",
   ["%d of %d raids"] = "%d von %d Schlachtzügen",
+  ["Weekend"] = "Wochenende",
+  ["Which nights?"] = "Welche Abende?",
+  ["Which nights suit you for raids?"] = "Welche Abende passen dir für Schlachtzüge?",
+  ["Fills in a poll asking which nights suit the guild for raids, before you schedule them."] = "Füllt eine Umfrage aus, welche Abende der Gilde für Schlachtzüge passen, bevor du sie planst.",
 }

@@ -3296,4 +3296,8 @@ ns.LOCALES.esES = {
   ["Ready check: %s."] = "Comprobación: %s.",
   ["came late: %s"] = "llegaron tarde: %s",
   ["%d of %d raids"] = "%d de %d bandas",
+  ["Weekend"] = "Fin de semana",
+  ["Which nights?"] = "¿Qué noches?",
+  ["Which nights suit you for raids?"] = "¿Qué noches te vienen bien para bandas?",
+  ["Fills in a poll asking which nights suit the guild for raids, before you schedule them."] = "Rellena una encuesta sobre qué noches le vienen bien a la hermandad para bandas, antes de programarlas.",
 }

@@ -3296,4 +3296,8 @@ ns.LOCALES.frFR = {
   ["Ready check: %s."] = "Appel : %s.",
   ["came late: %s"] = "arrivés en retard : %s",
   ["%d of %d raids"] = "%d raids sur %d",
+  ["Weekend"] = "Week-end",
+  ["Which nights?"] = "Quels soirs ?",
+  ["Which nights suit you for raids?"] = "Quels soirs vous conviennent pour les raids ?",
+  ["Fills in a poll asking which nights suit the guild for raids, before you schedule them."] = "Remplit un sondage sur les soirs qui conviennent à la guilde pour les raids, avant de les planifier.",
 }

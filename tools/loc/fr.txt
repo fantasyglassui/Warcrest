@@ -3287,3 +3287,7 @@
 3287	Appel : %s.
 3288	arrivés en retard : %s
 3289	%d raids sur %d
+3290	Week-end
+3291	Quels soirs ?
+3292	Quels soirs vous conviennent pour les raids ?
+3293	Remplit un sondage sur les soirs qui conviennent à la guilde pour les raids, avant de les planifier.

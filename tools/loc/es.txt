@@ -3287,3 +3287,7 @@
 3287	Comprobación: %s.
 3288	llegaron tarde: %s
 3289	%d de %d bandas
+3290	Fin de semana
+3291	¿Qué noches?
+3292	¿Qué noches te vienen bien para bandas?
+3293	Rellena una encuesta sobre qué noches le vienen bien a la hermandad para bandas, antes de programarlas.

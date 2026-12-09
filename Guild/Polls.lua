@@ -116,6 +116,12 @@ end
 
 local function clean(s, max) return strtrim((s or ""):gsub("[;%^|~]", ","):gsub("%s+", " ")):sub(1, max) end
 
+-- The ready-made raid nights poll: its question and answers (in your language).
+function ns.NightsPoll()
+  return ns.T("Which nights suit you for raids?"), { ns.T("Monday"), ns.T("Tuesday"), ns.T("Wednesday"),
+    ns.T("Thursday"), ns.T("Friday"), ns.T("Weekend") }
+end
+
 -- Start a poll: a question, 2 to 6 answers, open for some days.
 function ns.StartPoll(question, answers, days)
   local ok, why = ns.CanStartPoll()

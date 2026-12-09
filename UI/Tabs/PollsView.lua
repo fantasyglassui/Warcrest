@@ -90,6 +90,16 @@ local function BuildNew(right)
   n:SetAllPoints()
   M.newFrame = n
   UI.Label(n, "NEW POLL", "Label"):SetPoint("TOPLEFT", 16, -14)
+  -- A ready-made poll: which nights suit the guild for raids.
+  n.nights = UI.Button(n, "Which nights?", 120)
+  n.nights:SetHeight(22)
+  n.nights:SetPoint("TOPRIGHT", -16, -10)
+  n.nights:SetScript("OnClick", function()
+    local q, answers = ns.NightsPoll()
+    n.q:SetText(q)
+    for i, box in ipairs(n.opts) do box:SetText(answers[i] or "") end
+  end)
+  UI.Tooltip(n.nights, "Which nights?", "Fills in a poll asking which nights suit the guild for raids, before you schedule them.")
   UI.FieldLabel(n, "Question", 16, -36)
   n.q = UI.EditBox(n, INNER, 80)
   n.q:SetHeight(26)

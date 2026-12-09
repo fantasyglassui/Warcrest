@@ -3287,3 +3287,7 @@
 3287	Bereitschaftscheck: %s.
 3288	kam zu spät: %s
 3289	%d von %d Schlachtzügen
+3290	Wochenende
+3291	Welche Abende?
+3292	Welche Abende passen dir für Schlachtzüge?
+3293	Füllt eine Umfrage aus, welche Abende der Gilde für Schlachtzüge passen, bevor du sie planst.
