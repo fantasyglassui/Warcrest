@@ -1,0 +1,281 @@
+# 250 ideas for Warcrest 5.5
+
+Suggestions for 5.5, grouped by area. **The numbers are the build order**: most value for players first, so the first ones are built first and the list under each heading skips numbers that belong to other areas.
+
+Size: **S** small (an hour or two), **M** medium (a day), **L** large (several days). Status: *To do*, **Done**, or *Skipped* with the reason.
+
+Rules kept throughout: WoW: Forever only (the part after the dash is a surname), Warcrest never goes online, no heat maps, titles in chat stay as they are, Nightwatch stays the default look, and new shared record or message kinds are kept to a minimum.
+
+## PvP
+
+2. [S] **Ganker warning.** When a Wanted player is spotted in your zone and you're under level 40, you get a red warning that always shows on screen, even with Wanted alerts set to chat only. · *To do*
+13. [S] **Kill of the week.** The weekly recap names one kill: the one that ended the longest enemy streak, or against the highest-level enemy. · *To do*
+15. [S] **Your PvP week on Home.** The PvP card shows your own kills and deaths this week next to the guild's. · *To do*
+21. [S] **Enemy notes.** Write a short private note on a Wanted player ("rogue, waits at the Crossroads"); it shows on their row and in their sighting alerts. Kept just for you. · *To do*
+27. [S] **Battles this week count.** PvP > Battles shows how many battles the guild won and lost this week at the top. · *To do*
+31. [M] **Escort requests.** A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click and gets a map mark. · *To do*
+35. [M] **Weekly bounty contract.** Officers set a target for the week (50 kills in Hillsbrad); progress shows on Home. · *To do*
+41. [S] **Revenge reminder.** When the player who last killed you is spotted by a guildmate, you get a quiet note: "Grak, who killed you yesterday, is in Duskwood". · *To do*
+42. [S] **Kill log filter by zone.** Pick a zone in PvP > Kills to see only kills there. · *To do*
+43. [S] **Enemy class on the kill log.** Show the enemy's class colour on kill rows when it's known. · *To do*
+44. [S] **Longest streak this month on Home.** The guild's best streak of the month, and who holds it. · *To do*
+45. [S] **Most killed enemy.** The player card shows the enemy you've killed most. · *To do*
+46. [S] **Nemesis.** The player card shows the enemy who has killed you most. · *To do*
+47. [S] **Wanted sort by last seen.** Sort the Wanted list by when they were last spotted. · *To do*
+48. [S] **Help call distance.** The call-for-help banner says how far you are from the caller when you're in the same zone. · *To do*
+49. [S] **Help call count on the card.** The player card shows how many calls for help someone answered. · *To do*
+50. [S] **Rival guild of the week.** The recap names the enemy guild the guild fought most. · *To do*
+51. [S] **Battles: copy one line.** A short one-line summary of a battle to paste in guild chat. · *To do*
+52. [M] **Kill milestones.** A banner at the guild's 100th, 500th and 1,000th kill of the month. · *To do*
+53. [M] **Guild war score this week.** Each rival on PvP > Guild wars shows this week's score next to the all-time one. · *To do*
+54. [M] **PvP partners.** The player card shows who someone has killed most enemies alongside. · *To do*
+55. [M] **Streak ender board.** Who has ended the most enemy streaks this month. · *To do*
+56. [M] **Bounty suggestions.** PvP > Bounties suggests the Wanted players who killed the most guildmates this week. · *To do*
+57. [M] **Wanted decay.** Enemies not seen for 60 days drop to the bottom of the Wanted list, greyed. · *To do*
+58. [M] **Night watch roster.** Guildmates can tick "on call" for help calls; Home shows how many are on call now. · *To do*
+59. [M] **Battle MVP.** Battle reports name the guildmate with the most assists, not just the top killer. · *To do*
+60. [M] **Wanted reasons.** Officers can add a short public reason to a Wanted player ("camps the Searing Gorge flight path"). · *To do*
+61. [M] **Kill feed window.** A small movable window with the last ten guild kills, for streamers. · *To do*
+62. [M] **Protect the lowbies.** A weekly count of how many times level 60s killed an enemy that had just killed a low-level guildmate. · *To do*
+63. [M] **War declarations.** Officers write a short reason when marking a rival, shown on the Guild wars row. · *To do*
+64. [M] **Revenge chain.** When a revenge kill is itself avenged, the alert says so ("the feud goes on"). · *To do*
+65. [L] **PvP night planner.** A guild event type with a target zone and a gathering point. · *To do*
+66. [L] **Kill replays.** A short text timeline of a battle: who killed whom, in order. · *To do*
+67. [S] **K/D in the recap.** The recap shows the guild's K/D for the week. · *To do*
+68. [S] **Help calls in the recap.** How many calls for help there were and how many were answered. · *To do*
+69. [S] **Quiet help calls at max level.** Option to only hear calls for help from guildmates below a level you pick. · *To do*
+70. [S] **Wanted count on the sidebar.** The PvP section shows a badge when a Wanted player was seen in the last 10 minutes. · *To do*
+71. [S] **Kill alert with your zone.** When a guildmate gets a kill in the zone you're in, the banner says "near you". · *To do*
+161. [S] **Deaths by enemy guild.** PvP > Guild wars shows, for each enemy guild, which of their players killed guildmates most. · *To do*
+162. [S] **Wanted player's guild.** The Wanted list shows the enemy's guild when a guildmate has seen it. · *To do*
+163. [M] **Kill alerts with assists.** "Bob killed Grak with Lyra and Tom" when guildmates helped. · *To do*
+181. [S] **Your first kill.** The player card shows the date and enemy of someone's first recorded kill. · *To do*
+
+## Guild life
+
+1. [M] **Levelling partners.** Guild > Groups lists guildmates online within three levels of you (while you're under max level), with Whisper and Invite buttons. · *To do*
+7. [S] **Played together.** A guildmate's player card shows how long you've been grouped with them this month and in all. · *To do*
+8. [M] **Shout-outs.** /wc thanks Name [for what] thanks a guildmate for a carry or a craft. Their player card shows how many thanks they've had and the latest, and the weekly recap lists them. · *To do*
+17. [S] **Who's new this week.** Home lists members who joined in the last seven days, so people can say hello. · *To do*
+23. [S] **Birthdays this week on Home.** Guildmates whose birthday (from profiles) falls in the next seven days. · *To do*
+30. [M] **What I'm doing.** An optional status line ("LF Strat UD") that shows next to your name on the roster and clears itself after an hour. · *To do*
+36. [M] **Guild quotes wall.** Officers pin memorable guild chat lines to a small board on Home. · *To do*
+72. [S] **Profile note on the roster tooltip.** The short note from someone's profile shows when you hover them on the roster. · *To do*
+73. [S] **Main and alts on the card.** The player card lists a member's alts and main. · *To do*
+74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · *To do*
+75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *To do*
+76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · *To do*
+77. [S] **Event reminder sound.** A sound 15 minutes before a guild event you said you're going to. · *To do*
+78. [S] **Events copy for Discord.** A Copy for Discord button on an event. · *To do*
+79. [S] **Who's going in the event tooltip.** Hover an event to see who's going and who's maybe. · *To do*
+80. [S] **Crafter online dot.** In Guild > Crafters, a green dot next to crafters who are online now. · *To do*
+81. [S] **Orders waiting on Home.** Crafters see "2 orders waiting" on Home. · *To do*
+82. [S] **World buff timers on Home.** When a world buff drop is announced, Home shows it for the next hour. · *To do*
+83. [S] **Poll ends soon.** Polls you haven't voted in show on Home in their last day. · *To do*
+84. [M] **Guild trivia.** Fun facts on Home: most kills in one night, longest raid night, most-won item. · *To do*
+85. [M] **Dungeon run log.** Grouped runs with guildmates in dungeons are listed on the player card (from grouped time). · *To do*
+86. [M] **Profession gaps.** Guild > Crafters lists recipes nobody in the guild has shared yet, for common raid needs. · *To do*
+87. [M] **Mentor badge.** Buddies who saw a new member through two weeks get a small badge on their card. · *To do*
+88. [M] **Group board history.** The last few closed groups, so you can repost one quickly. · *To do*
+89. [M] **Guild calendar export.** A text list of the next two weeks of raids and events for Discord. · *To do*
+90. [M] **Welcome message.** Officers write a welcome text new members see once on Home. · *To do*
+91. [M] **Guild rules page.** Officers write the guild rules; members see them in Help and tick "read". · *To do*
+92. [M] **Event templates.** Save an event (PvP night, Onyxia run) as a template to repeat it. · *To do*
+93. [M] **Repeating events.** Make a guild event repeat weekly. · *To do*
+94. [M] **Who's in my zone.** Guild > Roster filter: guildmates in the same zone as you. · *To do*
+95. [M] **Same zone, same level.** Guild > Groups marks guildmates in your zone within five levels, for questing together. · *To do*
+96. [M] **Main-change requests.** A member asks officers to swap which character counts as main for DKP. · *To do*
+97. [L] **Guild bank wishlist.** Members list mats they need, crafters see them. · *To do*
+98. [L] **Guild stories.** A tab of short posts by officers (news, plans), kept in the ledger. · *To do*
+99. [S] **Last online for alts.** The roster shows when someone's main or any alt was last on. · *To do*
+100. [S] **Class counts.** The roster header shows how many of each class the guild has at max level. · *To do*
+101. [S] **Level-up in the recap.** The weekly recap lists who reached 60. · *To do*
+102. [S] **Hello wave.** One click on a new member's row on Home waves at them in guild chat. · *To do*
+103. [S] **Profile reminders.** If your profile is older than 60 days, Home gently asks you to check it. · *To do*
+164. [S] **Online count by level.** The Guild section badge hover splits who's online into max level and levelling. · *To do*
+165. [S] **Profiles: who plays now.** Guild > Profiles filter: people who usually play at this hour. · *To do*
+166. [M] **Crafting order reminders.** Crafters are reminded once a day of orders they accepted but haven't finished. · *To do*
+167. [S] **Buddy check-in.** Buddies see their new member's level and last online on Home. · *To do*
+
+## Raids and loot
+
+3. [M] **Loot history per item.** Click an item in Loot > Loot history to see everyone who has won it, for how much, and who still has it on their wishlist. · *To do*
+4. [S] **Last price on the wishlist.** Each item on the guild wishlist shows what it last went for in DKP, so you know what to save. · *To do*
+5. [M] **Fair bench rotation.** The raid plan shows how often each sign-up sat on the bench in the last raid nights, and Auto-fill benches those who've sat out least. · *To do*
+16. [S] **Sign-ups you missed.** The Raids page shows a small "You haven't answered" mark on upcoming raids you haven't signed up for. · *To do*
+22. [S] **Bring list in the raid card.** Home's raid card lists the consumables your role usually needs for that raid (fire resistance for Molten Core, and so on). · *To do*
+26. [S] **DKP after the auction.** The auction window shows what your DKP will be if your bid wins. · *To do*
+32. [M] **Consumables shopping list.** Before raid night, what you're missing for your role and which guild crafter makes it. · *To do*
+39. [M] **Resistance check.** Fire, nature and frost resistance for the whole raid before the bosses that need it. · *To do*
+104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · *To do*
+105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *To do*
+106. [S] **Sign-up counts by class.** The raid card shows how many of each class accepted. · *To do*
+107. [S] **Items won this season.** The player card shows items won this DKP season. · *To do*
+108. [S] **Bench DKP shown.** The raid plan shows what standby DKP the bench gets. · *To do*
+109. [S] **Boss order.** Raid progress shows bosses in their usual kill order. · *To do*
+110. [S] **Wipe count tonight.** The raid recap says how many wipes there were on each boss. · *To do*
+111. [S] **Best kill times to Discord.** A copy button for the guild's best kill times. · *To do*
+112. [S] **Wishlist need count.** The wishlist shows how many people need each item. · *To do*
+113. [S] **Loot I won.** A "Mine" filter on Loot history. · *To do*
+114. [M] **Attendance streaks.** The player card shows how many raid nights in a row someone has made. · *To do*
+115. [M] **DKP projection.** Standings show what everyone will have after this week's decay. · *To do*
+116. [M] **Loot spread.** Officers see who hasn't won anything in the last four raid nights. · *To do*
+117. [M] **Soft reserve.** An option for loot by soft reserve, using the wishlist (one item per raid). · *To do*
+118. [M] **Raid composition helper.** The raid plan warns about missing buffs (no Paladin for Blessings, no Priest for Fortitude). · *To do*
+119. [M] **Assignment templates.** Save a boss's assignments to reuse next week. · *To do*
+120. [M] **Pull timer.** /wc pull 10 counts down in raid warning for everyone with Warcrest. · *To do*
+121. [M] **Ready check summary.** After a ready check, who wasn't ready and why (afk, not answering). · *To do*
+122. [M] **Late arrivals.** The raid night recap lists who came late. · *To do*
+123. [M] **Loot council notes.** Officers leave a short private reason on council decisions. · *To do*
+124. [M] **Wishlist priority by attendance.** Wishlist shows need sorted by attendance. · *To do*
+125. [M] **Which nights suit?** Officers start a ready-made poll with the days of the week as answers before scheduling raids. · *To do*
+126. [M] **Boss notes.** A short tactics note per boss, shown when you hover it on Progress. · *To do*
+127. [M] **Item tooltips.** Hovering an item in the game shows who wishlisted it. · *To do*
+128. [L] **Raid lockout sharing.** Who is saved to which raid this week. · *To do*
+129. [L] **Twenty-man and forty-man split runs.** Two raid groups on the same night, each with its own plan. · *To do*
+130. [L] **DKP auction for multiple copies.** Auction two of the same item at once. · *To do*
+131. [S] **DKP standings by class.** Filter standings by class. · *To do*
+132. [S] **Copy loot history.** Copy the loot history as text. · *To do*
+133. [S] **Attunement reminder.** Members missing an attunement for the next raid see it on Home. · *To do*
+134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · *To do*
+135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *To do*
+136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · *To do*
+168. [S] **Last items won on the card.** The player card lists the last three items someone won. · *To do*
+169. [S] **Who needs this boss.** Raid progress hover lists wishlisted items from that boss and who wants them. · *To do*
+170. [M] **Boss kill DKP preview.** The raid card shows how much DKP tonight is worth if every planned boss dies. · *To do*
+171. [S] **Attunement counts on sign-ups.** The raid card shows how many accepted sign-ups are attuned. · *To do*
+182. [S] **Sign-up note.** Add a short note to your sign-up ("late 15 min") that officers see. · *To do*
+
+## Rep and titles
+
+6. [S] **Where today's rep came from.** Hover your rep on Home to see today's rep by source: grouped time, raid nights, bosses, events, kills and orders. · *To do*
+19. [S] **Days to the next rank.** The rep tooltip says roughly how many days to the next rank at your pace over the last two weeks. · *To do*
+28. [S] **Rep rank in the roster tooltip.** Hovering a roster row shows rep rank and today's rep. · *To do*
+33. [M] **Achievement showcase.** Pin up to three achievements to your player card. · *To do*
+38. [L] **Seasons.** Three-month seasons with their own leaderboard and a badge that stays on your card. · *To do*
+137. [S] **Rep in the recap per person.** The recap shows your own rep this week. · *To do*
+138. [S] **Rep source tooltip on the leaderboard.** Hover a name on Most rep this month to see their sources. · *To do*
+139. [S] **Rank-up countdown banner.** "500 rep to Honored" once a day when close. · *To do*
+140. [S] **Achievements nearly done.** Home lists your three achievements closest to done. · *To do*
+141. [S] **Rare achievement highlight.** Achievements earned by under 5% of the guild get a small mark. · *To do*
+142. [S] **Title count on card.** How many titles someone has earned. · *To do*
+143. [M] **Guild-wide achievements.** Goals the whole guild works toward together, with a bar on Home. · *To do*
+144. [M] **Achievement points.** Points per achievement and a points leaderboard. · *To do*
+145. [M] **Achievement compare.** Compare your achievements with a guildmate's on their card. · *To do*
+146. [M] **Rep history graph.** A small bar for each of the last eight weeks on your card. · *To do*
+147. [M] **Achievement hints.** A short hint for hidden achievements once someone in the guild has them. · *To do*
+148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *To do*
+149. [M] **New achievements:** Help Arrived (answer 10 calls), Peacekeeper (answer 5 calls in a week), Thanked (10 shout-outs). · *To do*
+150. [M] **Title preview.** See how a title looks on a banner before picking it. · *To do*
+151. [M] **Rep for mentoring.** A buddy earns a small bonus when their new member hits level 60 (counted from shared data). · *To do*
+152. [L] **Achievement feed.** A scrolling list of everything earned in the guild today. · *To do*
+153. [S] **Rep rank colours on the roster.** An option to colour roster names by rep rank instead of class. · *To do*
+154. [S] **Rep earned today on the card.** A guildmate's card shows their rep today under the bar. · *To do*
+155. [S] **Exalted list.** Achievements > Guild lists everyone who has reached Exalted, and when. · *To do*
+156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · *To do*
+157. [S] **Share progress.** Shift-click an achievement to put its name and your progress in the chat box. · *To do*
+158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · *To do*
+159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · *To do*
+160. [S] **New titles on Home.** Titles earned in the last three days show on Home's news. · *To do*
+172. [S] **Help calls as a rep source.** Answered calls for help show as their own line in the rep breakdown. · *To do*
+173. [M] **Weekly rep winner.** The weekly recap names the guildmate who earned the most rep. · *To do*
+
+## Alerts
+
+14. [S] **Fewer alerts about one player.** Right-click menu on a banner adds "Mute alerts about them for today", for a guildmate who's farming the same enemy all evening. · *To do*
+24. [S] **Repeat the last alert.** /wc last shows the last few alerts again, for when a banner went by too fast. · *To do*
+40. [S] **Alert history page.** Settings > Alerts gets a list of the last 50 alerts with times, so nothing is missed. · *To do*
+178. [S] **Quieter level-ups for alts.** Level-up alerts skip known alts of max-level mains. · *To do*
+183. [S] **Test each alert kind.** A small Test button next to every alert in Settings > Sounds, so you hear and see it before a real one comes. · *To do*
+184. [S] **How long banners stay.** A slider in Settings > Alerts for how many seconds a banner stays on screen. · *To do*
+185. [S] **Put banners back.** A button in Settings > Alerts that moves banners back to where they started after a Shift-drag. · *To do*
+186. [S] **Only kills near me.** An option to show guild kill banners only when they happen in your zone; the rest go to chat. · *To do*
+187. [S] **Hold alerts while AFK.** Being away from keyboard counts like quiet hours, with the short summary when you're back. · *To do*
+188. [S] **Level-ups from a level you pick.** Show level-up alerts only from level 40 (or 50) up, instead of every level. · *To do*
+189. [S] **Level difference in death alerts.** "Bob (32) was killed by Grak (60)" when both levels are known. · *To do*
+190. [M] **While you were away.** At login, one chat summary of what happened since you logged off: kills, deaths, achievements, new members. · *To do*
+191. [M] **Bigger banners for help calls.** A size per kind of alert, so calls for help stand out and kills stay small. · *To do*
+192. [S] **Flash the game icon for help calls.** Optional: the game's taskbar icon flashes when a guildmate calls for help. · *To do*
+193. [M] **Read help calls aloud.** Optional: the game's own text to speech reads calls for help. · *To do*
+194. [S] **Mute sounds for 10 minutes.** Right-click the minimap button for a quick sound mute. · *To do*
+195. [S] **Quiet hours on weekdays only.** A tick to keep weekend evenings loud. · *To do*
+196. [S] **Alerts on the minimap tooltip.** Hovering the minimap button shows the last three alerts. · *To do*
+197. [S] **Wanted alert gap.** Pick how long before the same Wanted player can alert you again (1, 5 or 15 minutes). · *To do*
+198. [S] **Achievement alerts from friends only.** Option to hear achievements only from buddies and people you've grouped with this week. · *To do*
+199. [S] **A softer sound set.** One click in Settings > Sounds picks quieter sounds for every alert. · *To do*
+
+## UI and accessibility
+
+9. [S] **Reset countdown.** Home shows how long until the weekly reset. · *To do*
+12. [M] **Settings search.** A box at the top of Settings: type a word and the matching settings are listed; click one to jump to it. · *To do*
+20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · *To do*
+29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *To do*
+37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *To do*
+176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · *To do*
+177. [S] **Bigger text on cards.** The text size setting also covers the player card and banners. · *To do*
+200. [S] **Arrow keys in the side menu.** Up and down move between sections when the window has focus. · *To do*
+201. [S] **Extra line spacing.** An accessibility option that spaces lines out for easier reading. · *To do*
+202. [S] **High contrast for Nightwatch.** Brighter text and borders on the same flat dark look. · *To do*
+203. [S] **Collapse the side menu.** Shrink the side menu to icons to give pages more room. · *To do*
+204. [M] **Choose Home's cards.** Hide the Home cards you don't use, and bring them back in Settings. · *To do*
+205. [M] **Shapes as well as colours.** Status marks (online, signed up, attuned) get a shape too, for colour-blind players. · *To do*
+206. [M] **Copy this page as text.** A button that gives the current list as plain text, for screen readers or Discord. · *To do*
+207. [S] **12 or 24 hour clock.** Pick how times are written in Warcrest. · *To do*
+208. [S] **Week starts on Monday.** Option for the calendar. · *To do*
+209. [M] **One search for everything.** A box that finds guildmates, items and achievements and opens the right page. · *To do*
+210. [S] **Every empty list says what to do.** Empty pages explain how they fill up, with a button where there is one. · *To do*
+211. [S] **Did you mean?** A mistyped /wc command suggests the closest real one. · *To do*
+212. [S] **Help topics for Battles, Buddies and Calls for help.** The help window catches up with 5.0. · *To do*
+213. [S] **Confirm before ending an auction early.** One extra click so an auction isn't ended by accident. · *To do*
+214. [S] **Keep the size per character.** Option to remember the window's size and place separately on each character. · *To do*
+215. [S] **New loot badge.** The Loot section shows a badge when items were won since you last looked. · *To do*
+216. [S] **Credits translated.** The Credits page in German, French and Spanish. · *To do*
+217. [M] **Player card from anywhere.** Right-click a name in guild chat or on a unit frame for "Warcrest card" (without touching how titles show in chat). · *To do*
+218. [S] **Clearer tooltips on numbers.** Every big number on Home explains what it counts when hovered. · *To do*
+219. [S] **Wider name columns.** At bigger window sizes, name columns grow so long names aren't cut. · *To do*
+
+## Officers
+
+10. [M] **Guild health card.** Officers > Officer log gets a card: members active this week and the week before, joins and leaves seen, and rep earned this week. · *To do*
+11. [M] **Promotion suggestions.** Officers write simple rules (days in the guild, raid nights, rep rank), and members who meet them are listed with a Promote button. · *To do*
+18. [S] **Copy the roster.** A Copy button on the Roster gives name, level, class, rank, rep and last online as plain text for a spreadsheet or Discord. · *To do*
+25. [S] **Inactive members to Discord.** Copy the inactive list as text from Officers > Inactive. · *To do*
+34. [M] **Trial checklist.** Officers tick off what a trial has done (met an officer, raid night, gear check) on the recruit's row. · *To do*
+174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · *To do*
+175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · *To do*
+220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *To do*
+221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · *To do*
+222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · *To do*
+223. [S] **MOTD history.** The officer log keeps the message of the day when it changes. · *To do*
+224. [M] **Clean-up helper.** Members away over 90 days, at low ranks and not alts of active members, in one list. · *To do*
+225. [M] **Officer to-do list.** A short shared list for officers ("order flasks", "set up Ony"). · *To do*
+226. [M] **Where recruits came from.** A source on each recruit (whisper, friend, website) and a count of who stayed. · *To do*
+227. [M] **Attendance column.** Raid nights and events attended in the last 30 days as a roster column for officers. · *To do*
+228. [M] **Pending alt links.** Officers see every alt link waiting for a main's OK in one list. · *To do*
+229. [S] **Last raid on the roster.** A column with the date each member last came to a raid night. · *To do*
+230. [S] **Inactive by rank.** Filter the inactive list by rank. · *To do*
+231. [S] **Warcrest coverage on Home.** Officers see what share of active members have Warcrest. · *To do*
+232. [S] **Trials ending soon on Home.** Officers see trials ending in the next three days. · *To do*
+233. [M] **Officer handover sheet.** A page for new officers: what they can do and where. · *To do*
+234. [L] **Copy the guild setup.** Copy the guild's Warcrest settings as text to set up a sister guild. · *To do*
+
+## Quality and fixes
+
+179. [S] **Help call tests everywhere.** Tests cover calls for help with guildmates in raids, dungeons and battlegrounds. · *To do*
+180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · *To do*
+235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · *To do*
+236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *To do*
+237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *To do*
+238. [S] **Surnames handled.** Every new list and card treats "Name-Surname" as WoW: Forever writes it, and matches people by first name and surname. · *To do*
+239. [S] **Old sightings tidy-up.** Wanted sightings older than 90 days are dropped from saved data. · *To do*
+240. [M] **Mixed versions.** A test that 5.0 and 5.5 guildmates sync together with no errors. · *To do*
+241. [M] **Render checks for every new screen.** Each changed screen is drawn by the render test so layout breaks are caught. · *To do*
+242. [S] **Memory for new caches.** New lists build once per change, not on every redraw. · *To do*
+243. [S] **Updates panel for 5.5.** What's new in 5.5 on the Updates page, in all four languages. · *To do*
+244. [S] **Getting started step.** The checklist gains one 5.5 step (say thanks to a guildmate). · *To do*
+245. [S] **Roadmap and website.** The roadmap marks what 5.5 delivered. · *To do*
+246. [S] **Older versions stay quiet.** New messages are ignored cleanly by 5.0, with no errors in its report. · *To do*
+247. [S] **Translations complete.** Every new string in German, French and Spanish, with a test that none is missing. · *To do*
+248. [M] **Faster first open.** Pages that are slow to build in a big guild are built when first opened, not at login. · *To do*
+249. [S] **Locale-safe numbers.** Every new number uses the player's thousands separator. · *To do*
+250. [S] **Errors caught.** New code runs through Warcrest's error catcher so a mistake shows in /wc report instead of breaking a page. · *To do*
