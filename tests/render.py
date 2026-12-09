@@ -410,6 +410,25 @@ def demo_guild(guild_name=None, locale=None):
     guild.run(0.5)
     me.ns.AutoPlan(ev.id, 10)
     guild.run(1)
+    # Soft reserve on the next raid, and this week's lockouts.
+    me.ns.SetSoftReserve(ev.id, 2)
+    for _ in range(30):   # (the demo guild's queue is busy: wishlists, sign-ups, the plan)
+        if guild["Lyra"].ns.SoftReserveLimit(ev.id) > 0:
+            break
+        guild.run(10)
+    for who, picks in [("Lyra", [0, 3]), ("Brakk", [0]), ("Mira", [4, 3]), (me.name, [1])]:
+        for i in picks:
+            guild[who].ns.SoftReserve(ev.id, link(i))
+    guild.run(2)
+    week = 5 * 86400
+    for who, raids in [("Brakk", [("Hyjal Summit", 811, week, 13, 4, 0), ("Onyxia's Lair", 9001, week, 1, 1, 249)]),
+                       ("Lyra", [("Onyxia's Lair", 9001, week, 1, 1, 249), ("Barrow Deeps", 512, week, 8, 8, 0)]),
+                       ("Seren", [("Molten Core", 4411, week, 10, 6, 409)]),
+                       (me.name, [("Barrow Deeps", 512, week, 8, 8, 0), ("Onyxia's Lair", 9001, week, 1, 1, 249)])]:
+        c = guild[who]
+        c.run("savedRaids = { %s }" % ",".join('{ "%s", %d, %d, %d, %d, %d }' % r for r in raids))
+        c.fire("UPDATE_INSTANCE_INFO")
+    guild.run(3)
     me.ns.SetPlanGroup(ev.id, "Brakk", 2)
     guild.run(1)
     guild["Lyra"].ns.SetTitle("bounty")
@@ -521,7 +540,7 @@ if __name__ == "__main__":
         panel = me.lua.eval("WarcrestPanel")
         print(rd.render(panel, os.path.join(out, "panel-%s.png" % tab)))
     for tab, view in (("settings", "sounds"), ("settings", "general"), ("settings", "access"), ("achievements", "hunt"), ("achievements", "raid"), ("achievements", "loot"), ("achievements", "social"), ("achievements", "guild"), ("achievements", "titles"),
-                      ("raids", "plan"), ("raids", "progress"), ("wanted", "guilds"), ("wanted", "battles"), ("credits", None),
+                      ("raids", "plan"), ("raids", "progress"), ("raids", "lockouts"), ("wanted", "guilds"), ("wanted", "battles"), ("credits", None),
                       ("events", "polls"), ("officers", "inactive")):
         me.ns.OpenPanel(tab, view)
         print(rd.render(panel, os.path.join(out, "panel-%s-%s.png" % (tab, view))))
@@ -546,6 +565,13 @@ if __name__ == "__main__":
     print(rd.render(me.lua.eval("WarcrestHelp"), os.path.join(out, "window-help.png")))
     me.ns.ShowBugReport()
     print(rd.render(me.lua.eval("WarcrestReport"), os.path.join(out, "window-report.png")))
+    me.ns.ShowSoftReserve(me.ns.RaidEvents()[1].id)
+    print(rd.render(me.lua.eval("WarcrestSoftReserve"), os.path.join(out, "window-soft-reserve.png")))
+    nxt = me.ns.RaidEvents()[2].id
+    me.ns.SetSoftReserve(nxt, 2)
+    me.ns.SoftReserve(nxt, "|cffa335ee|Hitem:18814::::::::60:::::::|h[Choker of the Fire Lord]|h|r")
+    me.ns.ShowSoftReserve(nxt)
+    print(rd.render(me.lua.eval("WarcrestSoftReserve"), os.path.join(out, "window-soft-reserve-open.png")))
     me.ns.ShowAttunements()
     print(rd.render(me.lua.eval("WarcrestAttunements"), os.path.join(out, "window-attunements.png")))
     me.ns.ShowAssignments("Molten Core", "Ragnaros")

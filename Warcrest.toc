@@ -57,6 +57,8 @@ Raids\RaidPlan.lua
 Raids\DKP.lua
 Raids\Wishlist.lua
 Raids\Council.lua
+Raids\SoftReserve.lua
+Raids\Lockouts.lua
 Raids\RaidRecap.lua
 
 # 4b. Guild events, member profiles and recruiting (kept in the ledger)
@@ -105,6 +107,7 @@ UI\Tabs\Roster.lua
 UI\Tabs\RaidPlanView.lua
 UI\Tabs\RaidCalendar.lua
 UI\Tabs\RaidProgress.lua
+UI\Tabs\Lockouts.lua
 UI\Tabs\Raids.lua
 UI\Tabs\PollsView.lua
 UI\Tabs\Events.lua
@@ -141,6 +144,7 @@ UI\PlayerCard.lua
 UI\Attunements.lua
 UI\Assignments.lua
 UI\RaidCheck.lua
+UI\SoftReserve.lua
 UI\ChatTitles.lua
 UI\TitleTooltip.lua
 UI\ItemTooltip.lua

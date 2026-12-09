@@ -72,7 +72,8 @@ def test_clicking_names_on_tabs_opens_the_card():
         row = hits[0]["_parent"]
         row["script_OnClick"](row, "LeftButton")
         assert card().IsShown(card()), tab
-        assert card().name.GetText(card().name) == name, tab
+        # (the card can add their title after the name)
+        assert card().name.GetText(card().name).split(" |c")[0] == name, tab
         card().Hide(card())
     assert not me.errors()
 

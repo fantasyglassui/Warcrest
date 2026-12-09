@@ -52,7 +52,7 @@ read_globals = {
   "UnitIsUnit", "UnitLevel", "UnitName", "UnitReaction",
   -- Game state
   "GetAddOnMetadata", "GetCursorPosition", "GetItemIcon", "GetItemInfoInstant", "GetMaxPlayerLevel",
-  "GetMinimapShape", "GetPVPLifetimeStats", "GetRealZoneText", "GetServerTime", "GetTime", "GetZoneText", "GetSubZoneText",
+  "GetMinimapShape", "GetPVPLifetimeStats", "GetRealZoneText", "GetNumSavedInstances", "GetSavedInstanceInfo", "RequestRaidInfo", "GetNumLootItems", "GetLootSlotLink", "GetServerTime", "GetTime", "GetZoneText", "GetSubZoneText",
   "InCombatLockdown", "IsFalling", "IsHarmfulSpell", "IsShiftKeyDown", "IsControlKeyDown", "PlaySound", "PlaySoundFile", "LibStub", "RandomRoll",
   -- Interface
   "ChatEdit_InsertLink", "ChatFontNormal", "ChatFrameUtil", "ChatFrame_SendTell", "ChatTypeInfo", "CreateFont", "CreateFrame", "CreateFromMixins", "STANDARD_TEXT_FONT",

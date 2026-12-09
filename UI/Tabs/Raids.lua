@@ -12,7 +12,7 @@ local P = {}
 local selectedId
 local TAB
 local view = "event"          -- "event", "plan", "group", "progress" or "new"
-local FULL = { plan = true, progress = true } -- views that use the whole page
+local FULL = { plan = true, progress = true, lockouts = true } -- views that use the whole page
 local myRole = "dps"
 local newDay = 0               -- days from today for a new raid
 
@@ -91,6 +91,7 @@ local function RefreshEvent(event)
     d.banner:Hide()
     d.invite:Hide()
     d.chaseButton:Hide()
+    d.sr:Hide()
     d.noShows:SetText("")
     return
   end
@@ -130,11 +131,17 @@ local function RefreshEvent(event)
   local rows = {}
   -- A raid that needs an attunement: flag sign-ups whose addon says they don't have it.
   local need = ns.AttunementForRaid and ns.AttunementForRaid(event.title)
+  -- Sign-ups already saved to this raid this week (from their lockouts), before the raid night.
+  local saved = {}
+  if event.start > time() - 3600 then
+    for _, sv in ipairs(ns.SavedSignups(event.id) or {}) do saved[ns.Key(sv.name)] = sv end
+  end
   for _, su in ipairs((ns.Signups(event.id))) do
     local set = need and ns.AttunementsOf(su.name)
     rows[#rows + 1] = { name = su.name, role = su.role, status = su.status, classFile = mk.classOf[ns.Key(su.name)],
       noShow = attended ~= nil and su.status == "accept" and not attended[ns.Key(su.name)],
-      notAttuned = set ~= nil and su.status ~= "decline" and not set[need.key] and need or nil }
+      notAttuned = set ~= nil and su.status ~= "decline" and not set[need.key] and need or nil,
+      saved = saved[ns.Key(su.name)] }
   end
   P.signups:SetEmptyText("Nobody has signed up yet.")
   P.signups:SetItems(rows)
@@ -155,6 +162,23 @@ local function RefreshEvent(event)
   local chasing = d.chase ~= nil and #d.chase > 0
   d.chaseButton:SetShown(chasing)
   d.invite:SetShown(ns.IsAddonOfficer())
+
+  -- Soft reserve: for everyone when it's on; officers can turn it on.
+  local per = ns.SoftReserveLimit(event.id)
+  d.sr:SetShown(per > 0 or ns.IsAddonOfficer())
+  d.sr:SetText(per > 0 and ns.TF("Reserves %d/%d", #ns.MySoftReserves(event.id), per) or ns.T("Soft reserve"))
+  d.noShows:ClearAllPoints()
+  if d.sr:IsShown() then
+    -- Beside the button there's less room: up to two lines.
+    d.noShows:SetPoint("LEFT", d.sr, "RIGHT", 10, 0)
+    d.noShows:SetWidth(RIGHT_W - 36 - 120 - 140 - 10)
+    d.noShows:SetWordWrap(true)
+    if d.noShows.SetMaxLines then d.noShows:SetMaxLines(2) end
+  else
+    d.noShows:SetPoint("BOTTOMLEFT", 18, 22)
+    d.noShows:SetWidth(RIGHT_W - 200)
+    d.noShows:SetWordWrap(false)
+  end
 
   local mine = ns.MySignup(event.id)
   if mine then myRole = mine.role end
@@ -256,8 +280,10 @@ local function Refresh()
   for _, f in ipairs({ P.raidsCard, P.night, P.right }) do f:SetShown(not full) end
   UI.RaidProgress.frame:SetShown(view == "progress")
   UI.RaidPlanView.frame:SetShown(view == "plan")
+  UI.Lockouts.frame:SetShown(view == "lockouts")
   if view == "plan" then UI.RaidPlanView.Refresh(event) return end
   if view == "progress" then UI.RaidProgress.Refresh() return end
+  if view == "lockouts" then UI.Lockouts.Refresh() return end
 
   if view == "event" then RefreshEvent(event)
   elseif view == "group" then RefreshGroup(event)
@@ -447,6 +473,9 @@ local function BuildEventView(parent)
       row.status:SetText(s.noShow and (UI.Code("bad") .. "No-show|r") or statusText(s.status))
       if s.notAttuned and not s.noShow then
         row.status:SetText(statusText(s.status) .. "  " .. UI.Code("warn") .. ns.TF("Not attuned (%s)", s.notAttuned.short) .. "|r")
+      elseif s.saved and not s.noShow then
+        row.status:SetText(statusText(s.status) .. "  " .. UI.Code("warn")
+          .. ns.TF("Saved %d/%d", s.saved.done, s.saved.total) .. "|r")
       end
     end, true)
   P.signups.frame:SetPoint("TOPLEFT", d.signupBox, "TOPLEFT", 0, -25)
@@ -470,6 +499,12 @@ local function BuildEventView(parent)
       .. "\n\n" .. table.concat(d.chase or {}, ", ")
   end)
   d.chaseButton:Hide()
+  -- Soft reserve for this raid (its own window).
+  d.sr = UI.Button(d, "Soft reserve", 120)
+  d.sr:SetHeight(26)
+  d.sr:SetPoint("BOTTOMLEFT", 18, 14)
+  d.sr:SetScript("OnClick", function() if selectedId then ns.ShowSoftReserve(selectedId) end end)
+  UI.Tooltip(d.sr, "Soft reserve", "Loot by reserves for this raid: pick your items, and see who reserved what. Officers turn it on.")
   d.invite = UI.Button(d, "Invite sign-ups", 130)
   d.invite:SetHeight(26)
   d.invite:SetPoint("BOTTOMRIGHT", -18, 14)
@@ -615,7 +650,7 @@ end
 local function Build(page)
   -- Header: the selected raid, or your raid group right now.
   P.view = UI.Segmented(page.headerBar, { { "event", "Raid" }, { "plan", "Plan" }, { "group", "Group" },
-    { "progress", "Progress" } }, function(v) view = v; ns.RefreshPanel() end)
+    { "progress", "Progress" }, { "lockouts", "Lockouts" } }, function(v) view = v; ns.RefreshPanel() end)
   P.view:SetPoint("RIGHT")
   TAB.view = P.view
   local check = UI.Button(page.headerBar, "Raid check", 104)
@@ -624,7 +659,7 @@ local function Build(page)
   check:SetScript("OnClick", function() ns.ShowRaidCheck() end)
   UI.Tooltip(check, "Raid check", "Each raid member's flask, elixirs, food and world buffs, the least prepared first. Outside combat only.")
   UI.Tooltip(P.view, "Switch view", "Raid: the selected raid's sign-ups. Plan: its groups and bench. Group: everyone in your raid group right now. "
-    .. "Progress: the bosses the guild has killed in each raid. (The calendar is in Events > Calendar.)")
+    .. "Progress: the bosses the guild has killed in each raid. Lockouts: who is saved to which raid this week. (The calendar is in Events > Calendar.)")
 
   -- Upcoming raids.
   local raids = CreateFrame("Frame", nil, page)
@@ -766,6 +801,10 @@ local function Build(page)
   UI.Grow(page, planView, 1, 1)
   local prog = UI.RaidProgress
   prog.Build(page)
+  UI.Lockouts.Build(page)
+  UI.Grow(page, UI.Lockouts.frame, 1, 1)
+  UI.Grow(page, UI.Lockouts.card, 1, 1)
+  UI.Grow(page, UI.Lockouts.list, 1, 1)
 
   -- A bigger window: more upcoming raids show, raid night moves down, and the right side grows.
   table.insert(page.growth, function(dw, dh)

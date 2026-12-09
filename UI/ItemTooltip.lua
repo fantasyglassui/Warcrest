@@ -2,7 +2,8 @@
   Warcrest
   Wishlists on item tooltips: hover an item anywhere in the game (bags, loot
   window, chat links, the dungeon journal) and, if guildmates have it on
-  their wishlist, the tooltip gets a line saying who: Need first. Only a line
+  their wishlist, the tooltip gets a line saying who: Need first. On a soft
+  reserve raid night, another line says who reserved it. Only a line
   is added to the game's tooltip. /wc wishtips turns it off or on.
 ]]
 
@@ -29,6 +30,9 @@ local function addWishes(tooltip)
   if not tooltip or not tooltip.GetItem then return end
   local ok, _, link = pcall(tooltip.GetItem, tooltip)
   if not ok or not link or (issecretvalue and issecretvalue(link)) then return end
+  -- Tonight's soft reserves (always shown: the raid needs them), then wishlists.
+  local ok3, who = pcall(ns.ReservedBy, link)
+  if ok3 and who then tooltip:AddLine("|cff4fc1ff" .. ns.ReserveText(who) .. "|r", 1, 1, 1, true) end
   local ok2, line = pcall(ns.WishTooltipLine, link)
   if ok2 and line then tooltip:AddLine(line, 1, 1, 1, true) end
 end

@@ -552,3 +552,18 @@ function ColorPickerFrame:Cancel()
   self.info.cancelFunc({ r = self.info.r, g = self.info.g, b = self.info.b })
   self:Hide()
 end
+
+-- Saved raids (the game's Raid Info): { { name, id, reset (seconds left), total, done, map } }
+savedRaids = {}
+function GetNumSavedInstances() return #savedRaids end
+function GetSavedInstanceInfo(i)
+  local r = savedRaids[i]
+  if not r then return nil end
+  return r[1], r[2], r[3], 9, true, false, 0, true, 40, "Normal", r[4], r[5], false, r[6]
+end
+function RequestRaidInfo() C_Timer.After(0.5, function() fire("UPDATE_INSTANCE_INFO") end) end
+
+-- The loot window: item links in it.
+lootSlots = {}
+function GetNumLootItems() return #lootSlots end
+function GetLootSlotLink(slot) return lootSlots[slot] end
