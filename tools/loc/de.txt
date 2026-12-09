@@ -3286,3 +3286,4 @@
 3286	offline: %s
 3287	Bereitschaftscheck: %s.
 3288	kam zu spät: %s
+3289	%d von %d Schlachtzügen

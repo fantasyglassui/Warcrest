@@ -3286,3 +3286,4 @@
 3286	hors ligne : %s
 3287	Appel : %s.
 3288	arrivés en retard : %s
+3289	%d raids sur %d

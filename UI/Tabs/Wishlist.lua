@@ -109,8 +109,13 @@ local function BuildTable(page)
         itemTooltip(self, it.id)
         GameTooltip:AddLine(" ")
         GameTooltip:AddLine("On wishlists:", C.accent[1], C.accent[2], C.accent[3])
-        for _, w in ipairs(it.wishers) do
-          GameTooltip:AddDoubleLine(w.name .. (w.prio == "need" and "  (Need)" or "  (Want)"), w.dkp .. " DKP", 1, 1, 1, 0.8, 0.8, 0.8)
+        -- Need first, then the best attendance (30 days), so loot goes to regulars.
+        local list = ns.WishersByAttendance(it.wishers)
+        for _, e in ipairs(list) do
+          local w = e.w
+          local right = e.total > 0 and ns.TF("%d of %d raids", e.att, e.total) or ""
+          if ns.UsesDKP() then right = right .. (right ~= "" and "  ·  " or "") .. w.dkp .. " DKP" end
+          GameTooltip:AddDoubleLine(w.name .. (w.prio == "need" and "  (Need)" or "  (Want)"), right, 1, 1, 1, 0.8, 0.8, 0.8)
         end
         if ns.AddItemHistoryLines then ns.AddItemHistoryLines(GameTooltip, it.id, true) end
         GameTooltip:Show()

@@ -65,3 +65,14 @@ def test_won_items_leave_the_wishers_but_stay_on_your_list():
     mine = list(guild["Bob"].ns.Wishes("Bob").values())
     assert mine[0].won
     assert not guild["Bob"].errors() and not guild["Alice"].errors()
+
+
+def test_wishers_by_attendance():
+    guild = raid_night()            # Alice, Bob and Cara attend
+    guild["Dan"].ns.WishlistAdd(LEGS, "need")
+    guild["Bob"].ns.WishlistAdd(LEGS, "need")
+    guild["Cara"].ns.WishlistAdd(LEGS, "want")
+    guild.run(3)
+    gm = guild["Gm"].ns
+    rows = list(gm.WishersByAttendance(gm.WishersFor(LEGS)).values())
+    assert [(r.w.name, r.att) for r in rows] == [("Bob", 1), ("Dan", 0), ("Cara", 1)]

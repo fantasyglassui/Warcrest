@@ -3295,4 +3295,5 @@ ns.LOCALES.deDE = {
   ["offline: %s"] = "offline: %s",
   ["Ready check: %s."] = "Bereitschaftscheck: %s.",
   ["came late: %s"] = "kam zu spät: %s",
+  ["%d of %d raids"] = "%d von %d Schlachtzügen",
 }

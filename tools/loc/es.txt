@@ -3286,3 +3286,4 @@
 3286	desconectados: %s
 3287	Comprobación: %s.
 3288	llegaron tarde: %s
+3289	%d de %d bandas

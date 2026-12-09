@@ -3295,4 +3295,5 @@ ns.LOCALES.frFR = {
   ["offline: %s"] = "hors ligne : %s",
   ["Ready check: %s."] = "Appel : %s.",
   ["came late: %s"] = "arrivés en retard : %s",
+  ["%d of %d raids"] = "%d raids sur %d",
 }
