@@ -11,6 +11,8 @@ export async function GET(request: Request) {
   if (!blizzardOn()) return NextResponse.redirect(`${site}/me?error=${encodeURIComponent("Battle.net linking isn't set up on this site yet.")}`);
   const state = randomBytes(16).toString("hex");
   const res = NextResponse.redirect(authorizeUrl(state, `${site}/bnet/callback`));
-  res.cookies.set("bnet_state", state, { httpOnly: true, secure: site.startsWith("https"), sameSite: "lax", maxAge: 600, path: "/" });
+  const opts = { httpOnly: true, secure: site.startsWith("https"), sameSite: "lax" as const, maxAge: 600, path: "/" };
+  res.cookies.set("bnet_state", state, opts);
+  res.cookies.set("bnet_mode", "link", opts);
   return res;
 }

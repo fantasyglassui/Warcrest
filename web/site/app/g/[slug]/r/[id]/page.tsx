@@ -8,6 +8,8 @@ import {
   ROLES, ROLE_NAME, STATUS_NAME, type SiteRaid, type RaidStatus,
 } from "@/lib/schedule";
 import { raidSignUp, removeSignup, setRaidStatus, editRaid } from "../../schedule/actions";
+import { reserveItem, unreserveItem } from "../../loot-actions";
+import { srWeight } from "@/lib/loot";
 
 export default async function RaidPage({ params, searchParams }: { params: Promise<{ slug: string; id: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
   const { slug, id } = await params;
@@ -23,6 +25,16 @@ export default async function RaidPage({ params, searchParams }: { params: Promi
     signupsFor([raid.id]), absencesBetween(guild.id, date, date), latestExport(guild),
     db.from("guild_members").select("user_id, character").eq("guild_id", guild.id),
   ]);
+  // Soft reserves, with a weight for each earlier raid of the same kind in a row on the same item.
+  const { data: resData } = await db.from("site_reserves").select("id, character, item, user_id").eq("raid_id", raid.id).order("created_at");
+  const reserves = (resData ?? []) as { id: number; character: string; item: string; user_id: string | null }[];
+  const { data: earlier } = await db.from("site_raids").select("id").eq("guild_id", guild.id).lt("starts_at", raid.starts_at)
+    .eq(raid.series_id ? "series_id" : "title", raid.series_id ?? raid.title).order("starts_at", { ascending: false }).limit(6);
+  const earlierIds = (earlier ?? []).map((r) => r.id);
+  const { data: oldRes } = earlierIds.length ? await db.from("site_reserves").select("raid_id, character, item").in("raid_id", earlierIds) : { data: [] };
+  const weightOf = (who: string, item: string) => guild.sr_weights === false ? 0 : srWeight(earlierIds.map((rid) => ({ raid: rid, items: (oldRes ?? []).filter((o) => o.raid_id === rid && o.character === who).map((o) => o.item) })), item);
+  const byItem = new Map<string, typeof reserves>();
+  for (const r of reserves) byItem.set(r.item.toLowerCase(), [...(byItem.get(r.item.toLowerCase()) ?? []), r]);
   const roster = new Map((ex?.data.roster ?? []).map((m) => [m.name.toLowerCase(), m]));
   const classOf = (name: string, fallback = "") => roster.get(name.toLowerCase())?.class || roster.get(name.split(" ")[0].toLowerCase())?.class || fallback;
   const mine = (members ?? []).find((m) => m.user_id === user?.id)?.character ?? "";
@@ -43,7 +55,11 @@ export default async function RaidPage({ params, searchParams }: { params: Promi
           <h1>{raid.title}{raid.split ? <span className="muted"> · {raid.split}</span> : null}</h1>
           <div className="muted">{dateIn(raid.starts_at, tz)} at {localTime} · {raid.duration_min / 60} h · {raid.size}-man{raid.instance ? ` · ${raid.instance}` : ""}</div>
         </div>
+        <div className="row" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <Link className="btn small" href={`/g/${slug}/r/${raid.id}/groups`}>Parties</Link>
+          <Link className="btn small" href={`/g/${slug}/r/${raid.id}/plan`}>Boss plans</Link>
         <span className={`pill ${raid.status === "open" ? "accept" : raid.status === "locked" ? "tentative" : "decline"}`}>{raid.status === "open" ? "Sign-ups open" : raid.status === "locked" ? "Sign-ups closed" : "Cancelled"}</span>
+        </div>
       </div>
       {q.ok && <p className="notice">{q.ok}</p>}
       {q.error && <p className="notice error">{q.error}</p>}
@@ -95,6 +111,25 @@ export default async function RaidPage({ params, searchParams }: { params: Promi
             </div>
           )}
         </div>
+      </div>
+      <div className="card" style={{ marginTop: 14 }}>
+        <h2>Soft reserves</h2>
+        <p className="muted small">Up to {guild.sr_per_raid ?? 2} item{(guild.sr_per_raid ?? 2) === 1 ? "" : "s"} each.{guild.sr_weights !== false ? " +N means they reserved it that many raids in a row before." : ""} Two or more on one item are marked contested.</p>
+        {byItem.size === 0 && <p className="muted small">No reserves yet.</p>}
+        <table><tbody>{[...byItem.values()].sort((a, b) => b.length - a.length).map((list) => (
+          <tr key={list[0].item}><td><b>{list[0].item}</b>{list.length > 1 && <span className="pill decline" style={{ marginLeft: 6 }}>contested</span>}</td>
+            <td>{list.map((r, i) => { const w = weightOf(r.character, r.item); return (
+              <span key={r.id} className="small">{i > 0 && ", "}<Name name={r.character} cls={classOf(r.character)} />{w ? <b className="good"> +{w}</b> : null}
+                {(officer || r.user_id === user?.id) && <form action={unreserveItem} style={{ display: "inline" }}><input type="hidden" name="slug" value={slug} /><input type="hidden" name="raid" value={raid.id} /><input type="hidden" name="id" value={r.id} /><button className="btn small" style={{ padding: "0 6px", marginLeft: 4 }} title="Remove">×</button></form>}
+              </span>); })}</td></tr>))}</tbody></table>
+        {role && (raid.status === "open" || officer) && (
+          <form action={reserveItem} className="row" style={{ marginTop: 8 }}>
+            <input type="hidden" name="slug" value={slug} /><input type="hidden" name="raid" value={raid.id} />
+            {officer && <input name="character" placeholder={`Character (blank: ${mine})`} style={{ flex: "0 1 180px" }} />}
+            <input name="item" placeholder="Item name (add #id for a link, like Staff of Dominance #18842)" required />
+            <button className="btn">Reserve</button>
+          </form>
+        )}
       </div>
       {officer && (
         <div className="grid cols-2" style={{ marginTop: 14 }}>

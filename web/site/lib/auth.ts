@@ -8,7 +8,8 @@ export type Guild = {
   id: string; slug: string; name: string; realm: string; owner: string; join_code: string;
   discord_server_id: string | null; discord_channel_id: string | null; latest_upload_id: number | null;
   public: boolean; upload_token_hash: string | null;
-  timezone: string; reset_weekday: number; remind_minutes: number;
+  timezone: string; reset_weekday: number; remind_minutes: number; sr_per_raid: number; sr_weights: boolean; split_priority: string;
+  listed: boolean; faction: string; pitch: string; raid_times: string; wanted: Record<string, string>; discord_invite: string; language: string;
   region: "us" | "eu"; blizzard_slug: string | null; auto_join: boolean; roster_synced_at: string | null;
 };
 
@@ -21,7 +22,7 @@ export async function currentUser() {
 
 export async function requireUser() {
   const user = await currentUser();
-  if (!user) redirect("/");
+  if (!user) redirect("/signin");
   return user;
 }
 
@@ -42,7 +43,7 @@ export async function guildFor(slug: string, need: Role = "member") {
     role = m?.role ?? null;
   }
   if (!role && !(guild.public && need === "member")) {
-    if (!user) redirect("/");
+    if (!user) redirect(`/signin?next=${encodeURIComponent(`/g/${slug}`)}`);
     notFound();
   }
   if (need !== "member" && (!role || !atLeast(role, need))) notFound();

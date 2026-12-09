@@ -1,39 +1,33 @@
-import NavLink from "@/components/NavLink";
+import Link from "next/link";
 import { guildFor, atLeast } from "@/lib/auth";
+import { admin } from "@/lib/supabase/admin";
+import { GuildTabs, GuildSubnav } from "@/components/GuildNav";
 
 export default async function GuildLayout({ children, params }: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { guild, role } = await guildFor(slug);
+  const { guild, role, user } = await guildFor(slug);
   const base = `/g/${guild.slug}`;
+  const officer = role ? atLeast(role, "officer") : false;
+  const { data: me } = user ? await admin().from("guild_members").select("character").eq("guild_id", guild.id).eq("user_id", user.id).maybeSingle<{ character: string }>() : { data: null };
   return (
-    <div className="shell">
-      <aside className="side">
-        <div className="brand">
-          <div className="crest">{guild.name.charAt(0)}</div>
-          <div><b>{guild.name}</b><span>Warcrest</span></div>
+    <>
+      <header className="topbar">
+        <div className="in">
+          <Link href="/" className="wordmark">WARCREST</Link>
+          <Link href="/guilds" className="btn" style={{ minHeight: 38, padding: "0 12px" }} title="Your guilds">
+            <span className="crestbox sm">{guild.name.charAt(0)}</span>{guild.name}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </Link>
+          <GuildTabs base={base} officer={officer} />
+          {user ? <Link href="/me" className="muted" style={{ fontSize: 14, fontWeight: 600 }}>{me?.character || "Your characters"}</Link>
+            : <Link href={`/signin?next=${encodeURIComponent(base)}`} className="btn primary">Sign in</Link>}
         </div>
-        <nav className="nav">
-          <NavLink href={base} exact>Overview</NavLink>
-          <div className="group label">Guild</div>
-          <NavLink href={`${base}/roster`}>Roster</NavLink>
-          <NavLink href={`${base}/events`}>Events</NavLink>
-          <NavLink href={`${base}/absences`}>Absences</NavLink>
-          <div className="group label">Raids &amp; loot</div>
-          <NavLink href={`${base}/schedule`}>Raid schedule</NavLink>
-          <NavLink href={`${base}/raids`}>In-game raids</NavLink>
-          <NavLink href={`${base}/dkp`}>DKP</NavLink>
-          <div className="group label">PvP &amp; glory</div>
-          <NavLink href={`${base}/pvp`}>PvP</NavLink>
-          <NavLink href={`${base}/achievements`}>Rep &amp; titles</NavLink>
-          <div className="group label">Data</div>
-          <NavLink href={`${base}/upload`}>Upload</NavLink>
-          {role && atLeast(role, "officer") && <NavLink href={`${base}/settings`}>Settings</NavLink>}
-          <NavLink href="/me" exact>Your characters</NavLink>
-          <NavLink href="/guilds" exact>All guilds</NavLink>
-        </nav>
-        <div className="foot">{role ? `You: ${role}` : "Public page"}</div>
-      </aside>
-      <main className="main">{children}</main>
-    </div>
+      </header>
+      <main className="main">
+        {!role && <p className="notice" style={{ marginBottom: 16 }}>You're looking at {guild.name}'s public page.{user ? "" : " Sign in to sign up for raids."}</p>}
+        <GuildSubnav base={base} officer={officer} />
+        {children}
+      </main>
+    </>
   );
 }

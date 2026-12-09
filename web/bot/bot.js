@@ -244,6 +244,23 @@ async function syncSiteRaids() {
   }
 }
 
+// New applications and guild-hosted PUG raids, posted once in the guild's channel.
+async function announceCommunity() {
+  const { data: apps } = await db.from("applications").select("id, guild_id, character, class, level, spec, guilds!inner(slug, discord_channel_id)").eq("announced", false).not("guilds.discord_channel_id", "is", null).limit(20);
+  for (const a of apps ?? []) {
+    const ch = await client.channels.fetch(a.guilds.discord_channel_id).catch(() => null);
+    if (ch?.isTextBased()) await ch.send(`📨 New application: **${a.character}**, level ${a.level} ${a.spec || (a.class || "").toLowerCase()}.${SITE ? ` ${SITE}/g/${a.guilds.slug}/recruit` : ""}`).catch((e) => console.error(e.message));
+    await db.from("applications").update({ announced: true }).eq("id", a.id);
+  }
+  const { data: pugs } = await db.from("pug_raids").select("id, title, instance, starts_at, size, loot_rules, host_character, guilds!inner(discord_channel_id)").eq("announced", false).neq("status", "cancelled").not("guilds.discord_channel_id", "is", null).limit(20);
+  for (const p of pugs ?? []) {
+    const ch = await client.channels.fetch(p.guilds.discord_channel_id).catch(() => null);
+    const t = Math.floor(Date.parse(p.starts_at) / 1000);
+    if (ch?.isTextBased()) await ch.send(`📯 PUG raid: **${p.title}**${p.instance ? ` (${p.instance})` : ""}, <t:${t}:F>, ${p.size}-man, loot: ${p.loot_rules}. Host: ${p.host_character}.${SITE ? ` Sign up: ${SITE}/pugs/${p.id}` : ""}`).catch((e) => console.error(e.message));
+    await db.from("pug_raids").update({ announced: true }).eq("id", p.id);
+  }
+}
+
 // Ask the site to plan weekly raids ahead and refresh Blizzard rosters.
 async function siteCron() {
   if (!SITE || !process.env.CRON_SECRET) return;
@@ -256,7 +273,7 @@ client.once("clientReady", async () => {
   await client.application.commands.set(commands.map((c) => c.toJSON()));
   setInterval(() => postNewRaids().catch(console.error), POLL_MS);
   postNewRaids().catch(console.error);
-  setInterval(() => syncSiteRaids().catch(console.error), LIVE_MS);
+  setInterval(() => syncSiteRaids().then(() => announceCommunity()).catch(console.error), LIVE_MS);
   setInterval(() => siteCron().then(() => syncSiteRaids()).catch(console.error), CRON_MS);
   siteCron().then(() => syncSiteRaids()).catch(console.error);
 });

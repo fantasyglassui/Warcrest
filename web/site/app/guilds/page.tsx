@@ -13,16 +13,17 @@ export default async function Guilds({ searchParams }: { searchParams: Promise<{
       <div className="head">
         <div><div className="label">Warcrest</div><h1>Your guilds</h1></div>
         <div style={{ display: "flex", gap: 8 }}>
-          <Link className="btn small" href="/me">Your characters</Link>
-          <form action="/logout" method="post"><button className="btn small">Sign out</button></form>
+          <Link className="btn" href="/me">Your characters</Link>
+          <form action="/logout" method="post"><button className="btn">Sign out</button></form>
         </div>
       </div>
       {error && <p className="notice error">{error}</p>}
       <div className="grid cols-3" style={{ marginBottom: 24 }}>
         {mine.map((m) => (
-          <Link key={m.guilds.slug} href={`/g/${m.guilds.slug}`} className="card" style={{ color: "inherit" }}>
-            <h2>{m.guilds.name}</h2>
-            <div className="muted small">{m.character} · {m.role}</div>
+          <Link key={m.guilds.slug} href={`/g/${m.guilds.slug}`} className="card" style={{ color: "inherit", display: "flex", gap: 14, alignItems: "center" }}>
+            <span className="crestbox" style={{ width: 44, height: 44, fontSize: 20 }}>{m.guilds.name.charAt(0)}</span><span>
+            <h2 style={{ margin: 0 }}>{m.guilds.name}</h2>
+            <div className="muted small">{m.character} · {m.role}</div></span>
           </Link>
         ))}
         {mine.length === 0 && <p className="muted">You're not in a guild on the site yet. <Link href="/me">Link Battle.net</Link> to join your guild on your own, join with a code from an officer, or add yours.</p>}
