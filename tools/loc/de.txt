@@ -2930,3 +2930,13 @@
 2930	Klicken, um jedes Mal aufzulisten, wann es gewonnen wurde.
 2931	%d× Bank
 2932	Teilt alle ein, die zugesagt haben und noch nicht eingeteilt sind: Tanks in Gruppe 1, ein Heiler in jede Gruppe, dann alle anderen bis zur Schlachtzuggröße. Vorläufige Anmeldungen und alle darüber kommen auf die Bank. Wer in den letzten Schlachtzügen am öftesten auf der Bank saß, wird zuerst eingeteilt, damit die Bank reihum geht.
+2933	Heute: %s von %s
+2934	Heute noch kein Ruf verdient.
+2935	Etwa ein Tag bis %s im Tempo der letzten zwei Wochen.
+2936	Etwa %d Tage bis %s im Tempo der letzten zwei Wochen.
+2937	Gilden-Bosskills
+2938	Hilfe bei Kills
+2939	Handwerksaufträge
+2940	Hilferufe beantwortet
+2941	In der Gruppe mit Gildenmitgliedern
+2942	In der Gruppe mit deinem Paten

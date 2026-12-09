@@ -178,3 +178,23 @@ def test_what_each_rank_gives_and_buddies_on_the_card():
     card = a.lua.eval("WarcrestPlayerCard")
     assert "Buddy: Alice, 14 days left" in card.status.GetText(card.status)
     assert not a.errors()
+
+
+def test_where_todays_rep_came_from_and_the_pace():
+    guild = Guild(M)
+    a = guild["Alice"]
+    a.login()
+    guild.run(5)
+    now = int(guild.clock)
+    # Two raid nights today, one a day for the 13 days before.
+    fake_raid_nights(a, [now - 60, now - 120] + [now - DAY * (i + 1) for i in range(13)])
+    src = a.ns.RepSources("Alice")
+    assert [(src[i].source, src[i].label, src[i].rep) for i in range(1, len(src) + 1)] == [("raids", "Raid nights", 200)]
+    # 1,500 rep in the last two weeks: about 107 a day, so 1,500 more to Friendly takes about 14 days.
+    assert a.ns.RepDaysToNext("Alice") == 14
+    text = a.ns.RepTodayText("Alice")
+    assert "Today: 200 of 1,000" in text and "Raid nights: +200" in text
+    assert "About 14 days to Friendly at the pace of the last two weeks." in text
+    assert "No rep earned today yet." in a.ns.RepTodayText("Bob")
+    assert a.ns.RepDaysToNext("Bob") is None
+    assert "Rep is earned only by playing together" in a.ns.RepRewardsText("Alice")

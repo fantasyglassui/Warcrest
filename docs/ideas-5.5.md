@@ -148,8 +148,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## Rep and titles
 
-6. [S] **Where today's rep came from.** Hover your rep on Home to see today's rep by source: grouped time, raid nights, bosses, events, kills and orders. · *To do*
-19. [S] **Days to the next rank.** The rep tooltip says roughly how many days to the next rank at your pace over the last two weeks. · *To do*
+6. [S] **Where today's rep came from.** Hover your rep on Home to see today's rep by source: grouped time, raid nights, bosses, events, kills and orders. · **Done**
+19. [S] **Days to the next rank.** The rep tooltip says roughly how many days to the next rank at your pace over the last two weeks. · **Done**
 28. [S] **Rep rank in the roster tooltip.** Hovering a roster row shows rep rank and today's rep. · *To do*
 33. [M] **Achievement showcase.** Pin up to three achievements to your player card. · *To do*
 38. [L] **Seasons.** Three-month seasons with their own leaderboard and a badge that stays on your card. · *To do*

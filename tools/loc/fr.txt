@@ -2930,3 +2930,13 @@
 2930	Cliquez pour lister chaque fois qu'il a été gagné.
 2931	réserve %d
 2932	Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve. Ceux qui ont été le plus souvent en réserve lors des derniers raids sont placés en premier, pour que la réserve tourne.
+2933	Aujourd'hui : %s sur %s
+2934	Pas encore de réputation gagnée aujourd'hui.
+2935	Environ un jour avant %s au rythme des deux dernières semaines.
+2936	Environ %d jours avant %s au rythme des deux dernières semaines.
+2937	Boss tués en guilde
+2938	Aide aux victoires
+2939	Commandes d'artisanat
+2940	Appels à l'aide répondus
+2941	En groupe avec des membres
+2942	En groupe avec votre parrain

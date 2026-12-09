@@ -84,7 +84,8 @@ function ns.RepRewardsText(name)
     else line = "|cff8b95a7" .. line .. "|r" end
     lines[#lines + 1] = line
   end
-  return ns.T("Rep is earned only by playing together. Each rank gives you something to show:") .. "\n\n" .. table.concat(lines, "\n")
+  return ns.RepTodayText(name) .. "\n\n" .. ns.T("Rep is earned only by playing together. Each rank gives you something to show:")
+    .. "\n\n" .. table.concat(lines, "\n")
 end
 ns.EXALTED_TITLE_COLOR = "ff8c1a"
 
@@ -199,25 +200,25 @@ end
 
 local function count(name)
   local k = ns.Key(name)
-  local gains = {} -- { t, rep }
-  local function add(times, rep)
-    for _, t in ipairs(times or {}) do gains[#gains + 1] = { t, rep } end
+  local gains = {} -- { t, rep, source }
+  local function add(times, rep, src)
+    for _, t in ipairs(times or {}) do gains[#gains + 1] = { t, rep, src } end
   end
-  add(ns.RaidNightsAttended and ns.RaidNightsAttended(name), VALUES.raids)
-  add(ns.BossKillTimes and ns.BossKillTimes(name), VALUES.bosses)
+  add(ns.RaidNightsAttended and ns.RaidNightsAttended(name), VALUES.raids, "raids")
+  add(ns.BossKillTimes and ns.BossKillTimes(name), VALUES.bosses, "bosses")
   for _, stat in ipairs({ "events", "assists", "revenge" }) do
-    add(ns.StatTimes and ns.StatTimes(name, stat), VALUES[stat])
+    add(ns.StatTimes and ns.StatTimes(name, stat), VALUES[stat], stat)
   end
   crafts = crafts or (ns.CraftOrdersDone and ns.CraftOrdersDone() or {})
-  add(crafts[k], CRAFT)
-  add(ns.HelpAnsweredTimes and ns.HelpAnsweredTimes(name), VALUES.help)
+  add(crafts[k], CRAFT, "crafts")
+  add(ns.HelpAnsweredTimes and ns.HelpAnsweredTimes(name), VALUES.help, "help")
   -- Grouped time: whole 10 minutes, the leftover carried to the next record.
   groups = groups or groupIndex()
   local carry = 0
   for _, g in ipairs(groups[k] or {}) do
     carry = carry + confirmed(groups, k, g)
     while carry >= GROUP_STEP do
-      gains[#gains + 1] = { g.from, GROUP_REP }
+      gains[#gains + 1] = { g.from, GROUP_REP, "grouped" }
       carry = carry - GROUP_STEP
     end
   end
@@ -225,20 +226,23 @@ local function count(name)
   local pair = ns.BuddyOf and ns.BuddyOf(name)
   if pair then
     local secs = ns.GroupedTogether(name, pair.partner, pair.from, pair.from + 14 * 86400)
-    for i = 1, math.floor(secs / GROUP_STEP) do gains[#gains + 1] = { pair.from + i * GROUP_STEP, GROUP_REP } end
+    for i = 1, math.floor(secs / GROUP_STEP) do gains[#gains + 1] = { pair.from + i * GROUP_STEP, GROUP_REP, "buddy" } end
   end
   -- At most DAILY_CAP a day, by the day each thing happened.
   table.sort(gains, function(a, b) return a[1] < b[1] end)
-  local total, perDay = 0, {}
+  local total, perDay, bySource = 0, {}, {}
   for _, x in ipairs(gains) do
     local day = date("%Y-%m-%d", x[1])
     local got = math.min(x[2], DAILY_CAP - (perDay[day] or 0))
     if got > 0 then
       perDay[day] = (perDay[day] or 0) + got
       total = total + got
+      local src = bySource[day] or {}
+      bySource[day] = src
+      src[x[3]] = (src[x[3]] or 0) + got
     end
   end
-  return total, perDay[date("%Y-%m-%d", GetServerTime())] or 0, perDay
+  return total, perDay[date("%Y-%m-%d", GetServerTime())] or 0, perDay, bySource
 end
 
 -- A member's guild rep: total, earned today, rank index, rank name, rank floor, next rank's floor.
@@ -248,10 +252,10 @@ function ns.Rep(name)
   local k = ns.Key(Ambiguate(name, "short"))
   local m = memo[k]
   if not m then
-    local total, today, perDay = count(Ambiguate(name, "short"))
+    local total, today, perDay, bySource = count(Ambiguate(name, "short"))
     local peak = tonumber(ns.db.repPeak[k]) or 0
     if peak > total then total = peak elseif total > 0 then ns.db.repPeak[k] = total end
-    m = { total, today, perDay }
+    m = { total, today, perDay, bySource }
     memo[k] = m
   end
   return m[1], m[2], ns.RepRank(m[1])
@@ -268,6 +272,57 @@ function ns.RepEarned(name, fromT, toT)
     if day >= fromDay and day <= toDay then sum = sum + n end
   end
   return sum
+end
+
+-- Where someone's rep came from on one day (today if nil), most first:
+-- { { source = "raids", label = "Raid nights", rep = 100 }, ... }.
+local SOURCE_LABELS = { raids = "Raid nights", bosses = "Guild boss kills", events = "Guild events",
+  assists = "Helping with kills", revenge = "Revenge kills", crafts = "Crafting orders",
+  help = "Calls for help answered", grouped = "Grouped with guildmates", buddy = "Grouped with your buddy" }
+function ns.RepSources(name, day)
+  if not name or name == "" then return {} end
+  ns.Rep(name)
+  local m = memo[ns.Key(Ambiguate(name, "short"))]
+  day = day or date("%Y-%m-%d", GetServerTime())
+  local out = {}
+  for src, n in pairs(m and m[4] and m[4][day] or {}) do
+    out[#out + 1] = { source = src, label = SOURCE_LABELS[src] or src, rep = n }
+  end
+  table.sort(out, function(a, b) if a.rep ~= b.rep then return a.rep > b.rep end return a.source < b.source end)
+  return out
+end
+
+-- Roughly how many days to the next rank at the pace of the last two weeks
+-- (nil at Exalted or with no rep lately).
+local PACE_DAYS = 14
+function ns.RepDaysToNext(name, now)
+  local total, _, _, _, _, nextAt = ns.Rep(name)
+  if not nextAt then return nil end
+  now = now or GetServerTime()
+  local earned = ns.RepEarned(name, now - (PACE_DAYS - 1) * 86400, now + 1)
+  if earned <= 0 then return nil end
+  return math.max(1, math.ceil((nextAt - total) / (earned / PACE_DAYS)))
+end
+
+-- Today's rep by source and the pace to the next rank, for rep tooltips.
+function ns.RepTodayText(name)
+  local _, today, _, _, _, nextAt = ns.Rep(name)
+  local lines = {}
+  if today > 0 then
+    lines[#lines + 1] = ns.TF("Today: %s of %s", ns.Number(today), ns.Number(DAILY_CAP))
+    for _, s in ipairs(ns.RepSources(name)) do
+      lines[#lines + 1] = "|cffd0d4dc  " .. ns.T(s.label) .. ": +" .. ns.Number(s.rep) .. "|r"
+    end
+  else
+    lines[#lines + 1] = ns.T("No rep earned today yet.")
+  end
+  local days = ns.RepDaysToNext(name)
+  if days and nextAt then
+    local _, rankName = ns.RepRank(nextAt)
+    lines[#lines + 1] = days == 1 and ns.TF("About a day to %s at the pace of the last two weeks.", ns.T(rankName))
+      or ns.TF("About %d days to %s at the pace of the last two weeks.", days, ns.T(rankName))
+  end
+  return table.concat(lines, "\n")
 end
 
 -- Who earned the most rep between two times: { { name, rep, classFile }, ... }, most first.

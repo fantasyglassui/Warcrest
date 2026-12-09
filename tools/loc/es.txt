@@ -2930,3 +2930,13 @@
 2930	Haz clic para ver cada vez que se ganó.
 2931	reserva %d
 2932	Coloca a todos los que aceptaron y aún no están colocados: tanques en el grupo 1, un sanador en cada grupo y luego los demás, hasta el tamaño de la banda. Los que están en duda y los que sobran van a la reserva. Quienes más veces estuvieron en la reserva en las últimas bandas se colocan primero, para que la reserva vaya rotando.
+2933	Hoy: %s de %s
+2934	Aún no has ganado reputación hoy.
+2935	Más o menos un día hasta %s al ritmo de las dos últimas semanas.
+2936	Más o menos %d días hasta %s al ritmo de las dos últimas semanas.
+2937	Jefes derrotados en hermandad
+2938	Ayuda en muertes
+2939	Encargos de artesanía
+2940	Llamadas de ayuda atendidas
+2941	Agrupado con miembros
+2942	Agrupado con tu padrino
