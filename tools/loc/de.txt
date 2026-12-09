@@ -3044,3 +3044,5 @@
 3044	Alle zeigen oder nur Mitglieder mit oder ohne Warcrest, auf Stufe 60, Offiziere oder bereit zur Beförderung (nach deinen Beförderungsregeln). Klicke auf eine Spaltenüberschrift, um danach zu sortieren; noch einmal klicken dreht die Reihenfolge um.
 3045	Noch erfüllt niemand deine Regeln: %s.
 3046	Bereit zur Beförderung: %d Tage in der Gilde, %d Schlachtzugsabende in 30 Tagen.
+3047	Sucht %d: %s
+3048	Gilde > Gruppen

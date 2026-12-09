@@ -3053,4 +3053,6 @@ ns.LOCALES.deDE = {
   ["Show everyone, or only members with or without Warcrest, at level 60, officers, or ready for promotion (by your promotion rules). Click a column's heading to sort by it; click it again to turn the order around."] = "Alle zeigen oder nur Mitglieder mit oder ohne Warcrest, auf Stufe 60, Offiziere oder bereit zur Beförderung (nach deinen Beförderungsregeln). Klicke auf eine Spaltenüberschrift, um danach zu sortieren; noch einmal klicken dreht die Reihenfolge um.",
   ["Nobody meets your rules yet: %s."] = "Noch erfüllt niemand deine Regeln: %s.",
   ["Ready for promotion: %d days in the guild, %d raid nights in 30 days."] = "Bereit zur Beförderung: %d Tage in der Gilde, %d Schlachtzugsabende in 30 Tagen.",
+  ["Looking for %d: %s"] = "Sucht %d: %s",
+  ["Guild > Groups"] = "Gilde > Gruppen",
 }

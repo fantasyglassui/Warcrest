@@ -205,6 +205,11 @@ function ns.RosterTooltip(m)
   lines[#lines + 1] = rep
   lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
   if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
+  if post then
+    lines[#lines + 1] = UI.Code("accent") .. ns.TF("Looking for %d: %s", post.need, post.what) .. "|r"
+      .. UI.Code("muted") .. "  ·  " .. ns.T("Guild > Groups") .. "|r"
+  end
   local ready, have = ns.ReadyForPromotion(m)
   if ready then
     lines[#lines + 1] = "|cff6fd08c" .. ns.TF("Ready for promotion: %d days in the guild, %d raid nights in 30 days.", have.days, have.raids) .. "|r"
@@ -398,7 +403,10 @@ local function BuildTable(page)
       local _, _, _, repName = ns.Rep(m.name)
       row.rep:SetText(ns.T(repName))
       row.rep:SetAlpha(dim)
-      if m.online then
+      local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
+      if post then
+        row.where:SetText(UI.Code("accent") .. post.what .. "|r")
+      elseif m.online then
         row.where:SetText(m.zone ~= "" and m.zone or "Online")
       else
         row.where:SetText(m.mobile and "On mobile" or (UI.Code("faint") .. "Offline|r"))

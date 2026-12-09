@@ -3044,3 +3044,5 @@
 3044	Mostrar a todos, o solo a miembros con o sin Warcrest, de nivel 60, oficiales o listos para ascender (según tus reglas). Haz clic en un encabezado para ordenar; otra vez para invertir el orden.
 3045	Nadie cumple todavía tus reglas: %s.
 3046	Listo para ascender: %d días en la hermandad, %d noches de banda en 30 días.
+3047	Busca %d: %s
+3048	Hermandad > Grupos

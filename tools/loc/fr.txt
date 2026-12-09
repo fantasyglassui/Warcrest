@@ -3044,3 +3044,5 @@
 3044	Afficher tout le monde, ou seulement les membres avec ou sans Warcrest, au niveau 60, les officiers, ou prêts pour une promotion (selon tes règles). Clique sur un en-tête pour trier ; reclique pour inverser l'ordre.
 3045	Personne ne remplit encore tes règles : %s.
 3046	Prêt pour une promotion : %d jours dans la guilde, %d soirées de raid en 30 jours.
+3047	Cherche %d : %s
+3048	Guilde > Groupes

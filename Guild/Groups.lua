@@ -76,6 +76,12 @@ function ns.CloseGroup()
   return true
 end
 
+-- A member's open group post, if they have one (shown on the Roster as their status).
+function ns.GroupPostOf(name)
+  local p = posts[ns.Key(Ambiguate(name or "", "short"))]
+  return open(p) and p or nil
+end
+
 function ns.MyGroup()
   local p = posts[ns.Key(UnitName("player"))]
   return open(p) and p or nil
