@@ -160,6 +160,8 @@ def test_most_rep_this_month():
     top = a.ns.RepLeaders(start, end, 4)
     assert top[1].name == "Alice" and top[1].rep == 300
     assert a.ns.RepEarned("Alice", now - DAY, now + 60) == 300
+    totals = list(a.ns.RepTotals(5).values())
+    assert totals[0].name == "Alice" and totals[0].rep == 300 and totals[0].rankName == "Neutral"
     weeks = list(a.ns.RepWeeks("Alice", 8).values())
     assert len(weeks) == 8 and weeks[-1] + weeks[-2] >= 300 and sum(weeks) == 300
     assert "The last 8 weeks, oldest first: " in a.ns.RepRewardsText("Alice")

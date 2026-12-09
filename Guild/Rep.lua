@@ -382,6 +382,20 @@ function ns.RepTodayText(name)
   return table.concat(lines, "\n")
 end
 
+-- Everyone's rep of all time, most first (Exalted members at the top):
+-- { { name, rep, classFile, rankName } }, at most n.
+function ns.RepTotals(n)
+  local out = {}
+  for _, mem in ipairs(ns.GetRoster()) do
+    local short = Ambiguate(mem.name, "short")
+    local total, _, _, rankName = ns.Rep(short)
+    if total > 0 then out[#out + 1] = { name = short, rep = total, classFile = mem.classFile, rankName = rankName } end
+  end
+  table.sort(out, function(a, b) if a.rep ~= b.rep then return a.rep > b.rep end return a.name < b.name end)
+  if n then for i = #out, n + 1, -1 do out[i] = nil end end
+  return out
+end
+
 -- Who earned the most rep between two times: { { name, rep, classFile }, ... }, most first.
 function ns.RepLeaders(fromT, toT, n)
   local out = {}

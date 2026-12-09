@@ -3175,155 +3175,156 @@
 3175	Citas de la hermandad: los oficiales fijan líneas del chat con /wc quote y el inicio muestra una al día.
 3176	Campeón de la temporada: %s
 3177	Más reputación esta temporada
-3178	Haz clic para cambiar entre más logros, más reputación de hermandad este mes y esta temporada (tres meses: ene-mar, abr-jun, jul-sep u oct-dic). Quien encabece una temporada recibe una insignia en su ficha.
-3179	Tu resistencia al fuego: %d
-3180	Tu resistencia a la naturaleza: %d
-3181	Tu resistencia a la escarcha: %d
-3182	Sugerir
-3183	Ningún jugador buscado ha matado a miembros de la hermandad en los últimos 7 días.
-3184	Sugerir un objetivo
-3185	Los jugadores buscados que más miembros de la hermandad han matado en los últimos 7 días. Haz clic otra vez para el siguiente.
-3186	Rompedor de rachas: nadie aún
-3187	Rompedores de rachas
-3188	Golpes de gracia a un enemigo que había matado a dos o más miembros de la hermandad seguidos, en el periodo elegido arriba.
-3189	Esta semana: %s  ·  En total: %s
-3190	¡La %s muerte de la hermandad este mes!
-3191	%s.ª
-3192	La logró %s, sobre %s en %s.
-3193	Más ayudas: %s (%d).
-3194	Lucha junto a: %s, 1 muerte juntos
-3195	Lucha junto a: %s, %d muertes juntos
-3196	Mató a un miembro de la hermandad esta semana
-3197	Mató a %d miembros de la hermandad esta semana
-3198	%s mató a %s
-3199	Muertes de la hermandad
-3200	Aún no hay muertes de la hermandad.
-3201	Cronología
-3202	Cada muerte de esta batalla en orden, como texto para copiar.
-3203	(con %s)
-3204	%s murió
-3205	La rencilla continúa.
-3206	Novatos vengados: una vez, un miembro de nivel máximo atrapó al enemigo que acababa de matar a alguien por debajo del nivel 40.
-3207	Novatos vengados: %d veces, miembros de nivel máximo atraparon al enemigo que acababa de matar a alguien por debajo del nivel 40.
-3208	una ventanita con las diez últimas muertes de la hermandad; sigue abierta hasta que la cierres
-3209	Avisarme
-3210	Un sonido suave cuando alguien de la hermandad publica un grupo que busca tu rol (elegido al lado). Apagado salvo que lo marques, y en silencio en las horas tranquilas.
-3211	Nadie de la hermandad ha compartido esto aún
-3212	Pociones y frascos de banda. Si sabes fabricar uno, abre tu ventana de profesión para compartirlo.
-3213	Publicar uno de tus últimos grupos
-3214	Tus últimos grupos
-3215	Elige uno para rellenar el formulario y pulsa Publicar mi grupo.
-3216	¿Sabías que...?
-3217	Más muertes en un día: %s, %d el %s.
-3218	El enemigo que más hemos matado: %s, %d veces.
-3219	Noche de banda más larga: %s, %s el %s.
-3220	una banda
-3221	Objeto más ganado: %s, %d veces.
-3222	Mentor de 1 miembro nuevo
-3223	Mentor de %d miembros nuevos
-3224	1 poción o frasco de banda que nadie de la hermandad ha compartido aún (pasa el ratón).
-3225	%d pociones y frascos de banda que nadie de la hermandad ha compartido aún (pasa el ratón).
-3226	Bienvenida
-3227	Leer
-3228	Una bienvenida de tus oficiales:\n\n%s
-3229	Solo los oficiales pueden cambiar esto.
-3230	Guardado. Los miembros con Warcrest lo ven.
-3231	Borrado.
-3232	La hermandad aún no tiene mensaje de bienvenida. Oficiales: /wc welcome set vuestro texto.
-3233	La hermandad aún no tiene normas escritas. Oficiales: /wc rules set vuestro texto.
-3234	Mensaje de bienvenida:
-3235	Normas de la hermandad:
-3236	Escrito por %s el %s.
-3237	las normas de la hermandad, si tus oficiales las han escrito
-3238	Oficiales: %s escribe las normas de la hermandad (se ven aquí y con /warcrest rules), y %s un mensaje de bienvenida que los nuevos miembros ven una vez en el inicio.
-3239	Aún no hay plantillas
-3240	Desde una plantilla
-3241	Repetir
-3242	Crea el mismo evento cada semana el mismo día y a la misma hora, para que los miembros puedan responder a cada uno.
-3243	Plantillas
-3244	Rellena el formulario con un evento que guardaste con Guardar como plantilla.
-3245	Se crearon %d eventos semanales.
-3246	Guardar como plantilla
-3247	Guarda el tipo, nombre, hora, duración y notas de este evento (en este ordenador), para rellenar el formulario con un clic la próxima vez.
-3248	Ponle primero un nombre al evento.
-3249	Se guardó «%s» como plantilla.
-3250	Solo una vez
-3251	Semanal, 4 semanas
-3252	Semanal, 8 semanas
-3253	Saludar a %s
-3254	Saludar
-3255	Saluda en el chat de hermandad: «¡Bienvenido a la hermandad, Nombre!» Una vez por persona.
-3256	¡Bienvenido a la hermandad, %s!
-3257	%s noches de banda seguidas
-3258	Tras el próximo desgaste semanal (%d%%): %d DKP
-3259	Copiar
-3260	Los jefes de esta banda, primeras muertes, wipes y mejores tiempos, como texto para pegar en Discord.
-3261	primera muerte %s
-3262	aún no derrotado
-3263	mejor tiempo %s
-3264	1 wipe
-3265	%d wipes
-3266	Rompedor de rachas: %s · %d
-3267	Sin botín en %d noches: %s
-3268	Entereza
-3269	Intelecto
-3270	Marca de lo Salvaje
-3271	Bendiciones
-3272	tótems
-3273	piedras de salud e invocaciones
-3274	Grito de batalla
-3275	Pull en %d
-3276	¡Pull!
-3277	El temporizador de pull es para bandas.
-3278	Solo el líder de banda, un asistente o un oficial pueden iniciar el temporizador de pull.
-3279	Elige un temporizador de pull entre 1 y %d segundos.
-3280	Pull en %d segundos
-3281	Pull cancelado
-3282	una cuenta atrás de pull para toda la banda con Warcrest (líder, asistentes, oficiales); 0 la cancela
-3283	Comprobación: todos están listos.
-3284	no listos: %s
-3285	sin respuesta (¿ausentes?): %s
-3286	desconectados: %s
-3287	Comprobación: %s.
-3288	llegaron tarde: %s
-3289	%d de %d bandas
-3290	Fin de semana
-3291	¿Qué noches?
-3292	¿Qué noches te vienen bien para bandas?
-3293	Rellena una encuesta sobre qué noches le vienen bien a la hermandad para bandas, antes de programarlas.
-3294	Lista de deseos de la hermandad: %s
-3295	Listas de deseos de la hermandad en las descripciones de objetos: activadas.
-3296	Listas de deseos de la hermandad en las descripciones de objetos: desactivadas.
-3297	listas de deseos de la hermandad en las descripciones de objetos, activar o desactivar
-3298	Buscar miembros o una clase
-3299	Copiar historial de botín
-3300	El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.
-3301	no estás armonizado para %s
-3302	%d deseados
-3303	%d ganados
-3304	%d ganados (ocultos)
-3305	Objetos ganados
-3306	Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.
-3307	Estás en reserva para %s y ganas los DKP de la banda. Sigue conectado y listo por si te llaman.
-3308	la banda
-3309	%s de reputación
-3310	1 muerte
-3311	1 noche de banda
-3312	%d noches de banda
-3313	Tu semana: %s.
-3314	Faltan %s de reputación para %s con la hermandad. ¡Jugad juntos para llegar!
-3315	Casi listo: %s
-3316	Raro
-3317	Conseguido por %d de %d miembros.
-3318	1 título conseguido.
-3319	%d títulos conseguidos.
-3320	Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.
-3321	Las últimas 8 semanas, de la más antigua: %s
-3322	Llegó la ayuda
-3323	Responde a 10 llamadas de ayuda y llega a tiempo.
-3324	Pacificador
-3325	Responde a 5 llamadas de ayuda en una semana.
-3326	Agradecido
-3327	Recibe las gracias de miembros de la hermandad 10 veces.
-3328	En un aviso de muerte
-3329	Bosque del Ocaso
+3178	Tu resistencia al fuego: %d
+3179	Tu resistencia a la naturaleza: %d
+3180	Tu resistencia a la escarcha: %d
+3181	Sugerir
+3182	Ningún jugador buscado ha matado a miembros de la hermandad en los últimos 7 días.
+3183	Sugerir un objetivo
+3184	Los jugadores buscados que más miembros de la hermandad han matado en los últimos 7 días. Haz clic otra vez para el siguiente.
+3185	Rompedor de rachas: nadie aún
+3186	Rompedores de rachas
+3187	Golpes de gracia a un enemigo que había matado a dos o más miembros de la hermandad seguidos, en el periodo elegido arriba.
+3188	Esta semana: %s  ·  En total: %s
+3189	¡La %s muerte de la hermandad este mes!
+3190	%s.ª
+3191	La logró %s, sobre %s en %s.
+3192	Más ayudas: %s (%d).
+3193	Lucha junto a: %s, 1 muerte juntos
+3194	Lucha junto a: %s, %d muertes juntos
+3195	Mató a un miembro de la hermandad esta semana
+3196	Mató a %d miembros de la hermandad esta semana
+3197	%s mató a %s
+3198	Muertes de la hermandad
+3199	Aún no hay muertes de la hermandad.
+3200	Cronología
+3201	Cada muerte de esta batalla en orden, como texto para copiar.
+3202	(con %s)
+3203	%s murió
+3204	La rencilla continúa.
+3205	Novatos vengados: una vez, un miembro de nivel máximo atrapó al enemigo que acababa de matar a alguien por debajo del nivel 40.
+3206	Novatos vengados: %d veces, miembros de nivel máximo atraparon al enemigo que acababa de matar a alguien por debajo del nivel 40.
+3207	una ventanita con las diez últimas muertes de la hermandad; sigue abierta hasta que la cierres
+3208	Avisarme
+3209	Un sonido suave cuando alguien de la hermandad publica un grupo que busca tu rol (elegido al lado). Apagado salvo que lo marques, y en silencio en las horas tranquilas.
+3210	Nadie de la hermandad ha compartido esto aún
+3211	Pociones y frascos de banda. Si sabes fabricar uno, abre tu ventana de profesión para compartirlo.
+3212	Publicar uno de tus últimos grupos
+3213	Tus últimos grupos
+3214	Elige uno para rellenar el formulario y pulsa Publicar mi grupo.
+3215	¿Sabías que...?
+3216	Más muertes en un día: %s, %d el %s.
+3217	El enemigo que más hemos matado: %s, %d veces.
+3218	Noche de banda más larga: %s, %s el %s.
+3219	una banda
+3220	Objeto más ganado: %s, %d veces.
+3221	Mentor de 1 miembro nuevo
+3222	Mentor de %d miembros nuevos
+3223	1 poción o frasco de banda que nadie de la hermandad ha compartido aún (pasa el ratón).
+3224	%d pociones y frascos de banda que nadie de la hermandad ha compartido aún (pasa el ratón).
+3225	Bienvenida
+3226	Leer
+3227	Una bienvenida de tus oficiales:\n\n%s
+3228	Solo los oficiales pueden cambiar esto.
+3229	Guardado. Los miembros con Warcrest lo ven.
+3230	Borrado.
+3231	La hermandad aún no tiene mensaje de bienvenida. Oficiales: /wc welcome set vuestro texto.
+3232	La hermandad aún no tiene normas escritas. Oficiales: /wc rules set vuestro texto.
+3233	Mensaje de bienvenida:
+3234	Normas de la hermandad:
+3235	Escrito por %s el %s.
+3236	las normas de la hermandad, si tus oficiales las han escrito
+3237	Oficiales: %s escribe las normas de la hermandad (se ven aquí y con /warcrest rules), y %s un mensaje de bienvenida que los nuevos miembros ven una vez en el inicio.
+3238	Aún no hay plantillas
+3239	Desde una plantilla
+3240	Repetir
+3241	Crea el mismo evento cada semana el mismo día y a la misma hora, para que los miembros puedan responder a cada uno.
+3242	Plantillas
+3243	Rellena el formulario con un evento que guardaste con Guardar como plantilla.
+3244	Se crearon %d eventos semanales.
+3245	Guardar como plantilla
+3246	Guarda el tipo, nombre, hora, duración y notas de este evento (en este ordenador), para rellenar el formulario con un clic la próxima vez.
+3247	Ponle primero un nombre al evento.
+3248	Se guardó «%s» como plantilla.
+3249	Solo una vez
+3250	Semanal, 4 semanas
+3251	Semanal, 8 semanas
+3252	Saludar a %s
+3253	Saludar
+3254	Saluda en el chat de hermandad: «¡Bienvenido a la hermandad, Nombre!» Una vez por persona.
+3255	¡Bienvenido a la hermandad, %s!
+3256	%s noches de banda seguidas
+3257	Tras el próximo desgaste semanal (%d%%): %d DKP
+3258	Copiar
+3259	Los jefes de esta banda, primeras muertes, wipes y mejores tiempos, como texto para pegar en Discord.
+3260	primera muerte %s
+3261	aún no derrotado
+3262	mejor tiempo %s
+3263	1 wipe
+3264	%d wipes
+3265	Rompedor de rachas: %s · %d
+3266	Sin botín en %d noches: %s
+3267	Entereza
+3268	Intelecto
+3269	Marca de lo Salvaje
+3270	Bendiciones
+3271	tótems
+3272	piedras de salud e invocaciones
+3273	Grito de batalla
+3274	Pull en %d
+3275	¡Pull!
+3276	El temporizador de pull es para bandas.
+3277	Solo el líder de banda, un asistente o un oficial pueden iniciar el temporizador de pull.
+3278	Elige un temporizador de pull entre 1 y %d segundos.
+3279	Pull en %d segundos
+3280	Pull cancelado
+3281	una cuenta atrás de pull para toda la banda con Warcrest (líder, asistentes, oficiales); 0 la cancela
+3282	Comprobación: todos están listos.
+3283	no listos: %s
+3284	sin respuesta (¿ausentes?): %s
+3285	desconectados: %s
+3286	Comprobación: %s.
+3287	llegaron tarde: %s
+3288	%d de %d bandas
+3289	Fin de semana
+3290	¿Qué noches?
+3291	¿Qué noches te vienen bien para bandas?
+3292	Rellena una encuesta sobre qué noches le vienen bien a la hermandad para bandas, antes de programarlas.
+3293	Lista de deseos de la hermandad: %s
+3294	Listas de deseos de la hermandad en las descripciones de objetos: activadas.
+3295	Listas de deseos de la hermandad en las descripciones de objetos: desactivadas.
+3296	listas de deseos de la hermandad en las descripciones de objetos, activar o desactivar
+3297	Buscar miembros o una clase
+3298	Copiar historial de botín
+3299	El historial de botín mostrado (con la búsqueda y Solo lo mío) como texto: fecha, objeto, ganador y precio, uno por línea.
+3300	no estás armonizado para %s
+3301	%d deseados
+3302	%d ganados
+3303	%d ganados (ocultos)
+3304	Objetos ganados
+3305	Haz clic para ocultar o mostrar en tu lista de deseos los objetos que has ganado.
+3306	Estás en reserva para %s y ganas los DKP de la banda. Sigue conectado y listo por si te llaman.
+3307	la banda
+3308	%s de reputación
+3309	1 muerte
+3310	1 noche de banda
+3311	%d noches de banda
+3312	Tu semana: %s.
+3313	Faltan %s de reputación para %s con la hermandad. ¡Jugad juntos para llegar!
+3314	Casi listo: %s
+3315	Raro
+3316	Conseguido por %d de %d miembros.
+3317	1 título conseguido.
+3318	%d títulos conseguidos.
+3319	Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.
+3320	Las últimas 8 semanas, de la más antigua: %s
+3321	Llegó la ayuda
+3322	Responde a 10 llamadas de ayuda y llega a tiempo.
+3323	Pacificador
+3324	Responde a 5 llamadas de ayuda en una semana.
+3325	Agradecido
+3326	Recibe las gracias de miembros de la hermandad 10 veces.
+3327	En un aviso de muerte
+3328	Bosque del Ocaso
+3329	Más reputación de todos los tiempos
+3330	Haz clic para cambiar entre más logros y más reputación de hermandad este mes, esta temporada (tres meses: ene-mar, abr-jun, jul-sep u oct-dic) y de todos los tiempos. Quien encabece una temporada recibe una insignia en su ficha.

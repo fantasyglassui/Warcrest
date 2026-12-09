@@ -3175,155 +3175,156 @@
 3175	Citations de guilde : les officiers épinglent des lignes du canal de guilde avec /wc quote, et l'accueil en montre une par jour.
 3176	Champion de la saison : %s
 3177	Le plus de réputation cette saison
-3178	Cliquez pour passer entre le plus de hauts faits, le plus de réputation de guilde ce mois-ci et cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc). Le premier d'une saison reçoit un badge sur sa fiche.
-3179	Votre résistance au feu : %d
-3180	Votre résistance à la nature : %d
-3181	Votre résistance au givre : %d
-3182	Suggérer
-3183	Aucun joueur recherché n'a tué de membre de la guilde ces 7 derniers jours.
-3184	Suggérer une cible
-3185	Les joueurs recherchés qui ont tué le plus de membres de la guilde ces 7 derniers jours. Cliquez à nouveau pour le suivant.
-3186	Briseur de séries : personne pour l'instant
-3187	Briseurs de séries
-3188	Coups de grâce sur un ennemi qui avait tué deux membres de la guilde ou plus d'affilée, sur la période choisie en haut.
-3189	Cette semaine : %s  ·  Depuis toujours : %s
-3190	Le %s kill de la guilde ce mois-ci !
-3191	%se
-3192	Signé %s, sur %s à %s.
-3193	Le plus d'aides : %s (%d).
-3194	Combat aux côtés de : %s, 1 victoire ensemble
-3195	Combat aux côtés de : %s, %d victoires ensemble
-3196	A tué un membre de la guilde cette semaine
-3197	A tué %d membres de la guilde cette semaine
-3198	%s a tué %s
-3199	Victoires de la guilde
-3200	Aucune victoire de la guilde pour l'instant.
-3201	Chronologie
-3202	Chaque victoire et chaque mort de cette bataille dans l'ordre, en texte à copier.
-3203	(avec %s)
-3204	%s est mort
-3205	La querelle continue.
-3206	Petits niveaux vengés : une fois, un membre au niveau maximum a eu l'ennemi qui venait de tuer quelqu'un sous le niveau 40.
-3207	Petits niveaux vengés : %d fois, des membres au niveau maximum ont eu l'ennemi qui venait de tuer quelqu'un sous le niveau 40.
-3208	une petite fenêtre avec les dix dernières victoires de la guilde ; elle reste ouverte jusqu'à ce que vous la fermiez
-3209	Me prévenir
-3210	Un son discret quand un membre publie un groupe qui cherche votre rôle (choisi juste à côté). Désactivé tant que vous ne cochez pas, et muet pendant les heures calmes.
-3211	Personne dans la guilde n'a encore partagé ceci
-3212	Potions et flacons de raid. Si vous savez en fabriquer un, ouvrez votre fenêtre de métier pour le partager.
-3213	Republier un de vos derniers groupes
-3214	Vos derniers groupes
-3215	Choisissez-en un pour remplir le formulaire, puis cliquez sur Publier mon groupe.
-3216	Le saviez-vous ?
-3217	Le plus de victoires en un jour : %s, %d le %s.
-3218	L'ennemi que nous avons le plus tué : %s, %d fois.
-3219	Plus longue soirée de raid : %s, %s le %s.
-3220	un raid
-3221	Objet le plus gagné : %s, %d fois.
-3222	Mentor d'1 nouveau membre
-3223	Mentor de %d nouveaux membres
-3224	1 potion ou flacon de raid que personne dans la guilde n'a encore partagé (survolez).
-3225	%d potions et flacons de raid que personne dans la guilde n'a encore partagés (survolez).
-3226	Bienvenue
-3227	Lire
-3228	Un mot de bienvenue de vos officiers :\n\n%s
-3229	Seuls les officiers peuvent modifier ceci.
-3230	Enregistré. Les membres avec Warcrest le voient.
-3231	Effacé.
-3232	La guilde n'a pas encore de message de bienvenue. Officiers : /wc welcome set votre texte.
-3233	La guilde n'a pas encore de règles écrites. Officiers : /wc rules set votre texte.
-3234	Message de bienvenue :
-3235	Règles de la guilde :
-3236	Écrit par %s le %s.
-3237	les règles de la guilde, si vos officiers les ont écrites
-3238	Officiers : %s écrit les règles de la guilde (affichées ici et avec /warcrest rules), et %s un message de bienvenue que les nouveaux membres voient une fois sur l'accueil.
-3239	Pas encore de modèles
-3240	À partir d'un modèle
-3241	Répéter
-3242	Crée le même événement chaque semaine, même jour, même heure, pour que les membres puissent répondre à chacun.
-3243	Modèles
-3244	Remplit le formulaire avec un événement enregistré via Enregistrer comme modèle.
-3245	%d événements hebdomadaires créés.
-3246	Enregistrer comme modèle
-3247	Garde le type, le nom, l'heure, la durée et les notes de cet événement (sur cet ordinateur), pour remplir le formulaire en un clic la prochaine fois.
-3248	Donnez d'abord un nom à l'événement.
-3249	« %s » enregistré comme modèle.
-3250	Une seule fois
-3251	Chaque semaine, 4 semaines
-3252	Chaque semaine, 8 semaines
-3253	Dire bonjour à %s
-3254	Dire bonjour
-3255	Dit bonjour dans le canal de guilde : « Bienvenue dans la guilde, Nom ! » Une fois par personne.
-3256	Bienvenue dans la guilde, %s !
-3257	%s soirées de raid d'affilée
-3258	Après la prochaine dégradation hebdomadaire (%d%%) : %d DKP
-3259	Copier
-3260	Les boss de ce raid, premières victoires, wipes et meilleurs temps, en texte à coller dans Discord.
-3261	première victoire %s
-3262	pas encore tué
-3263	meilleur temps %s
-3264	1 wipe
-3265	%d wipes
-3266	Briseur de séries : %s · %d
-3267	Pas de butin en %d soirées : %s
-3268	Robustesse
-3269	Intelligence
-3270	Marque du fauve
-3271	Bénédictions
-3272	totems
-3273	pierres de soins et invocations
-3274	Cri de guerre
-3275	Pull dans %d
-3276	Pull !
-3277	Le compte à rebours de pull est pour les raids.
-3278	Seuls le chef de raid, un assistant ou un officier peuvent lancer le compte à rebours.
-3279	Choisissez un compte à rebours entre 1 et %d secondes.
-3280	Pull dans %d secondes
-3281	Pull annulé
-3282	un compte à rebours de pull pour tout le raid avec Warcrest (chef de raid, assistants, officiers) ; 0 l'annule
-3283	Appel : tout le monde est prêt.
-3284	pas prêts : %s
-3285	pas de réponse (absents ?) : %s
-3286	hors ligne : %s
-3287	Appel : %s.
-3288	arrivés en retard : %s
-3289	%d raids sur %d
-3290	Week-end
-3291	Quels soirs ?
-3292	Quels soirs vous conviennent pour les raids ?
-3293	Remplit un sondage sur les soirs qui conviennent à la guilde pour les raids, avant de les planifier.
-3294	Liste de souhaits de la guilde : %s
-3295	Listes de souhaits de la guilde dans les infobulles d'objets : activées.
-3296	Listes de souhaits de la guilde dans les infobulles d'objets : désactivées.
-3297	les listes de souhaits de la guilde dans les infobulles d'objets, activer ou désactiver
-3298	Chercher un membre ou une classe
-3299	Copier l'historique du butin
-3300	L'historique du butin affiché (recherche et Seulement les miens compris) en texte : date, objet, gagnant et prix, un par ligne.
-3301	vous n'êtes pas harmonisé pour %s
-3302	%d souhaité(s)
-3303	%d gagné(s)
-3304	%d gagné(s) (masqués)
-3305	Objets gagnés
-3306	Cliquez pour masquer ou afficher les objets gagnés dans votre liste de souhaits.
-3307	Vous êtes en réserve pour %s et gagnez les DKP du raid. Restez en ligne et prêt au cas où on vous appelle.
-3308	le raid
-3309	%s de réputation
-3310	1 victoire
-3311	1 soirée de raid
-3312	%d soirées de raid
-3313	Votre semaine : %s.
-3314	Plus que %s de réputation avant %s auprès de la guilde. Jouez ensemble pour y arriver !
-3315	Presque fini : %s
-3316	Rare
-3317	Obtenu par %d membres sur %d.
-3318	1 titre obtenu.
-3319	%d titres obtenus.
-3320	Vous en avez %d en commun. Ils en ont %d que vous n'avez pas ; vous en avez %d qu'ils n'ont pas.
-3321	Les 8 dernières semaines, de la plus ancienne : %s
-3322	Les renforts sont là
-3323	Répondez à 10 appels à l'aide et arrivez sur place.
-3324	Gardien de la paix
-3325	Répondez à 5 appels à l'aide en une semaine.
-3326	Remercié
-3327	Soyez remercié 10 fois par des membres de la guilde.
-3328	Dans une alerte de victoire
-3329	Bois de la Pénombre
+3178	Votre résistance au feu : %d
+3179	Votre résistance à la nature : %d
+3180	Votre résistance au givre : %d
+3181	Suggérer
+3182	Aucun joueur recherché n'a tué de membre de la guilde ces 7 derniers jours.
+3183	Suggérer une cible
+3184	Les joueurs recherchés qui ont tué le plus de membres de la guilde ces 7 derniers jours. Cliquez à nouveau pour le suivant.
+3185	Briseur de séries : personne pour l'instant
+3186	Briseurs de séries
+3187	Coups de grâce sur un ennemi qui avait tué deux membres de la guilde ou plus d'affilée, sur la période choisie en haut.
+3188	Cette semaine : %s  ·  Depuis toujours : %s
+3189	Le %s kill de la guilde ce mois-ci !
+3190	%se
+3191	Signé %s, sur %s à %s.
+3192	Le plus d'aides : %s (%d).
+3193	Combat aux côtés de : %s, 1 victoire ensemble
+3194	Combat aux côtés de : %s, %d victoires ensemble
+3195	A tué un membre de la guilde cette semaine
+3196	A tué %d membres de la guilde cette semaine
+3197	%s a tué %s
+3198	Victoires de la guilde
+3199	Aucune victoire de la guilde pour l'instant.
+3200	Chronologie
+3201	Chaque victoire et chaque mort de cette bataille dans l'ordre, en texte à copier.
+3202	(avec %s)
+3203	%s est mort
+3204	La querelle continue.
+3205	Petits niveaux vengés : une fois, un membre au niveau maximum a eu l'ennemi qui venait de tuer quelqu'un sous le niveau 40.
+3206	Petits niveaux vengés : %d fois, des membres au niveau maximum ont eu l'ennemi qui venait de tuer quelqu'un sous le niveau 40.
+3207	une petite fenêtre avec les dix dernières victoires de la guilde ; elle reste ouverte jusqu'à ce que vous la fermiez
+3208	Me prévenir
+3209	Un son discret quand un membre publie un groupe qui cherche votre rôle (choisi juste à côté). Désactivé tant que vous ne cochez pas, et muet pendant les heures calmes.
+3210	Personne dans la guilde n'a encore partagé ceci
+3211	Potions et flacons de raid. Si vous savez en fabriquer un, ouvrez votre fenêtre de métier pour le partager.
+3212	Republier un de vos derniers groupes
+3213	Vos derniers groupes
+3214	Choisissez-en un pour remplir le formulaire, puis cliquez sur Publier mon groupe.
+3215	Le saviez-vous ?
+3216	Le plus de victoires en un jour : %s, %d le %s.
+3217	L'ennemi que nous avons le plus tué : %s, %d fois.
+3218	Plus longue soirée de raid : %s, %s le %s.
+3219	un raid
+3220	Objet le plus gagné : %s, %d fois.
+3221	Mentor d'1 nouveau membre
+3222	Mentor de %d nouveaux membres
+3223	1 potion ou flacon de raid que personne dans la guilde n'a encore partagé (survolez).
+3224	%d potions et flacons de raid que personne dans la guilde n'a encore partagés (survolez).
+3225	Bienvenue
+3226	Lire
+3227	Un mot de bienvenue de vos officiers :\n\n%s
+3228	Seuls les officiers peuvent modifier ceci.
+3229	Enregistré. Les membres avec Warcrest le voient.
+3230	Effacé.
+3231	La guilde n'a pas encore de message de bienvenue. Officiers : /wc welcome set votre texte.
+3232	La guilde n'a pas encore de règles écrites. Officiers : /wc rules set votre texte.
+3233	Message de bienvenue :
+3234	Règles de la guilde :
+3235	Écrit par %s le %s.
+3236	les règles de la guilde, si vos officiers les ont écrites
+3237	Officiers : %s écrit les règles de la guilde (affichées ici et avec /warcrest rules), et %s un message de bienvenue que les nouveaux membres voient une fois sur l'accueil.
+3238	Pas encore de modèles
+3239	À partir d'un modèle
+3240	Répéter
+3241	Crée le même événement chaque semaine, même jour, même heure, pour que les membres puissent répondre à chacun.
+3242	Modèles
+3243	Remplit le formulaire avec un événement enregistré via Enregistrer comme modèle.
+3244	%d événements hebdomadaires créés.
+3245	Enregistrer comme modèle
+3246	Garde le type, le nom, l'heure, la durée et les notes de cet événement (sur cet ordinateur), pour remplir le formulaire en un clic la prochaine fois.
+3247	Donnez d'abord un nom à l'événement.
+3248	« %s » enregistré comme modèle.
+3249	Une seule fois
+3250	Chaque semaine, 4 semaines
+3251	Chaque semaine, 8 semaines
+3252	Dire bonjour à %s
+3253	Dire bonjour
+3254	Dit bonjour dans le canal de guilde : « Bienvenue dans la guilde, Nom ! » Une fois par personne.
+3255	Bienvenue dans la guilde, %s !
+3256	%s soirées de raid d'affilée
+3257	Après la prochaine dégradation hebdomadaire (%d%%) : %d DKP
+3258	Copier
+3259	Les boss de ce raid, premières victoires, wipes et meilleurs temps, en texte à coller dans Discord.
+3260	première victoire %s
+3261	pas encore tué
+3262	meilleur temps %s
+3263	1 wipe
+3264	%d wipes
+3265	Briseur de séries : %s · %d
+3266	Pas de butin en %d soirées : %s
+3267	Robustesse
+3268	Intelligence
+3269	Marque du fauve
+3270	Bénédictions
+3271	totems
+3272	pierres de soins et invocations
+3273	Cri de guerre
+3274	Pull dans %d
+3275	Pull !
+3276	Le compte à rebours de pull est pour les raids.
+3277	Seuls le chef de raid, un assistant ou un officier peuvent lancer le compte à rebours.
+3278	Choisissez un compte à rebours entre 1 et %d secondes.
+3279	Pull dans %d secondes
+3280	Pull annulé
+3281	un compte à rebours de pull pour tout le raid avec Warcrest (chef de raid, assistants, officiers) ; 0 l'annule
+3282	Appel : tout le monde est prêt.
+3283	pas prêts : %s
+3284	pas de réponse (absents ?) : %s
+3285	hors ligne : %s
+3286	Appel : %s.
+3287	arrivés en retard : %s
+3288	%d raids sur %d
+3289	Week-end
+3290	Quels soirs ?
+3291	Quels soirs vous conviennent pour les raids ?
+3292	Remplit un sondage sur les soirs qui conviennent à la guilde pour les raids, avant de les planifier.
+3293	Liste de souhaits de la guilde : %s
+3294	Listes de souhaits de la guilde dans les infobulles d'objets : activées.
+3295	Listes de souhaits de la guilde dans les infobulles d'objets : désactivées.
+3296	les listes de souhaits de la guilde dans les infobulles d'objets, activer ou désactiver
+3297	Chercher un membre ou une classe
+3298	Copier l'historique du butin
+3299	L'historique du butin affiché (recherche et Seulement les miens compris) en texte : date, objet, gagnant et prix, un par ligne.
+3300	vous n'êtes pas harmonisé pour %s
+3301	%d souhaité(s)
+3302	%d gagné(s)
+3303	%d gagné(s) (masqués)
+3304	Objets gagnés
+3305	Cliquez pour masquer ou afficher les objets gagnés dans votre liste de souhaits.
+3306	Vous êtes en réserve pour %s et gagnez les DKP du raid. Restez en ligne et prêt au cas où on vous appelle.
+3307	le raid
+3308	%s de réputation
+3309	1 victoire
+3310	1 soirée de raid
+3311	%d soirées de raid
+3312	Votre semaine : %s.
+3313	Plus que %s de réputation avant %s auprès de la guilde. Jouez ensemble pour y arriver !
+3314	Presque fini : %s
+3315	Rare
+3316	Obtenu par %d membres sur %d.
+3317	1 titre obtenu.
+3318	%d titres obtenus.
+3319	Vous en avez %d en commun. Ils en ont %d que vous n'avez pas ; vous en avez %d qu'ils n'ont pas.
+3320	Les 8 dernières semaines, de la plus ancienne : %s
+3321	Les renforts sont là
+3322	Répondez à 10 appels à l'aide et arrivez sur place.
+3323	Gardien de la paix
+3324	Répondez à 5 appels à l'aide en une semaine.
+3325	Remercié
+3326	Soyez remercié 10 fois par des membres de la guilde.
+3327	Dans une alerte de victoire
+3328	Bois de la Pénombre
+3329	Le plus de réputation de tous les temps
+3330	Cliquez pour passer entre le plus de hauts faits et le plus de réputation de guilde ce mois-ci, cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc) et de tous les temps. Le premier d'une saison reçoit un badge sur sa fiche.

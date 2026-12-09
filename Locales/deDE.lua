@@ -3184,7 +3184,6 @@ ns.LOCALES.deDE = {
   ["Guild quotes: officers pin guild chat lines with /wc quote, and Home shows one a day."] = "Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.",
   ["Season champion: %s"] = "Saisonsieger: %s",
   ["Most rep this season"] = "Meister Ruf diese Saison",
-  ["Click to switch between most achievements, most guild rep earned this month, and this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec). Whoever tops a season gets a badge on their player card."] = "Klicke, um zwischen den meisten Erfolgen, dem meisten Gildenruf diesen Monat und dieser Saison zu wechseln (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez). Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.",
   ["Your fire resistance: %d"] = "Deine Feuerresistenz: %d",
   ["Your nature resistance: %d"] = "Deine Naturresistenz: %d",
   ["Your frost resistance: %d"] = "Deine Frostresistenz: %d",
@@ -3336,4 +3335,6 @@ ns.LOCALES.deDE = {
   ["Be thanked by guildmates 10 times."] = "Werde 10-mal von Gildenmitgliedern bedankt.",
   ["On a kill alert"] = "In einer Kill-Meldung",
   ["Duskwood"] = "Dämmerwald",
+  ["Most rep of all time"] = "Meister Ruf aller Zeiten",
+  ["Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card."] = "Klicke, um zwischen den meisten Erfolgen und dem meisten Gildenruf diesen Monat, diese Saison (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez) und aller Zeiten zu wechseln. Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.",
 }

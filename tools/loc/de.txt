@@ -3175,155 +3175,156 @@
 3175	Gildenzitate: Offiziere heften Gildenchat-Zeilen mit /wc quote an, und die Startseite zeigt jeden Tag eins.
 3176	Saisonsieger: %s
 3177	Meister Ruf diese Saison
-3178	Klicke, um zwischen den meisten Erfolgen, dem meisten Gildenruf diesen Monat und dieser Saison zu wechseln (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez). Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.
-3179	Deine Feuerresistenz: %d
-3180	Deine Naturresistenz: %d
-3181	Deine Frostresistenz: %d
-3182	Vorschlagen
-3183	Kein Gesuchter hat in den letzten 7 Tagen Gildenmitglieder getötet.
-3184	Ziel vorschlagen
-3185	Gesuchte, die in den letzten 7 Tagen die meisten Gildenmitglieder getötet haben. Klicke erneut für den nächsten.
-3186	Serienbrecher: noch niemand
-3187	Serienbrecher
-3188	Todesstöße gegen einen Feind, der zwei oder mehr Gildenmitglieder in Folge getötet hatte, im oben gewählten Zeitraum.
-3189	Diese Woche: %s  ·  Insgesamt: %s
-3190	Der %s Kill der Gilde diesen Monat!
-3191	%s.
-3192	%s hat ihn geschafft, an %s in %s.
-3193	Meiste Mithilfe: %s (%d).
-3194	Kämpft an der Seite von: %s, 1 gemeinsamer Kill
-3195	Kämpft an der Seite von: %s, %d gemeinsame Kills
-3196	Hat diese Woche ein Gildenmitglied getötet
-3197	Hat diese Woche %d Gildenmitglieder getötet
-3198	%s hat %s getötet
-3199	Gilden-Kills
-3200	Noch keine Gilden-Kills.
-3201	Zeitleiste
-3202	Jeder Kill und Tod dieser Schlacht der Reihe nach, als Text zum Kopieren.
-3203	(mit %s)
-3204	%s ist gestorben
-3205	Die Fehde geht weiter.
-3206	Niedrigstufige gerächt: einmal hat ein Gildenmitglied auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
-3207	Niedrigstufige gerächt: %d-mal haben Gildenmitglieder auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
-3208	ein kleines Fenster mit den letzten zehn Gilden-Kills; es bleibt offen, bis du es schließt
-3209	Ping an mich
-3210	Ein leiser Ton, wenn ein Gildenmitglied eine Gruppe postet, die deine Rolle sucht (daneben gewählt). Aus, bis du es ankreuzt, und still in Ruhezeiten.
-3211	Das hat in der Gilde noch niemand geteilt
-3212	Schlachtzugstränke und Fläschchen. Wenn du eins herstellen kannst, öffne dein Berufsfenster, um es zu teilen.
-3213	Eine deiner letzten Gruppen posten
-3214	Deine letzten Gruppen
-3215	Wähle eine, um das Formular damit auszufüllen, dann klicke auf Meine Gruppe posten.
-3216	Wusstest du?
-3217	Meiste Kills an einem Tag: %s, %d am %s.
-3218	Der Feind, den wir am häufigsten getötet haben: %s, %d-mal.
-3219	Längster Schlachtzugsabend: %s, %s am %s.
-3220	ein Schlachtzug
-3221	Am häufigsten gewonnener Gegenstand: %s, %d-mal.
-3222	Mentor von 1 neuen Mitglied
-3223	Mentor von %d neuen Mitgliedern
-3224	1 Schlachtzugstrank oder Fläschchen, das in der Gilde noch niemand geteilt hat (darüberfahren).
-3225	%d Schlachtzugstränke und Fläschchen, die in der Gilde noch niemand geteilt hat (darüberfahren).
-3226	Willkommen
-3227	Lesen
-3228	Ein Willkommen von deinen Offizieren:\n\n%s
-3229	Nur Offiziere können das ändern.
-3230	Gespeichert. Gildenmitglieder mit Warcrest sehen es.
-3231	Gelöscht.
-3232	Die Gilde hat noch keine Willkommensnachricht. Offiziere: /wc welcome set dein Text.
-3233	Die Gilde hat noch keine Regeln aufgeschrieben. Offiziere: /wc rules set dein Text.
-3234	Willkommensnachricht:
-3235	Gildenregeln:
-3236	Geschrieben von %s am %s.
-3237	die Gildenregeln, falls deine Offiziere sie aufgeschrieben haben
-3238	Offiziere: %s schreibt die Gildenregeln (hier und mit /warcrest rules zu sehen), und %s eine Willkommensnachricht, die neue Mitglieder einmal auf der Startseite sehen.
-3239	Noch keine Vorlagen
-3240	Aus einer Vorlage
-3241	Wiederholen
-3242	Erstellt dieselbe Veranstaltung jede Woche am gleichen Tag zur gleichen Zeit, damit Gildenmitglieder auf jede antworten können.
-3243	Vorlagen
-3244	Fülle das Formular mit einer Veranstaltung aus, die du mit Als Vorlage speichern gesichert hast.
-3245	%d wöchentliche Veranstaltungen erstellt.
-3246	Als Vorlage speichern
-3247	Behält Art, Name, Uhrzeit, Dauer und Notizen dieser Veranstaltung (auf diesem Computer), um das Formular nächstes Mal mit einem Klick auszufüllen.
-3248	Gib der Veranstaltung zuerst einen Namen.
-3249	„%s“ als Vorlage gespeichert.
-3250	Nur einmal
-3251	Wöchentlich, 4 Wochen
-3252	Wöchentlich, 8 Wochen
-3253	Sag %s Hallo
-3254	Hallo sagen
-3255	Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.
-3256	Willkommen in der Gilde, %s!
-3257	%s Schlachtzugsabende in Folge
-3258	Nach dem nächsten wöchentlichen Verfall (%d%%): %d DKP
-3259	Kopieren
-3260	Die Bosse dieses Schlachtzugs, Erstkills, Wipes und Bestzeiten, als Text zum Einfügen in Discord.
-3261	Erstkill %s
-3262	noch nicht besiegt
-3263	Bestzeit %s
-3264	1 Wipe
-3265	%d Wipes
-3266	Serienbrecher: %s · %d
-3267	Keine Beute in %d Abenden: %s
-3268	Seelenstärke
-3269	Intelligenz
-3270	Mal der Wildnis
-3271	Segen
-3272	Totems
-3273	Gesundheitssteine und Beschwörungen
-3274	Schlachtruf
-3275	Pull in %d
-3276	Pull!
-3277	Der Pull-Timer ist für Schlachtzüge.
-3278	Nur der Schlachtzugsleiter, ein Assistent oder ein Offizier kann den Pull-Timer starten.
-3279	Wähle einen Pull-Timer zwischen 1 und %d Sekunden.
-3280	Pull in %d Sekunden
-3281	Pull abgebrochen
-3282	ein Pull-Countdown für alle im Schlachtzug mit Warcrest (Schlachtzugsleiter, Assistenten, Offiziere); 0 bricht ab
-3283	Bereitschaftscheck: alle sind bereit.
-3284	nicht bereit: %s
-3285	keine Antwort (abwesend?): %s
-3286	offline: %s
-3287	Bereitschaftscheck: %s.
-3288	kam zu spät: %s
-3289	%d von %d Schlachtzügen
-3290	Wochenende
-3291	Welche Abende?
-3292	Welche Abende passen dir für Schlachtzüge?
-3293	Füllt eine Umfrage aus, welche Abende der Gilde für Schlachtzüge passen, bevor du sie planst.
-3294	Gilden-Wunschliste: %s
-3295	Gilden-Wunschlisten in Gegenstands-Tooltips: an.
-3296	Gilden-Wunschlisten in Gegenstands-Tooltips: aus.
-3297	Gilden-Wunschlisten in Gegenstands-Tooltips, an oder aus
-3298	Mitglieder oder eine Klasse suchen
-3299	Beuteverlauf kopieren
-3300	Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.
-3301	du bist nicht eingestimmt für %s
-3302	%d gewünscht
-3303	%d gewonnen
-3304	%d gewonnen (ausgeblendet)
-3305	Gewonnene Gegenstände
-3306	Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.
-3307	Du bist auf Abruf für %s und bekommst die DKP des Schlachtzugs. Bleib online und bereit, falls du gerufen wirst.
-3308	den Schlachtzug
-3309	%s Ruf
-3310	1 Kill
-3311	1 Schlachtzugsabend
-3312	%d Schlachtzugsabende
-3313	Deine Woche: %s.
-3314	Noch %s Ruf bis %s bei der Gilde. Spielt zusammen, um hinzukommen!
-3315	Fast geschafft: %s
-3316	Selten
-3317	Von %d von %d Gildenmitgliedern verdient.
-3318	1 Titel verdient.
-3319	%d Titel verdient.
-3320	Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.
-3321	Die letzten 8 Wochen, älteste zuerst: %s
-3322	Hilfe ist da
-3323	Beantworte 10 Hilferufe und komm auch an.
-3324	Friedenswahrer
-3325	Beantworte 5 Hilferufe in einer Woche.
-3326	Bedankt
-3327	Werde 10-mal von Gildenmitgliedern bedankt.
-3328	In einer Kill-Meldung
-3329	Dämmerwald
+3178	Deine Feuerresistenz: %d
+3179	Deine Naturresistenz: %d
+3180	Deine Frostresistenz: %d
+3181	Vorschlagen
+3182	Kein Gesuchter hat in den letzten 7 Tagen Gildenmitglieder getötet.
+3183	Ziel vorschlagen
+3184	Gesuchte, die in den letzten 7 Tagen die meisten Gildenmitglieder getötet haben. Klicke erneut für den nächsten.
+3185	Serienbrecher: noch niemand
+3186	Serienbrecher
+3187	Todesstöße gegen einen Feind, der zwei oder mehr Gildenmitglieder in Folge getötet hatte, im oben gewählten Zeitraum.
+3188	Diese Woche: %s  ·  Insgesamt: %s
+3189	Der %s Kill der Gilde diesen Monat!
+3190	%s.
+3191	%s hat ihn geschafft, an %s in %s.
+3192	Meiste Mithilfe: %s (%d).
+3193	Kämpft an der Seite von: %s, 1 gemeinsamer Kill
+3194	Kämpft an der Seite von: %s, %d gemeinsame Kills
+3195	Hat diese Woche ein Gildenmitglied getötet
+3196	Hat diese Woche %d Gildenmitglieder getötet
+3197	%s hat %s getötet
+3198	Gilden-Kills
+3199	Noch keine Gilden-Kills.
+3200	Zeitleiste
+3201	Jeder Kill und Tod dieser Schlacht der Reihe nach, als Text zum Kopieren.
+3202	(mit %s)
+3203	%s ist gestorben
+3204	Die Fehde geht weiter.
+3205	Niedrigstufige gerächt: einmal hat ein Gildenmitglied auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
+3206	Niedrigstufige gerächt: %d-mal haben Gildenmitglieder auf Höchststufe den Feind erwischt, der gerade jemanden unter Stufe 40 getötet hatte.
+3207	ein kleines Fenster mit den letzten zehn Gilden-Kills; es bleibt offen, bis du es schließt
+3208	Ping an mich
+3209	Ein leiser Ton, wenn ein Gildenmitglied eine Gruppe postet, die deine Rolle sucht (daneben gewählt). Aus, bis du es ankreuzt, und still in Ruhezeiten.
+3210	Das hat in der Gilde noch niemand geteilt
+3211	Schlachtzugstränke und Fläschchen. Wenn du eins herstellen kannst, öffne dein Berufsfenster, um es zu teilen.
+3212	Eine deiner letzten Gruppen posten
+3213	Deine letzten Gruppen
+3214	Wähle eine, um das Formular damit auszufüllen, dann klicke auf Meine Gruppe posten.
+3215	Wusstest du?
+3216	Meiste Kills an einem Tag: %s, %d am %s.
+3217	Der Feind, den wir am häufigsten getötet haben: %s, %d-mal.
+3218	Längster Schlachtzugsabend: %s, %s am %s.
+3219	ein Schlachtzug
+3220	Am häufigsten gewonnener Gegenstand: %s, %d-mal.
+3221	Mentor von 1 neuen Mitglied
+3222	Mentor von %d neuen Mitgliedern
+3223	1 Schlachtzugstrank oder Fläschchen, das in der Gilde noch niemand geteilt hat (darüberfahren).
+3224	%d Schlachtzugstränke und Fläschchen, die in der Gilde noch niemand geteilt hat (darüberfahren).
+3225	Willkommen
+3226	Lesen
+3227	Ein Willkommen von deinen Offizieren:\n\n%s
+3228	Nur Offiziere können das ändern.
+3229	Gespeichert. Gildenmitglieder mit Warcrest sehen es.
+3230	Gelöscht.
+3231	Die Gilde hat noch keine Willkommensnachricht. Offiziere: /wc welcome set dein Text.
+3232	Die Gilde hat noch keine Regeln aufgeschrieben. Offiziere: /wc rules set dein Text.
+3233	Willkommensnachricht:
+3234	Gildenregeln:
+3235	Geschrieben von %s am %s.
+3236	die Gildenregeln, falls deine Offiziere sie aufgeschrieben haben
+3237	Offiziere: %s schreibt die Gildenregeln (hier und mit /warcrest rules zu sehen), und %s eine Willkommensnachricht, die neue Mitglieder einmal auf der Startseite sehen.
+3238	Noch keine Vorlagen
+3239	Aus einer Vorlage
+3240	Wiederholen
+3241	Erstellt dieselbe Veranstaltung jede Woche am gleichen Tag zur gleichen Zeit, damit Gildenmitglieder auf jede antworten können.
+3242	Vorlagen
+3243	Fülle das Formular mit einer Veranstaltung aus, die du mit Als Vorlage speichern gesichert hast.
+3244	%d wöchentliche Veranstaltungen erstellt.
+3245	Als Vorlage speichern
+3246	Behält Art, Name, Uhrzeit, Dauer und Notizen dieser Veranstaltung (auf diesem Computer), um das Formular nächstes Mal mit einem Klick auszufüllen.
+3247	Gib der Veranstaltung zuerst einen Namen.
+3248	„%s“ als Vorlage gespeichert.
+3249	Nur einmal
+3250	Wöchentlich, 4 Wochen
+3251	Wöchentlich, 8 Wochen
+3252	Sag %s Hallo
+3253	Hallo sagen
+3254	Sagt im Gildenchat Hallo: „Willkommen in der Gilde, Name!“ Einmal pro Person.
+3255	Willkommen in der Gilde, %s!
+3256	%s Schlachtzugsabende in Folge
+3257	Nach dem nächsten wöchentlichen Verfall (%d%%): %d DKP
+3258	Kopieren
+3259	Die Bosse dieses Schlachtzugs, Erstkills, Wipes und Bestzeiten, als Text zum Einfügen in Discord.
+3260	Erstkill %s
+3261	noch nicht besiegt
+3262	Bestzeit %s
+3263	1 Wipe
+3264	%d Wipes
+3265	Serienbrecher: %s · %d
+3266	Keine Beute in %d Abenden: %s
+3267	Seelenstärke
+3268	Intelligenz
+3269	Mal der Wildnis
+3270	Segen
+3271	Totems
+3272	Gesundheitssteine und Beschwörungen
+3273	Schlachtruf
+3274	Pull in %d
+3275	Pull!
+3276	Der Pull-Timer ist für Schlachtzüge.
+3277	Nur der Schlachtzugsleiter, ein Assistent oder ein Offizier kann den Pull-Timer starten.
+3278	Wähle einen Pull-Timer zwischen 1 und %d Sekunden.
+3279	Pull in %d Sekunden
+3280	Pull abgebrochen
+3281	ein Pull-Countdown für alle im Schlachtzug mit Warcrest (Schlachtzugsleiter, Assistenten, Offiziere); 0 bricht ab
+3282	Bereitschaftscheck: alle sind bereit.
+3283	nicht bereit: %s
+3284	keine Antwort (abwesend?): %s
+3285	offline: %s
+3286	Bereitschaftscheck: %s.
+3287	kam zu spät: %s
+3288	%d von %d Schlachtzügen
+3289	Wochenende
+3290	Welche Abende?
+3291	Welche Abende passen dir für Schlachtzüge?
+3292	Füllt eine Umfrage aus, welche Abende der Gilde für Schlachtzüge passen, bevor du sie planst.
+3293	Gilden-Wunschliste: %s
+3294	Gilden-Wunschlisten in Gegenstands-Tooltips: an.
+3295	Gilden-Wunschlisten in Gegenstands-Tooltips: aus.
+3296	Gilden-Wunschlisten in Gegenstands-Tooltips, an oder aus
+3297	Mitglieder oder eine Klasse suchen
+3298	Beuteverlauf kopieren
+3299	Der angezeigte Beuteverlauf (Suche und Nur meine gelten) als Text: Datum, Gegenstand, Gewinner und Preis, eins pro Zeile.
+3300	du bist nicht eingestimmt für %s
+3301	%d gewünscht
+3302	%d gewonnen
+3303	%d gewonnen (ausgeblendet)
+3304	Gewonnene Gegenstände
+3305	Klicke, um gewonnene Gegenstände auf deiner Wunschliste aus- oder einzublenden.
+3306	Du bist auf Abruf für %s und bekommst die DKP des Schlachtzugs. Bleib online und bereit, falls du gerufen wirst.
+3307	den Schlachtzug
+3308	%s Ruf
+3309	1 Kill
+3310	1 Schlachtzugsabend
+3311	%d Schlachtzugsabende
+3312	Deine Woche: %s.
+3313	Noch %s Ruf bis %s bei der Gilde. Spielt zusammen, um hinzukommen!
+3314	Fast geschafft: %s
+3315	Selten
+3316	Von %d von %d Gildenmitgliedern verdient.
+3317	1 Titel verdient.
+3318	%d Titel verdient.
+3319	Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.
+3320	Die letzten 8 Wochen, älteste zuerst: %s
+3321	Hilfe ist da
+3322	Beantworte 10 Hilferufe und komm auch an.
+3323	Friedenswahrer
+3324	Beantworte 5 Hilferufe in einer Woche.
+3325	Bedankt
+3326	Werde 10-mal von Gildenmitgliedern bedankt.
+3327	In einer Kill-Meldung
+3328	Dämmerwald
+3329	Meister Ruf aller Zeiten
+3330	Klicke, um zwischen den meisten Erfolgen und dem meisten Gildenruf diesen Monat, diese Saison (drei Monate: Jan-Mär, Apr-Jun, Jul-Sep oder Okt-Dez) und aller Zeiten zu wechseln. Wer eine Saison anführt, bekommt ein Abzeichen auf seiner Spielerkarte.

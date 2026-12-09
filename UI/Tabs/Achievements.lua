@@ -313,9 +313,11 @@ local function RefreshGuild()
   local feed = ns.GuildAchievements()
   P.feed:SetEmptyText("Nobody in the guild has earned an achievement yet.")
   P.feed:SetItems(feed)
-  local byRep = P.leadMode.value == "rep" or P.leadMode.value == "season"
+  local byRep = P.leadMode.value == "rep" or P.leadMode.value == "season" or P.leadMode.value == "alltime"
   local leaders
-  if byRep then
+  if P.leadMode.value == "alltime" then
+    leaders = ns.RepTotals(LEADERS)
+  elseif byRep then
     local fromT, toT = ns.MonthRange(0)
     if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
     leaders = ns.RepLeaders(fromT, toT, LEADERS)
@@ -595,11 +597,11 @@ local function BuildGuild(page)
   local lead = UI.Box(f, FEED_W + 14, -(GOALS_H + 14), LEAD_W, 450 - GOALS_H - 14)
   P.leadCard = lead
   -- Most achievements, or most guild rep this month.
-  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" }, { "season", "Most rep this season" } },
+  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" }, { "season", "Most rep this season" }, { "alltime", "Most rep of all time" } },
     function() ns.RefreshPanel() end)
   P.leadMode:SetHeight(22)
   P.leadMode:SetPoint("TOPLEFT", 14, -6)
-  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements, most guild rep earned this month, and this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec). Whoever tops a season gets a badge on their player card.")
+  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card.")
   P.leaders = {}
   for i = 1, LEADERS do
     local row = CreateFrame("Button", nil, lead)
@@ -626,6 +628,7 @@ local function BuildGuild(page)
       if not (e and e.rep) then return end
       local fromT, toT = ns.MonthRange(0)
       if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
+      if P.leadMode.value == "alltime" then fromT, toT = 0, GetServerTime() + 1 end
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       GameTooltip:SetText(e.name .. ": " .. ns.Number(e.rep))
       for _, src in ipairs(ns.RepSourcesBetween(e.name, fromT, toT)) do

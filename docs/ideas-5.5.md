@@ -170,11 +170,11 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 151. [M] **Rep for mentoring.** A buddy earns a small bonus when their new member hits level 60 (counted from shared data). · *Skipped: when a member reaches level 60 isn't in the shared record, so everyone couldn't date the bonus the same way, and rep must come out the same for everyone*
 152. [L] **Achievement feed.** A scrolling list of everything earned in the guild today. · *Skipped: already there (Achievements > Guild lists everything earned in the guild, newest first)*
 153. [S] **Rep rank colours on the roster.** An option to colour roster names by rep rank instead of class. · **Done** differently (names keep their class colours, which the guild relies on; the REP column is coloured by rank instead)
-154. [S] **Rep earned today on the card.** A guildmate's card shows their rep today under the bar. · *To do*
-155. [S] **Exalted list.** Achievements > Guild lists everyone who has reached Exalted, and when. · *To do*
+154. [S] **Rep earned today on the card.** A guildmate's card shows their rep today under the bar. · *Skipped: already there (today's rep shows on the card's rep line)*
+155. [S] **Exalted list.** Achievements > Guild lists everyone who has reached Exalted, and when. · **Done** differently (Most rep of all time on Achievements > Guild puts Exalted members first; when they got there isn't recorded)
 156. [S] **Achievement search.** A search box on Achievements finds one by name or what it asks for. · *To do*
 157. [S] **Share progress.** Shift-click an achievement to put its name and your progress in the chat box. · *To do*
-158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · *To do*
+158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · **Done** (all time joins this month and this season)
 159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · *To do*
 160. [S] **New titles on Home.** Titles earned in the last three days show on Home's news. · *To do*
 172. [S] **Help calls as a rep source.** Answered calls for help show as their own line in the rep breakdown. · *To do*

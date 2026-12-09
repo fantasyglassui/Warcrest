@@ -3184,7 +3184,6 @@ ns.LOCALES.frFR = {
   ["Guild quotes: officers pin guild chat lines with /wc quote, and Home shows one a day."] = "Citations de guilde : les officiers épinglent des lignes du canal de guilde avec /wc quote, et l'accueil en montre une par jour.",
   ["Season champion: %s"] = "Champion de la saison : %s",
   ["Most rep this season"] = "Le plus de réputation cette saison",
-  ["Click to switch between most achievements, most guild rep earned this month, and this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec). Whoever tops a season gets a badge on their player card."] = "Cliquez pour passer entre le plus de hauts faits, le plus de réputation de guilde ce mois-ci et cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc). Le premier d'une saison reçoit un badge sur sa fiche.",
   ["Your fire resistance: %d"] = "Votre résistance au feu : %d",
   ["Your nature resistance: %d"] = "Votre résistance à la nature : %d",
   ["Your frost resistance: %d"] = "Votre résistance au givre : %d",
@@ -3336,4 +3335,6 @@ ns.LOCALES.frFR = {
   ["Be thanked by guildmates 10 times."] = "Soyez remercié 10 fois par des membres de la guilde.",
   ["On a kill alert"] = "Dans une alerte de victoire",
   ["Duskwood"] = "Bois de la Pénombre",
+  ["Most rep of all time"] = "Le plus de réputation de tous les temps",
+  ["Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card."] = "Cliquez pour passer entre le plus de hauts faits et le plus de réputation de guilde ce mois-ci, cette saison (trois mois : janv-mars, avr-juin, juil-sept ou oct-déc) et de tous les temps. Le premier d'une saison reçoit un badge sur sa fiche.",
 }
