@@ -48,7 +48,7 @@ export default async function Upload({ params, searchParams }: { params: Promise
             </form>
           ) : <p className="small">Ask an officer for the guild's upload key.</p>}
           <div className="label" style={{ margin: "10px 0 4px" }}>Windows</div>
-          <p className="small muted">Download <a href="/warcrest-uploader.ps1" download>warcrest-uploader.ps1</a>, right-click it and choose <i>Run with PowerShell</i>. The first time, it asks for the site address (<code>{site || "your site"}</code>), the upload key and your WoW folder.</p>
+          <p className="small muted">Download <a href="/warcrest-uploader.ps1" download>warcrest-uploader.ps1</a>, right-click it and choose <i>Run with PowerShell</i>. The first time, it asks for the site address (press Enter for <code>{site || "https://www.warcrest-addon.com"}</code>), the upload key and your WoW folder.</p>
           <div className="label" style={{ margin: "10px 0 4px" }}>Mac</div>
           <p className="small muted">Download <a href="/warcrest-uploader.sh" download>warcrest-uploader.sh</a>, then in Terminal: <code>bash ~/Downloads/warcrest-uploader.sh</code></p>
         </div>
