@@ -120,3 +120,37 @@ def test_wanted_sorted_by_last_seen():
     bob.ns.OpenPanel("wanted")
     bob.ns.SetWantedSort("kills")
     assert bob.errors() == []
+
+
+def test_wanted_alert_gap():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)])
+    cara = guild["Cara"]
+    cara.run("playerLevel = 60")
+
+    def spot():
+        guild["Alice"].ns.Send("S", "Xbalanque", "Feralas", 2, "", "", "", int(guild.clock))
+        guild.run(2)
+        return len(cara.said("Xbalanque"))
+    assert spot() == 1
+    guild.run(120)
+    assert spot() == 1                       # one minute by default
+    cara.run('SlashCmdList.WARCREST("wantedgap 5")')
+    assert cara.ns.WantedGap() == 300
+    guild.run(120)
+    assert spot() == 0                       # within five minutes: quiet
+    guild.run(300)
+    assert spot() == 1
+    assert not cara.ns.SetWantedGap(7)
+
+
+def test_old_sightings_are_tidied_away():
+    guild = Guild([("Alice", 1)])
+    alice = guild["Alice"]
+    now = int(alice.lua.eval("time()"))
+    alice.lua.eval("""function(ns, now)
+      ns.db.spotted = { { t = now - 5 * 86400, name = "Grak", zone = "Ashenvale", count = 2, by = "Bob" },
+                        { t = now - 120 * 86400, name = "Old", zone = "Ashenvale", count = 1, by = "Bob" } }
+    end""")(alice.ns, now)
+    assert alice.ns.TidySightings(now) == 1
+    assert [s.name for s in alice.ns.db.spotted.values()] == ["Grak"]
+    assert not alice.errors()

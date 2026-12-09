@@ -145,3 +145,56 @@ def test_only_calls_from_lower_level_guildmates():
     assert len(list(alice.ns.ShownBanners().values())) == 1
     alice.ns.OpenPanel("settings", "general")
     assert not alice.errors()
+
+
+def test_an_escort_reaches_only_max_level_guildmates():
+    guild = Guild([("Alice", 1, "WARRIOR", 60), ("Bob", 3, "MAGE", 32), ("Cara", 3, "PRIEST", 34)])
+    bob, alice, cara = guild["Bob"], guild["Alice"], guild["Cara"]
+    for c in (bob, alice, cara):
+        put(c, 0.50, 0.50)
+    bob.run("playerLevel = 32")
+    cara.run("playerLevel = 34")
+    alice.run("playerLevel = 60")
+    # At max level you call for help instead.
+    assert not alice.ns.AskForEscort()
+    assert alice.said("call for help instead")
+    bob.run('SlashCmdList.WARCREST("escort")')
+    c = bob.ns.MyHelpCall()
+    assert c.escort and c.level == 32
+    guild.run(3)
+    shown = list(alice.ns.ShownBanners().values())
+    assert shown and "Bob (level 32) asks for an escort in Stranglethorn Vale" in shown[0].text.GetText(shown[0].text)
+    assert len(list(cara.ns.ShownBanners().values())) == 0      # levelling herself: no banner
+    assert len(list(cara.ns.HelpCalls().values())) == 1         # but it's on her map
+    shown[0].onClick()
+    guild.run(3)
+    assert list(c.coming.values()) == ["Alice"]
+    put(alice, 0.505, 0.50)
+    guild.run(5)
+    assert list(c.here.values()) == ["Alice"]
+    # It lasts longer than a call for help, then ends with rep for Alice.
+    guild.run(6 * 60)
+    assert bob.ns.MyHelpCall() is not None
+    guild.run(5 * 60)
+    assert bob.ns.MyHelpCall() is None
+    entries = list(cara.ns.LedgerEntries("HL").values())
+    assert len(entries) == 1 and entries[0].names == "Alice"
+    # The Levelling page offers it while levelling.
+    bob.ns.OpenPanel("partners")
+    bob.ns.RefreshPanel()
+    for client in (alice, bob, cara):
+        assert not client.errors()
+
+
+def test_no_banner_inside_any_instance():
+    for kind in ("party", "raid", "pvp", "arena"):
+        guild = Guild(M)
+        bob, alice = guild["Bob"], guild["Alice"]
+        alice.run('inInstance, instanceType = true, "%s"' % kind)
+        assert bob.ns.CallForHelp()
+        guild.run(3)
+        assert len(list(alice.ns.ShownBanners().values())) == 0, kind
+        assert len(list(alice.ns.HelpCalls().values())) == 1, kind
+        # Nor can you call from one.
+        assert not alice.ns.CallForHelp()
+        assert not alice.ns.AskForEscort()

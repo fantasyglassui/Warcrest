@@ -104,6 +104,23 @@ local function BuildChooser()
         refreshChooser()
         if ns.RefreshPanel then ns.RefreshPanel() end
       end)
+      -- A preview: how a kill alert would read with this title.
+      row:SetScript("OnEnter", function(self)
+        local r = self.item
+        if not r then return end
+        local me = Ambiguate(UnitName("player"), "short")
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(ns.T("On a kill alert"))
+        GameTooltip:AddLine(ns.KillPreview(me, r.id ~= "" and r.id or nil, r.id ~= "" and ns.T(r.title) or nil), 1, 0.82, 0, true)
+        -- How rare it is in the guild.
+        for _, w in ipairs(r.id ~= "" and ns.TitleWall() or {}) do
+          if w.id == r.id then
+            GameTooltip:AddLine(ns.TF("Earned by %d, worn by %d.", #w.holders, #w.wearers), 0.7, 0.7, 0.7)
+          end
+        end
+        GameTooltip:Show()
+      end)
+      row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     end,
     function(row, r)
       local current = chooser.pendingId or currentTitle()
@@ -214,11 +231,18 @@ local function Tile(parent, i)
   t.fill:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.7)
   t.edge = UI.Border(t, C.accent[1], C.accent[2], C.accent[3], 0.6, 1)
   t:EnableMouse(true)
+  -- Shift-click: put its name and your progress in the chat box.
+  t:SetScript("OnMouseUp", function(self)
+    if self.a and IsShiftKeyDown() then ns.ShareAchievement(self.a.id, who()) end
+  end)
   UI.Tooltip(t, function() return t.a and t.a.name or "" end, function()
     local a = t.a
     if not a then return end
     local lines = { a.desc }
     if a.title then lines[#lines + 1] = "Title: " .. who() .. " " .. a.title end
+    lines[#lines + 1] = UI.Code("muted") .. ns.T("Shift-click to put it in the chat box.") .. "|r"
+    local have, members = ns.AchievementHolders(a.id)
+    if members > 0 then lines[#lines + 1] = ns.TF("Earned by %d of %d guildmates.", have, members) end
     return table.concat(lines, "\n")
   end)
   return t
@@ -239,6 +263,8 @@ local function fillTile(t, a, e)
   t.track:SetPoint("BOTTOMRIGHT", -12 - tagRoom, 15)
   t.status:SetWidth(TILE_W - 24 - tagRoom)
   local titleTag = ""
+  -- Rare in the guild: a small mark.
+  if earned and ns.IsRareAchievement(a.id) then titleTag = "  " .. UI.Code("accent") .. ns.T("Rare") .. "|r" end
   if earned then
     t.status:SetText(UI.Code("good") .. (e.t > 0 and ns.TF("Earned %s", date(ns.T("%b %d, %Y"), e.t)) or ns.T("Earned")) .. "|r" .. titleTag)
     t.track:Hide()
@@ -298,10 +324,13 @@ local function RefreshGuild()
   local feed = ns.GuildAchievements()
   P.feed:SetEmptyText("Nobody in the guild has earned an achievement yet.")
   P.feed:SetItems(feed)
-  local byRep = P.leadMode.value == "rep"
+  local byRep = P.leadMode.value == "rep" or P.leadMode.value == "season" or P.leadMode.value == "alltime"
   local leaders
-  if byRep then
+  if P.leadMode.value == "alltime" then
+    leaders = ns.RepTotals(LEADERS)
+  elseif byRep then
     local fromT, toT = ns.MonthRange(0)
+    if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
     leaders = ns.RepLeaders(fromT, toT, LEADERS)
   else
     leaders = ns.AchievementLeaders(LEADERS)
@@ -579,11 +608,11 @@ local function BuildGuild(page)
   local lead = UI.Box(f, FEED_W + 14, -(GOALS_H + 14), LEAD_W, 450 - GOALS_H - 14)
   P.leadCard = lead
   -- Most achievements, or most guild rep this month.
-  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" } },
+  P.leadMode = UI.Cycle(lead, LEAD_W - 28, { { "ach", "Most achievements" }, { "rep", "Most rep this month" }, { "season", "Most rep this season" }, { "alltime", "Most rep of all time" } },
     function() ns.RefreshPanel() end)
   P.leadMode:SetHeight(22)
   P.leadMode:SetPoint("TOPLEFT", 14, -6)
-  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements and most guild rep earned this month.")
+  UI.Tooltip(P.leadMode, "Leaders", "Click to switch between most achievements, most guild rep earned this month, this season (three months: Jan-Mar, Apr-Jun, Jul-Sep or Oct-Dec) and of all time. Whoever tops a season gets a badge on their player card.")
   P.leaders = {}
   for i = 1, LEADERS do
     local row = CreateFrame("Button", nil, lead)
@@ -604,6 +633,21 @@ local function BuildGuild(page)
     hover:SetAllPoints()
     hover:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.08)
     row:SetScript("OnClick", function(self) if self.entry then ns.ShowAchievements(self.entry.name) end end)
+    -- On the rep boards: where their rep came from.
+    row:SetScript("OnEnter", function(self)
+      local e = self.entry
+      if not (e and e.rep) then return end
+      local fromT, toT = ns.MonthRange(0)
+      if P.leadMode.value == "season" then fromT, toT = ns.SeasonRange(0) end
+      if P.leadMode.value == "alltime" then fromT, toT = 0, GetServerTime() + 1 end
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:SetText(e.name .. ": " .. ns.Number(e.rep))
+      for _, src in ipairs(ns.RepSourcesBetween(e.name, fromT, toT)) do
+        GameTooltip:AddDoubleLine(ns.T(src.label), ns.Number(src.rep), 1, 1, 1, 1, 0.82, 0)
+      end
+      GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     P.leaders[i] = row
   end
   P.leadersEmpty = UI.Label(lead, "Nobody yet.", "Muted")
@@ -715,7 +759,16 @@ local function Subtitle()
   end
   local name = who()
   -- Your count is shown under your name already.
-  if isMe() then return ns.T("Earn achievements and titles; click any name to see someone's record.") end
+  if isMe() then
+    -- The ones you're closest to.
+    local near = ns.NearlyDone(name, 2)
+    if #near > 0 then
+      local parts = {}
+      for _, a in ipairs(near) do parts[#parts + 1] = ("%s %d/%d"):format(ns.T(a.name), a.progress, a.goal) end
+      return ns.TF("Nearly done: %s", table.concat(parts, ", "))
+    end
+    return ns.T("Earn achievements and titles; click any name to see someone's record.")
+  end
   return ns.TF("%s: %d of %d earned", Ambiguate(name, "short"), ns.AchievementCount(name), ns.ACHIEVEMENT_TOTAL)
 end
 

@@ -313,6 +313,9 @@ local LIST = {
   { id = "wish25", cat = "loot", name = "Wish Upon a Star", desc = "Win 25 items that were on your wishlist.", stat = "wish", goal = 25 },
   { id = "wish40", cat = "loot", name = "Everything I Wanted", desc = "Win 40 items that were on your wishlist.", stat = "wish", goal = 40 },
   -- Social: events, profiles, crafting and the guild
+  { id = "help10", cat = "social", name = "Help Arrived", desc = "Answer 10 calls for help and get there.", stat = "helpAnswered", goal = 10 },
+  { id = "helpweek", cat = "social", name = "Peacekeeper", desc = "Answer 5 calls for help in one week.", stat = "helpWeek", goal = 1 },
+  { id = "thanked10", cat = "social", name = "Thanked", desc = "Be thanked by guildmates 10 times.", stat = "thanked", goal = 10 },
   { id = "event1", cat = "social", name = "Joining In", desc = "Attend a guild event.", stat = "events", goal = 1 },
   { id = "events5", cat = "social", name = "Showing Up", desc = "Attend 5 guild events.", stat = "events", goal = 5 },
   { id = "event10", cat = "social", name = "Regular", desc = "Attend 15 guild events.", stat = "events", goal = 15 },
@@ -729,6 +732,23 @@ local function statTimes(name, stat)
     return out
   end
   if stat == "claims" then return ns.BountyClaimTimes and ns.BountyClaimTimes(name) or {} end
+  if stat == "helpAnswered" or stat == "helpWeek" then
+    local times = {}
+    for _, t in ipairs(ns.HelpAnsweredTimes and ns.HelpAnsweredTimes(name) or {}) do times[#times + 1] = t end
+    table.sort(times)
+    if stat == "helpAnswered" then return times end
+    -- 5 within a week: the first time it happened.
+    for j = 5, #times do
+      if times[j] - times[j - 4] <= WEEK then return { times[j] } end
+    end
+    return {}
+  end
+  if stat == "thanked" then
+    local times = {}
+    for _, th in ipairs(ns.ThanksFor and ns.ThanksFor(name) or {}) do times[#times + 1] = th.t end
+    table.sort(times)
+    return times
+  end
   if stat == "bigNight" or stat == "bigNight10" then
     -- Boss kills you were at on one day: 5 (or 10).
     local need, perDay, out = stat == "bigNight" and 5 or 10, {}, {}
@@ -998,6 +1018,157 @@ function ns.AchievementLeaders(n)
   return out
 end
 
+-- The achievements a member is closest to earning (started, not earned, not
+-- secret): { { id, name, progress, goal } }, closest first, at most n.
+function ns.NearlyDone(name, n)
+  local mine, out = ns.MemberAchievements(name), {}
+  for _, a in ipairs(LIST) do
+    local e = mine[a.id]
+    local goal = tonumber(a.goal) or 1
+    if goal > 1 and not a.secret and e and not e.t and (e.progress or 0) > 0 and e.progress < goal then
+      out[#out + 1] = { id = a.id, name = a.name, progress = e.progress, goal = goal }
+    end
+  end
+  table.sort(out, function(x, y)
+    local rx, ry = x.progress / x.goal, y.progress / y.goal
+    if rx ~= ry then return rx > ry end
+    return x.id < y.id
+  end)
+  while #out > (n or 3) do table.remove(out) end
+  return out
+end
+
+-- How many members have each achievement: id -> count. Built once per change.
+local holdersCache, holdersStamp
+local function holderCounts()
+  local stamp = freshness() .. ":" .. (GetNumGuildMembers() or 0)
+  if holdersCache and holdersStamp == stamp then return holdersCache end
+  local counts = {}
+  for _, m in ipairs(ns.GetRoster()) do
+    for id, e in pairs(ns.MemberAchievements(Ambiguate(m.name, "short"))) do
+      if e.t then counts[id] = (counts[id] or 0) + 1 end
+    end
+  end
+  holdersCache, holdersStamp = counts, stamp
+  return counts
+end
+
+-- Compare two members' achievements: how many both have, only a has, only b has.
+function ns.CompareAchievements(a, b)
+  local ea, eb = ns.MemberAchievements(a), ns.MemberAchievements(b)
+  local both, onlyA, onlyB = 0, 0, 0
+  for _, def in ipairs(LIST) do
+    local ha, hb = ea[def.id] and ea[def.id].t ~= nil, eb[def.id] and eb[def.id].t ~= nil
+    if ha and hb then both = both + 1 elseif ha then onlyA = onlyA + 1 elseif hb then onlyB = onlyB + 1 end
+  end
+  return both, onlyA, onlyB
+end
+
+-- An achievement and someone's progress as one line for chat:
+-- "[Warcrest] Rampage: 4 / 5" or "[Warcrest] Rampage: earned Dec 3".
+function ns.AchievementShareText(id, name)
+  local a = BY_ID[id]
+  if not a then return nil end
+  local e = ns.MemberAchievements(name or UnitName("player"))[id]
+  local state
+  if e and e.t then
+    state = e.t > 0 and ns.TF("earned %s", date("%b %d", e.t)) or ns.T("earned")
+  elseif a.goal > 1 then
+    state = ("%d / %d"):format(math.min(e and e.progress or 0, a.goal), a.goal)
+  else
+    state = ns.T("not yet")
+  end
+  return ("[%s] %s: %s"):format(ns.BRAND or "Warcrest", ns.T(a.name), state)
+end
+
+-- Achievement alerts from friends only (/wc achfriends): yourself, your
+-- buddy, and guildmates you've grouped with this week. Otherwise everyone.
+function ns.AchievementFromFriend(name)
+  if not ns.db.achFriendsOnly or ns.IsMe(name) then return true end
+  local pair = ns.BuddyOf and ns.BuddyOf(UnitName("player"))
+  if pair and ns.Key(pair.partner) == ns.Key(name) then return true end
+  if ns.GroupedTogether then
+    local fromT = ns.WeekRange(0)
+    if ns.GroupedTogether(UnitName("player"), name, fromT, GetServerTime() + 1) > 0 then return true end
+  end
+  return false
+end
+
+-- Find achievements by a word in their name or what they ask for (in your
+-- language): { ids }, in the list's order.
+function ns.FindAchievements(word)
+  word = strtrim(tostring(word or "")):lower()
+  local out = {}
+  if word == "" then return out end
+  for _, a in ipairs(LIST) do
+    if not a.secret and (ns.T(a.name):lower():find(word, 1, true) or ns.T(a.desc):lower():find(word, 1, true)
+        or (a.title and ns.T(a.title):lower():find(word, 1, true))) then
+      out[#out + 1] = a.id
+    end
+  end
+  return out
+end
+
+-- /wc ach word: the matches in chat, with your progress.
+function ns.SearchAchievements(word)
+  local found = ns.FindAchievements(word)
+  if #found == 0 then ns.Say(ns.TF("No achievement matches \"%s\".", strtrim(word or ""))) return found end
+  ns.Say(ns.TP(#found, "1 achievement matches:", "%d achievements match:", #found))
+  for i, id in ipairs(found) do
+    if i > 8 then print("  " .. ns.TF("...and %d more.", #found - 8)) break end
+    local a = BY_ID[id]
+    print("  " .. ns.AchievementShareText(id):gsub("^%[.-%] ", "") .. "  |cff8b95a7" .. ns.T(a.desc) .. "|r")
+  end
+  return found
+end
+
+-- Shift-click an achievement: its line goes in the chat box (nothing is sent).
+function ns.ShareAchievement(id, name)
+  local text = ns.AchievementShareText(id, name)
+  if not text then return false end
+  if ChatEdit_InsertLink and ChatEdit_InsertLink(text) then return true end
+  if ChatFrame_OpenChat then ChatFrame_OpenChat(text) return true end
+  return false
+end
+
+-- How many titles a member has earned.
+function ns.TitleCount(name)
+  local n = 0
+  for id, e in pairs(ns.MemberAchievements(name)) do
+    if e.t and BY_ID[id] and BY_ID[id].title then n = n + 1 end
+  end
+  return n
+end
+
+-- How many members have an achievement, and how many members there are.
+function ns.AchievementHolders(id)
+  return holderCounts()[id] or 0, #ns.GetRoster()
+end
+
+-- Rare: earned by under 5% of a guild of 20 or more.
+function ns.IsRareAchievement(id)
+  local have, members = ns.AchievementHolders(id)
+  return members >= 20 and have > 0 and have / members < 0.05
+end
+
+-- A member's showcase: their rarest achievements in the guild (fewest holders
+-- first, then the newest): { { id, name, holders }, ... }, at most n. Worked out
+-- from what the guild already shares, so nothing new is sent.
+function ns.RarestAchievements(name, n)
+  local counts, out = holderCounts(), {}
+  for id, e in pairs(ns.MemberAchievements(name)) do
+    local a = BY_ID[id]
+    if e.t and a then out[#out + 1] = { id = id, name = a.name, holders = counts[id] or 1, t = e.t } end
+  end
+  table.sort(out, function(x, y)
+    if x.holders ~= y.holders then return x.holders < y.holders end
+    if x.t ~= y.t then return x.t > y.t end
+    return x.id < y.id
+  end)
+  while #out > (n or 3) do table.remove(out) end
+  return out
+end
+
 ------------------------------------------------------------------------
 -- Titles
 ------------------------------------------------------------------------
@@ -1178,7 +1349,7 @@ local function recheck()
         if e.t then
           now_[a.id] = true
           if ready and was and not was[a.id] and e.t > 0 and now - e.t <= ANNOUNCE_WITHIN then
-            if wanted() then
+            if wanted() and ns.AchievementFromFriend(short) then
               local text = ns.TF("%s earned %s!", short, ns.T(a.name))
               if a.title then text = text .. " " .. ns.TF("New title: %s %s.", short, ns.T(a.title)) end
               ns.Notify(ns.COLOR .. text .. "|r", ns.COLOR .. text .. "|r", nil, nil, "achievement", nil, short)
@@ -1381,7 +1552,7 @@ function ns.AchievementCheck(name)
     local r = ns.lastReport
     if r then
       line(("Your last kill this session: %s (level %s, you %s) at %s: %s."):format(r.victim, tostring(r.level or "?"),
-        tostring(r.mine or "?"), date("%H:%M", r.at), r.honor and "honorable, sent to the guild" or "grey, not sent"))
+        tostring(r.mine or "?"), ns.Date("%H:%M", r.at), r.honor and "honorable, sent to the guild" or "grey, not sent"))
     else
       line("No kill seen yet this session.")
     end

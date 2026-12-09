@@ -13,6 +13,7 @@ local selected = {}       -- name key -> true, for officer awards
 local filterText = ""
 local raidOnly = false
 local mineOnly = false
+local bigOnly = false
 local view = "standings"  -- "loot" or "changes"
 
 StaticPopupDialogs["IMPERIUM_DECAY"] = {
@@ -81,10 +82,21 @@ local LEFT_W = 420              -- the table; the cards on the right fill the re
 local SIDE_X = LEFT_W + 14
 local SIDE_W = 740 - SIDE_X
 local ROW_H = 26
-local SEARCH_HINT = { standings = "Search members", loot = "Search loot or winners", changes = "Search names or reasons" }
+local SEARCH_HINT = { standings = "Search members or a class", loot = "Search loot or winners", changes = "Search names or reasons" }
 
 -- Heading text for a table column. right: offset from the right edge (the rows'
 -- offset minus the scroll bar's room), else from the left.
+StaticPopupDialogs["WARCREST_CANCEL_AUCTION"] = {
+  text = "",
+  button1 = YES,
+  button2 = NO,
+  OnAccept = function() ns.CancelAuction(); ns.RefreshPanel() end,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
+
 local function Head(parent, text, x, right)
   local fs = UI.Label(parent, text, "Label")
   if right then
@@ -128,13 +140,35 @@ function ns.AddItemHistoryLines(tip, item, noWishers)
   end
 end
 
-local function RefreshChanges()
-  local q, shown = filterText:lower(), {}
+-- The standings search matches names, and class names too ("priest" lists every priest).
+function ns.StandingsMatch(name, q)
+  q = (q or ""):lower()
+  if q == "" or name:lower():find(q, 1, true) then return true end
+  local member = ns.Member(name)
+  local class = member and ((member.className or "") .. " " .. (member.classFile or "")):lower() or ""
+  return class:find(q, 1, true) ~= nil
+end
+
+-- DKP changes matching a search; with `big`, only those of 100 DKP or more
+-- (up or down) in the last seven days that weren't undone, for a quick check.
+function ns.DKPChangesShown(q, big)
+  q = (q or ""):lower()
+  local shown, since = {}, GetServerTime() - 7 * 86400
   for _, c in ipairs(ns.DKPChanges()) do
     local e = c.entry
-    if q == "" or e.names:lower():find(q, 1, true) or e.reason:lower():find(q, 1, true) then shown[#shown + 1] = c end
+    local isBig = not c.undone and e.t >= since and math.abs(tonumber(e.amount) or 0) >= 100
+    if (q == "" or e.names:lower():find(q, 1, true) or e.reason:lower():find(q, 1, true)) and (not big or isBig) then
+      shown[#shown + 1] = c
+    end
   end
-  P.changeList:SetEmptyText(q == "" and "No DKP changes yet." or "No changes match your search.")
+  return shown
+end
+
+local function RefreshChanges()
+  local q = filterText:lower()
+  local shown = ns.DKPChangesShown(q, bigOnly)
+  P.changeList:SetEmptyText(bigOnly and "No changes of 100 DKP or more this week."
+    or q == "" and "No DKP changes yet." or "No changes match your search.")
   P.changeList:SetItems(shown)
 end
 
@@ -145,6 +179,17 @@ local function isMine(name)
   local main = ns.MainOf and ns.MainOf(name)
   local myMain = ns.MainOf and ns.MainOf(me) or me
   return main ~= nil and ns.Key(main) == ns.Key(myMain)
+end
+
+-- Loot as plain text, one line each: "2026-12-01  Thunderfury  Bob  120 DKP".
+function ns.LootHistoryText(list)
+  local out = {}
+  for _, l in ipairs(list) do
+    local item = l.item:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h(.-)|h", "%1")
+    local how = l.council and ns.T("council") or (l.roll and ns.T("roll")) or (l.amount .. " DKP")
+    out[#out + 1] = ("%s  %s  %s  %s"):format(date("%Y-%m-%d", l.t), item, l.winner, how)
+  end
+  return table.concat(out, "\n")
 end
 
 function ns.LootShown(q, onlyMine)
@@ -178,7 +223,10 @@ local function Refresh()
   P.changeHeads:SetShown(changes)
   P.raidOnly:SetShown(standings)
   P.mineOnly:SetShown(loot)
-  P.search.hint:SetText(SEARCH_HINT[view])
+  P.bigOnly:SetShown(changes)
+  P.copyLoot:SetShown(loot)
+
+  P.search.hint:SetText(ns.T(SEARCH_HINT[view]))
   if loot then RefreshLoot() end
   if changes then RefreshChanges() end
   local requests = #ns.PendingAltRequests()
@@ -192,7 +240,7 @@ local function Refresh()
   end
   local q, shown = filterText:lower(), {}
   for _, m in ipairs(list) do
-    if (q == "" or m.name:lower():find(q, 1, true)) and (not inRaid or inRaid[m.key]) then
+    if ns.StandingsMatch(m.name, q) and (not inRaid or inRaid[m.key]) then
       shown[#shown + 1] = m
     end
   end
@@ -231,8 +279,9 @@ local function Refresh()
   if not P.decay:HasFocus() then P.decay:SetText(rules.decay) end
   P.weekly:SetChecked(rules.auto)
   P.hidden:SetChecked(rules.hidden)
-  P.rulesText:SetText(("%s%s|r decay%s · %s"):format(UI.Code("text"), rules.decay .. "%", rules.auto and " weekly" or "",
-    rules.hidden and "hidden bids, winner pays 2nd-highest + 1" or "open bids"))
+  local pct = UI.Code("text") .. rules.decay .. "%|r"
+  P.rulesText:SetText(ns.TF(rules.auto and "%s decay weekly" or "%s decay", pct) .. " · "
+    .. ns.T(rules.hidden and "hidden bids, winner pays 2nd-highest + 1" or "open bids"))
   local running = ns.AuctionRunning()
   P.auctionStart:SetShown(not running)
   P.auctionCancel:SetShown(running)
@@ -372,7 +421,11 @@ local function BuildOfficer(parent)
   P.auctionCancel = UI.Button(auction, "Cancel", startW)
   P.auctionCancel:SetHeight(24)
   P.auctionCancel:SetPoint("TOPLEFT", 182, -82)
-  P.auctionCancel:SetScript("OnClick", function() ns.CancelAuction(); ns.RefreshPanel() end)
+  -- One extra click, so an auction isn't stopped by accident.
+  P.auctionCancel:SetScript("OnClick", function()
+    StaticPopupDialogs.WARCREST_CANCEL_AUCTION.text = ns.T("Stop the auction running now? Nobody pays anything.")
+    StaticPopup_Show("WARCREST_CANCEL_AUCTION")
+  end)
   UI.Tooltip(P.auctionCancel, "Cancel auction", "Stops the auction running now. Nobody pays anything.")
 
   -- Rules, for the whole guild
@@ -477,6 +530,12 @@ local function Build(page)
   P.alts:SetPoint("RIGHT")
   P.alts:SetScript("OnClick", function() ns.ShowAltsWindow() end)
   UI.Tooltip(P.alts, "Alts", "Link your alts to your main so they share its DKP. A number in red means alts are waiting for you to confirm them.")
+  -- Loot history as text (what the search shows), for a spreadsheet or Discord.
+  P.copyLoot = UI.Button(bar, "Copy", 70)
+  P.copyLoot:SetHeight(26)
+  P.copyLoot:SetPoint("RIGHT", P.alts, "LEFT", -8, 0)
+  P.copyLoot:SetScript("OnClick", function() ns.ShowRecapCopy(ns.LootHistoryText(ns.LootShown(filterText, mineOnly))) end)
+  UI.Tooltip(P.copyLoot, "Copy loot history", "The loot history shown (search and Only mine apply) as text: date, item, winner and price, one per line.")
   P.view = UI.Segmented(bar, { { "standings", "Standings" }, { "loot", "Loot history" }, { "changes", "All changes" } },
     function(v) view = v; ns.RefreshPanel() end)
   P.view:SetPoint("RIGHT", P.alts, "LEFT", -8, 0)
@@ -504,6 +563,10 @@ local function Build(page)
   mine:SetScript("OnClick", function(self) mineOnly = self:GetChecked() and true or false; ns.RefreshPanel() end)
   UI.Tooltip(mine, "Only mine", "Show only the loot you (or your alts) won.")
   P.mineOnly = mine
+  local big = UI.Check(page, "Big changes", 290, 0)
+  big:SetScript("OnClick", function(self) bigOnly = self:GetChecked() and true or false; ns.RefreshPanel() end)
+  UI.Tooltip(big, "Big changes", "Show only changes of 100 DKP or more, up or down, in the last seven days.")
+  P.bigOnly = big
 
   local card = TableCard(page)
   P.card = card
@@ -537,6 +600,8 @@ local function Build(page)
       row:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(self.item.name .. ": " .. self.item.dkp .. " DKP")
+        local after, pct = ns.DKPAfterDecay(self.item.dkp)
+        if after then GameTooltip:AddLine(ns.TF("After the next weekly decay (%d%%): %d DKP", pct, after), 1, 0.82, 0) end
         if self.item.alts and #self.item.alts > 0 then
           GameTooltip:AddLine("Alts: " .. table.concat(self.item.alts, ", "), 0.7, 0.7, 1, true)
         end
@@ -760,6 +825,17 @@ local function Subtitle()
   local text = ns.TF("Your DKP: %d", ns.Balance(UnitName("player")))
   local s = ns.ActiveSession()
   if s then text = text .. " · " .. ns.TF("%s raid night in progress", s.title) end
+  -- Officers, on Loot history: who came to the last raid nights but won nothing.
+  if view == "loot" and ns.IsAddonOfficer() then
+    local names, nights = ns.NoLootLately(4)
+    if nights > 0 and #names > 0 then
+      local shown = {}
+      for i = 1, math.min(3, #names) do shown[i] = names[i] end
+      local list = table.concat(shown, ", ")
+      if #names > 3 then list = list .. " " .. ns.TF("and %d more", #names - 3) end
+      text = text .. " · " .. UI.Code("accent") .. ns.TF("No loot in %d nights: %s", nights, list) .. "|r"
+    end
+  end
   return text
 end
 

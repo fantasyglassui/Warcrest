@@ -101,6 +101,18 @@ function ns.PendingAltRequests()
   return out
 end
 
+-- Every alt link still waiting for its main's OK, for officers: { { alt, main }, ... }.
+function ns.AllPendingAltLinks()
+  if not pending then loadLinks() end
+  local out = {}
+  for alt, main in pairs(pending) do
+    local r = ns.Member(alt)
+    out[#out + 1] = { alt = r and Ambiguate(r.name, "short") or alt, main = Ambiguate(main, "short") }
+  end
+  table.sort(out, function(a, b) return a.alt < b.alt end)
+  return out
+end
+
 -- Asked from the alt: who you've asked to be your main, if anyone.
 function ns.MyAltRequest()
   if not pending then loadLinks() end
@@ -611,6 +623,14 @@ function ns.ApplyDecay(percent, automatic)
     ns.AwardDKP(names, -cut, ("Decay %d%% (week %d)"):format(percent, week))
   end
   ns.Say(ns.TP(members, "DKP decayed by %d%% for %d member.", "DKP decayed by %d%% for %d members.", percent, members))
+end
+
+-- What a balance will be after the next weekly decay, when weekly decay is on
+-- (nil when it's off): the amount, and the percent.
+function ns.DKPAfterDecay(dkp)
+  local rules = ns.DKPRules()
+  if not rules.auto or (tonumber(dkp) or 0) <= 0 then return nil end
+  return dkp - math.floor(dkp * rules.decay / 100), rules.decay
 end
 
 -- Weekly decay: an online officer applies it once the new week has started.

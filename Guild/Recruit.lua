@@ -122,6 +122,54 @@ function ns.TrialProgress(r)
   return { days = days, length = length, over = days >= length, nights = nights, events = events }
 end
 
+-- Trials that end within `days` days (3 by default), soonest first:
+-- { { name, left }, ... }. For officers, so nobody's trial runs out unnoticed.
+function ns.TrialsEndingSoon(days)
+  days = days or 3
+  local out = {}
+  for _, r in ipairs(ns.Recruits()) do
+    local p = ns.TrialProgress(r)
+    if p and not p.over and p.length - p.days <= days then
+      out[#out + 1] = { name = Ambiguate(r.name, "short"), left = p.length - p.days }
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.left ~= b.left then return a.left < b.left end
+    return a.name < b.name
+  end)
+  return out
+end
+
+-- Has a trial grouped with an officer (10 minutes or more) since their trial
+-- started? From the grouped time guildmates already share.
+local function groupedWithOfficer(name, since)
+  local key = ns.Key(Ambiguate(name, "short"))
+  for _, e in ipairs(ns.LedgerEntries("GR")) do
+    if (tonumber(e.from) or 0) >= since and (tonumber(e.mins) or 0) >= 10 then
+      local author = ns.Key(Ambiguate(e.a, "short"))
+      for n in (e.names or ""):gmatch("[^,]+") do
+        local k = ns.Key(n)
+        if author == key and k ~= key and ns.IsOfficerName(n) then return true end
+        if k == key and author ~= key and ns.IsOfficerName(e.a) then return true end
+      end
+    end
+  end
+  return false
+end
+
+-- A trial's checklist, ticked from what the guild already shares:
+-- { { label, done }, ... }. nil when they aren't on trial.
+function ns.TrialChecklist(r)
+  local p = ns.TrialProgress(r)
+  if not p then return nil end
+  return {
+    { label = "Met an officer", done = groupedWithOfficer(r.name, r.trialStart) },
+    { label = "Raid night", done = p.nights > 0 },
+    { label = "Guild event", done = p.events > 0 },
+    { label = "Profile", done = ns.MemberProfile and ns.MemberProfile(r.name) ~= nil or false },
+  }
+end
+
 ------------------------------------------------------------------------
 -- The recruiting message
 ------------------------------------------------------------------------
@@ -173,6 +221,22 @@ local function asksToJoin(text)
     if text:find("%f[%a]" .. w .. "%f[%A]") then return true end
   end
   return false
+end
+
+-- A ready-made answer to someone who whispered about joining, sent as a whisper.
+function ns.JoinReplyText()
+  local guild = GetGuildInfo("player") or ns.T("the guild")
+  return ns.TF("Hi! Thanks for asking about <%s>. What class and level are you? An officer will get back to you soon.", guild)
+end
+
+function ns.ReplyToJoiner(name)
+  if not ns.IsAddonOfficer() or not name then return end
+  ns.SendChat(ns.JoinReplyText(), "WHISPER", nil, name)
+  for _, w in ipairs(ns.recruitWhispers) do
+    if ns.Key(w.name) == ns.Key(name) then w.replied = true end
+  end
+  if ns.RefreshPanel then ns.RefreshPanel() end
+  return true
 end
 
 ns.OnEvent("CHAT_MSG_WHISPER", function(text, sender)

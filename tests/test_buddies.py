@@ -38,6 +38,14 @@ def test_volunteers_are_asked_and_the_first_yes_wins():
     pair = dan.ns.MyBuddy()
     assert pair.partner == "Bob" and pair.new
     assert bob.ns.MyBuddy().partner == "Dan"
+    # Bob's Home says how Dan is doing.
+    bob.ns.db.welcomed = True
+    bob.ns.OpenPanel("home")
+    bob.ns.RefreshPanel()
+    from render import Renderer
+    from test_render import walk_text
+    texts = "\n".join(str(fs["_GetText"] or "") for fs in walk_text(Renderer(bob), bob.lua.eval("WarcrestPanel")))
+    assert "You're Dan's buddy" in texts and "Level 60, online now." in texts
     assert alice.ns.BuddyRequestForMe() is None
     assert len(list(cara.ns.NewMembersWithoutBuddy().values())) == 0
     # A few days without grouping: a nudge.
@@ -45,9 +53,15 @@ def test_volunteers_are_asked_and_the_first_yes_wins():
     assert dan.ns.MyBuddy().nudge
     dan.ns.OpenPanel("home")
     dan.ns.RefreshPanel()
-    # After two weeks it's over.
+    assert len(list(cara.ns.MentoredBy("Bob").values())) == 0       # not yet
+    # After two weeks it's over, and Bob is Dan's mentor.
     guild.jump(11 * DAY)
     assert dan.ns.MyBuddy() is None
+    assert list(cara.ns.MentoredBy("Bob").values()) == ["Dan"]
+    cara.ns.ShowPlayerCard("Bob")
+    card = cara.lua.eval("WarcrestPlayerCard")
+    lines = " ".join(card.profile[i].GetText(card.profile[i]) or "" for i in range(1, 6))
+    assert "Mentor of 1 new member" in lines
     for c in (alice, bob, cara, dan):
         assert not c.errors()
 
@@ -75,3 +89,21 @@ def test_buddies_grouping_earns_twice_the_rep():
     total = guild["Dan"].ns.Rep("Dan")[0]
     assert total == 2 * 30
     assert guild["Dan"].ns.Rep("Bob")[0] == guild["Bob"].ns.Rep("Bob")[0] == 2 * 30   # both of them, same everywhere
+
+
+def test_say_hello_to_a_new_member_once():
+    guild = setup()
+    cara = guild["Cara"]
+    # Dan has written something to the guild's record: he shows as new.
+    guild["Dan"].ns.SetBuddyVolunteer(True)
+    guild.run(5)
+    assert cara.ns.HelloCandidate() == "Dan"
+    cara.ns.db.welcomed = True
+    cara.ns.OpenPanel("home")
+    cara.ns.RefreshPanel()
+    assert cara.ns.WaveHello("Dan")
+    sent = cara.lua.eval("chatSent")
+    assert sent[1][1] == "Welcome to the guild, Dan!" and sent[1][2] == "GUILD"
+    assert cara.ns.HelloCandidate() is None
+    cara.ns.RefreshPanel()
+    assert not cara.errors()

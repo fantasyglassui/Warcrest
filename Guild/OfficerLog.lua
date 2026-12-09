@@ -73,11 +73,43 @@ local DESCRIBE = {
   onote    = function(e) return ns.TF("%s edited %s's officer note", e.actor, e.target) end,
   motd     = function(e) return ns.TF("%s changed the Message of the Day", e.actor) end,
   settings = function(e) return ns.TF("%s changed the guild alert settings", e.actor) end,
+  motdtext = function(e) return ns.TF("Message of the Day: %s", e.detail) end,
 }
 
 function ns.DescribeAction(e)
   local f = DESCRIBE[e.action]
   return f and f(e) or (e.actor .. " " .. tostring(e.action))
+end
+
+-- When a member was last promoted, as seen in the officer log: { t, rank, by }, or nil.
+function ns.LastPromotion(name)
+  local key = ns.Key(Ambiguate(name or "", "short"))
+  for _, e in ipairs(ns.db.audit or {}) do -- newest first
+    if e.action == "promote" and ns.Key(Ambiguate(e.target or "", "short")) == key then
+      return { t = e.t, rank = e.detail, by = e.actor }
+    end
+  end
+end
+
+-- The Message of the Day as it changes, so officers can look back at old ones.
+-- Kept on this character only; the first one seen is remembered, not logged.
+function ns.SeenMOTD(text)
+  text = ns.Usable(text)
+  if type(text) ~= "string" then return end
+  local last = ns.db.lastMotd
+  ns.db.lastMotd = text
+  if last == nil or last == text or text == "" then return end
+  add("", "motdtext", "", text)
+end
+
+ns.OnEvent("GUILD_MOTD", function(text) ns.SeenMOTD(text) end)
+
+function ns.MOTDHistory()
+  local out = {}
+  for _, e in ipairs(ns.db.audit or {}) do
+    if e.action == "motdtext" then out[#out + 1] = { t = e.t, text = e.detail } end
+  end
+  return out
 end
 
 function ns.ClearAudit() ns.WipeLog("audit") end

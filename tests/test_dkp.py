@@ -50,9 +50,13 @@ def test_undo():
     guild.run(3)
     assert bal(guild, "Cara") == 110
     oops = [c.entry for c in a.DKPChanges().values() if c.entry.reason == "Oops, meant 10"][0]
+    big = [c.entry.reason for c in a.DKPChangesShown("", True).values()]
+    assert big == ["Oops, meant 10"]                 # 100 DKP this week: a big change
     a.UndoDKP(oops, "")
     guild.run(3)
     assert bal(guild, "Cara") == 10
+    assert len(a.DKPChangesShown("", True)) == 0     # undone: no longer listed
+    guild["Alice"].ns.OpenPanel("dkp")
     guild["Alice"].said()
     a.UndoDKP(oops, "")
     guild.run(3)
@@ -99,9 +103,15 @@ def test_alt_needs_the_mains_confirmation():
     guild["Bobalt"].ns.RequestAltLink("Bob")
     guild.run(3)
     assert "Bobalt" in list(guild["Bob"].ns.PendingAltRequests().values())
+    waiting = guild["Gm"].ns.AllPendingAltLinks()               # officers see every waiting link
+    assert [(w.alt, w.main) for w in waiting.values()] == [("Bobalt", "Bob"), ("Cara", "Bob")]
+    guild["Gm"].ns.ShowAltsWindow()
+    shown = guild["Gm"].lua.eval("WarcrestAlts").waiting
+    assert shown.GetText(shown) == "Waiting for a main's OK: Bobalt (alt of Bob), Cara (alt of Bob)"
     guild["Bob"].ns.ConfirmAlt("Bobalt")
     guild.run(3)
     assert guild["Gm"].ns.MainOf("Bobalt") == "Bob"
+    assert [w.alt for w in guild["Gm"].ns.AllPendingAltLinks().values()] == ["Cara"]
     assert bal(guild, "Bob") == 40       # 10 + the alt's 30
     assert bal(guild, "Bobalt") == 40    # the alt spends the main's DKP
     # The roster tooltip names the other characters, and when each was on.
@@ -195,3 +205,69 @@ def test_loot_history_only_mine():
     assert len(mine) == 1 and mine[1].winner == "Bob"
     bob.ns.OpenPanel("dkp", "loot")
     assert not bob.errors()
+
+
+def test_dkp_after_the_next_weekly_decay():
+    guild = raid_night()
+    a = guild["Alice"].ns
+    assert a.DKPAfterDecay(100) is None                 # weekly decay off
+    a.SetDKPRules(15, True, False)
+    guild.run(3)
+    b = guild["Bob"].ns
+    assert tuple(b.DKPAfterDecay(100)) == (85, 15)
+    assert tuple(b.DKPAfterDecay(7)) == (6, 15)
+    assert b.DKPAfterDecay(0) is None
+
+
+def test_standings_search_by_class():
+    guild = Guild([("Alice", 1, "PRIEST"), ("Bob", 3, "WARRIOR"), ("Cara", 3, "PRIEST")])
+    a = guild["Alice"].ns
+    assert a.StandingsMatch("Bob", "bo") and not a.StandingsMatch("Bob", "priest")
+    assert a.StandingsMatch("Cara", "priest") and a.StandingsMatch("Alice", "PRI")
+
+
+def test_copy_loot_history_as_text():
+    guild = raid_night()
+    a = guild["Alice"].ns
+    a.AwardDKP(names(guild["Alice"], "Bob"), -30, "Won " + LEGS)
+    guild.run(3)
+    text = a.LootHistoryText(a.LootShown("", False))
+    assert text.endswith("  [Stormrage Legguards]  Bob  30 DKP")
+    assert "|c" not in text and "|H" not in text
+    a.OpenPanel("dkp", "loot")
+    assert not guild["Alice"].errors()
+
+
+def test_cancelling_an_auction_asks_first():
+    guild = raid_night()
+    a = guild["Alice"]
+    a.ns.OpenPanel("dkp")
+    a.ns.StartAuction(LEGS, 5, 20)
+    guild.run(1)
+    assert a.ns.AuctionRunning()
+    a.run('StaticPopupDialogs.WARCREST_CANCEL_AUCTION.OnAccept()')     # Yes, on the question
+    assert not a.ns.AuctionRunning()
+    assert not a.errors()
+
+
+def test_new_loot_badge_until_you_look():
+    guild = raid_night()
+    a = guild["Alice"]
+    a.ns.OpenPanel("home")
+    guild.jump(5)
+    a.ns.AwardDKP(names(a, "Bob"), -30, "Won " + LEGS)
+    guild.run(3)
+    assert a.ns.NewLootCount() == 1
+
+    def badge():
+        return a.lua.eval("""function()
+          for _, b in ipairs(WarcrestPanel.navButtons) do
+            if b.section.id == "loot" then return b.badge:GetText() end
+          end
+        end""")()
+    a.ns.RefreshPanel()
+    assert badge() == "1 new"
+    a.ns.OpenPanel("dkp", "loot")
+    assert a.ns.NewLootCount() == 0
+    a.ns.RefreshPanel()
+    assert badge() in ("", None)

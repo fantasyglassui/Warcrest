@@ -56,6 +56,10 @@ def outside_parent(rd, node, found, in_scroll=False):
         outside_parent(rd, k, found, in_scroll or k["kind"] == "ScrollFrame")
 
 
+def cut_ok(text):
+    return "Thunderfury" in text or "hey, is your guild recruiting healers?" in text
+
+
 @pytest.mark.parametrize("tab", TABS)
 def test_tab_fits_in_panel(tab, tmp_path):
     guild, me = demo_guild()
@@ -67,8 +71,9 @@ def test_tab_fits_in_panel(tab, tmp_path):
     sticking_out(rd, panel, rd.rect(panel), found)
     outside_parent(rd, panel, found)
     assert found == [], found
-    # One-line text cut short with "...": only item names may be.
-    assert [t for t in rd.truncated if "Thunderfury" not in t] == []
+    # One-line text cut short with "...": only item names and whispers
+    # (a player's own words, shown whole on hover) may be.
+    assert [t for t in rd.truncated if not cut_ok(t)] == []
     assert me.errors() == []
 
 
@@ -86,8 +91,9 @@ def test_tab_fits_in_a_bigger_window(tab, tmp_path):
     sticking_out(rd, panel, (l, t, r, b), found)
     outside_parent(rd, panel, found)
     assert found == [], found
-    # One-line text cut short with "...": only item names may be.
-    assert [t for t in rd.truncated if "Thunderfury" not in t] == []
+    # One-line text cut short with "...": only item names and whispers
+    # (a player's own words, shown whole on hover) may be.
+    assert [t for t in rd.truncated if not cut_ok(t)] == []
     assert me.errors() == []
 
 
@@ -122,6 +128,22 @@ def test_window_size_setting_scales_panel_and_windows():
     assert me.ns.db.panelScale == 1.5
     me.ns.ResetPanelSize()
     assert me.ns.db.panelScale == 1 and me.ns.db.panelWidth is None
+
+
+def test_window_size_can_be_kept_per_character():
+    guild, me = demo_guild()
+    me.ns.OpenPanel("roster")
+    me.ns.SetPanelScale(1.25)
+    me.run('SlashCmdList.WARCREST("size mine")')
+    assert me.ns.db.sizePerChar
+    mine = me.ns.SizeStore()
+    assert mine.panelScale == 1.25                      # starts from the shared size
+    me.ns.SetPanelScale(0.8)
+    assert me.ns.db.panelScale == 1.25 and mine.panelScale == 0.8
+    me.run('SlashCmdList.WARCREST("size shared")')
+    assert not me.ns.db.sizePerChar
+    assert me.ns.SizeStore().panelScale == 1.25
+    assert not me.errors()
 
 
 def test_kill_columns_can_be_resized():
@@ -159,8 +181,9 @@ def test_tab_fits_translated(tab, locale, tmp_path):
     sticking_out(rd, panel, rd.rect(panel), found)
     outside_parent(rd, panel, found)
     assert found == [], found
-    # One-line text cut short with "...": only item names may be.
-    assert [t for t in rd.truncated if "Thunderfury" not in t] == []
+    # One-line text cut short with "...": only item names and whispers
+    # (a player's own words, shown whole on hover) may be.
+    assert [t for t in rd.truncated if not cut_ok(t)] == []
     assert me.errors() == []
 
 

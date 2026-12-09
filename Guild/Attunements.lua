@@ -37,6 +37,19 @@ local function questDone(id)
   return ok and done and true or false
 end
 
+-- Whether you have one attunement (by key): true, false, or nil when the game
+-- can't tell (so nobody is told they're missing one they have).
+function ns.HaveAttunement(key)
+  local a = BY_KEY[key]
+  if not a then return nil end
+  for _, q in ipairs(a.quests) do
+    local ok, done = pcall(C_QuestLog.IsQuestFlaggedCompleted, q)
+    if not ok or done == nil then return nil end
+    if done then return true end
+  end
+  return false
+end
+
 -- The attunements you have, as a sorted "mc,ony" list.
 function ns.MyAttunements()
   local have = {}
@@ -89,6 +102,21 @@ function ns.AttunementForRaid(raid)
       return a
     end
   end
+end
+
+-- For a raid that needs an attunement: how many accepted sign-ups have it,
+-- and how many accepted. nil for raids without one.
+function ns.AttunedSignups(e)
+  local a = e and ns.AttunementForRaid(e.title)
+  if not a then return nil end
+  local have, accepted = 0, 0
+  for _, su in ipairs((ns.Signups(e.id))) do
+    if su.status == "accept" then
+      accepted = accepted + 1
+      if ns.IsAttuned(su.name, a.key) then have = have + 1 end
+    end
+  end
+  return have, accepted
 end
 
 -- The guild's attunements: { { name, classFile, level, online, set, known } }, by name.

@@ -320,6 +320,29 @@ function ns.CraftSearch(query, onlyProf)
   return out, waiting
 end
 
+-- Guildmates who make an item (by item ID), online ones first.
+function ns.CraftersOf(itemID)
+  local id, out = tostring(itemID), {}
+  for _, c in pairs(ns.db.crafters or {}) do
+    local m = ns.Member(c.name)
+    if m then
+      for _, p in pairs(c.profs) do
+        local found = false
+        for _, have in ipairs(p.ids) do
+          if have == id then found = true break end
+        end
+        if found then out[#out + 1] = { name = c.name, online = m.online and true or false } break end
+      end
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.online ~= b.online then return a.online end
+    return a.name < b.name
+  end)
+  for i, c in ipairs(out) do out[i] = c.name end
+  return out
+end
+
 -- How many members have shared lists, and how many recipes they know between them.
 function ns.CraftStats()
   local people, recipes = 0, {}

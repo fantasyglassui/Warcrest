@@ -1,4 +1,6 @@
 """Shared kill log: everyone ends up with the same kills, and only officers can remove them."""
+import re
+
 from harness import Guild, START
 
 T = START - 86400
@@ -138,3 +140,98 @@ def test_kill_alert_near_you_and_spotted_badge():
     bob.lua.eval('function(ns, t) table.insert(ns.db.spotted, 1, { name = "Ganker", zone = "Duskwood", by = "Alice", t = t }) end')(bob.ns, t)
     bob.ns.OpenPanel("kills")
     assert not bob.errors()
+
+
+def test_kill_milestones_once_a_month():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    start = int(a.ns.MonthRange(0)[0])
+    now = int(guild.clock)
+    # 98 older kills this month, caught up quietly; then fresh ones.
+    for i in range(98):
+        add(a, max(start + 60, now - 7200) - i, "Foe%d" % i, ["Bob"])
+    add(a, now - 30, "Foe98", ["Bob"])
+    assert not a.said("kill this month")
+    add(a, now - 10, "Grak", ["Alice", "Bob"])          # the 100th
+    said = a.said("kill this month")
+    assert said and "The guild's 100th kill this month! Alice made it, on Grak in STV." in said[0]
+    add(a, now - 5, "Zug", ["Alice"])                    # no second banner
+    assert not a.said("kill this month")
+    assert a.ns.db.killMilestones[a.ns.MonthRange(0)[3]] == 100
+    assert not a.errors()
+
+
+def test_pvp_partner_on_the_player_profile():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)])
+    a = guild["Alice"]
+    now = int(guild.clock)
+    add(a, now - 300, "Grak", ["Alice", "Bob"])
+    add(a, now - 200, "Zug", ["Bob", "Alice"])
+    add(a, now - 100, "Vex", ["Alice", "Cara"])
+    p = a.ns.PlayerProfile("Alice")
+    assert (p.partner, p.partnerCount) == ("Bob", 2)
+    # Alice landed every killing blow here: her first was Grak; Bob has none.
+    assert a.ns.PlayerProfile("Alice").firstKill.victim == "Grak"
+    assert a.ns.PlayerProfile("Bob").firstKill is None
+    assert a.ns.PlayerProfile("Cara").partner == "Alice"
+    a.ns.ShowPlayerCard("Alice")
+    card = a.lua.eval("WarcrestPlayerCard")
+    text = re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", card.pvpLines.GetText(card.pvpLines))
+    assert "Fights alongside: Bob, 2 kills together" in text
+    assert not a.errors()
+
+
+def test_kill_feed_window():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    now = int(guild.clock)
+    for i in range(12):
+        add(a, now - 1000 + i * 60, "Foe%d" % i, ["Bob"])
+    lines = [re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", x) for x in a.ns.KillFeedLines(10).values()]
+    assert len(lines) == 10 and lines[0].endswith("Bob killed Foe11")
+    a.run('SlashCmdList.WARCREST("feed")')
+    win = a.lua.eval("WarcrestKillFeed")
+    assert win.IsShown(win) and a.ns.db.killFeed
+    assert "Foe11" in win.rows[1].GetText(win.rows[1])
+    add(a, now + 5, "Grak", ["Alice"])
+    guild.run(3)
+    assert "Grak" in win.rows[1].GetText(win.rows[1])
+    a.run('SlashCmdList.WARCREST("feed")')
+    assert not win.IsShown(win) and not a.ns.db.killFeed
+    assert not a.errors()
+
+
+def test_title_preview_for_kill_alerts():
+    guild = Guild([("Alice", 1)])
+    a = guild["Alice"].ns
+    assert a.KillPreview("Bob", "level", "Really Did") == "Bob Really Did kill Grak in Duskwood"
+    assert a.KillPreview("Bob", "avenger", "the Avenger") == "Bob the Avenger killed Grak in Duskwood"
+    assert a.KillPreview("Bob", None, None) == "Bob killed Grak in Duskwood"
+    a.ShowTitleChooser()
+    assert not guild["Alice"].errors()
+
+
+def test_title_chooser_hover_says_how_rare():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    a.ns.ShowTitleChooser()
+    got = a.lua.eval("""function(ns)
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local list = WarcrestTitles and WarcrestTitles.list
+      for _, row in ipairs(list and list.rows or {}) do
+        if row.item and row.item.id == "level" then row:GetScript("OnEnter")(row) end
+      end
+      return table.concat(out, "\\\\n")
+    end""")(a.ns)
+    assert "Really Did kill Grak" in got and "Earned by 2, worn by 0." in got
+    assert not a.errors()
+
+
+def test_death_alert_says_a_low_level_victims_level():
+    guild = Guild([("Alice", 1)])
+    a = guild["Alice"].ns
+    low = guild["Alice"].lua.eval('{ who = "Bob", kind = "pvp", sub = "world", zone = "STV", killer = "Grak", level = 32 }')
+    top = guild["Alice"].lua.eval('{ who = "Bob", kind = "pvp", sub = "world", zone = "STV", killer = "Grak", level = 60 }')
+    assert a.DescribeDeath(low) == "Bob (32) was killed by Grak in STV"
+    assert a.DescribeDeath(top) == "Bob was killed by Grak in STV"

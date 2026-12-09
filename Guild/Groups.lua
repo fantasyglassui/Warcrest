@@ -63,8 +63,17 @@ function ns.PostGroup(what, need, roles)
   wipe(asks)
   local mine = posts[ns.Key(UnitName("player"))]
   ns.Send("GP", mine.what, mine.need, mine.roles, t)
+  -- Kept (on this computer) so you can post it again with one click.
+  local hist = ns.db.groupHistory or {}
+  for i = #hist, 1, -1 do if hist[i].what == mine.what then table.remove(hist, i) end end
+  table.insert(hist, 1, { what = mine.what, need = mine.need, roles = mine.roles })
+  while #hist > 5 do table.remove(hist) end
+  ns.db.groupHistory = hist
   return true
 end
+
+-- Your last few groups, newest first: { { what, need, roles } }.
+function ns.MyGroupHistory() return ns.db.groupHistory or {} end
 
 function ns.CloseGroup()
   local k = ns.Key(UnitName("player"))
@@ -104,8 +113,24 @@ ns.OnMessage("GP", function(p, sender)
   if fresh and posts[ns.Key(sender)] and ns.db.groupAlerts ~= false and time() - posts[ns.Key(sender)].t < 120 then
     ns.Say(ns.TF("%s is looking for %d: %s. Guild > Groups.", Ambiguate(sender, "short"),
       posts[ns.Key(sender)].need, posts[ns.Key(sender)].what))
+    if ns.GroupWantsMe(posts[ns.Key(sender)]) then ns.GroupPing() end
   end
 end)
+
+-- The group ping (off unless you tick it on Guild > Groups): a soft sound when
+-- a new group wants your role (or any role). Never during quiet times.
+function ns.GroupWantsMe(p)
+  if not (p and ns.db.groupPing) then return false end
+  local mine = ROLE_OK[ns.db.groupRole] and ns.db.groupRole or "dps"
+  if p.roles == "" then return true end
+  for r in p.roles:gmatch("[^,]+") do if r == mine then return true end end
+  return false
+end
+
+function ns.GroupPing()
+  if not ns.db.sound or (ns.IsQuiet and ns.IsQuiet()) then return false end
+  return ns.PlaySoundID("wc:SoftPop")
+end
 
 ns.OnMessage("GX", function(_, sender)
   posts[ns.Key(sender)] = nil

@@ -3,6 +3,7 @@
   Guild > Levelling: guildmates online near your level, to quest and run
   dungeons with. At max level it lists everyone still levelling, so you can
   lend a hand. Whisper or invite with one click; nothing goes in chat.
+  While levelling, Ask for an escort calls guildmates at max level to you.
 ]]
 
 local _, ns = ...
@@ -20,6 +21,7 @@ local function Refresh()
   P.list:SetEmptyText(atMax and "Nobody online is levelling right now."
     or "Nobody online is near your level right now. Try again later, or post a group in Guild > Groups.")
   P.list:SetItems(list)
+  P.escort:SetShown(not atMax)
 end
 
 local function Build(page)
@@ -27,8 +29,14 @@ local function Build(page)
   P.box = box
   P.hint = UI.Label(box, "", "MutedSmall")
   P.hint:SetPoint("TOPLEFT", 14, -32)
-  P.hint:SetWidth(W - 40)
+  P.hint:SetWidth(W - 200)
   P.hint:SetWordWrap(false)
+  P.escort = UI.Button(box, "Ask for an escort", 150, "primary")
+  P.escort:SetHeight(24)
+  P.escort:SetPoint("TOPRIGHT", -12, -6)
+  P.escort:SetScript("OnClick", function() ns.AskForEscort() end)
+  UI.Tooltip(P.escort, "Ask for an escort",
+    "Asks guildmates at max level to come and see you through a dangerous zone. They get a banner and a mark on the map. Or type /wc escort.")
   P.list = UI.List(box, W - 24, H - 64, 44,
     function(row)
       row.name = UI.Label(row, "", "Subheading")

@@ -62,3 +62,39 @@ def test_messages_are_dropped_after_changing_guild():
     alice.run('GUILD_NAME = "Night Watch"')
     guild.run(5)
     assert not any(m[0] == "Alice" and m[3].startswith("KX^") for m in guild.sent)
+
+
+def test_report_says_how_the_shared_record_synced():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    alice, bob = guild["Alice"], guild["Bob"]
+    days, last = bob.ns.LedgerSyncStats()
+    assert last is None
+    guild.set_online("Bob", False)
+    alice.ns.CreateRaid("Molten Core", int(guild.clock) + 3600, "")
+    guild.run(2)
+    guild.set_online("Bob", True)
+    bob.login()
+    guild.run(90)
+    days, last = bob.ns.LedgerSyncStats()
+    assert last is not None and last["with"] == "Alice" and last.asked >= 1 and days >= 1
+    report = bob.ns.BugReport()
+    assert "last compared with Alice" in report
+    # The settings new in 5.5 show too, so problems with them are easier to find.
+    bob.ns.MuteSoundsFor(600)
+    line = [l for l in report.splitlines() if l.startswith("5.5 settings:")][0]
+    assert "hold while AFK on" in line and "wanted gap 1 min" in line
+    assert "sounds muted on" in [l for l in bob.ns.BugReport().splitlines() if l.startswith("5.5 settings:")][0]
+
+
+def test_a_broken_tooltip_or_page_is_noted_not_thrown():
+    guild = Guild([("Alice", 1)])
+    alice = guild["Alice"]
+    alice.run("WARCREST_STRICT = nil")          # as in the game
+    alice.lua.eval("""function(ns)
+      local b = ns.UI.Button(UIParent, "Test", 80)
+      ns.UI.Tooltip(b, "Title", function() error("boom") end)
+      b:GetScript("OnEnter")(b)
+    end""")(alice.ns)
+    assert "tooltip:" in alice.ns.BugReport() and "boom" in alice.ns.BugReport()
+    assert alice.ns.Guarded("x", lambda: None) is None

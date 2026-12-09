@@ -137,6 +137,11 @@ local function safely(where, fn, ...)
   end
   local ok, err = pcall(fn, ...)
   if ok then return end
+  ns.NoteError(where, err)
+end
+
+-- Note an error for /warcrest report (and in chat with debug on).
+function ns.NoteError(where, err)
   if #ns.loadErrors < 20 then ns.loadErrors[#ns.loadErrors + 1] = where .. ": " .. tostring(err) end
   -- The last few, for /warcrest report (the same error again counts up instead).
   local text = (where .. ": " .. tostring(err)):sub(1, 300)
@@ -154,6 +159,16 @@ local function safely(where, fn, ...)
 end
 
 ns.SafeCall = safely
+
+-- Run fn and return its result; if it breaks, note the error and return nil,
+-- so a broken tooltip or page shows in /warcrest report instead of a Lua error.
+-- (The tests set WARCREST_STRICT to see the error itself.)
+function ns.Guarded(where, fn, ...)
+  local res = { pcall(fn, ...) }
+  if res[1] then return unpack(res, 2, table.maxn(res)) end
+  ns.NoteError(where, res[2])
+  if WARCREST_STRICT then error(res[2], 0) end
+end
 
 ------------------------------------------------------------------------
 -- Helpers
@@ -628,8 +643,15 @@ function ns.InQuietHours(hour)
   local from, to = tonumber(db.quietFrom) or 23, tonumber(db.quietTo) or 7
   hour = hour or tonumber(date("%H"))
   if from == to then return false end
-  if from < to then return hour >= from and hour < to end
-  return hour >= from or hour < to
+  local inside
+  if from < to then inside = hour >= from and hour < to else inside = hour >= from or hour < to end
+  -- Weekdays only: quiet hours that start on a Friday or Saturday evening don't count.
+  if inside and db.quietWeekdays then
+    local started = (from > to and hour < to) and (time() - 86400) or time()
+    local wday = tonumber(date("%w", started)) -- 0 Sunday ... 6 Saturday
+    if wday == 5 or wday == 6 then return false end
+  end
+  return inside
 end
 
 function ns.IsQuiet()
@@ -644,6 +666,11 @@ function ns.IsQuiet()
   if db.quietCombat then
     local ok, inCombat = pcall(UnitAffectingCombat, "player")
     if InCombatLockdown() or (ok and ns.Usable(inCombat)) then return true end
+  end
+  -- Away from the keyboard: held like quiet hours, summed up when you're back.
+  if db.quietAFK ~= false and UnitIsAFK then
+    local ok, afk = pcall(UnitIsAFK, "player")
+    if ok and ns.Usable(afk) then return true end
   end
   return false
 end
@@ -774,6 +801,10 @@ local function flushHeld()
 end
 -- Quiet hours end on their own: look once a minute.
 ns.OnLoad(function() C_Timer.NewTicker(60, flushHeld) end)
+-- Back from being away: the summary straight away.
+ns.OnEvent("PLAYER_FLAGS_CHANGED", function(unit)
+  if unit == "player" then C_Timer.After(1, flushHeld) end
+end)
 
 -- Where the player is on the map: mapID, x, y (x and y from 0 to 1).
 -- Returns nothing where the game hides your position, such as in instances.
@@ -858,6 +889,40 @@ ns.OnEvent("ADDON_ACTION_FORBIDDEN", function(who, func) blocked("forbidden", wh
 ------------------------------------------------------------------------
 -- Slash commands
 ------------------------------------------------------------------------
+-- The commands, for "did you mean?" on a typo.
+local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "quiet", "sync", "test", "sound", "warn",
+  "minimap", "share", "invite", "council", "raidrecap", "bosses", "profile", "profiles", "craft", "events", "recruit",
+  "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
+  "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
+  "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
+  "feed", "pull", "rules", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
+
+local function distance(a, b)
+  local prev, cur = {}, {}
+  for j = 0, #b do prev[j] = j end
+  for i = 1, #a do
+    cur[0] = i
+    for j = 1, #b do
+      local cost = a:sub(i, i) == b:sub(j, j) and 0 or 1
+      cur[j] = math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+    end
+    prev, cur = cur, prev
+  end
+  return prev[#b]
+end
+
+-- The real command closest to a typo (two letters off at most), or nil.
+function ns.ClosestCommand(word)
+  word = (word or ""):lower()
+  if #word < 3 then return nil end
+  local best, bestD
+  for _, c in ipairs(COMMANDS) do
+    local d = distance(word, c)
+    if d <= 2 and d < #c and (not bestD or d < bestD) then best, bestD = c, d end
+  end
+  return best
+end
+
 SLASH_WARCREST1 = "/warcrest"
 SLASH_WARCREST2 = "/wc"
 SLASH_WARCREST3 = "/imperium" -- the addon's old name, so old habits still work
@@ -888,6 +953,10 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("kills") end
   elseif msg == "wanted" then
     if ns.OpenPanel then ns.OpenPanel("wanted") end
+  elseif msg == "quiet weekdays" then
+    ns.db.quietWeekdays = not ns.db.quietWeekdays
+    ns.Say(ns.db.quietWeekdays and ns.T("Quiet hours: weekdays only. Friday and Saturday nights stay loud.")
+      or ns.T("Quiet hours: every day."))
   elseif msg == "quiet" then
     ns.db.quietCombat = not ns.db.quietCombat
     ns.Say("Hold alerts during combat: " .. (ns.db.quietCombat and "on" or "off"))
@@ -972,6 +1041,47 @@ SlashCmdList.WARCREST = function(input)
     if ns.CallForHelp then ns.CallForHelp() end
   elseif msg == "sos end" then
     if ns.EndHelpCall and not ns.EndHelpCall() then ns.Say(ns.T("You haven't called for help.")) end
+  elseif msg == "quote" or msg == "quotes" or msg:find("^quote ") then
+    if ns.QuoteCommand then ns.QuoteCommand(input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg:find("^unquote") then
+    if ns.UnquoteCommand then ns.UnquoteCommand(input:match("^%s*%S+%s+(%S+)")) end
+  elseif msg:find("^welcome set") then
+    -- (/wc welcome on its own opens Getting started, as before.)
+    if ns.GuildTextCommand then ns.GuildTextCommand("welcome", input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "rules" or msg:find("^rules ") then
+    if ns.GuildTextCommand then ns.GuildTextCommand("rules", input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "pull" or msg:find("^pull %d") then
+    if ns.StartPullTimer then ns.StartPullTimer(msg:match("%d+")) end
+  elseif msg == "wishtips" then
+    if ns.ToggleWishTooltips then ns.ToggleWishTooltips() end
+  elseif msg == "monday" then
+    ns.db.weekMonday = not ns.db.weekMonday
+    ns.Say(ns.db.weekMonday and ns.T("The calendar's weeks start on Monday.") or ns.T("The calendar's weeks start on Sunday."))
+    if ns.RefreshPanel then ns.RefreshPanel() end
+  elseif msg == "size mine" or msg == "size shared" then
+    if ns.SetSizePerCharacter then ns.SetSizePerCharacter(msg == "size mine") end
+  elseif msg == "clock" then
+    ns.db.clock12 = not ns.db.clock12
+    ns.Say(ns.db.clock12 and ns.T("Times are shown on a 12-hour clock (8:30 pm).") or ns.T("Times are shown on a 24-hour clock (20:30)."))
+    if ns.RefreshPanel then ns.RefreshPanel() end
+  elseif msg == "achfriends" then
+    ns.db.achFriendsOnly = not ns.db.achFriendsOnly
+    ns.Say(ns.db.achFriendsOnly and ns.T("Achievement alerts: only from your buddy and guildmates you've grouped with this week.")
+      or ns.T("Achievement alerts: from everyone in the guild."))
+  elseif msg:find("^wantedgap") then
+    ns.SetWantedGap(msg:match("%d+"))
+  elseif msg == "afk" then
+    ns.db.quietAFK = ns.db.quietAFK == false
+    ns.Say(ns.db.quietAFK and ns.T("Alerts are held while you're away from the keyboard.")
+      or ns.T("Alerts show even while you're away from the keyboard."))
+  elseif msg == "feed" or msg == "killfeed" then
+    if ns.ToggleKillFeed then ns.ToggleKillFeed() end
+  elseif msg == "bring" or msg == "shopping" then
+    if ns.ShowShoppingList then ns.ShowShoppingList() end
+  elseif msg == "escort" then
+    if ns.AskForEscort then ns.AskForEscort() end
+  elseif msg == "escort end" then
+    if ns.EndHelpCall and not ns.EndHelpCall() then ns.Say(ns.T("You haven't called for help.")) end
   elseif msg == "coming" then
     if ns.AnswerHelpCall then ns.AnswerHelpCall() end
   elseif msg == "flex" or msg == "title" then
@@ -987,6 +1097,7 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("settings", "access") end
   elseif msg == "start" or msg == "welcome" or msg == "started" then
     if ns.ShowGettingStarted then ns.ShowGettingStarted() end
+    if msg == "welcome" and ns.GuildText and ns.GuildText("welcome") then ns.GuildTextCommand("welcome") end
   elseif msg == "setup" then
     if ns.ShowWelcome then ns.ShowWelcome(2) end
   elseif msg == "updates" or msg == "news" or msg == "changes" then
@@ -994,6 +1105,9 @@ SlashCmdList.WARCREST = function(input)
   elseif msg == "recap" or msg == "recap now" or msg == "recap week" then
     if ns.ShowRecap then ns.ShowRecap(msg == "recap" and -1 or 0) end
     if ns.ShowRecapPage then ns.ShowRecapPage(msg == "recap" and -1 or 0) end
+  elseif msg:find("^ach%S* ") then
+    -- /warcrest ach word: find achievements.
+    ns.SearchAchievements(input:match("^%s*%S+%s+(.-)%s*$"))
   elseif msg == "achievements" or msg == "ach" then
     ns.ShowAchievements()
   elseif msg == "wishlist" or msg == "wish" then
@@ -1011,6 +1125,9 @@ SlashCmdList.WARCREST = function(input)
       print("  No problems so far.")
     end
   else
+    -- A typo: the closest real command.
+    local guess = ns.ClosestCommand(msg:match("^(%S+)") or "")
+    if guess then ns.Say(ns.TF("No command \"%s\". Did you mean /wc %s?", msg:match("^(%S+)") or msg, guess)) end
     ns.Say("Commands:")
     print("  /warcrest - open Warcrest (or /wc)")
     print("  /warcrest raids | dkp | kills | wanted | wishlist | achievements - open that page")

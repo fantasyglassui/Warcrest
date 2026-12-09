@@ -90,6 +90,7 @@ local function RefreshEvent(event)
     d.chipRow:Hide()
     d.banner:Hide()
     d.invite:Hide()
+    d.chaseButton:Hide()
     d.noShows:SetText("")
     return
   end
@@ -137,12 +138,22 @@ local function RefreshEvent(event)
   end
   P.signups:SetEmptyText("Nobody has signed up yet.")
   P.signups:SetItems(rows)
+  d.chase = nil
   if noShows then
     d.noShows:SetText(#noShows > 0 and (UI.Code("bad") .. ns.T("No-shows:") .. "|r " .. table.concat(noShows, ", "))
       or (UI.Code("good") .. ns.T("Everyone who accepted showed up.") .. "|r"))
+  elseif ns.IsAddonOfficer() and event.start > time() then
+    -- Officers: regulars who haven't answered yet; Whisper goes through them one by one.
+    local chase = ns.SignupChasers(event.id)
+    d.chase = chase
+    d.noShows:SetText("")
+    d.chaseButton:SetText(ns.TF("No answer: %d", #chase))
   else
+    d.chase = nil
     d.noShows:SetText("")
   end
+  local chasing = d.chase ~= nil and #d.chase > 0
+  d.chaseButton:SetShown(chasing)
   d.invite:SetShown(ns.IsAddonOfficer())
 
   local mine = ns.MySignup(event.id)
@@ -194,7 +205,7 @@ local function RefreshSession()
   local officer = ns.IsAddonOfficer()
   local dkp = ns.UsesDKP()
   if s then
-    local text = ("%sIn progress:|r %s, started %s by %s."):format(UI.Code("good"), s.title, date("%H:%M", s.t), s.a)
+    local text = ("%sIn progress:|r %s, started %s by %s."):format(UI.Code("good"), s.title, ns.Date("%H:%M", s.t), s.a)
     if dkp and s.hourly > 0 then
       text = text .. (" %d DKP per hour%s."):format(s.hourly, (s.boss or 0) > 0 and (", " .. s.boss .. " per boss") or "")
       local mine = ns.db.session
@@ -444,6 +455,21 @@ local function BuildEventView(parent)
   d.noShows:SetPoint("BOTTOMLEFT", 18, 22)
   d.noShows:SetWidth(RIGHT_W - 200)
   d.noShows:SetWordWrap(false)
+  -- Officers: whisper the regulars who haven't answered, one per click.
+  d.chaseButton = UI.Button(d, "", 150)
+  d.chaseButton:SetHeight(26)
+  d.chaseButton:SetPoint("BOTTOMRIGHT", -154, 14)
+  d.chaseButton:SetScript("OnClick", function()
+    local list = d.chase or {}
+    if #list == 0 then return end
+    d.chaseAt = ((d.chaseAt or 0) % #list) + 1
+    ChatFrameUtil.SendTell(list[d.chaseAt])
+  end)
+  UI.Tooltip(d.chaseButton, "No answer yet", function()
+    return ns.T("Guildmates who raided in the last 30 days but haven't answered this raid. Click to whisper the next one.")
+      .. "\n\n" .. table.concat(d.chase or {}, ", ")
+  end)
+  d.chaseButton:Hide()
   d.invite = UI.Button(d, "Invite sign-ups", 130)
   d.invite:SetHeight(26)
   d.invite:SetPoint("BOTTOMRIGHT", -18, 14)

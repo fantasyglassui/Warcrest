@@ -3,6 +3,8 @@
 -- harness.py sets: now_py() (the clock), send_py(...) (outgoing messages),
 -- and PLAYER (this character's name) before loading this file.
 
+WARCREST_STRICT = true -- ns.Guarded raises errors in tests instead of only noting them
+
 unpack = unpack or table.unpack
 
 ------------------------------------------------------------------------
@@ -361,6 +363,8 @@ function UnitAffectingCombat(unit)
   return units[unit] and units[unit].combat or false
 end
 function UnitIsPVP() return pvpFlagged end
+afk = false
+function UnitIsAFK(unit) return unit == "player" and afk or false end
 function IsFalling() return falling end
 function GetRealZoneText() return "Stranglethorn Vale" end
 function GetZoneText() return "Stranglethorn Vale" end
@@ -521,6 +525,12 @@ C_Spell.GetSpellCooldown = function(id)
   return { startTime = c[1], duration = c[2], isEnabled = true }
 end
 function GetItemCount(id) return itemCounts[id] or 0 end
+resistances = {}   -- school index (2 fire, 3 nature, 4 frost) -> total
+function UnitResistance(unit, school)
+  if unit ~= "player" then return 0, 0, 0, 0 end
+  local r = resistances[school] or 0
+  return r, r, 0, 0
+end
 C_Container = { GetItemCooldown = function(id)
   local c = itemCooldowns[id] or { 0, 0 }
   return c[1], c[2], 1

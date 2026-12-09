@@ -174,10 +174,16 @@ local function BuildTable(f)
 end
 
 local function BuildSettingsCard(f)
-  local c = UI.Box(f, SIDE_X, 0, SIDE_W, 210, "Sound settings")
+  local c = UI.Box(f, SIDE_X, 0, SIDE_W, 244, "Sound settings")
   M.settings = c
   M.on = UI.Check(c, "Play alert sounds", 10, -36)
   M.on:SetScript("OnClick", function(self) ns.db.sound = self:GetChecked() and true or false end)
+  -- One click: quieter sounds for every kind of alert.
+  M.softer = UI.Button(c, "Softer sounds", INNER)
+  M.softer:SetHeight(26)
+  M.softer:SetPoint("BOTTOMLEFT", 14, 82)
+  M.softer:SetScript("OnClick", function() ns.UseSofterSounds(); ns.RefreshPanel() end)
+  UI.Tooltip(M.softer, "Softer sounds", "Picks quiet, short sounds for every kind of alert (calls for help keep a clear one). Use Warcrest's sounds again puts them back.")
   -- Other add-ons can share their sounds (SharedMedia). Off unless you want them.
   M.shared = UI.Check(c, "Sounds from other add-ons", 10, -62)
   M.shared:SetScript("OnClick", function(self)
@@ -212,7 +218,7 @@ local function BuildSettingsCard(f)
 end
 
 local function BuildCustomCard(f)
-  local c = UI.Box(f, SIDE_X, -224, SIDE_W, H - 224, "Your own sounds")
+  local c = UI.Box(f, SIDE_X, -258, SIDE_W, H - 258, "Your own sounds")
   M.custom = c
   local how = UI.Label(c, "Make a folder called WarcrestSounds in Interface\\AddOns, put .ogg or .mp3 files in it, "
     .. "and restart the game. Then add each one by its file name.", "MutedSmall")

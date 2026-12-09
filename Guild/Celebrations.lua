@@ -32,6 +32,14 @@ ns.OnEvent("PLAYER_LEVEL_UP", function(level)
   ns.Send("L", level, GetServerTime())
 end)
 
+-- A linked alt whose main is at max level (their level-ups are quieter).
+function ns.IsAltOfMaxLevel(who)
+  local main = ns.MainOf and ns.MainOf(who)
+  if not main or ns.Key(main) == ns.Key(who) then return false end
+  local m = ns.Member(main)
+  return m ~= nil and (m.level or 0) >= maxLevel()
+end
+
 function ns.DescribeLevel(who, level)
   if level == maxLevel() then
     -- A joke on the Max Level title, "Really Did".
@@ -48,6 +56,8 @@ function ns.ShowLevel(who, level, force)
     -- Milestones show if either option is on; other levels only for "every level".
     local wanted = (kind == "level_ten" and ((c.types.level_ten and show.level_ten) or (c.types.level_all and show.level_all)))
       or (kind == "level_all" and c.types.level_all and show.level_all)
+    -- An alt of someone already at max level: only its own max level is news.
+    if wanted and level < maxLevel() and ns.IsAltOfMaxLevel(who) then wanted = false end
     if not wanted then return end
   end
   local text = CHEER_COLOR .. ns.DescribeLevel(who, level) .. "|r"

@@ -62,3 +62,15 @@ def test_the_polls_view():
         c.ns.OpenPanel("events", "polls")
         guild.run(1)
         assert not c.errors()
+
+
+def test_the_ready_made_nights_poll():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    alice = guild["Alice"]
+    q, answers = alice.ns.NightsPoll()
+    assert q == "Which nights suit you for raids?" and len(list(answers.values())) == 6
+    e = alice.ns.StartPoll(q, answers, 3)
+    guild.run(3)
+    p = guild["Bob"].ns.Poll(e.id)
+    assert list(p.opts.values())[-1] == "Weekend"

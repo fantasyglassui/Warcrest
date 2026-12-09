@@ -304,7 +304,11 @@ function ns.DescribeDeath(e)
   elseif e.kind == "environment" then
     line = ns.TF("%s %s in %s", e.who, ns.T(ENVIRONMENT[e.sub] or "died"), e.zone)
   elseif e.killer and e.killer ~= "" then
-    line = ns.TF("%s was killed by %s in %s", e.who, e.killer, e.zone)
+    -- Under max level: say so ("Bob (32)"), a gank on a lowbie reads differently.
+    local lvl = tonumber(e.level) or 0
+    local maxLevel = ns.MaxLevel and ns.MaxLevel() or 60
+    local who = (lvl > 0 and lvl < maxLevel) and (e.who .. " (" .. lvl .. ")") or e.who
+    line = ns.TF("%s was killed by %s in %s", who, e.killer, e.zone)
   elseif ns.PVP_TYPES[e.kind] then
     line = ns.TF("%s died in PvP in %s", e.who, e.zone)
   else

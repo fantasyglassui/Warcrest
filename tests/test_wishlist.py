@@ -64,4 +64,37 @@ def test_won_items_leave_the_wishers_but_stay_on_your_list():
     assert [w.name for w in dan.WishersFor(LEGS).values()] == ["Cara"]
     mine = list(guild["Bob"].ns.Wishes("Bob").values())
     assert mine[0].won
+    # Bob can hide what he's won.
+    guild["Bob"].ns.WishlistAdd(CHEST, "want")
+    guild.run(2)
+    assert len(list(guild["Bob"].ns.MyWishlistShown().values())) == 2
+    guild["Bob"].ns.db.wishHideWon = True
+    assert [w.name for w in guild["Bob"].ns.MyWishlistShown().values()] == ["Plate Chest"]
+    guild["Bob"].ns.OpenPanel("wishlist")
+    guild["Bob"].ns.RefreshPanel()
     assert not guild["Bob"].errors() and not guild["Alice"].errors()
+
+
+def test_wishers_by_attendance():
+    guild = raid_night()            # Alice, Bob and Cara attend
+    guild["Dan"].ns.WishlistAdd(LEGS, "need")
+    guild["Bob"].ns.WishlistAdd(LEGS, "need")
+    guild["Cara"].ns.WishlistAdd(LEGS, "want")
+    guild.run(3)
+    gm = guild["Gm"].ns
+    rows = list(gm.WishersByAttendance(gm.WishersFor(LEGS)).values())
+    assert [(r.w.name, r.att) for r in rows] == [("Bob", 1), ("Dan", 0), ("Cara", 1)]
+
+
+def test_wishlist_line_on_item_tooltips():
+    guild = Guild(MEMBERS)
+    guild["Bob"].ns.WishlistAdd(LEGS, "want")
+    guild["Cara"].ns.WishlistAdd(LEGS, "need")
+    guild.run(3)
+    dan = guild["Dan"]
+    line = dan.ns.WishTooltipLine(LEGS)
+    assert "Guild wishlist: Cara (Need), Bob" in line
+    assert dan.ns.WishTooltipLine(CHEST) is None
+    dan.run('SlashCmdList.WARCREST("wishtips")')
+    assert dan.ns.WishTooltipLine(LEGS) is None
+    assert not dan.errors()

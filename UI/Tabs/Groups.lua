@@ -13,7 +13,7 @@ local LEFT_W = 450
 local SIDE_X = LEFT_W + 14
 local SIDE_W = 740 - SIDE_X
 local INNER = SIDE_W - 28
-local myRole = "dps"
+local function myRole() return ns.db.groupRole or "dps" end
 
 local ROLE_LABEL = { tank = "Tank", healer = "Healer", dps = "Damage" }
 
@@ -28,13 +28,23 @@ local function Refresh()
   local mine = ns.MyGroup()
   P.post:SetText(mine and "Update my group" or "Post my group")
   P.close:SetShown(mine ~= nil)
+  -- No group open: post one of your last ones again.
+  local hist = ns.MyGroupHistory()
+  P.again:SetShown(mine == nil and #hist > 0)
+  if hist[1] then
+    local opts = {}
+    for i, h in ipairs(hist) do opts[#opts + 1] = { i, h.what } end
+    P.again.options = opts
+    P.again:SetText(ns.T("Post one of your last groups"))
+  end
   if mine and not P.what:HasFocus() and (P.what:GetText() or "") == "" then P.what:SetText(mine.what) end
   local asks = ns.GroupAsks()
   P.asks:SetEmptyText(mine and "Nobody has asked yet." or "Post your group, and guildmates who ask to join show here.")
   P.asks:SetItems(asks)
   P.list:SetEmptyText("No open groups. Post yours on the right.")
   P.list:SetItems(ns.OpenGroups())
-  P.role:SetText(ROLE_LABEL[myRole])
+  P.role:SetText(ns.T(ROLE_LABEL[myRole()]))
+  P.ping:SetChecked(ns.db.groupPing and true or false)
 end
 
 local function Build(page)
@@ -42,10 +52,16 @@ local function Build(page)
   local card = UI.Box(page, 0, 0, LEFT_W, 410, "Open groups")
   P.card = card
   P.role = UI.Cycle(card, 110, { { "dps", "Damage" }, { "healer", "Healer" }, { "tank", "Tank" } },
-    function(v) myRole = v end)
+    function(v) ns.db.groupRole = v end)
   P.role:SetHeight(24)
   P.role:SetPoint("TOPRIGHT", -12, -8)
   UI.Tooltip(P.role, "Your role", "The role you ask to join as.")
+  -- A soft sound when a new group wants your role.
+  P.ping = UI.Check(card, "Ping me", 0, 0)
+  P.ping:ClearAllPoints()
+  P.ping:SetPoint("RIGHT", P.role, "LEFT", -90, 0)
+  P.ping:SetScript("OnClick", function(self) ns.db.groupPing = self:GetChecked() and true or nil end)
+  UI.Tooltip(P.ping, "Ping me", "A soft sound when a guildmate posts a group that wants your role (picked next to it). Off unless you tick it, and quiet during quiet times.")
   P.list = UI.List(card, LEFT_W - 24, 410 - 48, 52,
     function(row)
       row.what = UI.Label(row, "", "Subheading")
@@ -59,7 +75,7 @@ local function Build(page)
       row.ask = UI.Button(row, "Ask to join", 116)
       row.ask:SetHeight(24)
       row.ask:SetPoint("RIGHT", -10, 0)
-      row.ask:SetScript("OnClick", function(self) ns.AskToJoin(self:GetParent().item.by, myRole) end)
+      row.ask:SetScript("OnClick", function(self) ns.AskToJoin(self:GetParent().item.by, myRole()) end)
       UI.RowLine(row)
     end,
     function(row, g)
@@ -109,6 +125,19 @@ local function Build(page)
   P.close:SetHeight(26)
   P.close:SetPoint("TOPLEFT", 14, -208)
   P.close:SetScript("OnClick", function() ns.CloseGroup(); P.what:SetText("") end)
+  -- In the same place while no group is open: your last groups, to post again.
+  P.again = UI.Dropdown(side, INNER, { { 1, "" } }, function(v)
+    local h = ns.MyGroupHistory()[v]
+    if not h then return end
+    P.what:SetText(h.what)
+    for i, o in ipairs(P.need.options) do
+      if o[1] == h.need then P.need.index, P.need.value = i, o[1]; P.need:SetText(o[2]) end
+    end
+    for _, r in ipairs(ns.GROUP_ROLES) do P.roles[r]:SetChecked((("," .. h.roles .. ","):find("," .. r .. ",", 1, true)) ~= nil) end
+  end)
+  P.again:SetHeight(26)
+  P.again:SetPoint("TOPLEFT", 14, -208)
+  UI.Tooltip(P.again, "Your last groups", "Pick one to fill in the form with it, then press Post my group.")
 
   UI.FieldLabel(side, "Asking to join", 14, -246)
   P.asks = UI.List(side, SIDE_W - 16, 140, 34,

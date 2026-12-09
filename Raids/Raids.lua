@@ -105,6 +105,10 @@ local function shortOf(role, have)
   return ns.TF(t[3], have)
 end
 
+-- What a raid misses without each class (for the missing-class warning).
+local CLASS_BUFFS = { PRIEST = "Fortitude", MAGE = "Intellect", DRUID = "Mark of the Wild", PALADIN = "Blessings",
+  SHAMAN = "totems", WARLOCK = "healthstones and summons", WARRIOR = "Battle Shout" }
+
 -- How many tanks and healers a raid of this size wants.
 function ns.RolesWanted(players)
   return players >= 10 and 2 or 1, math.max(1, math.ceil(players / 5))
@@ -161,7 +165,11 @@ function ns.RaidMakeup(eventId)
   if mk.accept >= CLASS_CHECK_FROM then
     local missing = {}
     for cls in pairs(inGuild) do
-      if not byClass[cls] then missing[#missing + 1] = classNames[cls] end
+      if not byClass[cls] then
+        -- What the raid goes without: "Priest (Fortitude)".
+        local buff = CLASS_BUFFS[cls]
+        missing[#missing + 1] = classNames[cls] .. (buff and (" (" .. ns.T(buff) .. ")") or "")
+      end
     end
     table.sort(missing)
     if #missing > 0 then mk.warnings[#mk.warnings + 1] = ns.TF("No %s signed up", joinOr(missing)) end
@@ -297,6 +305,18 @@ function ns.AddStandby(name)
   if s.onTime > 0 then ns.AwardDKP({ name }, s.onTime, "On time (standby): " .. s.title) end
   ns.Say(name .. " is on standby and gets the raid's DKP.")
 end
+
+-- Standby reminder: when an officer puts you on standby, you're told once,
+-- so you stay online and ready in case you're called in.
+local function standbyReminder()
+  local s = ns.ActiveSession and ns.ActiveSession()
+  if not (s and ns.db) or ns.db.standbyTold == s.id then return end
+  if not ns.Standby(s.id)[ns.Key(UnitName("player"))] then return end
+  ns.db.standbyTold = s.id
+  ns.Notify("|cff66ccff" .. ns.TF("You're on standby for %s and earn the raid's DKP. Stay online and ready in case you're called in.",
+    s.title ~= "" and s.title or ns.T("the raid")) .. "|r", nil, nil, nil, "raid", ns.T("Standby"))
+end
+ns.OnLoad(function() ns.OnLedgerChanged(standbyReminder) end)
 
 function ns.RemoveStandby(name)
   local s = ns.ActiveSession()
@@ -476,6 +496,64 @@ function ns.RaidNightsAttended(name)
   return nightsCache[ns.Key(ns.MainOf(name))] or {}
 end
 
+-- Sign-up chasers, for officers: members who came to a raid night in the
+-- last 30 days but haven't answered this raid. Names, sorted (online first).
+function ns.SignupChasers(eventId)
+  local answered = {}
+  for _, su in ipairs((ns.Signups(eventId))) do answered[ns.Key(ns.MainOf(su.name))] = true end
+  local out = {}
+  for _, m in ipairs(ns.GetRoster()) do
+    local short = Ambiguate(m.name, "short")
+    local main = ns.MainOf(short)
+    if not answered[ns.Key(main)] and ns.Key(main) == ns.Key(short) and (ns.Attendance(short)) > 0 then
+      out[#out + 1] = { name = short, online = m.online and true or false }
+    end
+  end
+  table.sort(out, function(a, b) if a.online ~= b.online then return a.online end return a.name < b.name end)
+  for i, e in ipairs(out) do out[i] = e.name end
+  return out
+end
+
+-- Loot spread, for officers: who came to the last few raid nights but won
+-- nothing in them. { names, sorted }, and how many nights were looked at.
+function ns.NoLootLately(nights)
+  nights = nights or 4
+  local starts = ns.LedgerEntries("RS")
+  local first = #starts - nights + 1
+  if first < 1 then first = 1 end
+  if #starts == 0 then return {}, 0 end
+  local came, names = {}, {}
+  for i = first, #starts do
+    for k in pairs(attendedSet(starts[i])) do
+      local m = ns.Member(ns.MainOf(k))
+      local mk = m and ns.Key(m.name)
+      if m and not came[mk] then came[mk] = true; names[mk] = Ambiguate(m.name, "short") end
+    end
+  end
+  local since = starts[first].t
+  for _, l in ipairs(ns.LootHistory and ns.LootHistory() or {}) do
+    if l.t >= since then came[ns.Key(ns.MainOf(l.winner))] = nil end
+  end
+  local out = {}
+  for k in pairs(came) do out[#out + 1] = names[k] end
+  table.sort(out)
+  return out, #starts - first + 1
+end
+
+-- How many raid nights in a row a member has made, counting back from the
+-- latest one (0 if they missed it).
+function ns.AttendanceStreak(name)
+  local mine = {}
+  for _, t in ipairs(ns.RaidNightsAttended(name)) do mine[t] = true end
+  local starts = ns.LedgerEntries("RS")
+  local n = 0
+  for i = #starts, 1, -1 do
+    if not mine[starts[i].t] then break end
+    n = n + 1
+  end
+  return n
+end
+
 -- attended, total sessions, and the raids they accepted but didn't show for.
 function ns.Attendance(name)
   local a = attendanceCache or buildAttendance()
@@ -632,7 +710,7 @@ local function remind()
       ns.db.reminded[e.id] = true
       local mins = math.max(1, math.floor((e.start - now) / 60))
       ns.Notify(ns.TF("|cff66ccffRaid reminder: %s starts at %s (in %d min).|r", e.title,
-        date("%H:%M", e.start), mins), nil, nil, nil, "raid", "Raid reminder")
+        ns.Date("%H:%M", e.start), mins), nil, nil, nil, "raid", "Raid reminder")
     end
   end
 end

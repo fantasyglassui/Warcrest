@@ -97,6 +97,36 @@ function ns.CreateGuildEvent(etype, title, start, notes, mins)
     mins = math.max(30, math.min(720, tonumber(mins) or 120)) })
 end
 
+-- The same event at several start times (a weekly event): the first one made,
+-- and how many were made.
+function ns.CreateGuildEvents(etype, title, starts, notes, mins)
+  local first, n = nil, 0
+  for _, start in ipairs(starts) do
+    local e = ns.CreateGuildEvent(etype, title, start, notes, mins)
+    if not e then break end
+    first, n = first or e, n + 1
+  end
+  return first, n
+end
+
+-- Event templates (kept on this computer): an event you run often, to fill
+-- the form in one click. { etype, title, time = "20:00", mins, notes }, newest first.
+local TEMPLATES_KEPT = 8
+function ns.EventTemplates() return ns.db.eventTemplates or {} end
+
+function ns.SaveEventTemplate(t)
+  local title = strtrim(t and t.title or "")
+  if title == "" then ns.Say(ns.T("Give the event a name first.")) return false end
+  local list = ns.db.eventTemplates or {}
+  for i = #list, 1, -1 do if list[i].title == title then table.remove(list, i) end end
+  table.insert(list, 1, { etype = TYPE_BY_KEY[t.etype] and t.etype or "other", title = title, time = t.time or "20:00",
+    mins = tonumber(t.mins) or 120, notes = t.notes or "" })
+  while #list > TEMPLATES_KEPT do table.remove(list) end
+  ns.db.eventTemplates = list
+  ns.Say(ns.TF("Saved \"%s\" as a template.", title))
+  return true
+end
+
 function ns.CancelGuildEvent(id)
   local e = ns.GuildEvent(id)
   if not ns.CanManageEvent(e) then ns.Say("Only whoever made the event, or an officer, can cancel it.") return end
@@ -292,7 +322,7 @@ local function remind()
     if e.start > now and e.start - now <= REMIND_BEFORE and not ns.db.eventReminded[e.id]
         and mine and mine.status ~= "no" then
       ns.db.eventReminded[e.id] = true
-      ns.Notify("|cff4fd1c5" .. ns.TF("%s starts at %s (in %d min).", e.title, date("%H:%M", e.start),
+      ns.Notify("|cff4fd1c5" .. ns.TF("%s starts at %s (in %d min).", e.title, ns.Date("%H:%M", e.start),
         math.max(1, math.floor((e.start - now) / 60))) .. "|r", nil, nil, nil, "event", "Guild event")
     end
   end

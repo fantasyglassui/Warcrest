@@ -98,6 +98,14 @@ local MONTHS = { "January", "February", "March", "April", "May", "June", "July",
   "October", "November", "December" }
 local MONTHS_SHORT = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
 function ns.Date(fmt, t)
+  -- A 12-hour clock, if you picked one (/wc clock): "8:30 pm" instead of "20:30".
+  if ns.db and ns.db.clock12 and fmt:find("%%H:%%M") then
+    local d = date("*t", t)
+    local h = d.hour % 12
+    if h == 0 then h = 12 end
+    local twelve = ("%d:%02d %s"):format(h, d.min, d.hour < 12 and "am" or "pm")
+    fmt = fmt:gsub("%%H:%%M", twelve)
+  end
   if not active or not fmt:find("%%[aAbB]") then return date(fmt, t) end
   local d = date("*t", t)
   local names = { a = DAYS_SHORT[d.wday], A = DAYS[d.wday], b = MONTHS_SHORT[d.month], B = MONTHS[d.month] }

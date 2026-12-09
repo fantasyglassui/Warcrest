@@ -43,6 +43,20 @@ function ns.RaidNightRecap(s, endT)
     if not standby[k] then r.attended = r.attended + 1 end
   end
 
+  -- Late: recorded as attending more than 5 minutes after the start, and not at the start.
+  local onTimeSet, lateSet = {}, {}
+  for _, e in ipairs(ns.LedgerEntries("AT")) do
+    if e.ref == s.id and e.how ~= "standby" then
+      for name in (e.names or ""):gmatch("[^,]+") do
+        local k = ns.Key(name)
+        if e.t - s.t <= 300 then onTimeSet[k] = true elseif not standby[k] then lateSet[k] = Ambiguate(name, "short") end
+      end
+    end
+  end
+  r.late = {}
+  for k, n in pairs(lateSet) do if not onTimeSet[k] then r.late[#r.late + 1] = n end end
+  table.sort(r.late)
+
   local kills = ns.BossKills(s.t, to + 60)
   for i = #kills, 1, -1 do r.bosses[#r.bosses + 1] = kills[i] end
 
@@ -101,6 +115,7 @@ function ns.RaidNightRecapLines(r)
   end
   local who = ns.TF("Raiders: %d attended", r.attended)
   if #r.standby > 0 then who = who .. ns.TF(", %d on standby (%s)", #r.standby, table.concat(r.standby, ", ")) end
+  if r.late and #r.late > 0 then who = who .. ", " .. ns.TF("came late: %s", table.concat(r.late, ", ")) end
   lines[#lines + 1] = who .. "."
   if ns.UsesDKP() then
     local mine = r.dkp[ns.Key(ns.MainOf(UnitName("player")))]

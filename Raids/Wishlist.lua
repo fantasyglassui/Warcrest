@@ -119,6 +119,32 @@ function ns.WishersFor(link)
   return out
 end
 
+-- Your wishlist as shown: without the items you've won, if you chose to hide them.
+function ns.MyWishlistShown()
+  local mine = ns.Wishes(UnitName("player"))
+  if not ns.db.wishHideWon then return mine end
+  local out = {}
+  for _, w in ipairs(mine) do if not w.won then out[#out + 1] = w end end
+  return out
+end
+
+-- Wishers in loot order without DKP: Need first, then the best raid
+-- attendance in the last 30 days. { { w = wisher, att, total } }.
+function ns.WishersByAttendance(wishers)
+  local list = {}
+  for i, w in ipairs(wishers) do
+    local att, total = ns.Attendance(w.name)
+    list[i] = { w = w, att = att, total = total, order = i }
+  end
+  table.sort(list, function(a, b)
+    local pa, pb = ns.WISH_PRIO_ORDER[a.w.prio], ns.WISH_PRIO_ORDER[b.w.prio]
+    if pa ~= pb then return pa < pb end
+    if a.att ~= b.att then return a.att > b.att end
+    return a.order < b.order
+  end)
+  return list
+end
+
 -- The guild's wishlist, one row per item: { id, name, wishers = {...}, need, want }.
 -- only: if given, a set of keys; only those members' wishes count.
 function ns.GuildWishlist(only)

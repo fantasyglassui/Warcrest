@@ -30,10 +30,13 @@ end
 -- The kill of the week: the one that ended the longest run of guildmate kills
 -- by one enemy (2 or more), else the kill on the highest-level enemy.
 -- { kill = k, by = killing blow, ended = guildmates they'd killed, level }
-function ns.KillOfTheWeek(fromT, toT, kills)
-  kills = kills or ns.QueryKills("all", fromT, toT)
+-- When we killed each enemy, and when each enemy killed a guildmate:
+-- key -> { times }. Built once per change to the logs.
+local runIndex, runStamp
+local function runs()
+  local stamp = (ns.HistoryVersion and ns.HistoryVersion() or 0) .. ":" .. #(ns.db.killLog or {}) .. ":" .. #(ns.db.deathLog or {})
+  if runIndex and runStamp == stamp then return runIndex end
   local function key(name) return ns.Key(Ambiguate(name or "", "short")) end
-  -- When we killed each enemy, and when each enemy killed a guildmate.
   local killedAt, killsBy = {}, {}
   for _, k in ipairs(ns.db.killLog or {}) do
     local v = key(k.victim)
@@ -47,21 +50,81 @@ function ns.KillOfTheWeek(fromT, toT, kills)
       table.insert(killsBy[v], d.t)
     end
   end
+  runIndex, runStamp = { killedAt = killedAt, killsBy = killsBy }, stamp
+  return runIndex
+end
+
+-- How many guildmates the victim of a kill had killed since we last killed
+-- them: the enemy streak this kill ended.
+function ns.EnemyRunEnded(k)
+  local idx = runs()
+  local v = ns.Key(Ambiguate(k.victim or "", "short"))
+  local since = 0
+  for _, t in ipairs(idx.killedAt[v] or {}) do if t < k.t and t > since then since = t end end
+  local ended = 0
+  for _, t in ipairs(idx.killsBy[v] or {}) do if t > since and t < k.t then ended = ended + 1 end end
+  return ended
+end
+
+function ns.KillOfTheWeek(fromT, toT, kills)
+  kills = kills or ns.QueryKills("all", fromT, toT)
   local best
   for _, k in ipairs(kills) do
-    local v = key(k.victim)
-    -- Their run: guildmates they killed since we last killed them.
-    local since = 0
-    for _, t in ipairs(killedAt[v] or {}) do if t < k.t and t > since then since = t end end
-    local ended = 0
-    for _, t in ipairs(killsBy[v] or {}) do if t > since and t < k.t then ended = ended + 1 end end
-    local c = { kill = k, by = ns.KillingBlow(k), ended = ended, level = tonumber(k.level) or 0 }
+    local c = { kill = k, by = ns.KillingBlow(k), ended = ns.EnemyRunEnded(k), level = tonumber(k.level) or 0 }
     c.score = c.ended >= 2 and (1000 + c.ended) or c.level
     if c.score > 0 and c.by and (not best or c.score > best.score or (c.score == best.score and k.t > best.kill.t)) then
       best = c
     end
   end
   return best
+end
+
+-- Streak enders: who ended the most enemy streaks (an enemy who had killed 2
+-- or more guildmates in a row) between two times: { { name, count } }, most first.
+function ns.StreakEnders(fromT, toT, n)
+  local by, names = {}, {}
+  for _, k in ipairs(ns.QueryKills("all", fromT, toT)) do
+    local who = ns.KillingBlow(k)
+    if who and ns.EnemyRunEnded(k) >= 2 then
+      local key = ns.Key(who)
+      by[key] = (by[key] or 0) + 1
+      names[key] = Ambiguate(who, "short")
+    end
+  end
+  local out = {}
+  for key, c in pairs(by) do out[#out + 1] = { name = names[key], count = c } end
+  table.sort(out, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.name < b.name end)
+  while n and #out > n do table.remove(out) end
+  return out
+end
+
+-- How often a guildmate at max level killed an enemy who had just (within 30
+-- minutes) killed a guildmate under level 40. Levels are today's, from the roster.
+function ns.LowbiesAvenged(fromT, toT, kills)
+  kills = kills or ns.QueryKills("all", fromT, toT)
+  local maxLevel = ns.MaxLevel and ns.MaxLevel() or 60
+  local lowDeaths = {} -- enemy key -> { times they killed a low-level guildmate }
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.killer and d.killer ~= "" and d.t >= fromT - 1800 and d.t < toT then
+      local m = ns.Member(d.who)
+      if m and (m.level or 0) > 0 and m.level < 40 then
+        local k = ns.Key(Ambiguate(d.killer, "short"))
+        lowDeaths[k] = lowDeaths[k] or {}
+        table.insert(lowDeaths[k], d.t)
+      end
+    end
+  end
+  local n = 0
+  for _, k in ipairs(kills) do
+    local kb = ns.KillingBlow(k)
+    local m = kb and ns.Member(kb)
+    if m and (m.level or 0) >= maxLevel then
+      for _, t in ipairs(lowDeaths[ns.Key(Ambiguate(k.victim or "", "short"))] or {}) do
+        if t <= k.t and k.t - t <= 1800 then n = n + 1 break end
+      end
+    end
+  end
+  return n
 end
 
 -- Everything the recap says about one week. offset -1 = last week, 0 = this week so far.
@@ -160,6 +223,9 @@ function ns.WeeklyRecap(offset)
       end
     end
   end
+  -- Lowbies protected: level 60s killing an enemy within 30 minutes of that
+  -- enemy killing a guildmate under level 40.
+  r.lowbies = ns.LowbiesAvenged(fromT, toT, kills)
   -- Shout-outs: who was thanked, most first.
   r.thanks, r.thanked = 0, {}
   local byWho = {}
@@ -207,6 +273,10 @@ function ns.RecapLines(r)
   if r.rivalOfWeek then
     local g = r.rivalOfWeek
     lines[#lines + 1] = ns.TF("Most fought: <%s>, we killed %d, they killed %d.", g.guild, g.kills, g.deaths)
+  end
+  if (r.lowbies or 0) > 0 then
+    lines[#lines + 1] = ns.TP(r.lowbies, "Lowbies avenged: once, a max-level guildmate got the enemy who had just killed someone under level 40.",
+      "Lowbies avenged: %d times, max-level guildmates got the enemy who had just killed someone under level 40.", r.lowbies)
   end
   if (r.helpCalls or 0) > 0 then
     lines[#lines + 1] = ns.TP(r.helpers, "Calls for help answered: %d, by %d guildmate.",
@@ -275,6 +345,25 @@ function ns.RecapDiscordText(offset)
 end
 
 -- Show a week's recap in chat. offset -1 = last week, 0 = this week so far.
+-- Your own week, for you only (not in the text for Discord): "Your week: 340 rep, 2 kills."
+function ns.RecapMine(r)
+  local me = UnitName("player")
+  local rep = ns.RepEarned and ns.RepEarned(me, r.from, r.to) or 0
+  local kills = 0
+  for _, k in ipairs(ns.QueryKills("all", r.from, r.to)) do
+    if ns.IsMe(ns.KillingBlow(k) or "") then kills = kills + 1 end
+  end
+  local nights = 0
+  for _, t in ipairs(ns.RaidNightsAttended and ns.RaidNightsAttended(me) or {}) do
+    if t >= r.from and t < r.to then nights = nights + 1 end
+  end
+  if rep == 0 and kills == 0 and nights == 0 then return nil end
+  local parts = { ns.TF("%s rep", ns.Number(rep)) }
+  if kills > 0 then parts[#parts + 1] = ns.TP(kills, "1 kill", "%d kills", kills) end
+  if nights > 0 then parts[#parts + 1] = ns.TP(nights, "1 raid night", "%d raid nights", nights) end
+  return ns.TF("Your week: %s.", table.concat(parts, ", "))
+end
+
 function ns.ShowRecap(offset, quietIfEmpty)
   local r = ns.WeeklyRecap(offset)
   if r.empty and quietIfEmpty then return false end
@@ -286,6 +375,8 @@ function ns.ShowRecap(offset, quietIfEmpty)
   else
     for _, line in ipairs(lines) do print("  " .. line) end
   end
+  local mine = ns.RecapMine(r)
+  if mine then print("  " .. mine) end
   return true
 end
 
@@ -302,4 +393,47 @@ ns.WeeklyRecapCheck = weeklyCheck
 table.insert(ns.OnGuildReady, function()
   C_Timer.After(CATCH_UP, weeklyCheck)
   C_Timer.NewTicker(5 * 60, weeklyCheck) -- online when the week turns over
+end)
+
+------------------------------------------------------------------------
+-- While you were away: one line at login about what happened since you
+-- last played (after the guild's history has had a minute to catch up).
+------------------------------------------------------------------------
+local AWAY_MIN = 3600 -- shorter breaks aren't worth a summary
+
+function ns.AwaySummary(since, now)
+  now = now or GetServerTime()
+  if not since or now - since < AWAY_MIN then return nil end
+  local parts = {}
+  local kills = #ns.QueryKills("all", since, now + 1)
+  if kills > 0 then parts[#parts + 1] = ns.TP(kills, "1 kill", "%d kills", kills) end
+  local deaths = 0
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.t >= since then deaths = deaths + 1 end
+  end
+  if deaths > 0 then parts[#parts + 1] = ns.TP(deaths, "1 guildmate killed", "%d guildmates killed", deaths) end
+  local earned = 0
+  for _, a in ipairs(ns.GuildAchievements and ns.GuildAchievements() or {}) do
+    if a.t < since then break end
+    earned = earned + 1
+  end
+  if earned > 0 then parts[#parts + 1] = ns.TP(earned, "1 achievement earned", "%d achievements earned", earned) end
+  local new = 0
+  for _, n in ipairs(ns.NewMembers and ns.NewMembers(30) or {}) do
+    if n.since >= since then new = new + 1 end
+  end
+  if new > 0 then parts[#parts + 1] = ns.TP(new, "1 new member", "%d new members", new) end
+  if #parts == 0 then return nil end
+  return ns.TF("While you were away: %s.", table.concat(parts, ", "))
+end
+
+local awayFrom
+ns.OnLoad(function() awayFrom = tonumber(ns.db.lastPlayed) end)
+ns.OnEvent("PLAYER_LOGOUT", function() if ns.db then ns.db.lastPlayed = GetServerTime() end end)
+table.insert(ns.OnGuildReady, function()
+  C_Timer.After(75, function()
+    local line = ns.AwaySummary(awayFrom)
+    awayFrom = nil
+    if line then ns.Say(line) end
+  end)
 end)

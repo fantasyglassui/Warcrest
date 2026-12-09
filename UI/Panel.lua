@@ -45,6 +45,24 @@ local function onlineBadge()
   if n > 0 then return ns.TF("%d on", n) end
 end
 
+-- Hovering Guild: who's online, at max level and levelling.
+function ns.OnlineByLevel()
+  local maxLevel = ns.MaxLevel and ns.MaxLevel() or 60
+  local top, levelling = 0, 0
+  for _, m in ipairs(ns.GetRoster()) do
+    if m.online then
+      if (m.level or 0) >= maxLevel then top = top + 1 else levelling = levelling + 1 end
+    end
+  end
+  return top, levelling
+end
+
+local function onlineTip()
+  local top, levelling = ns.OnlineByLevel()
+  if top + levelling == 0 then return nil end
+  return ns.TF("Online: %d at max level, %d levelling.", top, levelling)
+end
+
 local function pollBadge()
   local n = 0
   for _, p in ipairs(ns.Polls and ns.Polls() or {}) do
@@ -62,6 +80,20 @@ local function raidBadge()
   end
 end
 
+-- Loot won since you last looked at the Loot history.
+function ns.NewLootCount()
+  local seen = tonumber(ns.db.lootSeen) or 0
+  local n = 0
+  for _, l in ipairs(ns.LootHistory and ns.LootHistory() or {}) do if l.t > seen then n = n + 1 end end
+  return n
+end
+
+local function lootBadge()
+  if not ns.db.lootSeen then return end -- the first look sets where "new" starts
+  local n = ns.NewLootCount()
+  if n > 0 then return ns.TF("%d new", n), "accent" end
+end
+
 -- A Wanted player spotted in the last 10 minutes.
 local function wantedBadge()
   local now = GetServerTime()
@@ -73,7 +105,7 @@ end
 local SECTIONS = {
   { id = "home", title = "Home", icon = "home", items = { { tab = "home" } } },
   { group = "Guild" },
-  { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, items = {
+  { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, badgeTip = onlineTip, items = {
     { tab = "roster", label = "Roster" }, { tab = "profiles", label = "Profiles" },
     { tab = "crafters", label = "Crafters" }, { tab = "groups", label = "Groups" },
     { tab = "partners", label = "Levelling" },
@@ -83,7 +115,7 @@ local SECTIONS = {
     { tab = "calendar", label = "Calendar" }, { tab = "worldbuffs", label = "World buffs" } } },
   { group = "Raids & loot" },
   { id = "raids", title = "Raids", icon = "raids", badge = raidBadge, items = { { tab = "raids" } } },
-  { id = "loot", title = "Loot", icon = "dkp", items = {
+  { id = "loot", title = "Loot", icon = "dkp", badge = lootBadge, items = {
     { tab = "dkp", view = "standings", label = "Standings" }, { tab = "dkp", view = "loot", label = "Loot history" },
     { tab = "dkp", view = "changes", label = "All changes" }, { tab = "wishlist", label = "Wishlist" } } },
   { group = "PvP & glory" },
@@ -187,6 +219,8 @@ local function ShowSection(s, i)
   end
   section, item = s, i
   local t, it = currentTab()
+  -- Looking at the loot history: everything won so far is seen.
+  if (t.id == "dkp" and it.view == "loot") or not ns.db.lootSeen then ns.db.lootSeen = GetServerTime() end
   ns.db.lastTab, ns.db.lastSection, ns.db.lastItem = t.id, s.id, i -- reopen here next time
   for _, x in ipairs(UI.tabs) do x.page:SetShown(x == t) end
   if it.view and t.view then t.view:Pick(it.view) end
@@ -261,6 +295,17 @@ local function MakeNavButton(parent, s)
     PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB)
     ShowSection(s, s == section and item or 1)
   end)
+  if s.badgeTip then
+    b:SetScript("OnEnter", function(self)
+      local tip = s.badgeTip()
+      if not tip then return end
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:SetText(ns.T(s.title))
+      GameTooltip:AddLine(tip, 1, 1, 1, true)
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  end
   return b
 end
 
@@ -339,9 +384,10 @@ local function CreatePanel()
   -- Resizable from the corner, back to the size it was left at.
   panel:SetResizable(true)
   panel:SetResizeBounds(WIDTH, HEIGHT, MAX_WIDTH, MAX_HEIGHT)
-  panel:SetSize(math.max(WIDTH, math.min(MAX_WIDTH, ns.db.panelWidth or WIDTH)),
-    math.max(HEIGHT, math.min(MAX_HEIGHT, ns.db.panelHeight or HEIGHT)))
-  panel:SetScale(ns.db.panelScale or 1)
+  local st = ns.SizeStore()
+  panel:SetSize(math.max(WIDTH, math.min(MAX_WIDTH, st.panelWidth or WIDTH)),
+    math.max(HEIGHT, math.min(MAX_HEIGHT, st.panelHeight or HEIGHT)))
+  panel:SetScale(st.panelScale or 1)
   panel:Hide()
   tinsert(UISpecialFrames, "WarcrestPanel") -- Escape closes it
   UI.Fill(panel, C.window)
@@ -432,7 +478,8 @@ local function CreatePanel()
   grip:SetScript("OnMouseDown", function() panel:StartSizing("BOTTOMRIGHT") end)
   grip:SetScript("OnMouseUp", function()
     panel:StopMovingOrSizing()
-    ns.db.panelWidth, ns.db.panelHeight = math.floor(panel:GetWidth() + 0.5), math.floor(panel:GetHeight() + 0.5)
+    local size = ns.SizeStore()
+    size.panelWidth, size.panelHeight = math.floor(panel:GetWidth() + 0.5), math.floor(panel:GetHeight() + 0.5)
   end)
 
   -- One page per tab. In sections with views, pages start under the row of views.
@@ -484,17 +531,49 @@ local function CreatePanel()
   ShowSection(s or SECTIONS[1], i or 1)
 end
 
+-- Where the window's size is kept: for the account, or (/wc size mine) for
+-- this character alone.
+function ns.SizeStore()
+  local db = ns.db
+  if not db.sizePerChar then return db end
+  db.charSizes = db.charSizes or {}
+  local k = ns.Key(UnitName("player") or "")
+  db.charSizes[k] = db.charSizes[k] or {}
+  return db.charSizes[k]
+end
+
+-- /wc size mine | shared: keep the window size for this character, or share it.
+function ns.SetSizePerCharacter(on)
+  local db = ns.db
+  if on and not db.sizePerChar then
+    local cur = { panelWidth = db.panelWidth, panelHeight = db.panelHeight, panelScale = db.panelScale }
+    db.sizePerChar = true
+    local mine = ns.SizeStore()
+    if next(mine) == nil then for k, v in pairs(cur) do mine[k] = v end end
+  elseif not on then
+    db.sizePerChar = nil
+  end
+  local st = ns.SizeStore()
+  if panel then
+    panel:SetSize(math.max(WIDTH, math.min(MAX_WIDTH, st.panelWidth or WIDTH)),
+      math.max(HEIGHT, math.min(MAX_HEIGHT, st.panelHeight or HEIGHT)))
+  end
+  ns.SetPanelScale(st.panelScale or 1)
+  ns.Say(on and ns.T("This character now keeps its own window size.") or ns.T("The window size is shared by all your characters again."))
+end
+
 -- Window size setting: scales the guild window and its pop-ups (text and all).
 function ns.SetPanelScale(scale)
   scale = math.max(MIN_SCALE, math.min(MAX_SCALE, scale or 1))
-  ns.db.panelScale = scale
+  ns.SizeStore().panelScale = scale
   if panel then panel:SetScale(scale) end
   for _, w in ipairs(UI.windows) do w:SetScale(scale) end
 end
 
 -- Back to the normal size, in the middle of the screen.
 function ns.ResetPanelSize()
-  ns.db.panelWidth, ns.db.panelHeight = nil, nil
+  local st = ns.SizeStore()
+  st.panelWidth, st.panelHeight = nil, nil
   ns.SetPanelScale(1)
   if panel then
     panel:SetSize(WIDTH, HEIGHT)
@@ -525,11 +604,11 @@ end
 function refreshNow()
   refreshQueued = false
   lastRefresh = GetTime()
-  if ns.RefreshPlayerCard then ns.RefreshPlayerCard() end
+  if ns.RefreshPlayerCard then ns.Guarded("player card", ns.RefreshPlayerCard) end
   if not (panel and panel:IsShown()) then return end
   UpdateTabVisibility()
   local t, it = currentTab()
-  if t and t.refresh then t.refresh(t.page) end
+  if t and t.refresh then ns.Guarded("page " .. tostring(t.id), t.refresh, t.page) end
   -- A view picked from the section's switch: the tab's own switch isn't needed.
   if it.view and t.view then t.view:Hide() end
   setHeader()

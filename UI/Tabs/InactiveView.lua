@@ -18,6 +18,7 @@ local SIDE_X = TABLE_W + 14
 local SIDE_W = 740 - SIDE_X
 local INNER = SIDE_W - 28
 local days = 30
+local rankFilter -- a rank index, or nil for every rank
 
 local function ago(d)
   if d < 1 then return ns.T("today") end
@@ -32,7 +33,7 @@ end
 -- with their main: a player is only away if every one of their characters is,
 -- and their last raid counts every character. One row per player, under the
 -- main's name, with their alts in `alts`.
-function ns.InactiveMembers(minDays)
+function ns.InactiveMembers(minDays, rankIndex)
   local players = {} -- main key -> { main member or first character seen, chars = { member, ... } }
   for _, m in ipairs(ns.GetRoster()) do
     local main = ns.MainOf and ns.MainOf(ns.Ambiguate(m.name, "short")) or ns.Ambiguate(m.name, "short")
@@ -50,7 +51,7 @@ function ns.InactiveMembers(minDays)
       if ns.Key(m.name) == ns.Key(p.mainName) then head = m end
     end
     head = head or p.chars[1]
-    if away >= minDays then
+    if away >= minDays and (rankIndex == nil or head.rankIndex == rankIndex) then
       local alts = {}
       for _, m in ipairs(p.chars) do
         if m ~= head then alts[#alts + 1] = ns.Ambiguate(m.name, "short") end
@@ -69,8 +70,8 @@ function ns.InactiveMembers(minDays)
 end
 
 -- The list as text for Discord: one line per player.
-function ns.InactiveText(minDays)
-  local list = ns.InactiveMembers(minDays)
+function ns.InactiveText(minDays, rankIndex)
+  local list = ns.InactiveMembers(minDays, rankIndex)
   local out = { ns.TF("Away for %d days or more (%d):", minDays, #list) }
   for _, it in ipairs(list) do
     local line = ("- %s (%s, %s) %s"):format(it.name, it.rank or "", tostring(it.level or ""), ns.TF("away %s", ago(it.days)))
@@ -139,13 +140,20 @@ function M.Build(page)
   M.countLabel = UI.Label(side, "", "MutedSmall")
   M.countLabel:SetPoint("TOPLEFT", 14, -112)
   M.countLabel:SetWidth(INNER)
+  M.rank = UI.Dropdown(side, INNER, { { false, "Every rank" } }, function(v)
+    rankFilter = v or nil
+    ns.RefreshPanel()
+  end)
+  M.rank:SetHeight(24)
+  M.rank:SetPoint("TOPLEFT", 14, -136)
+  UI.Tooltip(M.rank, "Rank", "Only list members of one rank.")
   M.ranks = UI.Label(side, "", "Small")
-  M.ranks:SetPoint("TOPLEFT", 14, -140)
+  M.ranks:SetPoint("TOPLEFT", 14, -172)
   M.ranks:SetWidth(INNER)
   M.ranks:SetSpacing(3)
   M.copy = UI.Button(side, "Copy for Discord", INNER, "primary")
   M.copy:SetHeight(26)
-  M.copy:SetScript("OnClick", function() ns.ShowRecapCopy(ns.InactiveText(days)) end)
+  M.copy:SetScript("OnClick", function() ns.ShowRecapCopy(ns.InactiveText(days, rankFilter)) end)
   UI.Tooltip(M.copy, "Copy for Discord", "The list as text you can paste in Discord or a spreadsheet.")
   local tip = UI.Label(side, "Players who haven't logged in on any of their characters for the time picked, longest gone first. "
     .. "Linked alts are listed with their main (+1, +2). Click one for their player card. To remove or demote someone, "
@@ -159,7 +167,26 @@ end
 
 function M.Refresh()
   M.days:SetValue(days)
-  local list = ns.InactiveMembers(days)
+  -- The rank picker: every rank someone away holds.
+  local all = ns.InactiveMembers(days)
+  local opts, seen = { { false, ns.T("Every rank") } }, {}
+  for _, it in ipairs(all) do
+    if it.rankIndex and not seen[it.rankIndex] then
+      seen[it.rankIndex] = true
+      opts[#opts + 1] = { it.rankIndex, it.rank }
+    end
+  end
+  table.sort(opts, function(a, b) return (a[1] or -1) < (b[1] or -1) end)
+  if rankFilter ~= nil and not seen[rankFilter] then rankFilter = nil end
+  M.rank.options = opts
+  for i, o in ipairs(opts) do
+    if (o[1] or nil) == rankFilter then M.rank.index = i; M.rank.value = o[1]; M.rank:SetText(o[2]) end
+  end
+  local list = all
+  if rankFilter ~= nil then
+    list = {}
+    for _, it in ipairs(all) do if it.rankIndex == rankFilter then list[#list + 1] = it end end
+  end
   M.list:SetEmptyText(ns.TF("Nobody has been away for %d days or more.", days))
   M.list:SetItems(list)
   M.count:SetText(#list)
@@ -168,7 +195,7 @@ function M.Refresh()
   M.countLabel:SetText(ns.TF("of %d members", total))
   -- By rank.
   local byRank, order = {}, {}
-  for _, it in ipairs(list) do
+  for _, it in ipairs(all) do
     if not byRank[it.rank] then byRank[it.rank] = { n = 0, index = it.rankIndex }; order[#order + 1] = it.rank end
     byRank[it.rank].n = byRank[it.rank].n + 1
   end
@@ -181,8 +208,14 @@ function M.Refresh()
   M.ranks:SetText(table.concat(lines, "\n"))
 end
 
+-- Only one rank in the Inactive list (nil for every rank).
+function ns.SetInactiveRank(rankIndex)
+  rankFilter = rankIndex
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end
+
 function M.Subtitle()
-  local n = #ns.InactiveMembers(days)
+  local n = #ns.InactiveMembers(days, rankFilter)
   if n == 1 then return ns.TF("1 member away for %d days or more", days) end
   return ns.TF("%d members away for %d days or more", n, days)
 end

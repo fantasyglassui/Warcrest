@@ -51,6 +51,8 @@ Raids\Raids.lua
 Raids\Bosses.lua
 Raids\Assignments.lua
 Raids\Pulls.lua
+Raids\PullTimer.lua
+Raids\ReadyCheck.lua
 Raids\RaidPlan.lua
 Raids\DKP.lua
 Raids\Wishlist.lua
@@ -77,6 +79,8 @@ Guild\Groups.lua
 Guild\Rep.lua
 Guild\Buddies.lua
 Guild\Thanks.lua
+Guild\Quotes.lua
+Guild\Trivia.lua
 Guild\Promotions.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
@@ -95,6 +99,7 @@ UI\Panel.lua
 UI\Tabs\Home.lua
 UI\RecapPage.lua
 UI\HelpCall.lua
+UI\KillFeed.lua
 UI\AlertLog.lua
 UI\Tabs\Roster.lua
 UI\Tabs\RaidPlanView.lua
@@ -138,6 +143,7 @@ UI\Assignments.lua
 UI\RaidCheck.lua
 UI\ChatTitles.lua
 UI\TitleTooltip.lua
+UI\ItemTooltip.lua
 UI\Updates.lua
 UI\Welcome.lua
 UI\GettingStarted.lua

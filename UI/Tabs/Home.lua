@@ -12,6 +12,7 @@ local C = UI.C
 local Ambiguate = ns.Ambiguate
 
 local P = {}
+UI.HomeCards = P -- (the cards, for tests)
 local GAP = 12
 local STRIP_H = 40
 
@@ -98,6 +99,29 @@ local function BuildRaid(page)
   c.bring = UI.Label(c, "", "Small")
   c.bring:SetPoint("BOTTOMLEFT", 16, 14)
   c.bring:SetWordWrap(false)
+  -- Hover Bring for what you're short of, and who in the guild makes it.
+  c.bringHit = CreateFrame("Frame", nil, c)
+  c.bringHit:SetPoint("TOPLEFT", c.bring, "TOPLEFT")
+  c.bringHit:SetPoint("BOTTOMRIGHT", c.bring, "BOTTOMRIGHT")
+  c.bringHit:EnableMouse(true)
+  c.bringHit:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText(ns.T("Shopping list"))
+    local list = c.shopping or {}
+    local resist, school = ns.MyRaidResistance(c.shoppingFor)
+    if resist then
+      local labels = { fire = "Your fire resistance: %d", nature = "Your nature resistance: %d", frost = "Your frost resistance: %d" }
+      GameTooltip:AddLine(ns.TF(labels[school], resist), 1, 0.82, 0)
+    end
+    if #list == 0 then
+      GameTooltip:AddLine(ns.T("Your bags have the potions and elixirs on the list."), 0.7, 0.7, 0.7, true)
+    else
+      for _, it in ipairs(list) do GameTooltip:AddLine(ns.ShoppingLine(it), 1, 1, 1, true) end
+      GameTooltip:AddLine(ns.T("Counted in your bags. Type /wc bring for this list in chat."), 0.7, 0.7, 0.7, true)
+    end
+    GameTooltip:Show()
+  end)
+  c.bringHit:SetScript("OnLeave", function() GameTooltip:Hide() end)
   c.open = UI.Button(c, "Open raid", 110)
   c.open:SetHeight(26)
   c.open:SetPoint("TOPRIGHT", -14, -36)
@@ -135,6 +159,19 @@ local function BuildDKP(page)
   c.repHover:SetHeight(56)
   c.repHover:EnableMouse(true)
   UI.Tooltip(c.repHover, "Guild rep", function() return ns.RepRewardsText(me()) end)
+  -- What the big number counts.
+  c.bigHover = CreateFrame("Frame", nil, c)
+  c.bigHover:SetPoint("TOPLEFT", 10, -28)
+  c.bigHover:SetPoint("TOPRIGHT", -10, -28)
+  c.bigHover:SetHeight(110)
+  c.bigHover:EnableMouse(true)
+  UI.Tooltip(c.bigHover, function() return ns.UsesDKP() and ns.T("Your DKP") or ns.T("Your achievements") end, function()
+    if ns.UsesDKP() then
+      return ns.T("DKP earned on raid nights (on time, each hour, each boss) and from awards, minus what you've spent on loot. Place: where you stand among everyone with DKP. Attended: raid nights in the last 30 days. Click for the standings.")
+    end
+    return ns.T("Achievements you've earned, out of all there are to earn. Click to see them.")
+  end)
+  c.bigHover:SetScript("OnMouseUp", function() if c:GetScript("OnClick") then c:GetScript("OnClick")(c) end end)
   P.dkp = c
 end
 
@@ -166,6 +203,9 @@ local function BuildPoll(page)
   end
   c.empty = UI.Label(c, "", "Small")
   c.empty:SetPoint("TOPLEFT", 16, -34)
+  -- Who said today's guild quote, under it.
+  c.by = UI.Label(c, "", "MutedSmall")
+  c.by:SetPoint("TOPLEFT", c.q, "BOTTOMLEFT", 0, -8)
   P.poll = c
 end
 
@@ -206,6 +246,15 @@ local function BuildNews(page)
   c.recap:SetPoint("TOPRIGHT", -12, -10)
   c.recap:SetScript("OnClick", function() ns.ShowRecapPage(-1) end)
   UI.Tooltip(c.recap, "Weekly recap", "Last week at a glance, older weeks, and the recap as text for Discord.")
+  -- Say hello to the newest member, in guild chat, with one click.
+  c.hello = UI.Button(c, "", 190)
+  c.hello:SetHeight(22)
+  c.hello:SetPoint("BOTTOMLEFT", 14, 12)
+  c.hello:SetScript("OnClick", function(self)
+    if self.who and ns.WaveHello(self.who) then ns.RefreshPanel() end
+  end)
+  UI.Tooltip(c.hello, "Say hello", "Says hello to them in guild chat: \"Welcome to the guild, Name!\" Once each.")
+  c.hello:Hide()
   P.news = c
 end
 
@@ -285,6 +334,15 @@ end
 ------------------------------------------------------------------------
 -- The strip: officers are reminded to invite the guild when fewer than half
 -- the active members have Warcrest; otherwise your next Getting started step.
+StaticPopupDialogs["WARCREST_GUILD_TEXT"] = {
+  text = "",
+  button1 = OKAY,
+  timeout = 0,
+  whileDead = true,
+  hideOnEscape = true,
+  preferredIndex = 3,
+}
+
 local function laterButton(label, tip, onClick)
   P.strip.later:SetText(ns.T(label))
   P.strip.later:SetScript("OnClick", onClick)
@@ -311,6 +369,14 @@ local function RefreshBuddyStrip(s)
       text = ns.TF("%s is your buddy for %d more days: ask them anything.", pair.partner, pair.daysLeft)
     else
       text = ns.TF("You're %s's buddy for %d more days.", pair.partner, pair.daysLeft)
+      -- How your new member is doing: level, and when they were last on.
+      local m = ns.Member(pair.partner)
+      if m then
+        local days = math.floor(m.offlineDays or 0)
+        local seen = m.online and ns.T("online now")
+          or (days >= 1 and ns.TP(days, "last on yesterday", "last on %d days ago", days) or ns.T("on today"))
+        text = text .. "  " .. UI.Code("muted") .. ns.TF("Level %d, %s.", m.level or 0, seen) .. "|r"
+      end
     end
     if pair.minutes > 0 then text = text .. UI.Code("muted") .. "  ·  " .. ns.TF("%d min together, twice the rep", pair.minutes) .. "|r" end
     s.text:SetText(text)
@@ -340,6 +406,41 @@ local function RefreshStrip()
   end
   P.nudging = false
   if RefreshBuddyStrip(s) then return end
+  -- New here: the guild's welcome message, once.
+  local welcome = ns.UnreadWelcome and ns.UnreadWelcome()
+  if welcome then
+    s:Show()
+    s.label:SetText(ns.T("Welcome"))
+    s.text:SetText(welcome.text)
+    s.go:SetText(ns.T("Read"))
+    s.go:SetScript("OnClick", function()
+      StaticPopupDialogs.WARCREST_GUILD_TEXT.text = ns.TF("A welcome from your officers:\n\n%s", welcome.text)
+      StaticPopup_Show("WARCREST_GUILD_TEXT")
+      ns.MarkWelcomeRead()
+      ns.RefreshPanel()
+    end)
+    laterButton("Got it", "later", function() ns.MarkWelcomeRead(); ns.RefreshPanel() end)
+    return
+  end
+  -- Officers: trials ending in the next three days.
+  local ending = ns.IsAddonOfficer() and not P.trialsLater and ns.TrialsEndingSoon and ns.TrialsEndingSoon(3) or {}
+  if #ending > 0 then
+    s:Show()
+    s.label:SetText(ns.T("Trials"))
+    local first = ending[1]
+    if #ending == 1 then
+      s.text:SetText(first.left <= 0 and ns.TF("%s's trial ends today.", first.name)
+        or ns.TP(first.left, "%s's trial ends tomorrow.", "%s's trial ends in %d days.", first.name, first.left))
+    else
+      local names = {}
+      for i, t in ipairs(ending) do if i <= 4 then names[i] = t.name end end
+      s.text:SetText(ns.TF("%d trials end in the next three days: %s", #ending, table.concat(names, ", ")))
+    end
+    s.go:SetText(ns.T("Recruits"))
+    s.go:SetScript("OnClick", function() ns.OpenPanel("recruit") end)
+    laterButton("Later", "later", function() P.trialsLater = true; ns.RefreshPanel() end)
+    return
+  end
   local step = ns.NextStartedStep and ns.NextStartedStep()
   local show = step and not P.later and not ns.db.started.dismissed
   if not show and ns.ProfileIsOld() and not P.profileLater then
@@ -368,12 +469,7 @@ function ns.ProfileIsOld(now)
 end
 
 -- The next raid that hasn't finished (or tonight's raid night).
-local function nextRaid()
-  local now = time()
-  for _, e in ipairs(ns.RaidEvents()) do
-    if e.start >= now - 4 * 3600 then return e end
-  end
-end
+local function nextRaid() return ns.NextRaid() end
 
 -- Your jobs in a raid's assignments: "Boss: job" lines.
 local function myJobs(raid)
@@ -398,6 +494,7 @@ local function RefreshRaid()
   c.jobsLabel:SetText("")
   c.roles:SetText("")
   c.bring:SetText("")
+  c.shopping = nil
   c.job:Hide()
   if active then
     c.kicker:SetText(ns.Upper(ns.T("Raid night in progress")))
@@ -427,17 +524,33 @@ local function RefreshRaid()
     else
       parts[#parts + 1] = UI.Code("accent") .. ns.T("you haven't signed up") .. "|r"
     end
+    -- Not attuned for it yet (when the game can tell).
+    local att = ns.AttunementForRaid and ns.AttunementForRaid(e.title)
+    if att and not active and ns.HaveAttunement(att.key) == false then
+      parts[#parts + 1] = UI.Code("bad") .. ns.TF("you're not attuned for %s", att.short) .. "|r"
+    end
   end
   c.info:SetText(table.concat(parts, "  ·  "))
   if e then
     local counts = ns.SignupCounts(e.id)
     local roles = ns.TF("Tanks %d  ·  Healers %d  ·  DPS %d", counts.tank, counts.healer, counts.dps)
+    -- How many who accepted are attuned (when the raid needs it).
+    local attuned, accepted
+    if ns.AttunedSignups then attuned, accepted = ns.AttunedSignups(e) end
+    if attuned and accepted > 0 then roles = roles .. "  ·  " .. ns.TF("%d of %d attuned", attuned, accepted) end
     local mk = ns.RaidMakeup and ns.RaidMakeup(e.id)
     local warn = mk and mk.warnings and mk.warnings[1]
     c.roles:SetText(UI.Code("muted") .. roles .. "|r" .. (warn and ("   " .. UI.Code("warn") .. warn .. "|r") or ""))
   end
   if e and not active then
-    c.bring:SetText(UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, ns.MyRaidRole(e.id)), ", ")) .. "|r")
+    local role = ns.MyRaidRole(e.id)
+    local short = ns.ShoppingList(e.title, role)
+    c.shopping, c.shoppingFor = short, e.title
+    local text = UI.Code("muted") .. ns.TF("Bring: %s", table.concat(ns.BringList(e.title, role), ", ")) .. "|r"
+    if #short > 0 then
+      text = UI.Code("warn") .. ns.TF("%d missing", #short) .. "|r  " .. text
+    end
+    c.bring:SetText(text)
   end
   local jobs = myJobs(e and e.title or (active and active.title))
   if #jobs == 0 and e then
@@ -501,7 +614,28 @@ local function RefreshPoll()
   local poll
   for _, p in ipairs(ns.Polls()) do if p.open then poll = p break end end
   for _, b in ipairs(c.opts) do b:Hide() end
+  c.by:SetText("")
+  if c.q.SetMaxLines then c.q:SetMaxLines(2) end
   if not poll then
+    -- No poll open: today's guild quote, when officers have pinned some.
+    local q = ns.QuoteOfTheDay and ns.QuoteOfTheDay()
+    if q then
+      c.kicker:SetText(ns.Upper(ns.T("Guild quote")))
+      if c.q.SetMaxLines then c.q:SetMaxLines(4) end
+      c.q:SetText("\"" .. q.text .. "\"")
+      c.by:SetText("- " .. q.who)
+      c.empty:Hide()
+      return
+    end
+    -- Or a fun fact from the guild's own history.
+    local fact = ns.TriviaOfTheDay and ns.TriviaOfTheDay()
+    if fact then
+      c.kicker:SetText(ns.Upper(ns.T("Did you know?")))
+      if c.q.SetMaxLines then c.q:SetMaxLines(3) end
+      c.q:SetText(fact)
+      c.empty:Hide()
+      return
+    end
     c.kicker:SetText(ns.Upper(ns.T("Polls")))
     c.q:SetText("")
     c.empty:SetText(ns.T("No open polls."))
@@ -622,7 +756,12 @@ function ns.HomeNews()
     if a.t < since or i > 20 then break end
     local def = ns.Achievement(a.id)
     if def then
-      items[#items + 1] = { t = a.t, text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r") }
+      local text = ns.TF("%s earned %s", a.name, UI.Code("accent") .. ns.T(def.name) .. "|r")
+      -- A new title in the last three days: say so.
+      if def.title and GetServerTime() - a.t < 3 * 86400 then
+        text = ns.TF("%s earned the title %s", a.name, UI.Code("accent") .. ns.T(def.title) .. "|r")
+      end
+      items[#items + 1] = { t = a.t, text = text }
     end
   end
   -- World buffs dropped in the last hour (short names: the card is narrow).
@@ -649,8 +788,31 @@ function ns.HomeNews()
   return items
 end
 
+-- The newest member (in the last three days) you haven't said hello to.
+function ns.HelloCandidate()
+  local waved = ns.db.waved or {}
+  for _, n in ipairs(ns.NewMembers and ns.NewMembers(3) or {}) do
+    if not waved[ns.Key(n.name)] then return n.name end
+  end
+end
+
+-- Say hello to a new member in guild chat (from a click).
+function ns.WaveHello(name)
+  if not name then return false end
+  ns.db.waved = ns.db.waved or {}
+  ns.db.waved[ns.Key(name)] = GetServerTime()
+  ns.SendChat(ns.TF("Welcome to the guild, %s!", Ambiguate(name, "short")), "GUILD")
+  return true
+end
+
 local function RefreshNews()
   local c = P.news
+  local hello = ns.HelloCandidate()
+  c.hello.who = hello
+  c.hello:SetShown(hello ~= nil)
+  if hello then
+    c.hello:SetText(ns.TF("Say hello to %s", hello))
+  end
   if RefreshLastWeek(c) then return end
   c:SetScript("OnClick", nil)
   c.kicker:SetText(ns.Upper(ns.T("Guild news")))

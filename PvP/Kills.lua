@@ -379,6 +379,15 @@ local KILL_JOKES = {
   vendetta = "%s Holds a Grudge, and %s just found out in %s",
 }
 
+-- How a kill alert reads with a title (the title chooser's preview).
+function ns.KillPreview(name, titleId, titleText)
+  local joke = titleId and KILL_JOKES[titleId]
+  local zone = ns.T("Duskwood")
+  if joke then return ns.TF(joke, name, "Grak", zone) end
+  local who = titleText and titleText ~= "" and (name .. " " .. titleText) or name
+  return ns.TF("%s killed %s in %s", who, "Grak", zone)
+end
+
 function ns.DescribeKill(k, titled)
   local kb = ns.KillingBlow(k)
   local line
@@ -549,6 +558,7 @@ function ns.MergeKill(k)
   end
   ns.InsertSorted(ns.db.killLog, k, MAX_LOG)
   if ns.OnHistoryChanged then ns.OnHistoryChanged() end
+  if ns.CheckKillMilestone then ns.CheckKillMilestone(k) end
   return true
 end
 
@@ -636,6 +646,37 @@ table.insert(ns.OnGuildReady, function()
   C_Timer.After(90, announceChampion)
   C_Timer.NewTicker(5 * 60, announceChampion) -- online when the month turns over
 end)
+
+-- Kill milestones: a banner for the guild's 100th, 500th and 1,000th kill of
+-- the month. Each is shown once; kills caught up from guildmates later (more
+-- than 10 minutes old) count quietly.
+local MILESTONES = { 100, 500, 1000 }
+local MILESTONE_FRESH = 600
+function ns.CheckKillMilestone(k)
+  if not (ns.db and k) then return end
+  local fromT, toT, _, monthKey = ns.MonthRange(0)
+  if k.t < fromT or k.t >= toT then return end
+  ns.db.killMilestones = ns.db.killMilestones or {}
+  local done = tonumber(ns.db.killMilestones[monthKey]) or 0
+  if done >= MILESTONES[#MILESTONES] then return end
+  local count = #ns.QueryKills("all", fromT, toT)
+  local reached
+  for _, m in ipairs(MILESTONES) do
+    if count >= m and m > done then reached = m end
+  end
+  if not reached then return end
+  ns.db.killMilestones[monthKey] = reached
+  if GetServerTime() - k.t > MILESTONE_FRESH then return end
+  local who = ns.KillingBlow(k)
+  local text = ns.TF("The guild's %s kill this month!", ns.Ordinal(reached))
+  if who then text = text .. " " .. ns.TF("%s made it, on %s in %s.", who, k.victim, k.zone or "?") end
+  ns.Notify(KILL_ICON .. " |cffd4af37" .. text .. "|r", nil, nil, nil, "champion")
+end
+
+-- 100 -> "100th" (in your language).
+function ns.Ordinal(n)
+  return ns.TF("%sth", ns.Number(n))
+end
 
 -- Top Head Hunters: ranked by killing blows, then assists.
 function ns.KillStats(kills, n)

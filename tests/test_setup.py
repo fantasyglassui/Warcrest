@@ -29,7 +29,7 @@ def test_getting_started_ticks_itself_off():
     ready(guild)
     bob = guild["Bob"]
     done, n, total = bob.ns.StartedSteps()
-    assert (n, total) == (0, 5)
+    assert (n, total) == (0, 6)
     bob.ns.OpenPanel("roster")
     ev = guild["Alice"].ns.CreateRaid("Molten Core", bob.lua.eval("time()") + 86400, "")
     guild.run(3)
@@ -42,9 +42,15 @@ def test_getting_started_ticks_itself_off():
     assert bob.ns.db.started.signup        # stays done, even if the raid goes
     w = bob.lua.eval("WarcrestGettingStarted")
     bob.ns.RefreshGettingStarted()
-    assert w.rows[5].primary.IsShown(w.rows[5].primary)     # the one left is highlighted
+    assert w.rows[5].primary.IsShown(w.rows[5].primary)     # the next one left is highlighted
     assert not w.rows[1].button.IsShown(w.rows[1].button)
     assert not w.setup.IsShown(w.setup)                      # members: no guild setup
+    # Thanking a guildmate is the sixth step.
+    assert not done.thanks
+    bob.ns.Thank("Alice", "a carry")
+    guild.run(2)
+    done, n, _ = bob.ns.StartedSteps()
+    assert done.thanks and n == 5
     assert not bob.errors()
 
 

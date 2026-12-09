@@ -100,6 +100,9 @@ function ns.ShowRecapPage(offset)
   for i, box in ipairs(page.stats) do box.n:SetText(ns.Number(numbers[i])) end
   local lines = ns.RecapLines(r)
   if #lines == 0 then lines = { UI.Code("muted") .. ns.T("A quiet week: no kills, raids or loot.") .. "|r" } end
+  -- Your own week first, in gold (it isn't in the text for Discord).
+  local mine = ns.RecapMine(r)
+  if mine then table.insert(lines, 1, UI.Code("accent") .. mine .. "|r") end
   for i, l in ipairs(page.lines) do l:SetText(lines[i] or "") end
   UI.SetEnabled(page.prev, offset > -MAX_BACK)
   UI.SetEnabled(page.next, offset < 0)

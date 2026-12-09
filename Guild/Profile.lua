@@ -28,10 +28,23 @@ function ns.PlayerProfile(name)
   local monthFrom, monthTo = ns.MonthRange(0)
   p.kills, p.monthKills, p.assists = 0, 0, 0
   local victims, victimNames = {}, {}
+  local mates, mateNames = {}, {} -- who they kill alongside most
   for _, k in ipairs(ns.db.killLog or {}) do
     if not ns.KillHidden(k) then
+      local there = false
+      for _, n in ipairs(k.killers) do if ns.Key(n) == key then there = true break end end
+      if there then
+        for _, n in ipairs(k.killers) do
+          local nk = ns.Key(n)
+          if nk ~= key then
+            mates[nk] = (mates[nk] or 0) + 1
+            mateNames[nk] = Ambiguate(n, "short")
+          end
+        end
+      end
       if ns.Key(ns.KillingBlow(k)) == key then
         p.kills = p.kills + 1
+        if not p.firstKill or k.t < p.firstKill.t then p.firstKill = k end
         if k.t >= monthFrom and k.t < monthTo then p.monthKills = p.monthKills + 1 end
         local v = ns.Key(k.victim)
         victims[v] = (victims[v] or 0) + 1
@@ -44,6 +57,7 @@ function ns.PlayerProfile(name)
     end
   end
   p.favorite, p.favoriteCount = most(victims, victimNames)
+  p.partner, p.partnerCount = most(mates, mateNames)
 
   p.deaths = 0
   local killers, killerNames = {}, {}

@@ -2,7 +2,8 @@
   Warcrest
   Player card: one guild member at a glance. Their profile (spec, when they
   play, birthday), PvP this month and overall, streaks, nemesis, DKP,
-  attendance and recent loot. Opened by clicking a
+  attendance and recent loot, and a showcase of their rarest achievements.
+  Opened by clicking a
   name on the Roster, Kills, DKP or Raids tabs, or with /warcrest card Name.
 ]]
 
@@ -11,9 +12,9 @@ local Ambiguate = ns.Ambiguate
 local UI = ns.UI
 local C = UI.C
 
-local WIDTH, HEIGHT = 420, 598
+local WIDTH, HEIGHT = 420, 616
 local REP_H = 30 -- the guild rep line and its bar
-local DOWN = 82 + REP_H -- room for the rep and the profile under the name
+local DOWN = 100 + REP_H -- room for the rep and the profile under the name
 local card -- the window
 local shownName
 
@@ -90,7 +91,7 @@ local function Build()
 
   -- What they've told the guild about themselves.
   f.profile = {}
-  for i = 1, 4 do
+  for i = 1, 5 do
     local fs = UI.Label(f, "", "Small")
     fs:SetPoint("TOPLEFT", 16, -104 - REP_H - (i - 1) * 18)
     fs:SetWidth(inner)
@@ -102,6 +103,13 @@ local function Build()
   Section(f, "PvP", -104 - DOWN)
   f.monthKills = Tile(f, 16, -124 - DOWN, tileW, "This month")
   f.kills = Tile(f, 16 + (tileW + 8), -124 - DOWN, tileW, "All time")
+  -- Hover: their first recorded kill.
+  f.kills:EnableMouse(true)
+  UI.Tooltip(f.kills, "All time", function()
+    local k = f.firstKill
+    if not k then return ns.T("Killing blows on enemy players, as far back as the guild's record goes.") end
+    return ns.TF("First recorded kill: %s in %s, %s.", k.victim or "?", k.zone or "?", ns.Date("%b %d, %Y", k.t))
+  end)
   f.assists = Tile(f, 16 + 2 * (tileW + 8), -124 - DOWN, tileW, "Assists")
   f.deaths = Tile(f, 16 + 3 * (tileW + 8), -124 - DOWN, tileW, "Deaths")
   f.pvpLines = UI.Label(f, "", "Small")
@@ -147,7 +155,17 @@ local function Build()
     f:Hide()
     ns.ShowAchievements(name)
   end)
-  UI.Tooltip(f.achievements, "Achievements", "Opens their achievements in the guild window.")
+  UI.Tooltip(f.achievements, "Achievements", function()
+    local n = shownName and ns.TitleCount and ns.TitleCount(shownName) or 0
+    local text = ns.T("Opens their achievements in the guild window.")
+    if n > 0 then text = text .. "\n" .. ns.TP(n, "1 title earned.", "%d titles earned.", n) end
+    -- Compared with yours.
+    if shownName and not ns.IsMe(shownName) and ns.CompareAchievements then
+      local both, theirs, mine = ns.CompareAchievements(shownName, UnitName("player"))
+      text = text .. "\n" .. ns.TF("You both have %d. They have %d you don't; you have %d they don't.", both, theirs, mine)
+    end
+    return text
+  end)
 
   -- A shout-out: thank them for a carry, a craft or a hand in a fight.
   f.thank = UI.Button(f, "Say thanks", 120)
@@ -307,6 +325,18 @@ local function fill(p)
         or ns.TF("Grouped with you: %s in all", ns.DurationText(all))
     end
   end
+  -- Mentor: new members they saw through their first two weeks as a buddy.
+  local mentored = ns.MentoredBy and ns.MentoredBy(p.name) or {}
+  if #mentored > 0 then
+    extra[#extra + 1] = UI.Code("accent") .. ns.TP(#mentored, "Mentor of 1 new member", "Mentor of %d new members", #mentored)
+      .. "|r" .. UI.Code("muted")
+  end
+  -- Seasons they topped the guild's rep in.
+  local seasons = ns.SeasonChampionships and ns.SeasonChampionships(p.name) or {}
+  if #seasons > 0 then extra[#extra + 1] = UI.Code("accent") .. ns.TF("Season champion: %s", seasons[1]) .. "|r" .. UI.Code("muted") end
+  -- Their last promotion, from the officer log.
+  local promo = m and ns.LastPromotion and ns.LastPromotion(p.name)
+  if promo then extra[#extra + 1] = ns.TF("Promoted to %s on %s", promo.rank, ns.Date("%b %d", promo.t)) end
   local since = m and ns.MemberSince and ns.MemberSince(p.name)
   if since then extra[#extra + 1] = ns.T("Member since") .. " " .. ns.Date("%b %Y", since) end
   local events = ns.EventsAttended and ns.EventsAttended(p.name, 30) or 0
@@ -315,15 +345,47 @@ local function fill(p)
   if helped > 0 then extra[#extra + 1] = ns.TP(helped, "answered a call for help", "answered %d calls for help", helped) end
   -- Shout-outs from guildmates.
   local thanks = ns.ThanksFor and ns.ThanksFor(p.name) or {}
-  if #thanks > 0 and #plines < 4 then
+  if #thanks > 0 and #plines < 5 then
     plines[#plines + 1] = UI.Code("accent") .. ns.TP(#thanks, "Thanked once", "Thanked %d times", #thanks) .. "|r"
       .. UI.Code("muted") .. "  ·  " .. ns.ThanksText(thanks[1]) .. "|r"
   end
-  if #extra > 0 and #plines < 4 then plines[#plines + 1] = UI.Code("muted") .. table.concat(extra, "  ·  ") .. "|r" end
+  -- Their showcase: the rarest achievements they've earned in the guild.
+  local rare = ns.RarestAchievements and ns.RarestAchievements(p.name, 3) or {}
+  if #rare > 0 and #plines < 5 then
+    -- As many as fit on the line (longer languages may fit fewer).
+    local probe, line = f.profile[5], nil
+    for n = #rare, 1, -1 do
+      local names = {}
+      for i = 1, n do names[i] = UI.Code("text") .. ns.T(rare[i].name) .. "|r" end
+      line = ns.TF("Rarest: %s", table.concat(names, UI.Code("muted") .. ", |r"))
+      probe:SetText(line)
+      local w = (probe.GetUnboundedStringWidth and tonumber(probe:GetUnboundedStringWidth())) or probe:GetStringWidth()
+      if w <= WIDTH - 32 then break end
+    end
+    plines[#plines + 1] = line
+  end
+  -- The small facts, as many to a line as fit (longer languages need more lines).
+  local probe, cur = f.profile[5], {}
+  local function width(text)
+    probe:SetText(text)
+    return (probe.GetUnboundedStringWidth and tonumber(probe:GetUnboundedStringWidth())) or probe:GetStringWidth()
+  end
+  for _, e in ipairs(extra) do
+    if #plines >= 5 then break end
+    local try = cur[1] and (table.concat(cur, "  ·  ") .. "  ·  " .. e) or e
+    if cur[1] and width(try) > WIDTH - 32 then
+      plines[#plines + 1] = UI.Code("muted") .. table.concat(cur, "  ·  ") .. "|r"
+      cur = { e }
+    else
+      cur[#cur + 1] = e
+    end
+  end
+  if cur[1] and #plines < 5 then plines[#plines + 1] = UI.Code("muted") .. table.concat(cur, "  ·  ") .. "|r" end
   for i, fs in ipairs(f.profile) do fs:SetText(plines[i] or "") end
 
   f.monthKills.number:SetText(p.monthKills)
   f.kills.number:SetText(p.kills)
+  f.firstKill = p.firstKill
   f.assists.number:SetText(p.assists)
   f.deaths.number:SetText(p.deaths)
   local lines = {}
@@ -342,6 +404,11 @@ local function fill(p)
   else
     lines[#lines + 1] = ns.T("Most killed: nobody yet")
   end
+  -- Who they fight alongside most (kills they both had a hand in).
+  if p.partner then
+    lines[#lines + 1] = ns.TP(p.partnerCount, "Fights alongside: %s, 1 kill together", "Fights alongside: %s, %d kills together",
+      col("text", p.partner), p.partnerCount)
+  end
   f.pvpLines:SetText(table.concat(lines, "\n"))
 
   f.dkp.number:SetText(ns.UsesDKP() and p.dkp or "-")
@@ -357,6 +424,15 @@ local function fill(p)
       kills = kills .. " " .. ns.TF(p.bossFirsts == 1 and "(1 guild first)" or "(%d guild firsts)", p.bossFirsts)
     end
     loot[#loot + 1] = kills
+  end
+  -- Raid nights in a row.
+  local inARow = ns.AttendanceStreak and ns.AttendanceStreak(p.name) or 0
+  if inARow >= 2 then
+    if #loot > 0 then
+      loot[#loot] = loot[#loot] .. "  ·  " .. ns.TF("%s raid nights in a row", col("text", inARow))
+    else
+      loot[#loot + 1] = ns.TF("%s raid nights in a row", col("text", inARow))
+    end
   end
   -- Attunements and keys, when their addon has shared them.
   local set = ns.AttunementsOf and ns.AttunementsOf(p.name)

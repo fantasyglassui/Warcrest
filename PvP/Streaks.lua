@@ -164,6 +164,18 @@ local function ago(seconds)
   return m == 1 and ns.T("a minute ago") or ns.TF("%d minutes ago", m)
 end
 
+-- Whether the guild killed an enemy in the 30 minutes before a time (so the
+-- guildmate they killed then was them paying us back: a feud). except: a kill to skip.
+function ns.FeudBefore(enemy, t, except)
+  local key = ns.Key(Ambiguate(enemy or "", "short"))
+  for _, k in ipairs(ns.db.killLog or {}) do
+    if k ~= except and k.t < t and t - k.t <= REVENGE_WINDOW and ns.Key(Ambiguate(k.victim or "", "short")) == key then
+      return true
+    end
+  end
+  return false
+end
+
 -- A guild member just got a kill (called once it's in the kill log).
 function ns.OnLiveKill(k)
   local killer = ns.KillingBlow(k)
@@ -188,6 +200,8 @@ function ns.OnLiveKill(k)
         text = ns.TF("Revenge! %s killed %s, who killed %s %s.", titled(killer), k.victim,
           Ambiguate(avenged.who, "short"), ago(k.t - avenged.t))
       end
+      -- A feud: we'd killed them shortly before they got our guildmate.
+      if ns.FeudBefore(k.victim, avenged.t, k) then text = text .. " " .. ns.T("The feud goes on.") end
       ns.Notify(ns.KILL_ICON .. " " .. REVENGE_COLOR .. text .. "|r", REVENGE_COLOR .. text .. "|r", nil, nil, "revenge", nil, killer)
     end
   end

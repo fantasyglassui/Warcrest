@@ -75,3 +75,14 @@ def test_recent_alerts_window():
     assert alice.lua.eval("WarcrestAlertLog:IsShown()")
     alice.ns.OpenPanel("settings", "alerts")
     assert not alice.errors()
+
+
+def test_did_you_mean():
+    from harness import Guild as G
+    guild = G([("Alice", 1)])
+    a = guild["Alice"]
+    assert a.ns.ClosestCommand("wishlsit") == "wishlist"
+    assert a.ns.ClosestCommand("kils") == "kills"
+    assert a.ns.ClosestCommand("xyzzyq") is None
+    a.run('SlashCmdList.WARCREST("acheivements")')
+    assert any("Did you mean /wc achievements?" in x for x in a.said())

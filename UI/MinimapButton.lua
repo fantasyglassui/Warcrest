@@ -60,7 +60,22 @@ local function showTooltip(self)
   else
     GameTooltip:AddLine(ns.T("Ctrl-click: call for help"), 1, 0.45, 0.4)
   end
+  local muted = ns.SoundsMutedFor and ns.SoundsMutedFor()
+  if muted then
+    GameTooltip:AddLine(ns.TF("Sounds muted for %d more min. Shift-right-click: sounds back on", math.ceil(muted / 60)), 1, 0.82, 0)
+  else
+    GameTooltip:AddLine(ns.T("Shift-right-click: mute sounds for 10 minutes"), 1, 1, 1)
+  end
   GameTooltip:AddLine("Drag to move", 0.6, 0.6, 0.6)
+  -- The last few alerts, newest first.
+  local recent = ns.RecentAlerts and ns.RecentAlerts() or {}
+  if #recent > 0 then
+    GameTooltip:AddLine(" ")
+    GameTooltip:AddLine(ns.T("Last alerts:"), 0.6, 0.6, 0.6)
+    for i = 1, math.min(3, #recent) do
+      GameTooltip:AddLine(ns.Date("%H:%M", recent[i].t) .. "  " .. recent[i].text, 1, 1, 1, true)
+    end
+  end
   GameTooltip:Show()
 end
 
@@ -98,6 +113,15 @@ local function create()
       if ns.MyHelpCall() then ns.ShowHelpWindow()
       elseif open and not ns.IsMe(open.who) then ns.AnswerHelpCall(open.id)
       else ns.CallForHelp() end
+    elseif mouseButton == "RightButton" and IsShiftKeyDown() then
+      -- A quick mute, or sounds back on.
+      if ns.SoundsMutedFor() then
+        ns.db.soundMutedUntil = nil
+        ns.Say(ns.T("Alert sounds are back on."))
+      else
+        ns.MuteSoundsFor(600)
+        ns.Say(ns.T("Alert sounds muted for 10 minutes. Shift-right-click the minimap button to bring them back sooner."))
+      end
     elseif mouseButton == "RightButton" then
       ns.OpenPanel(SETTINGS_TAB)
     elseif IsShiftKeyDown() then

@@ -79,6 +79,28 @@ function ns.BountyClaimTimes(name)
   return out
 end
 
+-- Bounty suggestions for officers: Wanted players who killed the most
+-- guildmates in the last 7 days, without an open bounty on them already.
+-- { { name, count } }, most first.
+function ns.BountySuggestions(n)
+  local since, by, names = GetServerTime() - 7 * 86400, {}, {}
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.killer and d.killer ~= "" and d.t >= since then
+      local short = Ambiguate(d.killer, "short")
+      local k = ns.Key(short)
+      if ns.WantedInfo(short) and not ns.BountyOn(short) then
+        by[k] = (by[k] or 0) + 1
+        names[k] = short
+      end
+    end
+  end
+  local out = {}
+  for k, c in pairs(by) do out[#out + 1] = { name = names[k], count = c } end
+  table.sort(out, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.name < b.name end)
+  while #out > (n or 5) do table.remove(out) end
+  return out
+end
+
 ------------------------------------------------------------------------
 -- Placing and withdrawing (officers)
 ------------------------------------------------------------------------

@@ -79,10 +79,26 @@ local function RefreshDetail(r)
 
   local p = ns.TrialProgress(r)
   if p then
-    local col = p.over and "warn" or "text"
-    d.trial:SetText(UI.Code(col) .. ns.TF("Trial: day %d of %d", math.min(p.days, p.length), p.length) .. "|r  ·  "
-      .. ns.TF("%d raid nights, %d events attended", p.nights, p.events)
-      .. (p.over and ("\n" .. UI.Code("warn") .. ns.T("The trial is over: set them to Joined or Declined.") .. "|r") or ""))
+    -- The checklist: done in green, still to do greyed. Three lines at most
+    -- (the note is below), so a finished trial only gets its count.
+    local list, done = ns.TrialChecklist(r), 0
+    local parts, todo = {}, {}
+    for _, c in ipairs(list) do
+      if c.done then done = done + 1 else todo[#todo + 1] = UI.Code("faint") .. ns.T(c.label) .. "|r" end
+      parts[#parts + 1] = UI.Code(c.done and "good" or "faint") .. ns.T(c.label) .. "|r"
+    end
+    local count = ns.TF("Checklist %d of %d:", done, #list):gsub("%s*:%s*$", "")
+    if p.over then
+      d.trial:SetText(UI.Code("warn") .. ns.TF("Trial: day %d of %d", math.min(p.days, p.length), p.length) .. "  ·  "
+        .. ns.T("The trial is over: set them to Joined or Declined.") .. "|r\n" .. count)
+    else
+      local head = ns.TF("Trial: day %d of %d", p.days, p.length) .. "  ·  " .. count
+      for _, text in ipairs({ head .. "\n" .. table.concat(parts, UI.Code("muted") .. ", |r"),
+          head .. "\n" .. table.concat(todo, UI.Code("muted") .. ", |r") }) do
+        d.trial:SetText(text)
+        if (d.trial:GetStringHeight() or 0) <= 50 then break end
+      end
+    end
   else
     d.trial:SetText(r.status == "trial" and "" or UI.Code("muted") .. ns.T("Set them to Trial when they join, to track their trial.") .. "|r")
   end
@@ -208,18 +224,27 @@ local function Build(page)
       row.name:SetWordWrap(false)
       row.text = UI.Label(row, "", "MutedSmall")
       row.text:SetPoint("LEFT", 120, 0)
-      row.text:SetWidth(LEFT_W - 6 - 120 - 100)
+      row.text:SetWidth(LEFT_W - 6 - 120 - 206)
       row.text:SetWordWrap(false)
-      row.add = UI.Button(row, "Add", 60)
+      row.add = UI.Button(row, "Add", 80)
       row.add:SetHeight(20)
       row.add:SetPoint("RIGHT", -30, 0)
       row.add:SetScript("OnClick", function() addRecruit(row.item.name) end)
+      row.reply = UI.Button(row, "Reply", 80)
+      row.reply:SetHeight(20)
+      row.reply:SetPoint("RIGHT", row.add, "LEFT", -6, 0)
+      row.reply:SetScript("OnClick", function() ns.ReplyToJoiner(row.item.name) end)
+      UI.Tooltip(row.reply, "Reply", function() return ns.JoinReplyText() end)
       UI.RowLine(row)
+      UI.Tooltip(row, function() return Ambiguate(row.item.name, "short") end, function()
+        return "\"" .. row.item.text .. "\""
+      end)
     end,
     function(row, w)
       row.name:SetText(Ambiguate(w.name, "short"))
-      row.text:SetText(date("%H:%M", w.t) .. "  " .. w.text)
+      row.text:SetText(ns.Date("%H:%M", w.t) .. "  " .. w.text)
       row.add:SetShown(ns.Recruit(w.name) == nil)
+      UI.SetEnabled(row.reply, not w.replied)
     end, true)
   P.whispers.frame:SetPoint("TOPLEFT", wcard, "TOPLEFT", 0, -32)
   P.whispers:SetEmptyText("Players outside the guild who whisper you about joining show here.")
@@ -254,10 +279,10 @@ local function Build(page)
   d.trial:SetPoint("TOPLEFT", 14, -106)
   d.trial:SetWidth(inner)
   d.trial:SetSpacing(3)
-  d.noteLabel = UI.FieldLabel(d, "Note", 14, -142)
+  d.noteLabel = UI.FieldLabel(d, "Note", 14, -158)
   d.note = UI.EditBox(d, inner - 66, 80)
   d.note:SetHeight(26)
-  d.note:SetPoint("TOPLEFT", 14, -154)
+  d.note:SetPoint("TOPLEFT", 14, -170)
   d.saveNote = UI.Button(d, "Save", 60)
   d.saveNote:SetHeight(26)
   d.saveNote:SetPoint("LEFT", d.note, "RIGHT", 6, 0)

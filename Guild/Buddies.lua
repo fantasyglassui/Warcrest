@@ -74,6 +74,21 @@ function ns.BuddyOf(name)
   end
 end
 
+-- The new members a buddy saw through their first two weeks (and who are
+-- still in the guild): { names }, for the mentor badge on their card.
+function ns.MentoredBy(name)
+  local k, now, out = key(name), GetServerTime(), {}
+  local taken = {}
+  for _, e in ipairs(ns.LedgerEntries("BY")) do
+    local newbie = key(e.who or "")
+    if not taken[newbie] then
+      taken[newbie] = true
+      if ns.Key(e.a) == k and now - e.t >= WINDOW and ns.Member(e.who) then out[#out + 1] = Ambiguate(e.who, "short") end
+    end
+  end
+  return out
+end
+
 -- New members: joined in the last two weeks (after this version first ran), without a buddy yet.
 function ns.NewMembersWithoutBuddy()
   local out, now = {}, GetServerTime()

@@ -26,9 +26,14 @@ def test_raid_night():
     assert guild["Dan"].said("raid has started")       # signed up but not there
     assert not guild["Eve"].said("raid has started")   # never signed up
 
+    guild["Eve"].said()
     a.AddStandby("Eve")
     guild.run(3)
     assert list(a.StandbyList(a.ActiveSession().id).values()) == ["Eve"]
+    told = guild["Eve"].said("on standby for Molten Core")
+    assert len(told) == 1 and "Stay online" in told[0]
+    guild.run(5)
+    assert not guild["Eve"].said("on standby for")       # once
 
     for _ in range(37):
         guild.jump(100)
@@ -172,3 +177,63 @@ def test_officers_hear_who_accepted_but_isnt_online():
     guild.run(6 * 60, step=1)
     assert any("Accepted but not online: Cara." in x for x in guild["Alice"].said("Accepted but not online"))
     assert guild["Bob"].said("Accepted but not online") == []      # officers only
+
+
+def test_attendance_streak_on_the_card():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)], raid=["Alice", "Bob", "Cara"])
+    a = guild["Alice"].ns
+    for night in range(4):
+        if night == 1:
+            guild.set_raid(["Alice", "Bob"])          # Cara misses the second night
+        else:
+            guild.set_raid(["Alice", "Bob", "Cara"])
+        a.StartRaidSession("", "Molten Core", 10, 0, 0)
+        guild.run(2)
+        a.EndRaidSession()
+        guild.run(2)
+        guild.jump(3 * DAY)
+    assert a.AttendanceStreak("Bob") == 4
+    assert a.AttendanceStreak("Cara") == 2
+    guild["Alice"].ns.ShowPlayerCard("Bob")
+    card = guild["Alice"].lua.eval("WarcrestPlayerCard")
+    assert "4|r raid nights in a row" in card.lootLines.GetText(card.lootLines)
+    assert not guild["Alice"].errors()
+
+
+def test_no_loot_lately_for_officers():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3)], raid=["Alice", "Bob", "Cara"])
+    a = guild["Alice"].ns
+    bob = guild["Alice"].lua.table_from(["Bob"])
+    for night in range(2):
+        a.StartRaidSession("", "Molten Core", 10, 0, 0)
+        guild.run(2)
+        if night == 1:
+            a.AwardDKP(bob, -5, "Won [Onyxia Tooth Pendant]")
+            guild.run(1)
+        a.EndRaidSession()
+        guild.run(2)
+        guild.jump(3 * DAY)
+    names, nights = a.NoLootLately(4)
+    assert nights == 2 and list(names.values()) == ["Alice", "Cara"]
+    guild["Alice"].ns.OpenPanel("dkp", "loot")
+    panel = guild["Alice"].lua.eval("WarcrestPanel")
+    assert "No loot in 2 nights: Alice, Cara" in panel.subheading.GetText(panel.subheading)
+    assert not guild["Alice"].errors()
+
+
+def test_signup_chasers_for_officers():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3), ("Dan", 3)], raid=["Alice", "Bob", "Cara"])
+    a = guild["Alice"].ns
+    a.StartRaidSession("", "Molten Core", 10, 0, 0)       # Alice, Bob and Cara raided
+    guild.run(2)
+    a.EndRaidSession()
+    guild.run(2)
+    ev = a.CreateRaid("Molten Core", int(guild.clock) + 86400, "")
+    guild.run(2)
+    guild["Bob"].ns.SignUp(ev.id, "accept", "dps")
+    guild.run(2)
+    chase = list(a.SignupChasers(ev.id).values())
+    assert chase == ["Alice", "Cara"]            # Dan never raided; Bob answered
+    a.OpenPanel("raids")
+    a.RefreshPanel()
+    assert not guild["Alice"].errors()

@@ -108,6 +108,21 @@ local function Build(page)
   win.hint:SetPoint("TOPLEFT", 4, -376)
   win.hint:SetWidth(W - 8)
   win.hint:SetWordWrap(false)
+  -- Gaps: raid potions and flasks nobody in the guild has shared yet (hover for all).
+  win.hintHover = CreateFrame("Frame", nil, page)
+  win.hintHover:SetPoint("TOPLEFT", win.hint, "TOPLEFT", -4, 4)
+  win.hintHover:SetPoint("BOTTOMRIGHT", win.hint, "BOTTOMRIGHT", 4, -4)
+  win.hintHover:EnableMouse(true)
+  win.hintHover:SetScript("OnEnter", function(self)
+    local gaps = ns.ProfessionGaps()
+    if #gaps == 0 then return end
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText(ns.T("Nobody in the guild has shared these yet"))
+    for _, g in ipairs(gaps) do GameTooltip:AddLine(g.name, 1, 1, 1) end
+    GameTooltip:AddLine(ns.T("Raid potions and flasks. If you can make one, open your profession window to share it."), 0.7, 0.7, 0.7, true)
+    GameTooltip:Show()
+  end)
+  win.hintHover:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
   -- Ordering the recipe picked.
   local o = CreateFrame("Frame", nil, page)
@@ -326,6 +341,13 @@ local function Refresh()
     o.what:SetText(ns.TF("Order %s", UI.Code("accent") .. picked.name .. "|r"))
     UI.SetEnabled(o.send, orderTo ~= nil)
     UI.SetEnabled(o.whisper, orderTo ~= nil)
+  end
+  local gaps = ns.ProfessionGaps()
+  if #gaps > 0 then
+    win.hint:SetText(UI.Code("warn") .. ns.TP(#gaps, "1 raid potion or flask nobody in the guild has shared yet (hover).",
+      "%d raid potions and flasks nobody in the guild has shared yet (hover).", #gaps) .. "|r")
+  else
+    win.hint:SetText(ns.T("Open your profession windows to share your recipes with the guild."))
   end
   win.rows:SetEmptyText(query ~= "" and ns.T("Nobody in the guild makes that yet.")
     or ns.EmptyHint("No recipes shared yet. They show up once guildmates open their profession windows."))

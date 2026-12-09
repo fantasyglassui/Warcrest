@@ -31,6 +31,11 @@ def test_a_fight_becomes_one_battle_with_a_report():
     b = battles[0]
     assert (b.zone, b.ourKills, b.theirKills) == ("Hillsbrad Foothills", 3, 1)
     assert b.top.kills == 2
+    assert (b.helper.name, b.helper.assists) == ("Bob", 2)     # the battle's best helper
+    report = bob.ns.BattleReportLines(b)
+    assert "Most assists: Bob (2)." in report[3]
+    timeline = [x[7:] for x in bob.ns.BattleTimeline(b).values()]
+    assert timeline == ["Alice killed Grak (with Bob)", "Bob killed Zug", "Morg killed Alice", "Alice killed Morg (with Bob)"]
     assert bob.ns.BattleResult(b) == "won"
     assert "Horde Raiders (3)" in bob.ns.BattleGuilds(b)
     assert not bob.ns.BattleOver(b)

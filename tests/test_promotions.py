@@ -42,3 +42,17 @@ def test_ready_for_promotion_by_your_rules():
     gm.ns.OpenPanel("roster")
     gm.ns.ShowPromoRules()
     assert not gm.errors()
+
+
+def test_last_promotion_on_the_card():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    alice = guild["Alice"]
+    alice.fire("CHAT_MSG_SYSTEM", "Alice has promoted Bob to Veteran.")
+    promo = alice.ns.LastPromotion("Bob")
+    assert promo.rank == "Veteran" and promo.by == "Alice"
+    assert alice.ns.LastPromotion("Alice") is None
+    alice.ns.ShowPlayerCard("Bob")
+    card = alice.lua.eval("WarcrestPlayerCard")
+    lines = " ".join(card.profile[i].GetText(card.profile[i]) or "" for i in range(1, 6))
+    assert "Promoted to Veteran on " in lines

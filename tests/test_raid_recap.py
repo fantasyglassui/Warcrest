@@ -67,3 +67,20 @@ def test_can_be_turned_off_and_older_settings_leave_it_on():
     assert not guild["Bob"].ns.cfg.types.raid_recap
     raid_night(guild)
     assert not guild["Bob"].said("Raid night recap")
+
+
+def test_late_arrivals_in_the_recap():
+    guild = Guild(MEMBERS, raid=["Alice", "Bob"])
+    for c in guild.clients.values():
+        c.login()
+    guild.run(10)
+    a = guild["Alice"].ns
+    a.StartRaidSession("", "Molten Core", 10, 10, 0)
+    guild.run(3)
+    guild.set_raid(["Alice", "Bob", "Cara"])        # Cara turns up later
+    guild.run(3700, step=30)                         # the hourly award notes who's there
+    sessions = list(a.LedgerEntries("RS").values())
+    r = a.RaidNightRecap(sessions[-1])
+    assert list(r.late.values()) == ["Cara"]
+    lines = a.RaidNightRecapLines(r)
+    assert any("came late: Cara" in lines[i] for i in range(1, len(lines) + 1))

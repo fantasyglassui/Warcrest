@@ -30,7 +30,7 @@ local function Refresh()
         d.zone ~= "" and d.zone or ns.T("an unknown zone"), d.by ~= "" and d.by or "?"))
       local ends = d.t + b.duration
       if ends > time() then
-        row.left:SetText(UI.Code("good") .. ns.TF("Lasts until %s for those who got it.", date("%H:%M", ends)) .. "|r")
+        row.left:SetText(UI.Code("good") .. ns.TF("Lasts until %s for those who got it.", ns.Date("%H:%M", ends)) .. "|r")
       else
         row.left:SetText(UI.Code("faint") .. ns.T("Worn off.") .. "|r")
       end

@@ -122,3 +122,35 @@ def test_bring_list_for_the_next_raid():
     assert alice.ns.MyRaidRole(ev.id) == "healer"
     alice.ns.OpenPanel("home")
     assert not alice.errors()
+
+
+def test_guild_section_hover_splits_online_by_level():
+    guild = Guild([("Alice", 1, "WARRIOR", 60), ("Bob", 3, "MAGE", 32), ("Cara", 3, "PRIEST", 60)])
+    alice = guild["Alice"]
+    top, levelling = alice.ns.OnlineByLevel()
+    assert (top, levelling) == (2, 1)
+    alice.ns.OpenPanel("home")
+    got = alice.lua.eval("""function()
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      for _, b in ipairs(WarcrestPanel.navButtons) do
+        if b.section.id == "guild" then b:GetScript("OnEnter")(b) end
+      end
+      return table.concat(out, "\\\\n")
+    end""")()
+    assert "Online: 2 at max level, 1 levelling." in got
+
+
+def test_homes_big_number_explains_itself():
+    guild = ready()
+    alice = guild["Alice"]
+    alice.ns.OpenPanel("home")
+    got = alice.lua.eval("""function(ns_ref)
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local h
+      h = ns_ref.UI.HomeCards.dkp.bigHover
+      h:GetScript("OnEnter")(h)
+      return table.concat(out, "\\\\n")
+    end""")(alice.ns)
+    assert "Achievements you've earned" in got or "DKP earned on raid nights" in got

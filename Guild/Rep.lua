@@ -84,8 +84,27 @@ function ns.RepRewardsText(name)
     else line = "|cff8b95a7" .. line .. "|r" end
     lines[#lines + 1] = line
   end
-  return ns.RepTodayText(name) .. "\n\n" .. ns.T("Rep is earned only by playing together. Each rank gives you something to show:")
+  local weeks = ns.RepWeeks and ns.RepWeeks(name, 8) or {}
+  local history = ""
+  local any = false
+  for _, n in ipairs(weeks) do if n > 0 then any = true end end
+  if any then
+    local parts = {}
+    for _, n in ipairs(weeks) do parts[#parts + 1] = ns.Number(n) end
+    history = "\n\n" .. ns.TF("The last 8 weeks, oldest first: %s", table.concat(parts, " · "))
+  end
+  return ns.RepTodayText(name) .. history .. "\n\n" .. ns.T("Rep is earned only by playing together. Each rank gives you something to show:")
     .. "\n\n" .. table.concat(lines, "\n")
+end
+
+-- Rep earned in each of the last n weeks (weekly reset to reset), oldest first.
+function ns.RepWeeks(name, n)
+  local out = {}
+  for i = (n or 8) - 1, 0, -1 do
+    local fromT, toT = ns.WeekRange(-i)
+    out[#out + 1] = ns.RepEarned(name, fromT, math.min(toT, GetServerTime() + 1))
+  end
+  return out
 end
 ns.EXALTED_TITLE_COLOR = "ff8c1a"
 
@@ -314,6 +333,25 @@ end
 -- Roughly how many days to the next rank at the pace of the last two weeks
 -- (nil at Exalted or with no rep lately).
 local PACE_DAYS = 14
+-- Where someone's rep came from between two times (by day), most first:
+-- { { source, label, rep } }.
+function ns.RepSourcesBetween(name, fromT, toT)
+  if not name or name == "" then return {} end
+  ns.Rep(name)
+  local m = memo[ns.Key(Ambiguate(name, "short"))]
+  local fromDay, toDay = date("%Y-%m-%d", fromT), date("%Y-%m-%d", toT - 1)
+  local by = {}
+  for day, sources in pairs(m and m[4] or {}) do
+    if day >= fromDay and day <= toDay then
+      for src, n in pairs(sources) do by[src] = (by[src] or 0) + n end
+    end
+  end
+  local out = {}
+  for src, n in pairs(by) do out[#out + 1] = { source = src, label = SOURCE_LABELS[src] or src, rep = n } end
+  table.sort(out, function(a, b) if a.rep ~= b.rep then return a.rep > b.rep end return a.source < b.source end)
+  return out
+end
+
 function ns.RepDaysToNext(name, now)
   local total, _, _, _, _, nextAt = ns.Rep(name)
   if not nextAt then return nil end
@@ -344,6 +382,20 @@ function ns.RepTodayText(name)
   return table.concat(lines, "\n")
 end
 
+-- Everyone's rep of all time, most first (Exalted members at the top):
+-- { { name, rep, classFile, rankName } }, at most n.
+function ns.RepTotals(n)
+  local out = {}
+  for _, mem in ipairs(ns.GetRoster()) do
+    local short = Ambiguate(mem.name, "short")
+    local total, _, _, rankName = ns.Rep(short)
+    if total > 0 then out[#out + 1] = { name = short, rep = total, classFile = mem.classFile, rankName = rankName } end
+  end
+  table.sort(out, function(a, b) if a.rep ~= b.rep then return a.rep > b.rep end return a.name < b.name end)
+  if n then for i = #out, n + 1, -1 do out[i] = nil end end
+  return out
+end
+
 -- Who earned the most rep between two times: { { name, rep, classFile }, ... }, most first.
 function ns.RepLeaders(fromT, toT, n)
   local out = {}
@@ -357,6 +409,53 @@ function ns.RepLeaders(fromT, toT, n)
   return out
 end
 
+------------------------------------------------------------------------
+-- Seasons: three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)
+------------------------------------------------------------------------
+-- How many days the month a time falls in has (the time is a month's start).
+local function daysOfMonthAt(t)
+  local d = date("*t", t + 43200)
+  return date("*t", time({ year = d.year, month = d.month + 1, day = 0, hour = 12 })).day
+end
+
+-- A season's start and end, and its name ("Oct-Dec 2026"). offset 0 is this
+-- season, -1 the one before.
+function ns.SeasonRange(offset)
+  local _, _, _, key = ns.MonthRange(0)
+  local month = tonumber(key:sub(6, 7)) or 1
+  local first = -((month - 1) % 3) + 3 * (offset or 0)
+  local fromT = ns.MonthRange(math.min(0, first))
+  if first > 0 then
+    -- A season still to come (MonthRange only goes back): count months forward.
+    for _ = 1, first do fromT = fromT + daysOfMonthAt(fromT) * 86400 end
+  end
+  local toT = fromT
+  for _ = 1, 3 do toT = toT + daysOfMonthAt(toT) * 86400 end
+  local name = ns.Date("%b", fromT) .. "-" .. ns.Date("%b %Y", toT - 1)
+  return fromT, toT, name
+end
+
+-- Seasons a member topped the guild's rep in (of the last four that are
+-- over), newest first: { "Jul-Sep 2026", ... }. From the rep everyone works
+-- out the same way, so the badge needs nothing new shared.
+local champions, championsStamp
+function ns.SeasonChampionships(name)
+  local now = ns.LedgerVersion() .. "/" .. (ns.HistoryVersion and ns.HistoryVersion() or 0)
+    .. "/" .. (GetNumGuildMembers() or 0) .. "/" .. select(3, ns.SeasonRange(0))
+  if not champions or championsStamp ~= now then
+    champions, championsStamp = {}, now
+    for offset = -1, -4, -1 do
+      local fromT, toT, label = ns.SeasonRange(offset)
+      local top = ns.RepLeaders(fromT, toT, 1)[1]
+      if top then
+        local k = ns.Key(top.name)
+        champions[k] = champions[k] or {}
+        table.insert(champions[k], label)
+      end
+    end
+  end
+  return champions[ns.Key(Ambiguate(name or "", "short"))] or {}
+end
 
 ------------------------------------------------------------------------
 -- Noting grouped time
@@ -426,13 +525,25 @@ end)
 -- Ranking up
 ------------------------------------------------------------------------
 local checking = false
+local RANK_NUDGE = 500
 local function checkRank()
   checking = false
   local me = UnitName("player")
   local total, _, rank, rankName = ns.Rep(me)
   local seen = ns.db.repRank
   ns.db.repRank = math.max(seen or 1, rank)
-  if not seen or rank <= seen then return end
+  if not seen or rank <= seen then
+    -- Close to the next rank (500 rep or less): a reminder, once a day.
+    local _, _, _, _, _, nextAt = ns.Rep(me)
+    local today = date("%Y-%m-%d", GetServerTime())
+    if seen and nextAt and nextAt - total <= RANK_NUDGE and nextAt > total and ns.db.repNudgeDay ~= today then
+      ns.db.repNudgeDay = today
+      local _, nextName = ns.RepRank(nextAt)
+      local nudge = ns.TF("%s rep to %s with the guild. Play together to get there!", ns.Number(nextAt - total), ns.T(nextName))
+      ns.Notify(ns.COLOR .. nudge .. "|r", nil, nil, nil, "rep")
+    end
+    return
+  end
   local text = ns.TF("You're now %s with the guild (%s rep).", ns.T(rankName), ns.Number(total))
   ns.Notify(ns.COLOR .. text .. "|r", ns.COLOR .. text .. "|r", nil, nil, "rep")
   local c, show = ns.cfg, ns.db.show

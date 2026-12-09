@@ -2,40 +2,128 @@
 
 ## 5.5.0 (not released yet)
 ### Guild life
+- **Getting started** has a sixth step: thank a guildmate.
 - **Say thanks.** `/wc thanks Name [what for]`, or **Say thanks** on a guildmate's player card. They hear about it, their card shows how many thanks they've had, and the weekly recap lists them.
 - **Levelling partners** (Guild > Levelling): guildmates online near your level, with Whisper and Invite.
+- **Ask for an escort:** while levelling, `/wc escort` (or the button on Guild > Levelling) asks guildmates at max level to come and see you through a dangerous zone. It works like a call for help, lasts 10 minutes, and whoever comes earns rep.
+- Player cards show their **rarest achievements** in the guild.
+- Player cards show when someone was **last promoted** (from the officer log you've seen).
 - Player cards show **time grouped with you**, the days you both usually play, and calls for help they answered.
+- **Say hello:** one click on Home welcomes the newest member in guild chat.
 - Home's news lists **new members** and **birthdays** coming up, and **world buffs** dropped in the last hour. Home also counts down to the **weekly reset**, shows crafting **orders waiting** for you, and asks once in a while whether your profile is still right.
+- Guild > Profiles: **Plays now** shows who usually plays at this hour.
+- Hover **Guild** in the side menu for who's online at max level and who's levelling.
+- The Roster's **REP** column is coloured by rank, Neutral to Exalted.
 - The Roster: hover a member for their **rep**, today's rep, their other characters and their profile note; an open group post shows as their status; **In my zone** and **Copy roster** (for a spreadsheet or Discord); hover the count line for level 60s by class.
+- **Did you know?** Home's poll card shows a fun fact from the guild's history when there's no poll: most kills in a day, the enemy killed most, the longest raid night, the most won item.
+- Buddies see their new member's **level and when they were last on**, on Home.
+- Player cards show a **Mentor** badge for buddies who saw a new member through their first two weeks.
+- Crafters are reminded once a day of **orders they accepted** but haven't marked done.
+- Guild > Crafters says which **raid potions and flasks** nobody in the guild has shared yet.
+- Guild > Groups: tick **Ping me** for a soft sound when a new group wants your role, and post **one of your last groups** again in two clicks.
+- **Guild quotes:** officers pin memorable guild chat lines with `/wc quote` (it lists the last few lines to pick from). Home shows one a day on the poll card when no poll is open.
+- Polls: **Which nights?** fills in a poll asking which nights suit the guild for raids.
+- Events: **repeat weekly** (4 or 8 weeks), and **templates** for events you run often.
 - Events: **Copy for Discord**, who's going on hover, and the **next two weeks** of raids and events from the Calendar.
 
 ### PvP
 - **Ganker warning:** under level 40, a Wanted player spotted in your zone always shows on screen.
 - **Your own kills and deaths** on Home's PvP card, and **bounty contracts**: officers can set a guild goal for kills in one zone, with progress on Home.
+- The Wanted list shows each enemy's **guild** when a guildmate has seen it.
+- `/wc wantedgap 5` (or 1, or 15): how long before the same Wanted player can alert you again.
 - **Enemy notes:** a private note on a Wanted player, shown on their row and when they're spotted. Sightings also say when that enemy last killed you.
 - PvP > Kills: pick a **zone** to see only the kills there. Wanted: sort by **last seen**. The PvP menu says when a Wanted player was just spotted.
-- Kill alerts in your zone say **near you**. Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
+- Kill alerts in your zone say **near you**. Death alerts give a low-level guildmate's level: "Bob (32) was killed by Grak". Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
 - Battles: this week's wins and losses at the top, and **One line** to paste in guild chat.
+- **Kill milestones:** a banner for the guild's 100th, 500th and 1,000th kill of the month.
+- Guild wars: the picked guild shows **this week's score** next to the all-time one.
+- Player cards say who someone **fights alongside** most; hover All time for their **first recorded kill**.
+- PvP > Kills names the **streak ender**: who ended the most enemy streaks (hover for the top five).
+- Bounties: **Suggest** fills in the Wanted player who killed the most guildmates this week.
+- Battle reports name who had the **most assists**, and **Timeline** on PvP > Battles gives every kill and death of a battle in order.
+- **Kill feed:** `/wc feed` opens a small window with the guild's last ten kills. It stays where you put it.
+- Revenge alerts say **"The feud goes on."** when we'd killed that enemy shortly before.
+- The weekly recap counts **lowbies avenged**: max-level guildmates getting the enemy who had just killed someone under level 40.
+- The weekly recap starts with **your own week**: your rep, kills and raid nights.
 - The weekly recap adds the **kill of the week**, the guild's K/D, the enemy guild fought most and calls for help answered.
 
 ### Raids and loot
+- My wishlist: click the "won" count to **hide items you've won**.
+- **Item tooltips** anywhere in the game say which guildmates have the item on their wishlist (`/wc wishtips` turns it off).
+- Guild wishlist: hover an item to see who wants it **by attendance** (Need first), with raids attended.
+- The Loot section says how many items were won **since you last looked** at the Loot history.
 - **Loot history per item**, and the last price on the wishlist. **Only mine** on Loot history.
+- **Standby reminder:** when an officer puts you on standby, you're told to stay online and ready.
 - **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least. Hover the bench for what standby earns.
-- Raids you **haven't answered** are marked. Home's raid card says **what to bring** for your role.
+- **Shopping list:** hover **Bring** on Home's raid card (or type `/wc bring`) for the potions and elixirs you're short of, counted in your bags, and who in the guild makes them. For Molten Core, Onyxia, AQ40 and Naxxramas it also shows your own fire, nature or frost resistance.
+- **Pull timer:** `/wc pull 10` counts down to the pull, in big numbers, for everyone in the raid with Warcrest (and once in raid warning for the rest).
+- **Ready check summary:** when a ready check ends, the raid leader gets one line: who wasn't ready, who didn't answer, who's offline.
+- The missing-class warning says what goes missing: "No Priest (Fortitude)".
+- Raids > Progress: hover a boss for **its assignments**, and **Copy** a raid's bosses, first kills, wipes and best kill times for Discord.
+- Player cards show **raid nights in a row**.
+- Standings: type a **class** in the search ("priest") to list only that class. Loot history: **Copy** as text.
+- Standings: hover a name for their DKP **after the next weekly decay**.
+- Home's raid card counts how many who accepted are **attuned**.
+- Raids you **haven't answered** are marked, and Home's raid card says when **you're not attuned** for the next raid. Home's raid card says **what to bring** for your role.
+- Cancelling a running auction **asks first**.
 - The auction window shows **what your DKP will be** if your bid wins.
-- The raid night recap lists **wipes per boss**; Progress lists bosses in their usual order.
+- The raid night recap lists **wipes per boss** and **who came late**; Progress lists bosses in their usual order.
+- Officers see on an upcoming raid how many **regulars haven't answered**; each click whispers the next one.
+- Officers see on Loot history **who came to the last four raid nights but won nothing**.
 - Officers hear, 15 minutes before a raid, **who accepted but isn't online**.
 
 ### Officers
+- **Welcome message and guild rules:** `/wc welcome set ...` writes a welcome new members see once on Home; `/wc rules set ...` writes the rules, shown at the top of Help and with `/wc rules`.
 - **Guild health** on Officers > Officer log: who logged in this week, who earned rep, and rep earned, this week and last.
+- **Trial checklist** on Officers > Recruit: met an officer, came to a raid night and a guild event, shared a profile. It ticks itself.
 - **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and pick **Ready for promotion** on the Roster.
 - **Copy for Discord** on Officers > Inactive.
+- **Officer note quick fill:** Main, Alt and Date buttons next to Save notes on the Roster.
+- Officers > Inactive: **pick one rank** to list (and copy) only its members.
+- **Attendance on the Roster:** hover a member for raid nights and guild events in the last 30 days and their last raid; **Copy roster** adds them as columns.
+- **Help > For officers** is now a handover sheet: recruits, raids and loot, promotions and guild texts, and where each one is.
+- Officers > Recruit: **Reply** whispers a ready-made answer to someone who asked about joining.
+- The Alts window shows officers **every alt link still waiting** for its main's OK.
+- Loot > All changes: **Big changes** lists changes of 100 DKP or more this week, for a quick check.
+- **Trials ending soon:** officers see on Home whose trial ends in the next three days.
+- **Message of the Day history:** the officer log keeps each new message of the day; hover the box on the Roster to see the last five.
 
 ### Alerts and settings
+- **While you were away:** at login, one line in chat with the kills, deaths, achievements and new members since you last played.
+- `/wc achfriends`: achievement alerts only from your buddy and guildmates you've grouped with this week.
+- **Quiet hours on weekdays only:** `/wc quiet weekdays` keeps Friday and Saturday nights loud.
+- A mistyped `/wc` command suggests the closest real one.
+- `/wc size mine`: this character keeps its **own window size** (`/wc size shared` goes back).
+- `/wc clock` shows times on a **12-hour clock**; `/wc monday` starts the calendar's weeks on **Monday**.
+- Settings > Sounds: **Softer sounds** picks quiet ones for every alert in one click (calls for help keep a clear one).
+- Minimap button: **Shift-right-click mutes alert sounds** for 10 minutes, and hovering it shows the **last three alerts**.
+- **Away from the keyboard** counts like quiet hours: alerts are held and summed up when you're back (`/wc afk` turns this off).
+- **Quieter level-ups for alts:** a linked alt of someone already at max level only gets an alert when it reaches max level too.
 - **Settings search:** type a word to find the settings about it.
 - **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
 - **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).
+- Player cards: hover the achievements button to **compare** with yours, and for their titles earned.
+- Home's news says when someone earns a **new title**.
+- Title chooser: hover a title to see how many have it and wear it, and **preview** how a kill alert reads with it.
+- **3 new achievements:** Help Arrived (answer 10 calls for help), Peacekeeper (5 in one week) and Thanked (10 shout-outs).
+- Achievements earned by under 5% of the guild are marked **Rare**; hover any for how many guildmates have it.
+- **Find an achievement:** `/wc ach word` lists the matches with your progress.
+- **Shift-click an achievement** to put it, with your progress, in the chat box.
+- Your Achievements page says which two you're **nearly done** with.
+- **Seasons:** three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec). Achievements > Guild can show **most rep this season** (or of all time), and whoever tops a season gets a **Season champion** badge on their card.
+- Hover the rep line on a player card for their rep in **each of the last 8 weeks**.
+- Hover a name on **Most rep** for where their rep came from. Within 500 rep of your next rank, you get a **reminder** once a day.
 - Rep tooltips show today's rep by source and roughly how many days to your next rank.
+
+### Fixes
+- Loot: the search hints and the DKP rules line ("10% decay · open bids") are now translated, and the French "Award DKP" heading no longer runs into its hint.
+- Officers > Recruit: the trial checklist no longer runs into the note box in longer languages, and the table and whisper headings are translated.
+- `/wc report` lists the new 5.5 settings (AFK hold, weekday quiet hours, clock, kill feed and so on).
+- The weekly recap's "Top Head Hunters" and the raid recap's standby count are now translated, and a test checks that no text is missing German, French or Spanish.
+- A test runs 5.0 and 5.5 guildmates together: 5.0 ignores escorts, pull timers and quotes cleanly, and everything else still syncs.
+- A mistake in a page, the player card or a tooltip no longer stops it with a Lua error: it's noted in `/wc report` instead.
+- Wanted sightings older than 90 days are dropped from saved data at login.
+- Player cards: the small facts line wraps onto a second line instead of being cut off in German.
 
 ## 5.0.0
 ### Call for help

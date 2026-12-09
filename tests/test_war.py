@@ -1,5 +1,7 @@
 """The war board: enemy guilds learned from what guildmates see, kills and
 deaths tallied by guild, rivals marked by officers, and rival sightings."""
+import re
+
 from harness import Guild
 
 M = [("Alice", 1), ("Bob", 3), ("Cara", 3)]
@@ -88,3 +90,34 @@ def test_deaths_count_against_the_killers_guild():
     assert d[1].killer == "Grim"
     war = guild["Alice"].ns.GuildWar()
     assert (war[1].guild, war[1].deaths) == ("Bloodfang", 1)
+
+
+def test_detail_shows_this_weeks_score_and_all_time():
+    guild = Guild(M)
+    bob, alice = guild["Bob"], guild["Alice"]
+    kill(bob, "Grim", "Bloodfang")
+    kill(bob, "Thrak", "Bloodfang")
+    died_to(guild, "Cara", "Grim", "Bloodfang")
+    alice.ns.OpenPanel("wanted", "guilds")
+    alice.ns.RefreshPanel()
+    text = alice.lua.eval("function(ns) return ns.UI.WarView.detail.lines:GetText() end")(alice.ns)
+    plain = re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", text)
+    assert "This week: +1  ·  All time: +1" in plain
+    assert not alice.errors()
+
+
+def test_wanted_list_shows_the_enemys_guild():
+    from render import Renderer
+    from test_render import walk_text
+    guild = Guild(M)
+    for who in ("Bob", "Cara", "Bob"):
+        died_to(guild, who, "Grim", "Bloodfang")
+        guild.jump(600)
+    alice = guild["Alice"]
+    assert alice.ns.WantedInfo("Grim")
+    alice.ns.OpenPanel("wanted")
+    alice.ns.RefreshPanel()
+    rd = Renderer(alice)
+    texts = [str(fs["_GetText"] or "") for fs in walk_text(rd, alice.lua.eval("WarcrestPanel"))]
+    assert any("Grim" in t and "<Bloodfang>" in t for t in texts)
+    assert not alice.errors()

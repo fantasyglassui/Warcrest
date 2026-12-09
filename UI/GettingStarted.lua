@@ -1,8 +1,8 @@
 --[[
   Warcrest
-  Getting started: five things for a new member, each ticked off by itself
+  Getting started: six things for a new member, each ticked off by itself
   once it's done (open Warcrest, sign up for a raid, fill in your profile,
-  share your recipes, pick a title). Officers also get the guild setup.
+  share your recipes, pick a title, thank a guildmate). Officers also get the guild setup.
   Opens by itself the first time Warcrest loads for a character in a guild;
   /warcrest start (or the Help window) opens it again.
 ]]
@@ -11,11 +11,17 @@ local _, ns = ...
 local UI = ns.UI
 local C = UI.C
 
-local WIDTH, HEIGHT = 560, 472
+local WIDTH, HEIGHT = 560, 528
 local ROW_H, ROW_GAP = 50, 6
 local win
 
 local function me() return UnitName("player") end
+
+local function thankedSomeone()
+  for _, e in ipairs(ns.LedgerEntries("TY")) do
+    if ns.IsMe(e.a) then return true end
+  end
+end
 
 local function signedUp()
   for _, e in ipairs(ns.LedgerEntries("SU")) do
@@ -40,6 +46,9 @@ local STEPS = {
   { id = "title", title = "Pick a title", hint = "Earned titles show after your name, in chat and in alerts",
     button = "Titles", done = function() return ns.TitleOf(me()) ~= nil end,
     go = function() ns.ShowTitleChooser() end },
+  { id = "thanks", title = "Thank a guildmate", hint = "Say thanks on their player card, for a carry or a craft",
+    button = "Guild", done = thankedSomeone,
+    go = function() if win then win:Hide() end; ns.OpenPanel("roster") end },
 }
 
 -- When you're the only one in the guild with Warcrest, the first step is
@@ -141,7 +150,7 @@ local function Build()
   win = UI.Window("WarcrestGettingStarted", WIDTH, HEIGHT, "Getting started")
   win.heading = UI.Label(win, "", "Title")
   win.heading:SetPoint("TOPLEFT", 24, -48)
-  win.sub = UI.Label(win, "Five quick things so the guild sees you, and you see the guild.", "Small")
+  win.sub = UI.Label(win, "Six quick things so the guild sees you, and you see the guild.", "Small")
   win.sub:SetPoint("TOPLEFT", 24, -76)
   win.sub:SetWidth(WIDTH - 48 - 110)
   win.count = UI.Label(win, "", "Body")
@@ -199,8 +208,8 @@ function ns.RefreshGettingStarted()
   local done, n, total = ns.StartedSteps()
   win.heading:SetText(n == total and ns.T("You're all set") or ns.TF("Welcome, %s", me()))
   win.sub:SetText(n == total and ns.T("The guild can see you, and you can see the guild. Have fun out there.")
-    or total > #STEPS and ns.T("Six quick things so the guild sees you, and you see the guild.")
-    or ns.T("Five quick things so the guild sees you, and you see the guild."))
+    or total > #STEPS and ns.T("Seven quick things so the guild sees you, and you see the guild.")
+    or ns.T("Six quick things so the guild sees you, and you see the guild."))
   win.count:SetText(ns.TF("%d of %d done", n, total))
   win.fill:SetShown(n > 0)
   win.fill:SetWidth(math.max(1, (WIDTH - 48) * n / total))

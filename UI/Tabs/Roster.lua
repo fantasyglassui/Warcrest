@@ -20,6 +20,9 @@ local CMD = {
   motd    = _G.SLASH_GUILD_MOTD1 or "/gmotd",
 }
 
+-- The REP column's colour for each rank (Neutral to Exalted).
+local REP_COLORS = { { 0.62, 0.65, 0.70 }, { 0.37, 0.83, 0.42 }, { 0.30, 0.80, 0.75 }, { 0.40, 0.65, 1.00 }, { 1.00, 0.55, 0.10 } }
+
 -- Name as the slash commands expect it: no realm for your own realm.
 local function cmdName(m) return Ambiguate(m.name, "none") end
 
@@ -46,7 +49,7 @@ local function UpdateDetail()
   local p = ns.Perms()
   local m = selected
 
-  for _, w in ipairs({ d.pub, d.off, d.save, d.promote, d.demote, d.remove }) do
+  for _, w in ipairs({ d.pub, d.off, d.save, d.promote, d.demote, d.remove, unpack(d.fills) }) do
     UI.SetEnabled(w, false)
   end
   UI.SetEnabled(d.card, m ~= nil)
@@ -89,6 +92,7 @@ local function UpdateDetail()
   UI.SetEnabled(d.pub, p.publicNote)
   UI.SetEnabled(d.off, p.officerNote)
   UI.SetEnabled(d.save, p.publicNote or p.officerNote)
+  for _, b in ipairs(d.fills) do UI.SetEnabled(b, p.officerNote) end
   -- You can only act on ranks below your own; the server enforces this too.
   UI.SetEnabled(d.promote, p.promote and not isMe and m.rankIndex > myRank + 1)
   UI.SetEnabled(d.demote, p.demote and not isMe and m.rankIndex > myRank and m.rankIndex < UI.NumRanks() - 1)
@@ -216,6 +220,17 @@ function ns.MaxLevelClasses(roster)
 end
 
 -- A roster row's tooltip: rep rank, today's rep, and how to open the card.
+-- Raid nights and guild events in the last 30 days, and their last raid night (or nil).
+function ns.MemberAttendance(name)
+  local since, nights, last = GetServerTime() - 30 * 86400, 0, nil
+  for _, t in ipairs(ns.RaidNightsAttended and ns.RaidNightsAttended(name) or {}) do
+    if t >= since then nights = nights + 1 end
+    if not last or t > last then last = t end
+  end
+  local events = ns.EventsAttended and ns.EventsAttended(name, 30) or 0
+  return nights, events, last
+end
+
 function ns.RosterTooltip(m)
   local total, today, _, rankName, _, nextAt = ns.Rep(m.name)
   local lines = {}
@@ -224,6 +239,12 @@ function ns.RosterTooltip(m)
   lines[#lines + 1] = rep
   lines[#lines + 1] = today > 0 and ns.TF("%s today", ns.Number(today)) or ns.T("No rep earned today yet.")
   if m.publicNote and m.publicNote ~= "" then lines[#lines + 1] = ns.TF("Note: %s", m.publicNote) end
+  local nights, events, lastRaid = ns.MemberAttendance(m.name)
+  if lastRaid or events > 0 then
+    local att = ns.TF("Last 30 days: %d raid nights, %d guild events", nights, events)
+    if lastRaid then att = att .. "  ·  " .. ns.TF("last raid %s", ns.Date("%b %d", lastRaid)) end
+    lines[#lines + 1] = att
+  end
   -- Their other characters (linked alts), and when each was last on.
   local main = ns.MainOf and ns.MainOf(Ambiguate(m.name, "short"))
   local family = {}
@@ -259,11 +280,13 @@ end
 -- paste into a spreadsheet as columns, and read fine in Discord).
 function ns.RosterText(rows)
   local out = { table.concat({ ns.T("Name"), ns.T("Level"), ns.T("Class"), ns.T("Rank"), ns.T("Guild rep"),
-    ns.T("Last online") }, "\t") }
+    ns.T("Last online"), ns.T("Raid nights (30 days)"), ns.T("Guild events (30 days)"), ns.T("Last raid") }, "\t") }
   for _, m in ipairs(rows) do
     local total, _, _, rankName = ns.Rep(m.name)
+    local nights, events, lastRaid = ns.MemberAttendance(m.name)
     out[#out + 1] = table.concat({ Ambiguate(m.name, "short"), tostring(m.level or ""), m.className or "",
-      m.rankName or "", ns.T(rankName) .. " (" .. ns.Number(total) .. ")", awayText(m) }, "\t")
+      m.rankName or "", ns.T(rankName) .. " (" .. ns.Number(total) .. ")", awayText(m), tostring(nights),
+      tostring(events), lastRaid and date("%Y-%m-%d", lastRaid) or "-" }, "\t")
   end
   return table.concat(out, "\n")
 end
@@ -437,8 +460,11 @@ local function BuildTable(page)
       row.level:SetAlpha(dim)
       row.rank:SetText(m.rankName)
       row.rank:SetAlpha(dim)
-      local _, _, _, repName = ns.Rep(m.name)
+      local _, _, repRank, repName = ns.Rep(m.name)
       row.rep:SetText(ns.T(repName))
+      -- Coloured by rank, like the game's reputation colours.
+      local rc = REP_COLORS[repRank] or REP_COLORS[1]
+      row.rep:SetTextColor(rc[1], rc[2], rc[3])
       row.rep:SetAlpha(dim)
       local post = m.online and ns.GroupPostOf and ns.GroupPostOf(m.name)
       if post then
@@ -470,6 +496,30 @@ local function BuildTable(page)
   UI.Tooltip(P.rules, "Promotion rules", function() return ns.PromoRulesText() end)
 end
 
+-- Picks a member in the table (by name), as a click on their row does.
+function ns.SelectRosterMember(name)
+  local key = ns.Key(Ambiguate(name or "", "short"))
+  for _, m in ipairs(ns.GetRoster()) do
+    if ns.Key(Ambiguate(m.name, "short")) == key then
+      selected = m
+      if ns.RefreshPanel then ns.RefreshPanel() end
+      return m
+    end
+  end
+end
+
+-- Adds a ready-made start (or today's date, for false) to the officer note box.
+function ns.FillOfficerNote(start)
+  local d = P.detail
+  if not (d and selected and ns.Perms().officerNote) then return end
+  local add = start and ns.T(start) or date("%Y-%m-%d")
+  local text = d.off:GetText() or ""
+  if text ~= "" and not text:find("%s$") then text = text .. " " end
+  d.off:SetText((text .. add):sub(1, 31))
+  if d.off.SetFocus then d.off:SetFocus() end
+  return d.off:GetText()
+end
+
 local function BuildMember(side)
   local d = Card(side, 0, 0, SIDE_W, 300)
   P.detail = d
@@ -496,9 +546,27 @@ local function BuildMember(side)
   d.offHidden = UI.Label(d, "Your rank can't see officer notes", "MutedSmall")
   d.offHidden:SetPoint("LEFT", d.off, "LEFT", 8, 0)
 
-  d.save = UI.Button(d, "Save notes", 100)
+  d.save = UI.Button(d, "Save notes", 92)
   d.save:SetHeight(24)
   d.save:SetPoint("TOPLEFT", 14, -182)
+
+  -- Quick fill for officer notes: the usual starts, and today's date.
+  local fillW = (INNER - 92 - 18) / 3
+  d.fills = {}
+  local prev = d.save
+  for _, f in ipairs({
+    { "Main", "Main: ", "Adds \"Main: \" to the officer note." },
+    { "Alt", "Alt of ", "Adds \"Alt of \" to the officer note, for the main's name." },
+    { "Date", false, "Adds today's date to the officer note." },
+  }) do
+    local b = UI.Button(d, f[1], fillW)
+    b:SetHeight(24)
+    b:SetPoint("LEFT", prev, "RIGHT", 6, 0)
+    UI.Tooltip(b, f[1], f[3])
+    b:SetScript("OnClick", function() ns.FillOfficerNote(f[2]) end)
+    d.fills[#d.fills + 1] = b
+    prev = b
+  end
   UI.Tooltip(d.save, "Save notes", "Saves the public and officer notes typed above. Each one needs your rank to have permission to edit it.")
   d.save:SetScript("OnClick", function()
     local m = selected
@@ -589,6 +657,14 @@ local function BuildGuild(side)
   P.motdBox = UI.EditBox(gc, INNER - 86, 128)
   P.motdBox:SetHeight(24)
   P.motdBox:SetPoint("TOPLEFT", 14, -94)
+  UI.Tooltip(P.motdBox, "Earlier messages", function()
+    local lines = {}
+    for i, e in ipairs(ns.MOTDHistory()) do
+      if i > 5 then break end
+      lines[#lines + 1] = ns.Date("%b %d", e.t) .. ": " .. e.text
+    end
+    return #lines > 0 and table.concat(lines, "\n") or ns.T("Changes to the message of the day are kept here while you're online.")
+  end)
   P.motdBtn = UI.SecureButton(gc, "Save", 80)
   P.motdBtn:SetHeight(24)
   P.motdBtn:SetPoint("LEFT", P.motdBox, "RIGHT", 6, 0)

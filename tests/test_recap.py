@@ -149,6 +149,12 @@ def test_kill_of_the_week():
     lines = bob.ns.RecapLines(r)
     text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
     assert "Kill of the week: Alice killed Grak, ending a run of 3 guildmates killed." in text
+    # Alice is the streak ender: Bob's kill of Grak ended a run of only one.
+    enders = list(bob.ns.StreakEnders(t - 3600, t + 3600).values())
+    assert [(e.name, e.count) for e in enders] == [("Alice", 1)]
+    bob.ns.OpenPanel("kills")
+    bob.ns.RefreshPanel()
+    assert not bob.errors()
 
 
 def test_kd_most_fought_guild_and_help_calls_in_the_recap():
@@ -167,3 +173,48 @@ def test_kd_most_fought_guild_and_help_calls_in_the_recap():
     assert "Guild K/D: 3.00." in text
     assert "Most fought: <Horde Raiders>, we killed 3, they killed 1." in text
     assert "Calls for help answered: 1, by 1 guildmate." in text
+
+
+def test_lowbies_avenged_in_the_recap():
+    guild = Guild([("Alice", 1, "WARRIOR", 60), ("Bob", 3, "MAGE", 30), ("Cara", 3, "ROGUE", 60)])
+    alice = guild["Alice"]
+    t = int(guild.clock)
+
+    def kill(at, victim, killer):
+        alice.ns.MergeKill(alice.lua.eval('{ t = %d, kind = "kill_world", victim = "%s", zone = "STV", level = 60, killers = { "%s" } }'
+                                          % (at, victim, killer)))
+
+    def death(at, who, killer):
+        alice.ns.MergeDeath(alice.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "STV", killer = "%s" }'
+                                           % (at, who, killer)))
+    death(t - 600, "Bob", "Grak-Realm")      # Bob (30) is ganked...
+    kill(t - 300, "Grak", "Alice")            # ...and Alice (60) gets him
+    death(t - 600, "Cara", "Zug-Realm")       # Cara is 60: not a lowbie
+    kill(t - 200, "Zug", "Alice")
+    death(t - 9000, "Bob", "Vex-Realm")       # too long before
+    kill(t - 100, "Vex", "Cara")
+    r = alice.ns.WeeklyRecap(0)
+    assert r.lowbies == 1
+    lines = alice.ns.RecapLines(r)
+    text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
+    assert "Lowbies avenged: once" in text
+    # Alice's own week, for her only.
+    assert alice.ns.RecapMine(r).startswith("Your week: ") and "2 kills" in alice.ns.RecapMine(r)
+    assert "Your week" not in alice.ns.RecapDiscordText(0)
+    page = alice.ns.ShowRecapPage(0)
+    assert "Your week" in page.lines[1].GetText(page.lines[1])
+
+
+def test_while_you_were_away():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    since = t - 5 * 3600
+    for i in range(3):
+        bob.ns.MergeKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc%d", zone = "STV", killers = { "Alice" } }'
+                                      % (t - 3600 + i * 60, i)))
+    bob.ns.MergeDeath(bob.lua.eval('{ t = %d, who = "Alice", kind = "pvp", sub = "world", zone = "STV", killer = "Grak" }' % (t - 600)))
+    line = bob.ns.AwaySummary(since, t)
+    assert line.startswith("While you were away: 3 kills, 1 guildmate killed")
+    assert bob.ns.AwaySummary(t - 600, t) is None          # a short break
+    assert bob.ns.AwaySummary(None, t) is None

@@ -10,7 +10,7 @@ local UI = ns.UI
 local C = UI.C
 
 local P = {}
-local TOP_N = 8          -- places on the board
+local TOP_N = 7          -- places on the board
 local TABLE_W = 480      -- the kill table; the cards on the right fill the rest
 local ROW_H = 34
 local SIDE_X = TABLE_W + 14
@@ -169,6 +169,12 @@ local function Refresh()
   local best = ns.BestStreaks(fromT, toT, 1)[1]
   P.streak:SetText(best and ns.TF("Best streak: %s · %d kills in a row", UI.Code("text") .. best.name .. "|r", best.count)
     or ns.T("Best streak: none yet"))
+
+  -- Streak enders in this period.
+  P.endersList = ns.StreakEnders(fromT, toT, 5)
+  local ender = P.endersList[1]
+  P.enders:SetText(ender and ns.TF("Streak ender: %s · %d", UI.Code("text") .. ender.name .. "|r", ender.count)
+    or ns.T("Streak ender: nobody yet"))
 
   -- Your own K/D in this period.
   local me = UnitName("player")
@@ -521,10 +527,29 @@ local function BuildSide(page)
   P.boardEmpty:SetPoint("TOPLEFT", 14, -38)
 
   local rule = board:CreateTexture(nil, "BORDER")
-  rule:SetPoint("BOTTOMLEFT", 14, 80)
-  rule:SetPoint("BOTTOMRIGHT", -14, 80)
+  rule:SetPoint("BOTTOMLEFT", 14, 102)
+  rule:SetPoint("BOTTOMRIGHT", -14, 102)
   rule:SetHeight(1)
   rule:SetColorTexture(C.cardEdge[1], C.cardEdge[2], C.cardEdge[3], 1)
+  -- Who ended the most enemy streaks in this period.
+  P.enders = UI.Label(board, "", "MutedSmall")
+  P.enders:SetPoint("BOTTOMLEFT", 14, 80)
+  P.enders:SetWidth(SIDE_W - 30)
+  P.enders:SetWordWrap(false)
+  local endersHover = CreateFrame("Frame", nil, board)
+  endersHover:SetPoint("BOTTOMLEFT", 10, 76)
+  endersHover:SetSize(SIDE_W - 22, 18)
+  endersHover:EnableMouse(true)
+  endersHover:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:SetText(ns.T("Streak enders"))
+    GameTooltip:AddLine(ns.T("Killing blows on an enemy who had killed two or more guildmates in a row, in the period picked above."), 1, 1, 1, true)
+    for i, e in ipairs(P.endersList or {}) do
+      GameTooltip:AddDoubleLine(i .. ". " .. e.name, tostring(e.count), 1, 1, 1, 1, 0.82, 0)
+    end
+    GameTooltip:Show()
+  end)
+  endersHover:SetScript("OnLeave", function() GameTooltip:Hide() end)
   P.mine = UI.Label(board, "", "MutedSmall")
   P.mine:SetPoint("BOTTOMLEFT", 14, 58)
   P.mine:SetWidth(SIDE_W - 30)

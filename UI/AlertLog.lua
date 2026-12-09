@@ -27,7 +27,7 @@ local function build()
     end,
     function(row, a)
       local today = date("%Y-%m-%d", a.t) == date("%Y-%m-%d")
-      row.when:SetText(today and date("%H:%M", a.t) or ns.Date("%b %d %H:%M", a.t))
+      row.when:SetText(today and ns.Date("%H:%M", a.t) or ns.Date("%b %d %H:%M", a.t))
       row.text:SetText(a.text)
     end, true)
   win.list.frame:SetPoint("TOPLEFT", 12, -38)
