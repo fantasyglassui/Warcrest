@@ -3052,3 +3052,7 @@
 3052	Los que más matan de la hermandad esta semana, y los tuyos. Haz clic para ver el registro de muertes.
 3053	Objetivo de la hermandad: %s (%d por ahora).
 3054	Haz clic para cambiar lo que cuenta el nuevo objetivo, para toda la hermandad. En tu zona: muertes en la zona donde estás al añadirlo (un contrato de recompensas: «50 muertes en Trabalomas esta semana»). Sale en el Inicio de todos.
+3055	Alertas recientes
+3056	Las últimas 50 alertas, las más recientes primero. También quedan en el chat. /warcrest last muestra allí las últimas.
+3057	Recientes
+3058	Las últimas 50 alertas con la hora, por si un aviso pasó demasiado rápido.

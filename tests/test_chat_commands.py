@@ -62,3 +62,16 @@ def test_mute_alerts_about_one_guildmate_for_today():
     alice.run('SlashCmdList.WARCREST("unmute")')
     assert not alice.ns.MutedToday("Bob")
     assert not alice.errors()
+
+
+def test_recent_alerts_window():
+    guild = ready()
+    alice = guild["Alice"]
+    alice.ns.Notify("First alert", None, None, True, "kill")
+    alice.ns.Notify("Second alert", None, None, True, "death")
+    recent = alice.ns.RecentAlerts()
+    assert [recent[i].text for i in range(1, 3)] == ["Second alert", "First alert"]
+    alice.ns.ShowAlertLog()
+    assert alice.lua.eval("WarcrestAlertLog:IsShown()")
+    alice.ns.OpenPanel("settings", "alerts")
+    assert not alice.errors()

@@ -3052,3 +3052,7 @@
 3052	Die besten Killer der Gilde diese Woche, und deine. Klicken für das Kill-Protokoll.
 3053	Gildenziel: %s (bisher %d).
 3054	Klicken, um zu ändern, was das neue Ziel für die ganze Gilde zählt. In deiner Zone: Kills in der Zone, in der du beim Hinzufügen bist (ein Kopfgeldauftrag: „50 Kills im Hügelland diese Woche“). Es steht auf der Startseite aller.
+3055	Letzte Alarme
+3056	Die letzten 50 Alarme, die neuesten zuerst. Sie bleiben auch im Chat. /warcrest last zeigt die letzten dort.
+3057	Letzte
+3058	Die letzten 50 Alarme mit Uhrzeit, falls ein Banner zu schnell vorbei war.

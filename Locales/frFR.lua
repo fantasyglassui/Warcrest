@@ -3061,4 +3061,8 @@ ns.LOCALES.frFR = {
   ["The guild's top killers this week, and yours. Click for the kill log."] = "Les meilleurs tueurs de la guilde cette semaine, et les tiens. Clique pour le journal des éliminations.",
   ["Guild goal: %s (%d so far)."] = "Objectif de guilde : %s (%d pour l'instant).",
   ["Click to change what the new goal counts, across the whole guild. In your zone: kills in the zone you're in when you add it (a bounty contract: \"50 kills in Hillsbrad this week\"). It shows on everyone's Home."] = "Clique pour changer ce que compte le nouvel objectif, pour toute la guilde. Dans ta zone : les éliminations dans la zone où tu es en l'ajoutant (un contrat de primes : « 50 éliminations à Hillsbrad cette semaine »). Il s'affiche sur l'accueil de chacun.",
+  ["Recent alerts"] = "Alertes récentes",
+  ["The last 50 alerts, newest first. They also stay in chat. /warcrest last prints the last few there."] = "Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.",
+  ["Recent"] = "Récentes",
+  ["The last 50 alerts with their times, for when a banner went by too fast."] = "Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.",
 }

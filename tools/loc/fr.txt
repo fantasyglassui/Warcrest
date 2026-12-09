@@ -3052,3 +3052,7 @@
 3052	Les meilleurs tueurs de la guilde cette semaine, et les tiens. Clique pour le journal des éliminations.
 3053	Objectif de guilde : %s (%d pour l'instant).
 3054	Clique pour changer ce que compte le nouvel objectif, pour toute la guilde. Dans ta zone : les éliminations dans la zone où tu es en l'ajoutant (un contrat de primes : « 50 éliminations à Hillsbrad cette semaine »). Il s'affiche sur l'accueil de chacun.
+3055	Alertes récentes
+3056	Les 50 dernières alertes, les plus récentes d'abord. Elles restent aussi dans le chat. /warcrest last y affiche les dernières.
+3057	Récentes
+3058	Les 50 dernières alertes avec l'heure, si une bannière est passée trop vite.
