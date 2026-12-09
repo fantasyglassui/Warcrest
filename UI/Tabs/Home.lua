@@ -187,6 +187,14 @@ local function BuildPvP(page)
   c.wanted = UI.Label(c, "", "Small")
   c.wanted:SetPoint("BOTTOMLEFT", 16, 14)
   c.wanted:SetWordWrap(false)
+  UI.Tooltip(c, "PvP this week", function()
+    local text = ns.T("The guild's top killers this week, and yours. Click for the kill log.")
+    if c.goal then
+      local p = ns.GoalProgress(c.goal, 0)
+      text = ns.TF("Guild goal: %s (%d so far).", ns.GoalText(c.goal), p.count) .. "\n\n" .. text
+    end
+    return text
+  end)
   P.pvp = c
 end
 
@@ -515,7 +523,19 @@ end
 
 local function RefreshPvP()
   local c = P.pvp
-  c.kicker:SetText(ns.Upper(ns.T("PvP this week")))
+  local kicker = ns.Upper(ns.T("PvP this week"))
+  c.goal = nil
+  -- The guild's PvP goal (a bounty contract), if officers set one.
+  for _, g in ipairs(ns.Goals and ns.Goals() or {}) do
+    if ns.IsKillGoal(g) then
+      local p = ns.GoalProgress(g, 0)
+      kicker = kicker .. "  ·  " .. (p.done and UI.Code("good") or UI.Code("accent"))
+        .. ns.Upper(ns.TF("goal %d/%d", math.min(p.count, p.target), p.target)) .. "|r"
+      c.goal = g
+      break
+    end
+  end
+  c.kicker:SetText(kicker)
   local fromT, toT = ns.WeekRange(0)
   local kills = ns.QueryKills("all", fromT, toT)
   local top = ns.KillStats(kills, 3)

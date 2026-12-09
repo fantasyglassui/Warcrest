@@ -440,6 +440,7 @@ end
 
 local NEW_KINDS = {}
 for _, k in ipairs(ns.GOAL_KINDS) do NEW_KINDS[#NEW_KINDS + 1] = { k.key, k.label } end
+table.insert(NEW_KINDS, 2, { ns.ZONE_GOAL.key, ns.ZONE_GOAL.label })
 
 BuildGoals = function(f)
   local g = UI.Box(f, FEED_W + 14, 0, LEAD_W, GOALS_H)
@@ -456,7 +457,7 @@ BuildGoals = function(f)
   P.goalKind = UI.Cycle(g, G_INNER, NEW_KINDS, function() ns.RefreshPanel() end)
   P.goalKind:SetHeight(26)
   P.goalKind:SetPoint("BOTTOMLEFT", 14, 46)
-  UI.Tooltip(P.goalKind, "What to count", "Click to change what the new goal counts, across the whole guild.")
+  UI.Tooltip(P.goalKind, "What to count", "Click to change what the new goal counts, across the whole guild. In your zone: kills in the zone you're in when you add it (a bounty contract: \"50 kills in Hillsbrad this week\"). It shows on everyone's Home.")
   P.goalTarget = UI.EditBox(g, 56, 6)
   P.goalTarget:SetHeight(26)
   P.goalTarget:SetNumeric(true)
@@ -494,14 +495,20 @@ RefreshGoals = function()
     row.goal = goal
     if goal then
       local p = ns.GoalProgress(goal, 0)
-      row.text:SetText(ns.GoalText(goal))
+      local zone = ns.GoalZone(goal)
+      -- A zone goal: the zone goes on the second line (zone names are long).
+      row.text:SetText(zone and ns.TP(goal.target, "Kill %d enemy player", "Kill %d enemy players", goal.target) or ns.GoalText(goal))
       local frac = math.min(1, p.count / math.max(1, p.target))
       row.bar:SetWidth(math.max(1, G_INNER * frac))
       local c = p.done and C.good or C.accent
       row.bar:SetColorTexture(c[1], c[2], c[3], 1)
       local period = ns.T(goal.period == "month" and "Month" or "Week")
-      row.meta:SetText(p.done and (UI.Code("good") .. ns.T("Reached!") .. "|r  " .. period)
-        or (period .. ", " .. daysLeft(p.toT)))
+      if zone then
+        row.meta:SetText((p.done and (UI.Code("good") .. ns.T("Reached!") .. "|r  ") or "") .. zone)
+      else
+        row.meta:SetText(p.done and (UI.Code("good") .. ns.T("Reached!") .. "|r  " .. period)
+          or (period .. ", " .. daysLeft(p.toT)))
+      end
       row.count:SetText((p.done and UI.Code("good") or UI.Code("text")) .. math.min(p.count, 999999) .. "|r"
         .. UI.Code("muted") .. " / " .. p.target .. "|r")
       row.remove:SetShown(officer)
