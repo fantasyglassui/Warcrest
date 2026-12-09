@@ -496,6 +496,24 @@ function ns.RaidNightsAttended(name)
   return nightsCache[ns.Key(ns.MainOf(name))] or {}
 end
 
+-- Sign-up chasers, for officers: members who came to a raid night in the
+-- last 30 days but haven't answered this raid. Names, sorted (online first).
+function ns.SignupChasers(eventId)
+  local answered = {}
+  for _, su in ipairs((ns.Signups(eventId))) do answered[ns.Key(ns.MainOf(su.name))] = true end
+  local out = {}
+  for _, m in ipairs(ns.GetRoster()) do
+    local short = Ambiguate(m.name, "short")
+    local main = ns.MainOf(short)
+    if not answered[ns.Key(main)] and ns.Key(main) == ns.Key(short) and (ns.Attendance(short)) > 0 then
+      out[#out + 1] = { name = short, online = m.online and true or false }
+    end
+  end
+  table.sort(out, function(a, b) if a.online ~= b.online then return a.online end return a.name < b.name end)
+  for i, e in ipairs(out) do out[i] = e.name end
+  return out
+end
+
 -- Loot spread, for officers: who came to the last few raid nights but won
 -- nothing in them. { names, sorted }, and how many nights were looked at.
 function ns.NoLootLately(nights)

@@ -221,9 +221,18 @@ function ns.PlaySoundID(id)
   return ok and willPlay and true or false
 end
 
+-- A quick mute (Shift-right-click the minimap button): no alert sounds until then.
+function ns.MuteSoundsFor(seconds)
+  ns.db.soundMutedUntil = GetServerTime() + (seconds or 600)
+end
+function ns.SoundsMutedFor()
+  local left = (tonumber(ns.db.soundMutedUntil) or 0) - GetServerTime()
+  return left > 0 and left or nil
+end
+
 -- The sound for a kind of alert, if sounds are on.
 function ns.PlayAlertSound(kind)
-  if not ns.db.sound then return end
+  if not ns.db.sound or ns.SoundsMutedFor() then return end
   if not ns.PlaySoundID(ns.AlertSound(kind)) and ns.AlertSound(kind) ~= "none" then
     ns.PlaySoundID(DEFAULTS[kind or ""] or "wc:NotifyDing") -- a missing file: the default instead
   end

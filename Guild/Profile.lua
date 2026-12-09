@@ -44,6 +44,7 @@ function ns.PlayerProfile(name)
       end
       if ns.Key(ns.KillingBlow(k)) == key then
         p.kills = p.kills + 1
+        if not p.firstKill or k.t < p.firstKill.t then p.firstKill = k end
         if k.t >= monthFrom and k.t < monthTo then p.monthKills = p.monthKills + 1 end
         local v = ns.Key(k.victim)
         victims[v] = (victims[v] or 0) + 1

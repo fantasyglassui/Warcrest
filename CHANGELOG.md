@@ -6,13 +6,18 @@
 - **Levelling partners** (Guild > Levelling): guildmates online near your level, with Whisper and Invite.
 - **Ask for an escort:** while levelling, `/wc escort` (or the button on Guild > Levelling) asks guildmates at max level to come and see you through a dangerous zone. It works like a call for help, lasts 10 minutes, and whoever comes earns rep.
 - Player cards show their **rarest achievements** in the guild.
+- Player cards show when someone was **last promoted** (from the officer log you've seen).
 - Player cards show **time grouped with you**, the days you both usually play, and calls for help they answered.
 - **Say hello:** one click on Home welcomes the newest member in guild chat.
 - Home's news lists **new members** and **birthdays** coming up, and **world buffs** dropped in the last hour. Home also counts down to the **weekly reset**, shows crafting **orders waiting** for you, and asks once in a while whether your profile is still right.
+- Guild > Profiles: **Plays now** shows who usually plays at this hour.
+- Hover **Guild** in the side menu for who's online at max level and who's levelling.
 - The Roster's **REP** column is coloured by rank, Neutral to Exalted.
 - The Roster: hover a member for their **rep**, today's rep, their other characters and their profile note; an open group post shows as their status; **In my zone** and **Copy roster** (for a spreadsheet or Discord); hover the count line for level 60s by class.
 - **Did you know?** Home's poll card shows a fun fact from the guild's history when there's no poll: most kills in a day, the enemy killed most, the longest raid night, the most won item.
+- Buddies see their new member's **level and when they were last on**, on Home.
 - Player cards show a **Mentor** badge for buddies who saw a new member through their first two weeks.
+- Crafters are reminded once a day of **orders they accepted** but haven't marked done.
 - Guild > Crafters says which **raid potions and flasks** nobody in the guild has shared yet.
 - Guild > Groups: tick **Ping me** for a soft sound when a new group wants your role, and post **one of your last groups** again in two clicks.
 - **Guild quotes:** officers pin memorable guild chat lines with `/wc quote` (it lists the last few lines to pick from). Home shows one a day on the poll card when no poll is open.
@@ -23,13 +28,14 @@
 ### PvP
 - **Ganker warning:** under level 40, a Wanted player spotted in your zone always shows on screen.
 - **Your own kills and deaths** on Home's PvP card, and **bounty contracts**: officers can set a guild goal for kills in one zone, with progress on Home.
+- The Wanted list shows each enemy's **guild** when a guildmate has seen it.
 - **Enemy notes:** a private note on a Wanted player, shown on their row and when they're spotted. Sightings also say when that enemy last killed you.
 - PvP > Kills: pick a **zone** to see only the kills there. Wanted: sort by **last seen**. The PvP menu says when a Wanted player was just spotted.
-- Kill alerts in your zone say **near you**. Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
+- Kill alerts in your zone say **near you**. Death alerts give a low-level guildmate's level: "Bob (32) was killed by Grak". Calls for help say **how far away** you are, and you can choose to hear them only from guildmates **below a level** (Settings > General).
 - Battles: this week's wins and losses at the top, and **One line** to paste in guild chat.
 - **Kill milestones:** a banner for the guild's 100th, 500th and 1,000th kill of the month.
 - Guild wars: the picked guild shows **this week's score** next to the all-time one.
-- Player cards say who someone **fights alongside** most.
+- Player cards say who someone **fights alongside** most; hover All time for their **first recorded kill**.
 - PvP > Kills names the **streak ender**: who ended the most enemy streaks (hover for the top five).
 - Bounties: **Suggest** fills in the Wanted player who killed the most guildmates this week.
 - Battle reports name who had the **most assists**, and **Timeline** on PvP > Battles gives every kill and death of a battle in order.
@@ -54,9 +60,11 @@
 - Player cards show **raid nights in a row**.
 - Standings: type a **class** in the search ("priest") to list only that class. Loot history: **Copy** as text.
 - Standings: hover a name for their DKP **after the next weekly decay**.
+- Home's raid card counts how many who accepted are **attuned**.
 - Raids you **haven't answered** are marked, and Home's raid card says when **you're not attuned** for the next raid. Home's raid card says **what to bring** for your role.
 - The auction window shows **what your DKP will be** if your bid wins.
 - The raid night recap lists **wipes per boss** and **who came late**; Progress lists bosses in their usual order.
+- Officers see on an upcoming raid how many **regulars haven't answered**; each click whispers the next one.
 - Officers see on Loot history **who came to the last four raid nights but won nothing**.
 - Officers hear, 15 minutes before a raid, **who accepted but isn't online**.
 
@@ -68,6 +76,11 @@
 - **Copy for Discord** on Officers > Inactive.
 
 ### Alerts and settings
+- **While you were away:** at login, one line in chat with the kills, deaths, achievements and new members since you last played.
+- **Quiet hours on weekdays only:** `/wc quiet weekdays` keeps Friday and Saturday nights loud.
+- Minimap button: **Shift-right-click mutes alert sounds** for 10 minutes, and hovering it shows the **last three alerts**.
+- **Away from the keyboard** counts like quiet hours: alerts are held and summed up when you're back (`/wc afk` turns this off).
+- **Quieter level-ups for alts:** a linked alt of someone already at max level only gets an alert when it reaches max level too.
 - **Settings search:** type a word to find the settings about it.
 - **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
 - **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).

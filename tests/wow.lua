@@ -361,6 +361,8 @@ function UnitAffectingCombat(unit)
   return units[unit] and units[unit].combat or false
 end
 function UnitIsPVP() return pvpFlagged end
+afk = false
+function UnitIsAFK(unit) return unit == "player" and afk or false end
 function IsFalling() return falling end
 function GetRealZoneText() return "Stranglethorn Vale" end
 function GetZoneText() return "Stranglethorn Vale" end

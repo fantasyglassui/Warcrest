@@ -62,3 +62,21 @@ def test_messages_are_dropped_after_changing_guild():
     alice.run('GUILD_NAME = "Night Watch"')
     guild.run(5)
     assert not any(m[0] == "Alice" and m[3].startswith("KX^") for m in guild.sent)
+
+
+def test_report_says_how_the_shared_record_synced():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    alice, bob = guild["Alice"], guild["Bob"]
+    days, last = bob.ns.LedgerSyncStats()
+    assert last is None
+    guild.set_online("Bob", False)
+    alice.ns.CreateRaid("Molten Core", int(guild.clock) + 3600, "")
+    guild.run(2)
+    guild.set_online("Bob", True)
+    bob.login()
+    guild.run(90)
+    days, last = bob.ns.LedgerSyncStats()
+    assert last is not None and last["with"] == "Alice" and last.asked >= 1 and days >= 1
+    report = bob.ns.BugReport()
+    assert "last compared with Alice" in report

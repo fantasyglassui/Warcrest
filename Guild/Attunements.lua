@@ -104,6 +104,21 @@ function ns.AttunementForRaid(raid)
   end
 end
 
+-- For a raid that needs an attunement: how many accepted sign-ups have it,
+-- and how many accepted. nil for raids without one.
+function ns.AttunedSignups(e)
+  local a = e and ns.AttunementForRaid(e.title)
+  if not a then return nil end
+  local have, accepted = 0, 0
+  for _, su in ipairs((ns.Signups(e.id))) do
+    if su.status == "accept" then
+      accepted = accepted + 1
+      if ns.IsAttuned(su.name, a.key) then have = have + 1 end
+    end
+  end
+  return have, accepted
+end
+
 -- The guild's attunements: { { name, classFile, level, online, set, known } }, by name.
 function ns.GuildAttunements(maxLevelOnly)
   local out = {}

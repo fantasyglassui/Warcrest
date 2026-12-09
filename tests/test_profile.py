@@ -75,3 +75,33 @@ def test_clicking_names_on_tabs_opens_the_card():
         assert card().name.GetText(card().name) == name, tab
         card().Hide(card())
     assert not me.errors()
+
+
+def test_plays_now_from_the_profile():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    # A Wednesday at 21:30 and at 00:30 the night after, on this computer's clock.
+    wed = a.lua.eval("time({ year = 2026, month = 12, day = 9, hour = 21, min = 30 })")
+    late = a.lua.eval("time({ year = 2026, month = 12, day = 10, hour = 0, min = 30 })")
+    p = a.lua.eval('{ hours = "20:00-23:00", days = { false, false, true, false, false, false, false } }')
+    assert a.ns.PlaysAt(p, wed) and not a.ns.PlaysAt(p, late)
+    night = a.lua.eval('{ hours = "21:00-01:00", days = { false, false, true, false, false, false, false } }')
+    assert a.ns.PlaysAt(night, wed) and a.ns.PlaysAt(night, late)       # past midnight counts for Wednesday
+    anyday = a.lua.eval('{ hours = "21:00-23:00", days = {} }')
+    assert a.ns.PlaysAt(anyday, wed)
+    assert not a.ns.PlaysAt(a.lua.eval('{ hours = "", days = {} }'), wed)
+
+
+def test_profiles_sort_is_kept():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    a.ns.db.profilesSort = "ilvl"
+    a.ns.ShowProfiles()
+    a.ns.RefreshPanel()
+    panel = a.lua.eval("WarcrestPanel")
+    assert not a.errors()
+    a.ns.db.profilesSort = "nonsense"
+    a.ns.RefreshPanel()
+    assert not a.errors()

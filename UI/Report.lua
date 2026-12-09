@@ -66,6 +66,15 @@ function ns.BugReport()
   add(("History: %d shared records, %d kills, %d deaths, %d enemy guilds known, %d crafters"):format(
     count(ns.db.ledger), #(ns.db.killLog or {}), #(ns.db.deathLog or {}), count(ns.db.enemyGuilds), count(ns.db.crafters)))
   add(("Messages waiting to send: %d"):format(ns.QueueSize and ns.QueueSize() or 0))
+  if ns.LedgerSyncStats then
+    local days, last = ns.LedgerSyncStats()
+    if last then
+      add(("Shared record: %d days here; last compared with %s %d min ago: they had %d days, %d differed and were asked for"):format(
+        days, last.with, math.floor((GetServerTime() - last.at) / 60), last.days, last.asked))
+    else
+      add(("Shared record: %d days here; not compared with an officer yet this session"):format(days))
+    end
+  end
   if ns.ReliabilityStats then
     local issues, jobs = ns.ReliabilityStats()
     add(("Bulk jobs pending: %d"):format(jobs))

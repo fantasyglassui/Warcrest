@@ -165,6 +165,22 @@ local function check()
 end
 ns.CheckCraftOrders = check
 
+-- Once a day: the orders you accepted but haven't finished.
+function ns.RemindAcceptedOrders()
+  if not ns.db then return false end
+  local today = date("%Y-%m-%d", GetServerTime())
+  if ns.db.ordersRemindDay == today then return false end
+  local waiting = {}
+  for _, o in ipairs((ns.MyCraftOrders())) do
+    if o.status == "accepted" then waiting[#waiting + 1] = ns.TF("%s for %s", describe(o), Ambiguate(o.by, "short")) end
+  end
+  if #waiting == 0 then return false end
+  ns.db.ordersRemindDay = today
+  ns.Say(ns.TP(#waiting, "You said you'd craft this: %s. Mark it done in the crafters window's Orders.",
+    "You said you'd craft these: %s. Mark them done in the crafters window's Orders.", table.concat(waiting, "; ")))
+  return true
+end
+
 ns.OnLoad(function()
   ns.OnLedgerChanged(function() C_Timer.After(1, check) end)
 end)
@@ -173,4 +189,5 @@ table.insert(ns.OnGuildReady, function()
   local _, mine = ns.MyCraftOrders()
   for _, o in ipairs(mine) do ns.db.ordersSeen[o.id] = ns.db.ordersSeen[o.id] or o.status end
   C_Timer.After(30, check)
+  C_Timer.After(60, ns.RemindAcceptedOrders)
 end)

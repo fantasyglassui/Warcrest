@@ -103,6 +103,13 @@ local function Build()
   Section(f, "PvP", -104 - DOWN)
   f.monthKills = Tile(f, 16, -124 - DOWN, tileW, "This month")
   f.kills = Tile(f, 16 + (tileW + 8), -124 - DOWN, tileW, "All time")
+  -- Hover: their first recorded kill.
+  f.kills:EnableMouse(true)
+  UI.Tooltip(f.kills, "All time", function()
+    local k = f.firstKill
+    if not k then return ns.T("Killing blows on enemy players, as far back as the guild's record goes.") end
+    return ns.TF("First recorded kill: %s in %s, %s.", k.victim or "?", k.zone or "?", ns.Date("%b %d, %Y", k.t))
+  end)
   f.assists = Tile(f, 16 + 2 * (tileW + 8), -124 - DOWN, tileW, "Assists")
   f.deaths = Tile(f, 16 + 3 * (tileW + 8), -124 - DOWN, tileW, "Deaths")
   f.pvpLines = UI.Label(f, "", "Small")
@@ -327,6 +334,9 @@ local function fill(p)
   -- Seasons they topped the guild's rep in.
   local seasons = ns.SeasonChampionships and ns.SeasonChampionships(p.name) or {}
   if #seasons > 0 then extra[#extra + 1] = UI.Code("accent") .. ns.TF("Season champion: %s", seasons[1]) .. "|r" .. UI.Code("muted") end
+  -- Their last promotion, from the officer log.
+  local promo = m and ns.LastPromotion and ns.LastPromotion(p.name)
+  if promo then extra[#extra + 1] = ns.TF("Promoted to %s on %s", promo.rank, ns.Date("%b %d", promo.t)) end
   local since = m and ns.MemberSince and ns.MemberSince(p.name)
   if since then extra[#extra + 1] = ns.T("Member since") .. " " .. ns.Date("%b %Y", since) end
   local events = ns.EventsAttended and ns.EventsAttended(p.name, 30) or 0
@@ -359,6 +369,7 @@ local function fill(p)
 
   f.monthKills.number:SetText(p.monthKills)
   f.kills.number:SetText(p.kills)
+  f.firstKill = p.firstKill
   f.assists.number:SetText(p.assists)
   f.deaths.number:SetText(p.deaths)
   local lines = {}

@@ -355,6 +355,14 @@ local function RefreshBuddyStrip(s)
       text = ns.TF("%s is your buddy for %d more days: ask them anything.", pair.partner, pair.daysLeft)
     else
       text = ns.TF("You're %s's buddy for %d more days.", pair.partner, pair.daysLeft)
+      -- How your new member is doing: level, and when they were last on.
+      local m = ns.Member(pair.partner)
+      if m then
+        local days = math.floor(m.offlineDays or 0)
+        local seen = m.online and ns.T("online now")
+          or (days >= 1 and ns.TP(days, "last on yesterday", "last on %d days ago", days) or ns.T("on today"))
+        text = text .. "  " .. UI.Code("muted") .. ns.TF("Level %d, %s.", m.level or 0, seen) .. "|r"
+      end
     end
     if pair.minutes > 0 then text = text .. UI.Code("muted") .. "  ·  " .. ns.TF("%d min together, twice the rep", pair.minutes) .. "|r" end
     s.text:SetText(text)
@@ -493,6 +501,10 @@ local function RefreshRaid()
   if e then
     local counts = ns.SignupCounts(e.id)
     local roles = ns.TF("Tanks %d  ·  Healers %d  ·  DPS %d", counts.tank, counts.healer, counts.dps)
+    -- How many who accepted are attuned (when the raid needs it).
+    local attuned, accepted
+    if ns.AttunedSignups then attuned, accepted = ns.AttunedSignups(e) end
+    if attuned and accepted > 0 then roles = roles .. "  ·  " .. ns.TF("%d of %d attuned", attuned, accepted) end
     local mk = ns.RaidMakeup and ns.RaidMakeup(e.id)
     local warn = mk and mk.warnings and mk.warnings[1]
     c.roles:SetText(UI.Code("muted") .. roles .. "|r" .. (warn and ("   " .. UI.Code("warn") .. warn .. "|r") or ""))

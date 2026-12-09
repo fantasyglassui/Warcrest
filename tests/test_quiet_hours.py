@@ -33,3 +33,40 @@ def test_alerts_are_held_then_summed_up():
     assert "Bob died" in out and "Kill 8" in out
     assert "Kill 0" not in out                       # only the latest few are listed
     assert "...and 4 more" in out
+
+
+def test_alerts_are_held_while_away_from_the_keyboard():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    bob.run("afk = true")
+    assert bob.ns.IsQuiet()
+    bob.said()
+    bob.ns.Notify("Something happened", None, None, None, "kill")
+    assert not bob.said("Something happened")          # held
+    bob.run("afk = false")
+    bob.fire("PLAYER_FLAGS_CHANGED", "player")
+    guild.run(2)
+    assert bob.said("While you were busy, 1 alert came in")
+    bob.run('SlashCmdList.WARCREST("afk")')              # turned off
+    bob.run("afk = true")
+    assert not bob.ns.IsQuiet()
+
+
+def test_quiet_hours_on_weekdays_only():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    db = bob.ns.db
+    db.quietHours, db.quietFrom, db.quietTo = True, 23, 7
+    friday = bob.lua.eval("time({ year = 2026, month = 12, day = 11, hour = 23, min = 30 })")
+    saturday_morning = bob.lua.eval("time({ year = 2026, month = 12, day = 12, hour = 3, min = 0 })")
+    monday = bob.lua.eval("time({ year = 2026, month = 12, day = 14, hour = 23, min = 30 })")
+    guild.clock = friday
+    assert bob.ns.InQuietHours(23)
+    bob.run('SlashCmdList.WARCREST("quiet weekdays")')
+    assert db.quietWeekdays
+    assert not bob.ns.InQuietHours(23)              # Friday night stays loud
+    guild.clock = saturday_morning
+    assert not bob.ns.InQuietHours(3)               # still Friday night's quiet hours
+    guild.clock = monday
+    assert bob.ns.InQuietHours(23)

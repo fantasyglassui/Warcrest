@@ -45,6 +45,24 @@ local function onlineBadge()
   if n > 0 then return ns.TF("%d on", n) end
 end
 
+-- Hovering Guild: who's online, at max level and levelling.
+function ns.OnlineByLevel()
+  local maxLevel = ns.MaxLevel and ns.MaxLevel() or 60
+  local top, levelling = 0, 0
+  for _, m in ipairs(ns.GetRoster()) do
+    if m.online then
+      if (m.level or 0) >= maxLevel then top = top + 1 else levelling = levelling + 1 end
+    end
+  end
+  return top, levelling
+end
+
+local function onlineTip()
+  local top, levelling = ns.OnlineByLevel()
+  if top + levelling == 0 then return nil end
+  return ns.TF("Online: %d at max level, %d levelling.", top, levelling)
+end
+
 local function pollBadge()
   local n = 0
   for _, p in ipairs(ns.Polls and ns.Polls() or {}) do
@@ -73,7 +91,7 @@ end
 local SECTIONS = {
   { id = "home", title = "Home", icon = "home", items = { { tab = "home" } } },
   { group = "Guild" },
-  { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, items = {
+  { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, badgeTip = onlineTip, items = {
     { tab = "roster", label = "Roster" }, { tab = "profiles", label = "Profiles" },
     { tab = "crafters", label = "Crafters" }, { tab = "groups", label = "Groups" },
     { tab = "partners", label = "Levelling" },
@@ -261,6 +279,17 @@ local function MakeNavButton(parent, s)
     PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB)
     ShowSection(s, s == section and item or 1)
   end)
+  if s.badgeTip then
+    b:SetScript("OnEnter", function(self)
+      local tip = s.badgeTip()
+      if not tip then return end
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:SetText(ns.T(s.title))
+      GameTooltip:AddLine(tip, 1, 1, 1, true)
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  end
   return b
 end
 

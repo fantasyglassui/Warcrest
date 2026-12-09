@@ -21,7 +21,7 @@ globals = {
 -- is flagged, which catches typos; add new game functions as they're used.
 read_globals = {
   -- 5.5.0
-  "UnitResistance",
+  "UnitResistance", "UnitIsAFK",
   -- 4.3.0
   "GetRealmName", "GetSpellCooldown", "C_Container", "GetItemCooldown", "IsPlayerSpell", "GetItemCount",
   "C_UnitAuras", "UnitGUID", "UnitIsDead", "C_PvP", "IsActiveBattlefieldArena", "GetMaxBattlefieldID",

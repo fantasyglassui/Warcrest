@@ -445,6 +445,7 @@ ns.OnMessage("LS", function(p, sender)
 end)
 
 local incoming = {}
+local lastCheck -- the last comparison with an officer: { at, with, days, asked }
 local askedFor = {} -- bounded retry cooldown, not permanent suppression
 local RETRY = 840
 
@@ -480,12 +481,24 @@ ns.OnMessage("LGE", function(_, sender)
       want[#want + 1] = day
     end
   end
+  local theirDays = 0
+  for _ in pairs(theirs) do theirDays = theirDays + 1 end
+  lastCheck = { at = GetServerTime(), with = ns.Ambiguate(sender, "short"), days = theirDays, asked = #want }
   for i = 1, #want, 25 do
     if not ns.QueueTo(sender, "LR", table.concat(want, ",", i, math.min(i + 24, #want))) then
       askedFor = {}; break
     end
   end
 end)
+
+-- For /wc report: days on record here, and the last comparison with an officer
+-- (when, with whom, how many days they had, and how many differed and were asked for).
+function ns.LedgerSyncStats()
+  local counts = digest()
+  local days = 0
+  for _ in pairs(counts) do days = days + 1 end
+  return days, lastCheck
+end
 
 -- Send every entry from the days asked for.
 ns.OnMessage("LR", function(p, sender)

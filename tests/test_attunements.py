@@ -52,3 +52,20 @@ def test_the_window_and_raid_signups():
     counts, known = alice.ns.AttunementCounts(False)
     assert counts["mc"] == 1 and known == 2
     assert not alice.errors()
+
+
+def test_attuned_signups_for_a_raid():
+    from harness import Guild as G
+    guild = G([("Alice", 1), ("Bob", 3), ("Cara", 3)])
+    alice = guild["Alice"]
+    ev = alice.ns.CreateRaid("Molten Core", int(guild.clock) + 3600, "")
+    guild.run(2)
+    for n in ("Bob", "Cara"):
+        guild[n].ns.SignUp(ev.id, "accept", "dps")
+    guild["Bob"].ns.LedgerAdd("AN", guild["Bob"].lua.eval('{ list = "mc" }'))
+    guild.run(3)
+    have, accepted = alice.ns.AttunedSignups(alice.ns.RaidEvent(ev.id))
+    assert (have, accepted) == (1, 2)
+    zg = alice.ns.CreateRaid("Zul'Gurub", int(guild.clock) + 7200, "")
+    guild.run(2)
+    assert alice.ns.AttunedSignups(alice.ns.RaidEvent(zg.id)) is None

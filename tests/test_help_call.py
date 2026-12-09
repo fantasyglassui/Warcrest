@@ -184,3 +184,17 @@ def test_an_escort_reaches_only_max_level_guildmates():
     bob.ns.RefreshPanel()
     for client in (alice, bob, cara):
         assert not client.errors()
+
+
+def test_no_banner_inside_any_instance():
+    for kind in ("party", "raid", "pvp", "arena"):
+        guild = Guild(M)
+        bob, alice = guild["Bob"], guild["Alice"]
+        alice.run('inInstance, instanceType = true, "%s"' % kind)
+        assert bob.ns.CallForHelp()
+        guild.run(3)
+        assert len(list(alice.ns.ShownBanners().values())) == 0, kind
+        assert len(list(alice.ns.HelpCalls().values())) == 1, kind
+        # Nor can you call from one.
+        assert not alice.ns.CallForHelp()
+        assert not alice.ns.AskForEscort()

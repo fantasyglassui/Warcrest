@@ -144,11 +144,13 @@ local ROLE_TEXT = { tank = "Tank", healer = "Healer", dps = "DPS" }
 
 local function rows()
   local out = {}
+  local now = time()
   for _, p in ipairs(ns.MemberProfiles()) do
     local m = ns.Member(p.name)
     p.classFile = m and m.classFile
     p.level = m and m.level or 0
-    out[#out + 1] = p
+    -- "Playing now": only those who usually play at this hour.
+    if sortBy ~= "now" or ns.PlaysAt(p, now) then out[#out + 1] = p end
   end
   table.sort(out, function(a, b)
     if sortBy == "ilvl" and a.ilvl ~= b.ilvl then return a.ilvl > b.ilvl end
@@ -164,12 +166,13 @@ local function BuildList(page)
   mine:SetHeight(26)
   mine:SetPoint("RIGHT")
   mine:SetScript("OnClick", ns.ShowProfileEditor)
-  list.sort = UI.Segmented(page.headerBar, { { "name", "Name" }, { "role", "Role" }, { "ilvl", "Item level" } }, function(v)
+  list.sort = UI.Segmented(page.headerBar, { { "name", "Name" }, { "role", "Role" }, { "ilvl", "Item level" }, { "now", "Plays now" } }, function(v)
     sortBy = v
+    ns.db.profilesSort = v -- kept between sessions
     ns.RefreshPanel()
   end)
   list.sort:SetPoint("RIGHT", mine, "LEFT", -8, 0)
-  UI.Tooltip(list.sort, "Sort by", "Sort the guild's profiles by name, role or item level.")
+  UI.Tooltip(list.sort, "Sort by", "Sort the guild's profiles by name, role or item level, or show only those who usually play at this hour.")
 
   list.info = UI.Label(page, "", "MutedSmall")
   list.info:SetPoint("TOPLEFT", 4, -4)
@@ -225,10 +228,13 @@ local function BuildList(page)
   UI.Grow(page, list.rows, 1, 1)
 end
 
+local SORTS = { name = true, role = true, ilvl = true, now = true }
 local function Refresh()
+  if ns.db.profilesSort and SORTS[ns.db.profilesSort] then sortBy = ns.db.profilesSort end
   list.sort:SetValue(sortBy)
   local r = rows()
-  list.rows:SetEmptyText(ns.EmptyHint("Nobody has shared a profile yet. Ask your guild to fill theirs in: /warcrest profile."))
+  list.rows:SetEmptyText(sortBy == "now" and ns.T("Nobody's profile says they usually play at this hour.")
+    or ns.EmptyHint("Nobody has shared a profile yet. Ask your guild to fill theirs in: /warcrest profile."))
   list.rows:SetItems(r)
   local roster = #ns.GetRoster()
   local tanks, healers, sum, geared = 0, 0, 0, 0

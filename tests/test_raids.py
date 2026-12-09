@@ -219,3 +219,21 @@ def test_no_loot_lately_for_officers():
     panel = guild["Alice"].lua.eval("WarcrestPanel")
     assert "No loot in 2 nights: Alice, Cara" in panel.subheading.GetText(panel.subheading)
     assert not guild["Alice"].errors()
+
+
+def test_signup_chasers_for_officers():
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Cara", 3), ("Dan", 3)], raid=["Alice", "Bob", "Cara"])
+    a = guild["Alice"].ns
+    a.StartRaidSession("", "Molten Core", 10, 0, 0)       # Alice, Bob and Cara raided
+    guild.run(2)
+    a.EndRaidSession()
+    guild.run(2)
+    ev = a.CreateRaid("Molten Core", int(guild.clock) + 86400, "")
+    guild.run(2)
+    guild["Bob"].ns.SignUp(ev.id, "accept", "dps")
+    guild.run(2)
+    chase = list(a.SignupChasers(ev.id).values())
+    assert chase == ["Alice", "Cara"]            # Dan never raided; Bob answered
+    a.OpenPanel("raids")
+    a.RefreshPanel()
+    assert not guild["Alice"].errors()

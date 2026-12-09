@@ -49,3 +49,20 @@ def test_cancelling_and_the_window():
         c.ns.ShowCrafters(None, "orders")
         c.ns.ShowCrafters("moon", "recipes")
         assert not c.errors()
+
+
+def test_a_daily_reminder_of_orders_you_accepted():
+    guild = Guild(M)
+    bob, cara = guild["Bob"], guild["Cara"]
+    e = cara.ns.PlaceCraftOrder("Bob", "13858", True, "")
+    guild.run(3)
+    assert not bob.ns.RemindAcceptedOrders()                  # not accepted yet
+    bob.ns.UpdateCraftOrder(e.id, "accepted")
+    guild.run(3)
+    bob.said()
+    assert bob.ns.RemindAcceptedOrders()
+    said = bob.said("You said you'd craft this")
+    assert said and "for Cara" in said[0]
+    assert not bob.ns.RemindAcceptedOrders()                  # once a day
+    guild.jump(86400)
+    assert bob.ns.RemindAcceptedOrders()

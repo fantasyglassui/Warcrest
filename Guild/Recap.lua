@@ -394,3 +394,46 @@ table.insert(ns.OnGuildReady, function()
   C_Timer.After(CATCH_UP, weeklyCheck)
   C_Timer.NewTicker(5 * 60, weeklyCheck) -- online when the week turns over
 end)
+
+------------------------------------------------------------------------
+-- While you were away: one line at login about what happened since you
+-- last played (after the guild's history has had a minute to catch up).
+------------------------------------------------------------------------
+local AWAY_MIN = 3600 -- shorter breaks aren't worth a summary
+
+function ns.AwaySummary(since, now)
+  now = now or GetServerTime()
+  if not since or now - since < AWAY_MIN then return nil end
+  local parts = {}
+  local kills = #ns.QueryKills("all", since, now + 1)
+  if kills > 0 then parts[#parts + 1] = ns.TP(kills, "1 kill", "%d kills", kills) end
+  local deaths = 0
+  for _, d in ipairs(ns.db.deathLog or {}) do
+    if d.kind == "pvp" and d.t >= since then deaths = deaths + 1 end
+  end
+  if deaths > 0 then parts[#parts + 1] = ns.TP(deaths, "1 guildmate killed", "%d guildmates killed", deaths) end
+  local earned = 0
+  for _, a in ipairs(ns.GuildAchievements and ns.GuildAchievements() or {}) do
+    if a.t < since then break end
+    earned = earned + 1
+  end
+  if earned > 0 then parts[#parts + 1] = ns.TP(earned, "1 achievement earned", "%d achievements earned", earned) end
+  local new = 0
+  for _, n in ipairs(ns.NewMembers and ns.NewMembers(30) or {}) do
+    if n.since >= since then new = new + 1 end
+  end
+  if new > 0 then parts[#parts + 1] = ns.TP(new, "1 new member", "%d new members", new) end
+  if #parts == 0 then return nil end
+  return ns.TF("While you were away: %s.", table.concat(parts, ", "))
+end
+
+local awayFrom
+ns.OnLoad(function() awayFrom = tonumber(ns.db.lastPlayed) end)
+ns.OnEvent("PLAYER_LOGOUT", function() if ns.db then ns.db.lastPlayed = GetServerTime() end end)
+table.insert(ns.OnGuildReady, function()
+  C_Timer.After(75, function()
+    local line = ns.AwaySummary(awayFrom)
+    awayFrom = nil
+    if line then ns.Say(line) end
+  end)
+end)

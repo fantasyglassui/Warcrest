@@ -170,6 +170,9 @@ def test_pvp_partner_on_the_player_profile():
     add(a, now - 100, "Vex", ["Alice", "Cara"])
     p = a.ns.PlayerProfile("Alice")
     assert (p.partner, p.partnerCount) == ("Bob", 2)
+    # Alice landed every killing blow here: her first was Grak; Bob has none.
+    assert a.ns.PlayerProfile("Alice").firstKill.victim == "Grak"
+    assert a.ns.PlayerProfile("Bob").firstKill is None
     assert a.ns.PlayerProfile("Cara").partner == "Alice"
     a.ns.ShowPlayerCard("Alice")
     card = a.lua.eval("WarcrestPlayerCard")
@@ -223,3 +226,12 @@ def test_title_chooser_hover_says_how_rare():
     end""")(a.ns)
     assert "Really Did kill Grak" in got and "Earned by 2, worn by 0." in got
     assert not a.errors()
+
+
+def test_death_alert_says_a_low_level_victims_level():
+    guild = Guild([("Alice", 1)])
+    a = guild["Alice"].ns
+    low = guild["Alice"].lua.eval('{ who = "Bob", kind = "pvp", sub = "world", zone = "STV", killer = "Grak", level = 32 }')
+    top = guild["Alice"].lua.eval('{ who = "Bob", kind = "pvp", sub = "world", zone = "STV", killer = "Grak", level = 60 }')
+    assert a.DescribeDeath(low) == "Bob (32) was killed by Grak in STV"
+    assert a.DescribeDeath(top) == "Bob was killed by Grak in STV"

@@ -38,6 +38,14 @@ def test_volunteers_are_asked_and_the_first_yes_wins():
     pair = dan.ns.MyBuddy()
     assert pair.partner == "Bob" and pair.new
     assert bob.ns.MyBuddy().partner == "Dan"
+    # Bob's Home says how Dan is doing.
+    bob.ns.db.welcomed = True
+    bob.ns.OpenPanel("home")
+    bob.ns.RefreshPanel()
+    from render import Renderer
+    from test_render import walk_text
+    texts = "\n".join(str(fs["_GetText"] or "") for fs in walk_text(Renderer(bob), bob.lua.eval("WarcrestPanel")))
+    assert "You're Dan's buddy" in texts and "Level 60, online now." in texts
     assert alice.ns.BuddyRequestForMe() is None
     assert len(list(cara.ns.NewMembersWithoutBuddy().values())) == 0
     # A few days without grouping: a nudge.

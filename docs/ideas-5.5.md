@@ -47,9 +47,9 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 70. [S] **Wanted count on the sidebar.** The PvP section shows a badge when a Wanted player was seen in the last 10 minutes. · **Done**
 71. [S] **Kill alert with your zone.** When a guildmate gets a kill in the zone you're in, the banner says "near you". · **Done**
 161. [S] **Deaths by enemy guild.** PvP > Guild wars shows, for each enemy guild, which of their players killed guildmates most. · *Skipped: already there (Their worst, on the picked guild's details)*
-162. [S] **Wanted player's guild.** The Wanted list shows the enemy's guild when a guildmate has seen it. · *To do*
-163. [M] **Kill alerts with assists.** "Bob killed Grak with Lyra and Tom" when guildmates helped. · *To do*
-181. [S] **Your first kill.** The player card shows the date and enemy of someone's first recorded kill. · *To do*
+162. [S] **Wanted player's guild.** The Wanted list shows the enemy's guild when a guildmate has seen it. · **Done**
+163. [M] **Kill alerts with assists.** "Bob killed Grak with Lyra and Tom" when guildmates helped. · *Skipped: already there (kill alerts end with "(assist: Lyra, Tom)")*
+181. [S] **Your first kill.** The player card shows the date and enemy of someone's first recorded kill. · **Done** (hover the All time tile on the card)
 
 ## Guild life
 
@@ -92,10 +92,10 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 101. [S] **Level-up in the recap.** The weekly recap lists who reached 60. · *Skipped: the game gives no date for reaching 60, so the recap can't tell which week it was*
 102. [S] **Hello wave.** One click on a new member's row on Home waves at them in guild chat. · **Done** (a Say hello button on Home's news card for the newest member of the last three days; once each)
 103. [S] **Profile reminders.** If your profile is older than 60 days, Home gently asks you to check it. · **Done**
-164. [S] **Online count by level.** The Guild section badge hover splits who's online into max level and levelling. · *To do*
-165. [S] **Profiles: who plays now.** Guild > Profiles filter: people who usually play at this hour. · *To do*
-166. [M] **Crafting order reminders.** Crafters are reminded once a day of orders they accepted but haven't finished. · *To do*
-167. [S] **Buddy check-in.** Buddies see their new member's level and last online on Home. · *To do*
+164. [S] **Online count by level.** The Guild section badge hover splits who's online into max level and levelling. · **Done** (hover Guild in the side menu)
+165. [S] **Profiles: who plays now.** Guild > Profiles filter: people who usually play at this hour. · **Done** (Plays now, next to the sort buttons)
+166. [M] **Crafting order reminders.** Crafters are reminded once a day of orders they accepted but haven't finished. · **Done** (one line in chat, once a day after you log in)
+167. [S] **Buddy check-in.** Buddies see their new member's level and last online on Home. · **Done** (on the buddy line on Home)
 
 ## Raids and loot
 
@@ -141,10 +141,10 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *Skipped: already there: everyone who signed up and isn't in the raid gets a banner (with the raid sound) when it starts*
 136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · **Done** (a banner once, when an officer puts you on standby)
 168. [S] **Last items won on the card.** The player card lists the last three items someone won. · *Skipped: already on the player card (Recent loot)*
-169. [S] **Who needs this boss.** Raid progress hover lists wishlisted items from that boss and who wants them. · *To do*
-170. [M] **Boss kill DKP preview.** The raid card shows how much DKP tonight is worth if every planned boss dies. · *To do*
-171. [S] **Attunement counts on sign-ups.** The raid card shows how many accepted sign-ups are attuned. · *To do*
-182. [S] **Sign-up note.** Add a short note to your sign-up ("late 15 min") that officers see. · *To do*
+169. [S] **Who needs this boss.** Raid progress hover lists wishlisted items from that boss and who wants them. · *Skipped: Warcrest has no loot tables, so it can't tell which wishlisted items a boss drops*
+170. [M] **Boss kill DKP preview.** The raid card shows how much DKP tonight is worth if every planned boss dies. · *Skipped: boss DKP is only set when an officer starts the raid, so there's nothing to add up before*
+171. [S] **Attunement counts on sign-ups.** The raid card shows how many accepted sign-ups are attuned. · **Done** (for raids that need an attunement)
+182. [S] **Sign-up note.** Add a short note to your sign-up ("late 15 min") that officers see. · *Skipped: needs a new field on sign-ups, which older versions would drop when passing them on, so mixed versions would keep re-syncing them*
 
 ## Rep and titles
 
@@ -177,29 +177,29 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 158. [S] **All-time rep board.** A third choice on Most rep: all time, next to this month and this week. · **Done** (all time joins this month and this season)
 159. [S] **How rare is that title?** Hover a title in the picker to see how many guildmates wear it. · **Done** (how many have earned it and how many wear it)
 160. [S] **New titles on Home.** Titles earned in the last three days show on Home's news. · **Done** ("Cara earned the title Should Be Asleep" for three days)
-172. [S] **Help calls as a rep source.** Answered calls for help show as their own line in the rep breakdown. · *To do*
-173. [M] **Weekly rep winner.** The weekly recap names the guildmate who earned the most rep. · *To do*
+172. [S] **Help calls as a rep source.** Answered calls for help show as their own line in the rep breakdown. · *Skipped: already there ("Calls for help answered" is its own line in the rep breakdown)*
+173. [M] **Weekly rep winner.** The weekly recap names the guildmate who earned the most rep. · *Skipped: already there (the recap's guild rep line names who earned the most)*
 
 ## Alerts
 
 14. [S] **Fewer alerts about one player.** Right-click menu on a banner adds "Mute alerts about them for today", for a guildmate who's farming the same enemy all evening. · **Done**
 24. [S] **Repeat the last alert.** /wc last shows the last few alerts again, for when a banner went by too fast. · **Done**
 40. [S] **Alert history page.** Settings > Alerts gets a list of the last 50 alerts with times, so nothing is missed. · **Done** (a Recent alerts window, opened from Settings > Alerts)
-178. [S] **Quieter level-ups for alts.** Level-up alerts skip known alts of max-level mains. · *To do*
-183. [S] **Test each alert kind.** A small Test button next to every alert in Settings > Sounds, so you hear and see it before a real one comes. · *To do*
-184. [S] **How long banners stay.** A slider in Settings > Alerts for how many seconds a banner stays on screen. · *To do*
-185. [S] **Put banners back.** A button in Settings > Alerts that moves banners back to where they started after a Shift-drag. · *To do*
-186. [S] **Only kills near me.** An option to show guild kill banners only when they happen in your zone; the rest go to chat. · *To do*
-187. [S] **Hold alerts while AFK.** Being away from keyboard counts like quiet hours, with the short summary when you're back. · *To do*
-188. [S] **Level-ups from a level you pick.** Show level-up alerts only from level 40 (or 50) up, instead of every level. · *To do*
-189. [S] **Level difference in death alerts.** "Bob (32) was killed by Grak (60)" when both levels are known. · *To do*
-190. [M] **While you were away.** At login, one chat summary of what happened since you logged off: kills, deaths, achievements, new members. · *To do*
-191. [M] **Bigger banners for help calls.** A size per kind of alert, so calls for help stand out and kills stay small. · *To do*
-192. [S] **Flash the game icon for help calls.** Optional: the game's taskbar icon flashes when a guildmate calls for help. · *To do*
-193. [M] **Read help calls aloud.** Optional: the game's own text to speech reads calls for help. · *To do*
-194. [S] **Mute sounds for 10 minutes.** Right-click the minimap button for a quick sound mute. · *To do*
-195. [S] **Quiet hours on weekdays only.** A tick to keep weekend evenings loud. · *To do*
-196. [S] **Alerts on the minimap tooltip.** Hovering the minimap button shows the last three alerts. · *To do*
+178. [S] **Quieter level-ups for alts.** Level-up alerts skip known alts of max-level mains. · **Done** (linked alts only; their max level is still announced)
+183. [S] **Test each alert kind.** A small Test button next to every alert in Settings > Sounds, so you hear and see it before a real one comes. · *Skipped: already there (each kind in Settings > Sounds has a Play button, and /wc test shows a test banner)*
+184. [S] **How long banners stay.** A slider in Settings > Alerts for how many seconds a banner stays on screen. · *Skipped: already there (Settings > Accessibility > Banners: how long they stay)*
+185. [S] **Put banners back.** A button in Settings > Alerts that moves banners back to where they started after a Shift-drag. · *Skipped: already there (Settings > Alerts > Reset banner position)*
+186. [S] **Only kills near me.** An option to show guild kill banners only when they happen in your zone; the rest go to chat. · *Skipped for 5.5: Settings > Alerts has no room for another option without a redesign; kill alerts in your zone already say "near you"*
+187. [S] **Hold alerts while AFK.** Being away from keyboard counts like quiet hours, with the short summary when you're back. · **Done** (on by default; /wc afk turns it off)
+188. [S] **Level-ups from a level you pick.** Show level-up alerts only from level 40 (or 50) up, instead of every level. · *Skipped: already there (level-up alerts can be every level or every tenth level, in the guild's alert settings)*
+189. [S] **Level difference in death alerts.** "Bob (32) was killed by Grak (60)" when both levels are known. · **Done** in part (the victim's level, when under max level; the killer's level isn't in the shared death record)
+190. [M] **While you were away.** At login, one chat summary of what happened since you logged off: kills, deaths, achievements, new members. · **Done** (after breaks of an hour or more, a minute after login so the history has caught up)
+191. [M] **Bigger banners for help calls.** A size per kind of alert, so calls for help stand out and kills stay small. · *Skipped: Banner size (Settings > Accessibility) already makes banners bigger; one size per kind would be a row of settings few would use*
+192. [S] **Flash the game icon for help calls.** Optional: the game's taskbar icon flashes when a guildmate calls for help. · *Skipped: already there (Settings > Accessibility > Flash the game's taskbar icon)*
+193. [M] **Read help calls aloud.** Optional: the game's own text to speech reads calls for help. · *Skipped: already there (Settings > Accessibility > Read alerts aloud)*
+194. [S] **Mute sounds for 10 minutes.** Right-click the minimap button for a quick sound mute. · **Done** (Shift-right-click: right-click alone still opens alert settings)
+195. [S] **Quiet hours on weekdays only.** A tick to keep weekend evenings loud. · **Done** (/wc quiet weekdays: Friday and Saturday nights stay loud)
+196. [S] **Alerts on the minimap tooltip.** Hovering the minimap button shows the last three alerts. · **Done**
 197. [S] **Wanted alert gap.** Pick how long before the same Wanted player can alert you again (1, 5 or 15 minutes). · *To do*
 198. [S] **Achievement alerts from friends only.** Option to hear achievements only from buddies and people you've grouped with this week. · *To do*
 199. [S] **A softer sound set.** One click in Settings > Sounds picks quieter sounds for every alert. · *To do*
@@ -211,11 +211,11 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 20. [S] **/wc stats.** One chat summary of your own numbers: kills this month, K/D, rep, raid nights, items won and achievements. · **Done**
 29. [S] **Remember the last page.** Warcrest opens on the page you had open last time (Settings > General can turn it back to Home). · *Skipped: already works, the window reopens where you left it*
 37. [L] **Compact mode.** A smaller window and a slimmer Home for laptops and small screens. · *Skipped: Settings > Accessibility already has a Window size slider (70-150%) and the window can be resized; a second layout for every page would double the upkeep*
-176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · *To do*
-177. [S] **Bigger text on cards.** The text size setting also covers the player card and banners. · *To do*
+176. [S] **Remember sort order.** Every list keeps the sort you picked between sessions. · **Done** (Profiles now keeps its sort too; the roster, the Wanted list and the kill log already did)
+177. [S] **Bigger text on cards.** The text size setting also covers the player card and banners. · *Skipped: already there (Settings > Accessibility > Text size changes every Warcrest font, the player card's included; banners have their own Banner size)*
 200. [S] **Arrow keys in the side menu.** Up and down move between sections when the window has focus. · *To do*
-201. [S] **Extra line spacing.** An accessibility option that spaces lines out for easier reading. · *To do*
-202. [S] **High contrast for Nightwatch.** Brighter text and borders on the same flat dark look. · *To do*
+201. [S] **Extra line spacing.** An accessibility option that spaces lines out for easier reading. · *Skipped: already there (Settings > Accessibility > More space between lines)*
+202. [S] **High contrast for Nightwatch.** Brighter text and borders on the same flat dark look. · *Skipped: already there (Settings > Accessibility > High contrast, on the Nightwatch look)*
 203. [S] **Collapse the side menu.** Shrink the side menu to icons to give pages more room. · *To do*
 204. [M] **Choose Home's cards.** Hide the Home cards you don't use, and bring them back in Settings. · *To do*
 205. [M] **Shapes as well as colours.** Status marks (online, signed up, attuned) get a shape too, for colour-blind players. · *To do*
@@ -241,8 +241,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 18. [S] **Copy the roster.** A Copy button on the Roster gives name, level, class, rank, rep and last online as plain text for a spreadsheet or Discord. · **Done**
 25. [S] **Inactive members to Discord.** Copy the inactive list as text from Officers > Inactive. · **Done**
 34. [M] **Trial checklist.** Officers tick off what a trial has done (met an officer, raid night, gear check) on the recruit's row. · **Done** (ticks itself from shared data: met an officer, raid night, guild event, profile)
-174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · *To do*
-175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · *To do*
+174. [S] **Promotion history.** A member's card shows when they were last promoted (from the officer log). · **Done** (from the officer log on your computer, so only promotions you saw happen)
+175. [M] **Raid sign-up chasers.** Officers see who usually raids but hasn't answered this week's raid, with a Whisper button. · **Done** (a "No answer: 4" button on an upcoming raid; each click whispers the next one)
 220. [S] **Officer note quick fill.** Buttons for "Main: ", "Alt of " and today's date when editing an officer note. · *To do*
 221. [S] **Reply to joiners.** A ready-made reply to whispers about joining, from the recruiting page. · *To do*
 222. [S] **Big DKP changes.** A list of DKP changes over 100 in the last week, for a quick check. · *To do*
@@ -261,8 +261,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## Quality and fixes
 
-179. [S] **Help call tests everywhere.** Tests cover calls for help with guildmates in raids, dungeons and battlegrounds. · *To do*
-180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · *To do*
+179. [S] **Help call tests everywhere.** Tests cover calls for help with guildmates in raids, dungeons and battlegrounds. · **Done** (dungeons, raids, battlegrounds and arenas, for calls and escorts)
+180. [S] **Clearer sync numbers.** /wc report says how many ledger days are synced and how many are waiting. · **Done** (days on record, and the last comparison with an officer: how many days differed and were asked for)
 235. [S] **Help window lists every command.** New 5.5 commands show in /wc help and the Commands topic. · **Done**
 236. [S] **/wc report shows 5.5 settings.** New options show in the bug report so problems are easier to find. · *To do*
 237. [S] **Long names fit.** Long first names and surnames are cut cleanly on cards, banners and new lists. · *To do*

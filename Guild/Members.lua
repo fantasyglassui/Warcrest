@@ -102,6 +102,25 @@ function ns.SharedPlayDays(a, b)
   return text ~= "" and text or nil
 end
 
+-- Whether a profile says they usually play at a time (today's day is ticked
+-- and the time is inside their hours; past midnight counts for the day before).
+function ns.PlaysAt(p, t)
+  if not (p and p.hours and p.hours ~= "") then return false end
+  local h1, m1, h2, m2 = p.hours:match("^(%d+):(%d+)%-(%d+):(%d+)$")
+  if not h1 then return false end
+  local from, to = tonumber(h1) * 60 + tonumber(m1), tonumber(h2) * 60 + tonumber(m2)
+  local d = date("*t", t or time())
+  local now = d.hour * 60 + d.min
+  local day = (d.wday + 5) % 7 + 1 -- Monday 1 ... Sunday 7
+  local yesterday = (day + 5) % 7 + 1
+  local anyDay = true
+  for x = 1, 7 do if p.days and p.days[x] then anyDay = false end end
+  local function on(x) return anyDay or (p.days and p.days[x]) end
+  if from <= to then return on(day) and now >= from and now < to end
+  -- Over midnight, like 21:00-01:00.
+  return (on(day) and now >= from) or (on(yesterday) and now < to)
+end
+
 -- "Mon-Fri, 19:00-23:00"
 function ns.AvailabilityText(p)
   if not p then return "" end

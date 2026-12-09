@@ -628,8 +628,15 @@ function ns.InQuietHours(hour)
   local from, to = tonumber(db.quietFrom) or 23, tonumber(db.quietTo) or 7
   hour = hour or tonumber(date("%H"))
   if from == to then return false end
-  if from < to then return hour >= from and hour < to end
-  return hour >= from or hour < to
+  local inside
+  if from < to then inside = hour >= from and hour < to else inside = hour >= from or hour < to end
+  -- Weekdays only: quiet hours that start on a Friday or Saturday evening don't count.
+  if inside and db.quietWeekdays then
+    local started = (from > to and hour < to) and (time() - 86400) or time()
+    local wday = tonumber(date("%w", started)) -- 0 Sunday ... 6 Saturday
+    if wday == 5 or wday == 6 then return false end
+  end
+  return inside
 end
 
 function ns.IsQuiet()
@@ -644,6 +651,11 @@ function ns.IsQuiet()
   if db.quietCombat then
     local ok, inCombat = pcall(UnitAffectingCombat, "player")
     if InCombatLockdown() or (ok and ns.Usable(inCombat)) then return true end
+  end
+  -- Away from the keyboard: held like quiet hours, summed up when you're back.
+  if db.quietAFK ~= false and UnitIsAFK then
+    local ok, afk = pcall(UnitIsAFK, "player")
+    if ok and ns.Usable(afk) then return true end
   end
   return false
 end
@@ -774,6 +786,10 @@ local function flushHeld()
 end
 -- Quiet hours end on their own: look once a minute.
 ns.OnLoad(function() C_Timer.NewTicker(60, flushHeld) end)
+-- Back from being away: the summary straight away.
+ns.OnEvent("PLAYER_FLAGS_CHANGED", function(unit)
+  if unit == "player" then C_Timer.After(1, flushHeld) end
+end)
 
 -- Where the player is on the map: mapID, x, y (x and y from 0 to 1).
 -- Returns nothing where the game hides your position, such as in instances.
@@ -888,6 +904,10 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("kills") end
   elseif msg == "wanted" then
     if ns.OpenPanel then ns.OpenPanel("wanted") end
+  elseif msg == "quiet weekdays" then
+    ns.db.quietWeekdays = not ns.db.quietWeekdays
+    ns.Say(ns.db.quietWeekdays and ns.T("Quiet hours: weekdays only. Friday and Saturday nights stay loud.")
+      or ns.T("Quiet hours: every day."))
   elseif msg == "quiet" then
     ns.db.quietCombat = not ns.db.quietCombat
     ns.Say("Hold alerts during combat: " .. (ns.db.quietCombat and "on" or "off"))
@@ -985,6 +1005,10 @@ SlashCmdList.WARCREST = function(input)
     if ns.StartPullTimer then ns.StartPullTimer(msg:match("%d+")) end
   elseif msg == "wishtips" then
     if ns.ToggleWishTooltips then ns.ToggleWishTooltips() end
+  elseif msg == "afk" then
+    ns.db.quietAFK = ns.db.quietAFK == false
+    ns.Say(ns.db.quietAFK and ns.T("Alerts are held while you're away from the keyboard.")
+      or ns.T("Alerts show even while you're away from the keyboard."))
   elseif msg == "feed" or msg == "killfeed" then
     if ns.ToggleKillFeed then ns.ToggleKillFeed() end
   elseif msg == "bring" or msg == "shopping" then

@@ -80,4 +80,14 @@ function ns.DescribeAction(e)
   return f and f(e) or (e.actor .. " " .. tostring(e.action))
 end
 
+-- When a member was last promoted, as seen in the officer log: { t, rank, by }, or nil.
+function ns.LastPromotion(name)
+  local key = ns.Key(Ambiguate(name or "", "short"))
+  for _, e in ipairs(ns.db.audit or {}) do -- newest first
+    if e.action == "promote" and ns.Key(Ambiguate(e.target or "", "short")) == key then
+      return { t = e.t, rank = e.detail, by = e.actor }
+    end
+  end
+end
+
 function ns.ClearAudit() ns.WipeLog("audit") end

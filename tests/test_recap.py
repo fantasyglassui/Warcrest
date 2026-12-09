@@ -203,3 +203,18 @@ def test_lowbies_avenged_in_the_recap():
     assert "Your week" not in alice.ns.RecapDiscordText(0)
     page = alice.ns.ShowRecapPage(0)
     assert "Your week" in page.lines[1].GetText(page.lines[1])
+
+
+def test_while_you_were_away():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+    since = t - 5 * 3600
+    for i in range(3):
+        bob.ns.MergeKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "Orc%d", zone = "STV", killers = { "Alice" } }'
+                                      % (t - 3600 + i * 60, i)))
+    bob.ns.MergeDeath(bob.lua.eval('{ t = %d, who = "Alice", kind = "pvp", sub = "world", zone = "STV", killer = "Grak" }' % (t - 600)))
+    line = bob.ns.AwaySummary(since, t)
+    assert line.startswith("While you were away: 3 kills, 1 guildmate killed")
+    assert bob.ns.AwaySummary(t - 600, t) is None          # a short break
+    assert bob.ns.AwaySummary(None, t) is None
