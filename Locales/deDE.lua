@@ -3022,4 +3022,9 @@ ns.LOCALES.deDE = {
   ["Your note on %s (only you see it):"] = "Deine Notiz zu %s (nur du siehst sie):",
   ["A short note just for you (\"rogue, waits at the Crossroads\"). It shows here and in alerts when they're spotted. Never shared."] = "Eine kurze Notiz nur für dich („Schurke, wartet am Wegekreuz“). Sie steht hier und in Alarmen, wenn er gesichtet wird. Wird nie geteilt.",
   ["Map"] = "Karte",
+  ["GUILD HEALTH"] = "GILDENZUSTAND",
+  ["Guild health"] = "Gildenzustand",
+  ["Logged in (7 days)"] = "Eingeloggt (7 Tage)",
+  ["Earned rep"] = "Ruf verdient (Spieler)",
+  ["This week, with last week in brackets. Logged in comes from the game's roster, so it counts everyone. Earned rep counts guildmates with Warcrest who played together (grouping, raid nights, bosses, events). Weeks start at the Tuesday reset."] = "Diese Woche, letzte Woche in Klammern. Eingeloggt kommt aus der Gildenliste des Spiels und zählt alle. Ruf verdient zählt Gildenmitglieder mit Warcrest, die zusammen gespielt haben (Gruppen, Schlachtzugsabende, Bosse, Veranstaltungen). Wochen beginnen mit dem Reset am Dienstag.",
 }

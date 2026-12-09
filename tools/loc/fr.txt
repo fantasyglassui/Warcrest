@@ -3013,3 +3013,8 @@
 3013	Ta note sur %s (toi seul la vois) :
 3014	Une courte note rien que pour toi (« voleur, attend à la Croisée »). Elle s'affiche ici et dans les alertes quand il est repéré. Jamais partagée.
 3015	Carte
+3016	SANTÉ DE LA GUILDE
+3017	Santé de la guilde
+3018	Connectés (7 jours)
+3019	Ont gagné de la rép.
+3020	Cette semaine, la semaine dernière entre parenthèses. Connectés vient de la liste de guilde du jeu, donc compte tout le monde. Ont gagné de la rép. compte les membres avec Warcrest qui ont joué ensemble (groupes, soirées de raid, boss, événements). Les semaines commencent à la réinitialisation du mardi.

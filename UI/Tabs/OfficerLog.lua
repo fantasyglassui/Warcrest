@@ -46,6 +46,26 @@ local TILES = {
   { "Left", { leave = true, remove = true } },
 }
 
+-- How the guild is doing: who logged in lately (from the game's roster), who
+-- earned rep this week and last (from what guildmates share), and the rep earned.
+function ns.GuildHealth()
+  local h = { members = 0, loggedIn = 0 }
+  for _, m in ipairs(ns.GetRoster()) do
+    h.members = h.members + 1
+    if m.online or (m.offlineDays or 99) < 7 then h.loggedIn = h.loggedIn + 1 end
+  end
+  local function week(offset)
+    local fromT, toT = ns.WeekRange(offset)
+    local list = ns.RepLeaders and ns.RepLeaders(fromT, toT) or {}
+    local rep = 0
+    for _, e in ipairs(list) do rep = rep + e.rep end
+    return #list, rep
+  end
+  h.playing, h.rep = week(0)
+  h.playingBefore, h.repBefore = week(-1)
+  return h
+end
+
 local function classColorOf(name)
   local m = ns.Member(name)
   if m then return UI.ClassColor(m.classFile) end
@@ -86,6 +106,15 @@ local function Refresh()
     local c = n > 0 and C.text or C.faint
     tile.number:SetTextColor(c[1], c[2], c[3])
   end
+
+  local h = ns.GuildHealth()
+  local muted = UI.Code("muted")
+  local values = {
+    h.loggedIn .. muted .. " / " .. h.members .. "|r",
+    h.playing .. muted .. "  (" .. h.playingBefore .. ")|r",
+    ns.Number(h.rep) .. muted .. "  (" .. ns.Number(h.repBefore) .. ")|r",
+  }
+  for i, row in ipairs(P.healthRows) do row.value:SetText(values[i]) end
 end
 
 local function BuildTable(page)
@@ -145,10 +174,26 @@ local function BuildSide(page)
     P.tiles[i] = tile
   end
 
+  local health = UI.Label(side, "GUILD HEALTH", "Label")
+  health:SetPoint("TOPLEFT", 2, -198)
+  P.healthRows = {}
+  for i, label in ipairs({ "Logged in (7 days)", "Earned rep", "Rep earned" }) do
+    local y = -215 - (i - 1) * 17
+    local l = UI.Label(side, label, "Small")
+    l:SetPoint("TOPLEFT", 2, y)
+    l:SetWidth(SIDE_W - 96)
+    l:SetWordWrap(false)
+    local v = UI.Label(side, "", "Small")
+    v:SetPoint("TOPRIGHT", side, "TOPRIGHT", -2, y)
+    v:SetJustifyH("RIGHT")
+    P.healthRows[i] = { label = l, value = v }
+  end
+  UI.Tooltip(health, "Guild health", "This week, with last week in brackets. Logged in comes from the game's roster, so it counts everyone. Earned rep counts guildmates with Warcrest who played together (grouping, raid nights, bosses, events). Weeks start at the Tuesday reset.")
+
   local about = CreateFrame("Frame", nil, side)
   P.about = about
   about:SetPoint("BOTTOMLEFT", 1, 1)
-  about:SetSize(SIDE_W - 2, 196)
+  about:SetSize(SIDE_W - 2, 178)
   UI.Card(about, 1)
   UI.Label(about, "About this log", "Heading"):SetPoint("TOPLEFT", 14, -12)
   local text = UI.Label(about, "Promotions, demotions, removals, joins and leaves come from the game, so they're logged "

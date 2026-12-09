@@ -236,7 +236,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## Officers
 
-10. [M] **Guild health card.** Officers > Officer log gets a card: members active this week and the week before, joins and leaves seen, and rep earned this week. · *To do*
+10. [M] **Guild health card.** Officers > Officer log gets a card: members active this week and the week before, joins and leaves seen, and rep earned this week. · **Done**
 11. [M] **Promotion suggestions.** Officers write simple rules (days in the guild, raid nights, rep rank), and members who meet them are listed with a Promote button. · *To do*
 18. [S] **Copy the roster.** A Copy button on the Roster gives name, level, class, rank, rep and last online as plain text for a spreadsheet or Discord. · **Done**
 25. [S] **Inactive members to Discord.** Copy the inactive list as text from Officers > Inactive. · **Done**

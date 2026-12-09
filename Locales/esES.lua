@@ -3022,4 +3022,9 @@ ns.LOCALES.esES = {
   ["Your note on %s (only you see it):"] = "Tu nota sobre %s (solo tú la ves):",
   ["A short note just for you (\"rogue, waits at the Crossroads\"). It shows here and in alerts when they're spotted. Never shared."] = "Una nota corta solo para ti («pícaro, espera en el Cruce»). Sale aquí y en las alertas cuando lo avistan. Nunca se comparte.",
   ["Map"] = "Mapa",
+  ["GUILD HEALTH"] = "SALUD DE LA HERMANDAD",
+  ["Guild health"] = "Salud de la hermandad",
+  ["Logged in (7 days)"] = "Conectados (7 días)",
+  ["Earned rep"] = "Ganaron reputación",
+  ["This week, with last week in brackets. Logged in comes from the game's roster, so it counts everyone. Earned rep counts guildmates with Warcrest who played together (grouping, raid nights, bosses, events). Weeks start at the Tuesday reset."] = "Esta semana, con la anterior entre paréntesis. Conectados viene de la lista de la hermandad del juego, así que cuenta a todos. Ganaron reputación cuenta a los compañeros con Warcrest que jugaron juntos (grupos, noches de banda, jefes, eventos). Las semanas empiezan con el reinicio del martes.",
 }

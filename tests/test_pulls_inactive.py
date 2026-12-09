@@ -68,3 +68,20 @@ def test_inactive_members():
     alice.ns.OpenPanel("roster")
     guild.run(1)
     assert not alice.errors()
+
+
+def test_guild_health_card():
+    guild = Guild(MEMBERS)
+    alice = guild["Alice"]
+    guild.set_online("Dan", False)
+    alice.run("""GetGuildRosterLastOnline = function(i)
+      local name, _, _, _, _, _, _, _, online = GetGuildRosterInfo(i)
+      if online then return nil end
+      return 0, 0, 10, 0                                         -- 10 days
+    end""")
+    alice.ns.RosterChanged()
+    h = alice.ns.GuildHealth()
+    assert h.members == len(MEMBERS) and h.loggedIn == len(MEMBERS) - 1
+    assert h.playing == 0 and h.rep == 0
+    alice.ns.OpenPanel("officers")
+    assert not alice.errors()
