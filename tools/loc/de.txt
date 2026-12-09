@@ -2970,3 +2970,5 @@
 2970	%d Kills
 2971	%d Tod
 2972	%d Tode
+2973	Kill der Woche: %s hat %s getötet und eine Serie von %d getöteten Gildenmitgliedern beendet.
+2974	Kill der Woche: %s hat %s getötet (Stufe %d).

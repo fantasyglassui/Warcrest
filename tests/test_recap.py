@@ -121,3 +121,31 @@ def test_recap_page_rep_and_discord_text():
     cara.ns.OpenPanel("home")
     cara.ns.RefreshPanel()
     assert cara.errors() == []
+
+
+def test_kill_of_the_week():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    bob = guild["Bob"]
+    t = int(guild.clock)
+
+    def kill(at, victim, killer, level):
+        bob.ns.MergeKill(bob.lua.eval('{ t = %d, kind = "kill_world", victim = "%s", zone = "STV", level = %d, killers = { "%s" } }'
+                                      % (at, victim, level, killer)))
+
+    def death(at, who, killer):
+        bob.ns.MergeDeath(bob.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "STV", killer = "%s" }'
+                                       % (at, who, killer)))
+    kill(t + 10, "Bigorc", "Bob", 60)
+    r = bob.ns.WeeklyRecap(0)
+    assert r.killOfWeek.by == "Bob" and r.killOfWeek.ended == 0
+    # Grak kills three guildmates (one before we last got him doesn't count), then Alice ends it.
+    death(t - 400, "Bob", "Grak-Realm")
+    kill(t + 30, "Grak", "Bob", 50)
+    for i in range(3):
+        death(t + 100 + i * 200, "Bob", "Grak-Realm")
+    kill(t + 800, "Grak", "Alice", 50)
+    r = bob.ns.WeeklyRecap(0)
+    assert r.killOfWeek.by == "Alice" and r.killOfWeek.ended == 3
+    lines = bob.ns.RecapLines(r)
+    text = "\n".join(lines[i] for i in range(1, len(lines) + 1))
+    assert "Kill of the week: Alice killed Grak, ending a run of 3 guildmates killed." in text

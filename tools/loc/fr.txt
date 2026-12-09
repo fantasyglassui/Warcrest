@@ -2970,3 +2970,5 @@
 2970	%d éliminations
 2971	%d mort
 2972	%d morts
+2973	Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.
+2974	Élimination de la semaine : %s a tué %s (niveau %d).

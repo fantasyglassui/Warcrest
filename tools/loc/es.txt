@@ -2970,3 +2970,5 @@
 2970	%d muertes
 2971	%d caída
 2972	%d caídas
+2973	Muerte de la semana: %s mató a %s y acabó con una racha de %d compañeros muertos.
+2974	Muerte de la semana: %s mató a %s (nivel %d).

@@ -2979,4 +2979,6 @@ ns.LOCALES.deDE = {
   ["%d kills"] = "%d Kills",
   ["%d death"] = "%d Tod",
   ["%d deaths"] = "%d Tode",
+  ["Kill of the week: %s killed %s, ending a run of %d guildmates killed."] = "Kill der Woche: %s hat %s getötet und eine Serie von %d getöteten Gildenmitgliedern beendet.",
+  ["Kill of the week: %s killed %s (level %d)."] = "Kill der Woche: %s hat %s getötet (Stufe %d).",
 }

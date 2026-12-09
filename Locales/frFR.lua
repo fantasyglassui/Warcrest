@@ -2979,4 +2979,6 @@ ns.LOCALES.frFR = {
   ["%d kills"] = "%d éliminations",
   ["%d death"] = "%d mort",
   ["%d deaths"] = "%d morts",
+  ["Kill of the week: %s killed %s, ending a run of %d guildmates killed."] = "Élimination de la semaine : %s a tué %s, mettant fin à une série de %d membres de la guilde tués.",
+  ["Kill of the week: %s killed %s (level %d)."] = "Élimination de la semaine : %s a tué %s (niveau %d).",
 }
