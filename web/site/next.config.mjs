@@ -12,10 +12,6 @@ const nextConfig = {
     return [
       // Old address → the one site.
       { source: "/:path*", has: [{ type: "host", value: "app.warcrest-addon.com" }], destination: "https://www.warcrest-addon.com/:path*", permanent: true },
-      // The main site's folders need their slash; without it GitHub Pages
-      // would redirect to its own address instead of this one.
-      { source: "/:dir(changelog|roadmap|guilds|de|fr|es|img)", destination: "/:dir/", permanent: true },
-      { source: "/:lang(de|fr|es)/:dir(changelog|roadmap|guilds)", destination: "/:lang/:dir/", permanent: true },
     ];
   },
   async rewrites() {
