@@ -3093,4 +3093,9 @@ ns.LOCALES.frFR = {
   ["spotted"] = "repéré",
   ["near you"] = "près de toi",
   ["Plays on your days: %s"] = "Joue les mêmes jours : %s",
+  ["Calls for help from"] = "Appels à l'aide de",
+  ["Below level 60"] = "Sous le niveau 60",
+  ["Below level 50"] = "Sous le niveau 50",
+  ["Below level 40"] = "Sous le niveau 40",
+  ["Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most."] = "N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.",
 }

@@ -3084,3 +3084,8 @@
 3084	repéré
 3085	près de toi
 3086	Joue les mêmes jours : %s
+3087	Appels à l'aide de
+3088	Sous le niveau 60
+3089	Sous le niveau 50
+3090	Sous le niveau 40
+3091	N'afficher que les appels à l'aide des membres sous le niveau choisi, pour entendre ceux qui ont le plus besoin d'un niveau 60.

@@ -231,6 +231,10 @@ ns.OnMessage("HC", function(p, sender)
   refresh()
   -- Never in a dungeon, raid or battleground: no banner, no sound.
   if inInstance() or not wanted() then return end
+  -- Only calls from guildmates below a level (Settings > General).
+  local below = tonumber(ns.db.helpBelowLevel)
+  local m = ns.Member(sender)
+  if below and m and (m.level or 0) >= below then return end
   local text = ns.DescribeHelpCall(c) .. ". "
   local yards = ns.HelpCallYards(c)
   if yards then text = text .. ns.TF("About %d yards from you.", yards) .. " " end

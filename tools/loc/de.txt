@@ -3084,3 +3084,8 @@
 3084	gesichtet
 3085	in deiner Nähe
 3086	Spielt an deinen Tagen: %s
+3087	Hilferufe von
+3088	Unter Stufe 60
+3089	Unter Stufe 50
+3090	Unter Stufe 40
+3091	Nur Hilferufe von Gildenmitgliedern unter einer gewählten Stufe zeigen, damit du die hörst, die eine Stufe 60 am meisten brauchen.

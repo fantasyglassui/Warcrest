@@ -103,6 +103,7 @@ local function RefreshGeneral()
   UI.SetEnabled(P.quietFrom, db.quietHours)
   UI.SetEnabled(P.quietTo, db.quietHours)
   P.recap:SetChecked(db.weeklyRecap)
+  SyncCycle(P.helpLevel, db.helpBelowLevel or 0)
   P.buddy:SetChecked(ns.IsBuddyVolunteer(UnitName("player")))
   P.lang:Sync()
   local pct = math.floor((db.panelScale or 1) * 100 + 0.5)
@@ -343,7 +344,7 @@ local function BuildGeneral(page)
   local inner = COL_W - 30
 
   -- Quiet mode
-  local q = UI.Box(f, 0, 0, COL_W, 138, "Quiet mode")
+  local q = UI.Box(f, 0, 0, COL_W, 152, "Quiet mode")
   P.quietInstances = UI.Check(q, "Hold alerts in dungeons and raids", 10, -36)
   P.quietInstances:SetScript("OnClick", function(self) ns.db.quietInstances = self:GetChecked() and true or false end)
   P.quietCombat = UI.Check(q, "Hold alerts during combat", 10, -62)
@@ -351,6 +352,7 @@ local function BuildGeneral(page)
   P.quietHours = UI.Check(q, "Quiet hours", 10, -88)
   P.quietHours:SetScript("OnClick", function(self) ns.db.quietHours = self:GetChecked() and true or false; ns.RefreshPanel() end)
   UI.Tooltip(P.quietHours, "Quiet hours", "No banners or sounds between these times each day, by your computer's clock. What came in is summed up in chat afterwards.")
+  UI.Tooltip(P.quietInstances, "Hold alerts in dungeons and raids", "Held alerts are summed up in chat once you're out.")
   local hours = {}
   for h = 0, 23 do hours[#hours + 1] = { h, ("%02d:00"):format(h) } end
   P.quietTo = UI.Dropdown(q, 70, hours, function(v) ns.db.quietTo = v end)
@@ -359,25 +361,29 @@ local function BuildGeneral(page)
   toLabel:SetPoint("RIGHT", P.quietTo, "LEFT", -6, 0)
   P.quietFrom = UI.Dropdown(q, 70, hours, function(v) ns.db.quietFrom = v end)
   P.quietFrom:SetPoint("RIGHT", toLabel, "LEFT", -6, 0)
-  local qhint = UI.Label(q, "Held alerts are summed up in chat once you're out.", "MutedSmall")
-  qhint:SetPoint("TOPLEFT", 14, -116)
-  qhint:SetWidth(inner)
+  -- Calls for help: only from guildmates still levelling (for level 60s who don't want every call).
+  local helpLabel = UI.Label(q, "Calls for help from", "Body")
+  helpLabel:SetPoint("TOPLEFT", 14, -120)
+  P.helpLevel = UI.Dropdown(q, 150, { { 0, "Everyone" }, { 60, "Below level 60" }, { 50, "Below level 50" },
+    { 40, "Below level 40" } }, function(v) ns.db.helpBelowLevel = v > 0 and v or nil end)
+  P.helpLevel:SetPoint("TOPRIGHT", -14, -114)
+  UI.Tooltip(P.helpLevel, "Calls for help from", "Only show calls for help from guildmates under a level you pick, so you hear the ones that need a level 60 most.")
 
   -- World map
-  local m = UI.Box(f, 0, -152, COL_W, 130, "World map")
+  local m = UI.Box(f, 0, -166, COL_W, 116, "World map")
   P.pins = UI.Check(m, "Mark guild deaths on the world map", 10, -36)
   P.pins:SetScript("OnClick", function(self)
     ns.db.mapPins = self:GetChecked() and true or false
     if ns.RefreshMapPins then ns.RefreshMapPins() end
     ns.RefreshPanel()
   end)
-  P.pinLabel = UI.FieldLabel(m, "Keep marks for", 14, -74)
+  P.pinLabel = UI.FieldLabel(m, "Keep marks for", 14, -68)
   P.pinSlider = UI.Slider(m, inner - 110, 1, MAX_PIN_HOURS, 1, function(h)
     ns.db.pinHours = h
     P.pinValue:SetText(formatHours(h))
     if ns.RefreshMapPins then ns.RefreshMapPins() end
   end)
-  P.pinSlider:SetPoint("TOPLEFT", 14, -94)
+  P.pinSlider:SetPoint("TOPLEFT", 14, -88)
   P.pinValue = UI.Label(m, "", "Small")
   P.pinValue:SetPoint("LEFT", P.pinSlider, "RIGHT", 12, 0)
   UI.Tooltip(P.pinSlider, "How long a guild death stays marked on the map", "Drag, or use the mouse wheel. 1 hour to 7 days.")

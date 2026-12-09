@@ -3084,3 +3084,8 @@
 3084	avistado
 3085	cerca de ti
 3086	Juega tus mismos días: %s
+3087	Llamadas de ayuda de
+3088	Bajo nivel 60
+3089	Bajo nivel 50
+3090	Bajo nivel 40
+3091	Mostrar solo las llamadas de ayuda de compañeros bajo el nivel que elijas, para oír las que más necesitan a un nivel 60.

@@ -128,3 +128,20 @@ def test_how_far_you_are_from_a_call():
     shown = list(alice.ns.ShownBanners().values())
     assert "About 500 yards from you." in shown[0].text.GetText(shown[0].text)
     assert not alice.errors()
+
+
+def test_only_calls_from_lower_level_guildmates():
+    guild = Guild([("Alice", 1, "MAGE", 60), ("Bob", 3, "PRIEST", 60), ("Cara", 3, "ROGUE", 30)])
+    alice, bob, cara = guild["Alice"], guild["Bob"], guild["Cara"]
+    for c in (alice, bob, cara):
+        put(c, 0.5, 0.5)
+    alice.ns.db.helpBelowLevel = 50
+    bob.ns.CallForHelp()
+    guild.run(3)
+    assert len(list(alice.ns.ShownBanners().values())) == 0      # a level 60's call: quiet
+    assert len(list(alice.ns.HelpCalls().values())) == 1          # (still on the map and list)
+    cara.ns.CallForHelp()
+    guild.run(3)
+    assert len(list(alice.ns.ShownBanners().values())) == 1
+    alice.ns.OpenPanel("settings", "general")
+    assert not alice.errors()
