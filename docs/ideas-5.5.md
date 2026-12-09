@@ -19,8 +19,8 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 42. [S] **Kill log filter by zone.** Pick a zone in PvP > Kills to see only kills there. · *To do*
 43. [S] **Enemy class on the kill log.** Show the enemy's class colour on kill rows when it's known. · *To do*
 44. [S] **Longest streak this month on Home.** The guild's best streak of the month, and who holds it. · *To do*
-45. [S] **Most killed enemy.** The player card shows the enemy you've killed most. · *To do*
-46. [S] **Nemesis.** The player card shows the enemy who has killed you most. · *To do*
+45. [S] **Most killed enemy.** The player card shows the enemy you've killed most. · *Skipped: already on the player card (Most killed)*
+46. [S] **Nemesis.** The player card shows the enemy who has killed you most. · *Skipped: already on the player card (Nemesis)*
 47. [S] **Wanted sort by last seen.** Sort the Wanted list by when they were last spotted. · *To do*
 48. [S] **Help call distance.** The call-for-help banner says how far you are from the caller when you're in the same zone. · *To do*
 49. [S] **Help call count on the card.** The player card shows how many calls for help someone answered. · *To do*
@@ -54,14 +54,14 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 ## Guild life
 
 1. [M] **Levelling partners.** Guild > Levelling lists guildmates online within three levels of you (while you're under max level), with Whisper and Invite buttons. · **Done**
-7. [S] **Played together.** A guildmate's player card shows how long you've been grouped with them this month and in all. · *To do*
+7. [S] **Played together.** A guildmate's player card shows how long you've been grouped with them this month and in all. · **Done**
 8. [M] **Shout-outs.** /wc thanks Name [for what] thanks a guildmate for a carry or a craft. Their player card shows how many thanks they've had and the latest, and the weekly recap lists them. · *To do*
 17. [S] **Who's new this week.** Home lists members who joined in the last seven days, so people can say hello. · *To do*
 23. [S] **Birthdays this week on Home.** Guildmates whose birthday (from profiles) falls in the next seven days. · *To do*
 30. [M] **What I'm doing.** An optional status line ("LF Strat UD") that shows next to your name on the roster and clears itself after an hour. · *To do*
 36. [M] **Guild quotes wall.** Officers pin memorable guild chat lines to a small board on Home. · *To do*
 72. [S] **Profile note on the roster tooltip.** The short note from someone's profile shows when you hover them on the roster. · *To do*
-73. [S] **Main and alts on the card.** The player card lists a member's alts and main. · *To do*
+73. [S] **Main and alts on the card.** The player card lists a member's alts and main. · *Skipped: already on the player card (alt of / alts)*
 74. [S] **Same play times.** The player card says when you and they are both usually online, from profiles. · *To do*
 75. [S] **Anniversaries.** A banner on someone's one-year guild anniversary (from when Warcrest first saw them). · *To do*
 76. [S] **Group board ping.** A soft sound when a new group is posted that wants your role (off by default). · *To do*
@@ -110,7 +110,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 104. [S] **No-show warning.** Officers see sign-ups who accepted but aren't online 15 minutes before raid time. · *To do*
 105. [S] **Raid time in your time zone.** Raid times show your local time next to server time. · *To do*
 106. [S] **Sign-up counts by class.** The raid card shows how many of each class accepted. · *To do*
-107. [S] **Items won this season.** The player card shows items won this DKP season. · *To do*
+107. [S] **Items won this season.** The player card shows items won this DKP season. · *Skipped: already on the player card (Items won)*
 108. [S] **Bench DKP shown.** The raid plan shows what standby DKP the bench gets. · *To do*
 109. [S] **Boss order.** Raid progress shows bosses in their usual kill order. · *To do*
 110. [S] **Wipe count tonight.** The raid recap says how many wipes there were on each boss. · *To do*
@@ -140,7 +140,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 134. [S] **Wishlist won items hide.** Option to hide won items from your wishlist. · *To do*
 135. [S] **Raid start ping.** A sound when an officer starts the raid session and you signed up. · *To do*
 136. [S] **Standby reminder.** Benched players are reminded to stay online for standby DKP. · *To do*
-168. [S] **Last items won on the card.** The player card lists the last three items someone won. · *To do*
+168. [S] **Last items won on the card.** The player card lists the last three items someone won. · *Skipped: already on the player card (Recent loot)*
 169. [S] **Who needs this boss.** Raid progress hover lists wishlisted items from that boss and who wants them. · *To do*
 170. [M] **Boss kill DKP preview.** The raid card shows how much DKP tonight is worth if every planned boss dies. · *To do*
 171. [S] **Attunement counts on sign-ups.** The raid card shows how many accepted sign-ups are attuned. · *To do*

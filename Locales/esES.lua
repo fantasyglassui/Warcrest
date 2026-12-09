@@ -2949,4 +2949,8 @@ ns.LOCALES.esES = {
   ["Calls for help answered"] = "Llamadas de ayuda atendidas",
   ["Grouped with guildmates"] = "Agrupado con miembros",
   ["Grouped with your buddy"] = "Agrupado con tu padrino",
+  ["Grouped with you: %s this month, %s in all"] = "Agrupado contigo: %s este mes, %s en total",
+  ["Grouped with you: %s in all"] = "Agrupado contigo: %s en total",
+  ["%d h"] = "%d h",
+  ["%d h %d min"] = "%d h %d min",
 }

@@ -274,6 +274,25 @@ function ns.RepEarned(name, fromT, toT)
   return sum
 end
 
+-- Time grouped with a guildmate, as words: "45 min", "3 h", "12 h 30 min".
+function ns.DurationText(secs)
+  local mins = math.floor((tonumber(secs) or 0) / 60)
+  if mins < 60 then return ns.TF("%d min", mins) end
+  local h, m = math.floor(mins / 60), mins % 60
+  if h >= 10 or m < 5 then return ns.TF("%d h", h) end
+  return ns.TF("%d h %d min", h, m)
+end
+
+-- How long you and a guildmate have been grouped (both with Warcrest): this
+-- month and in all, in seconds.
+function ns.PlayedTogether(other, me, now)
+  me = me or UnitName("player")
+  now = now or GetServerTime()
+  local d = date("*t", now)
+  local monthStart = time({ year = d.year, month = d.month, day = 1, hour = 0 })
+  return ns.GroupedTogether(me, other, monthStart, now + 1), ns.GroupedTogether(me, other, 0, now + 1)
+end
+
 -- Where someone's rep came from on one day (today if nil), most first:
 -- { { source = "raids", label = "Raid nights", rep = 100 }, ... }.
 local SOURCE_LABELS = { raids = "Raid nights", bosses = "Guild boss kills", events = "Guild events",

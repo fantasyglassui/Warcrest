@@ -2940,3 +2940,7 @@
 2940	Hilferufe beantwortet
 2941	In der Gruppe mit Gildenmitgliedern
 2942	In der Gruppe mit deinem Paten
+2943	Mit dir in der Gruppe: %s diesen Monat, %s insgesamt
+2944	Mit dir in der Gruppe: %s insgesamt
+2945	%d Std.
+2946	%d Std. %d Min.

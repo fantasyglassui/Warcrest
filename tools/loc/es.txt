@@ -2940,3 +2940,7 @@
 2940	Llamadas de ayuda atendidas
 2941	Agrupado con miembros
 2942	Agrupado con tu padrino
+2943	Agrupado contigo: %s este mes, %s en total
+2944	Agrupado contigo: %s en total
+2945	%d h
+2946	%d h %d min

@@ -2949,4 +2949,8 @@ ns.LOCALES.deDE = {
   ["Calls for help answered"] = "Hilferufe beantwortet",
   ["Grouped with guildmates"] = "In der Gruppe mit Gildenmitgliedern",
   ["Grouped with your buddy"] = "In der Gruppe mit deinem Paten",
+  ["Grouped with you: %s this month, %s in all"] = "Mit dir in der Gruppe: %s diesen Monat, %s insgesamt",
+  ["Grouped with you: %s in all"] = "Mit dir in der Gruppe: %s insgesamt",
+  ["%d h"] = "%d Std.",
+  ["%d h %d min"] = "%d Std. %d Min.",
 }

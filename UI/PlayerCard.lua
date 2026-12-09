@@ -248,6 +248,14 @@ local function fill(p)
       or "No profile shared yet.") .. "|r"
   end
   local extra = {}
+  -- Time grouped with you, this month and in all.
+  if not me and ns.PlayedTogether then
+    local month, all = ns.PlayedTogether(p.name)
+    if all >= 600 then
+      extra[#extra + 1] = month >= 60 and ns.TF("Grouped with you: %s this month, %s in all", ns.DurationText(month), ns.DurationText(all))
+        or ns.TF("Grouped with you: %s in all", ns.DurationText(all))
+    end
+  end
   local since = m and ns.MemberSince and ns.MemberSince(p.name)
   if since then extra[#extra + 1] = ns.T("Member since") .. " " .. ns.Date("%b %Y", since) end
   local events = ns.EventsAttended and ns.EventsAttended(p.name, 30) or 0

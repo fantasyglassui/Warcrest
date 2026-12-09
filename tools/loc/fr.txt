@@ -2940,3 +2940,7 @@
 2940	Appels à l'aide répondus
 2941	En groupe avec des membres
 2942	En groupe avec votre parrain
+2943	En groupe avec vous : %s ce mois-ci, %s en tout
+2944	En groupe avec vous : %s en tout
+2945	%d h
+2946	%d h %d min
