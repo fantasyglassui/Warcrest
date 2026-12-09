@@ -134,3 +134,24 @@ def test_nearly_done_on_your_achievements():
     panel = alice.lua.eval("WarcrestPanel")
     assert panel.subheading.GetText(panel.subheading).startswith("Nearly done: ")
     assert not alice.errors()
+
+
+def test_rare_achievements_are_marked():
+    members = [("Alice", 1)] + [("M%d" % i, 3) for i in range(21)]
+    guild = Guild(members)
+    now = int(guild.clock)
+    day = local_time(14, 3, now)
+    alice = guild["Alice"]
+    alice.lua.eval("""function(ns, t)
+      table.insert(ns.db.killLog, 1, { t = t, victim = "Grim", killers = { "Alice" }, zone = "Duskwood", kind = "kill_world", level = 60 })
+      table.insert(ns.db.killLog, 1, { t = t + 8, victim = "Vex", killers = { "Alice" }, zone = "Duskwood", kind = "kill_world", level = 60 })
+      ns.OnHistoryChanged()
+    end""")(alice.ns, day)
+    guild.run(3)
+    have, members_n = alice.ns.AchievementHolders("double")
+    assert (have, members_n) == (1, 22)
+    assert alice.ns.IsRareAchievement("double")
+    assert not alice.ns.IsRareAchievement("level")       # everyone is level 60
+    alice.ns.OpenPanel("achievements")
+    alice.ns.RefreshPanel()
+    assert not alice.errors()

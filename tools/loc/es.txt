@@ -3313,3 +3313,5 @@
 3313	Tu semana: %s.
 3314	Faltan %s de reputación para %s con la hermandad. ¡Jugad juntos para llegar!
 3315	Casi listo: %s
+3316	Raro
+3317	Conseguido por %d de %d miembros.

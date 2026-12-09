@@ -3322,4 +3322,6 @@ ns.LOCALES.frFR = {
   ["Your week: %s."] = "Votre semaine : %s.",
   ["%s rep to %s with the guild. Play together to get there!"] = "Plus que %s de réputation avant %s auprès de la guilde. Jouez ensemble pour y arriver !",
   ["Nearly done: %s"] = "Presque fini : %s",
+  ["Rare"] = "Rare",
+  ["Earned by %d of %d guildmates."] = "Obtenu par %d membres sur %d.",
 }

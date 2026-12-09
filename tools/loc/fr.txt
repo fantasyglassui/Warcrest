@@ -3313,3 +3313,5 @@
 3313	Votre semaine : %s.
 3314	Plus que %s de réputation avant %s auprès de la guilde. Jouez ensemble pour y arriver !
 3315	Presque fini : %s
+3316	Rare
+3317	Obtenu par %d membres sur %d.

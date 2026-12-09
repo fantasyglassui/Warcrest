@@ -219,6 +219,8 @@ local function Tile(parent, i)
     if not a then return end
     local lines = { a.desc }
     if a.title then lines[#lines + 1] = "Title: " .. who() .. " " .. a.title end
+    local have, members = ns.AchievementHolders(a.id)
+    if members > 0 then lines[#lines + 1] = ns.TF("Earned by %d of %d guildmates.", have, members) end
     return table.concat(lines, "\n")
   end)
   return t
@@ -239,6 +241,8 @@ local function fillTile(t, a, e)
   t.track:SetPoint("BOTTOMRIGHT", -12 - tagRoom, 15)
   t.status:SetWidth(TILE_W - 24 - tagRoom)
   local titleTag = ""
+  -- Rare in the guild: a small mark.
+  if earned and ns.IsRareAchievement(a.id) then titleTag = "  " .. UI.Code("accent") .. ns.T("Rare") .. "|r" end
   if earned then
     t.status:SetText(UI.Code("good") .. (e.t > 0 and ns.TF("Earned %s", date(ns.T("%b %d, %Y"), e.t)) or ns.T("Earned")) .. "|r" .. titleTag)
     t.track:Hide()

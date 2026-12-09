@@ -1033,6 +1033,17 @@ local function holderCounts()
   return counts
 end
 
+-- How many members have an achievement, and how many members there are.
+function ns.AchievementHolders(id)
+  return holderCounts()[id] or 0, #ns.GetRoster()
+end
+
+-- Rare: earned by under 5% of a guild of 20 or more.
+function ns.IsRareAchievement(id)
+  local have, members = ns.AchievementHolders(id)
+  return members >= 20 and have > 0 and have / members < 0.05
+end
+
 -- A member's showcase: their rarest achievements in the guild (fewest holders
 -- first, then the newest): { { id, name, holders }, ... }, at most n. Worked out
 -- from what the guild already shares, so nothing new is sent.
