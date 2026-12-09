@@ -2984,3 +2984,5 @@
 2984	die letzten Alarme noch einmal, falls ein Banner zu schnell vorbei war
 2985	Geburtstag von %s: %s
 2986	morgen
+2987	diese Woche: %s gewonnen, %s verloren
+2988	%d unentschieden

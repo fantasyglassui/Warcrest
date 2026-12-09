@@ -2984,3 +2984,5 @@
 2984	les dernières alertes à nouveau, si une bannière est passée trop vite
 2985	Anniversaire de %s : %s
 2986	demain
+2987	cette semaine : %s gagnées, %s perdues
+2988	%d nulles

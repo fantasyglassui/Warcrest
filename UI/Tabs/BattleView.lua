@@ -139,7 +139,28 @@ function M.Refresh()
   d.lines:SetText(table.concat(lines, "\n"))
 end
 
+-- This week's battles: won, lost and even.
+function ns.BattlesThisWeek()
+  local fromT, toT = ns.WeekRange(0)
+  local out = { won = 0, lost = 0, even = 0, total = 0 }
+  for _, b in ipairs(ns.Battles()) do
+    if b.from >= fromT and b.from < toT then
+      local r = ns.BattleResult(b)
+      out[r] = (out[r] or 0) + 1
+      out.total = out.total + 1
+    end
+  end
+  return out
+end
+
 function M.Subtitle()
   local n = #ns.Battles()
-  return n == 0 and ns.T("World PvP battles") or ns.TP(n, "1 battle in the last 30 days", "%d battles in the last 30 days", n)
+  if n == 0 then return ns.T("World PvP battles") end
+  local text = ns.TP(n, "1 battle in the last 30 days", "%d battles in the last 30 days", n)
+  local w = ns.BattlesThisWeek()
+  if w.total > 0 then
+    text = text .. "  ·  " .. ns.TF("this week: %s won, %s lost", UI.Code("good") .. w.won .. "|r", UI.Code("bad") .. w.lost .. "|r")
+    if w.even > 0 then text = text .. ", " .. ns.TF("%d even", w.even) end
+  end
+  return text
 end

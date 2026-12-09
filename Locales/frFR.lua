@@ -2993,4 +2993,6 @@ ns.LOCALES.frFR = {
   ["the last few alerts again, if a banner went by too fast"] = "les dernières alertes à nouveau, si une bannière est passée trop vite",
   ["%s's birthday: %s"] = "Anniversaire de %s : %s",
   ["tomorrow"] = "demain",
+  ["this week: %s won, %s lost"] = "cette semaine : %s gagnées, %s perdues",
+  ["%d even"] = "%d nulles",
 }

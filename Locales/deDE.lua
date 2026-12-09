@@ -2993,4 +2993,6 @@ ns.LOCALES.deDE = {
   ["the last few alerts again, if a banner went by too fast"] = "die letzten Alarme noch einmal, falls ein Banner zu schnell vorbei war",
   ["%s's birthday: %s"] = "Geburtstag von %s: %s",
   ["tomorrow"] = "morgen",
+  ["this week: %s won, %s lost"] = "diese Woche: %s gewonnen, %s verloren",
+  ["%d even"] = "%d unentschieden",
 }

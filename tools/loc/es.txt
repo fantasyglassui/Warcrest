@@ -2984,3 +2984,5 @@
 2984	las últimas alertas otra vez, si un aviso pasó demasiado rápido
 2985	Cumpleaños de %s: %s
 2986	mañana
+2987	esta semana: %s ganadas, %s perdidas
+2988	%d empatadas

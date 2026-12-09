@@ -12,7 +12,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 13. [S] **Kill of the week.** The weekly recap names one kill: the one that ended the longest enemy streak, or against the highest-level enemy. · **Done**
 15. [S] **Your PvP week on Home.** The PvP card shows your own kills and deaths this week next to the guild's. · **Done**
 21. [S] **Enemy notes.** Write a short private note on a Wanted player ("rogue, waits at the Crossroads"); it shows on their row and in their sighting alerts. Kept just for you. · *To do*
-27. [S] **Battles this week count.** PvP > Battles shows how many battles the guild won and lost this week at the top. · *To do*
+27. [S] **Battles this week count.** PvP > Battles shows how many battles the guild won and lost this week at the top. · **Done**
 31. [M] **Escort requests.** A low-level guildmate in a contested zone asks for an escort; a level 60 accepts with one click and gets a map mark. · *To do*
 35. [M] **Weekly bounty contract.** Officers set a target for the week (50 kills in Hillsbrad); progress shows on Home. · *To do*
 41. [S] **Revenge reminder.** When the player who last killed you is spotted by a guildmate, you get a quiet note: "Grak, who killed you yesterday, is in Duskwood". · *To do*

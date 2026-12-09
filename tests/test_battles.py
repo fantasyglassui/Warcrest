@@ -41,8 +41,11 @@ def test_a_fight_becomes_one_battle_with_a_report():
     assert "Us: 2 guild members. Them: 3" in out
     guild.run(60, step=1)
     assert bob.said("Battle in") == []           # once
-    bob.ns.OpenPanel("wanted")
-    bob.run("WarcrestPanel = WarcrestPanel")
+    w = bob.ns.BattlesThisWeek()
+    assert (w.total, w.won, w.lost) == (1, 1, 0)
+    bob.ns.OpenPanel("wanted", "battles")
+    panel = bob.lua.eval("WarcrestPanel")
+    assert "this week: " in panel.subheading.GetText(panel.subheading)
     assert not bob.errors()
 
 
