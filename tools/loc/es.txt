@@ -3280,3 +3280,8 @@
 3280	Pull en %d segundos
 3281	Pull cancelado
 3282	una cuenta atrás de pull para toda la banda con Warcrest (líder, asistentes, oficiales); 0 la cancela
+3283	Comprobación: todos están listos.
+3284	no listos: %s
+3285	sin respuesta (¿ausentes?): %s
+3286	desconectados: %s
+3287	Comprobación: %s.

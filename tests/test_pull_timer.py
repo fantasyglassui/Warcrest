@@ -40,3 +40,20 @@ def test_only_in_a_raid_and_sane_numbers():
     assert alice.said("for raids")
     guild.set_raid(["Alice", "Bob"])
     assert not alice.ns.StartPullTimer(500)
+
+
+def test_ready_check_summary_for_the_leader():
+    guild = Guild(M, raid=["Alice", "Bob", "Cara"])
+    alice = guild["Alice"]
+    alice.run('units.raid2 = { name = "Bob" }; units.raid3 = { name = "Cara" }')
+    alice.fire("READY_CHECK", "Alice", 30)
+    alice.fire("READY_CHECK_CONFIRM", "raid2", False)
+    alice.said()
+    alice.fire("READY_CHECK_FINISHED")
+    assert alice.said("Ready check: not ready: Bob; no answer (away?): Cara.")
+    alice.fire("READY_CHECK", "Alice", 30)
+    alice.fire("READY_CHECK_CONFIRM", "raid2", True)
+    alice.fire("READY_CHECK_CONFIRM", "raid3", True)
+    alice.fire("READY_CHECK_FINISHED")
+    assert alice.said("everyone is ready")
+    assert not alice.errors()

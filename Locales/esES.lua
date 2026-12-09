@@ -3289,4 +3289,9 @@ ns.LOCALES.esES = {
   ["Pull in %d seconds"] = "Pull en %d segundos",
   ["Pull cancelled"] = "Pull cancelado",
   ["a pull countdown for everyone in the raid with Warcrest (raid leader, assistants, officers); 0 cancels"] = "una cuenta atrás de pull para toda la banda con Warcrest (líder, asistentes, oficiales); 0 la cancela",
+  ["Ready check: everyone is ready."] = "Comprobación: todos están listos.",
+  ["not ready: %s"] = "no listos: %s",
+  ["no answer (away?): %s"] = "sin respuesta (¿ausentes?): %s",
+  ["offline: %s"] = "desconectados: %s",
+  ["Ready check: %s."] = "Comprobación: %s.",
 }

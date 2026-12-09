@@ -52,6 +52,7 @@ Raids\Bosses.lua
 Raids\Assignments.lua
 Raids\Pulls.lua
 Raids\PullTimer.lua
+Raids\ReadyCheck.lua
 Raids\RaidPlan.lua
 Raids\DKP.lua
 Raids\Wishlist.lua

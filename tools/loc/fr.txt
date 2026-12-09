@@ -3280,3 +3280,8 @@
 3280	Pull dans %d secondes
 3281	Pull annulé
 3282	un compte à rebours de pull pour tout le raid avec Warcrest (chef de raid, assistants, officiers) ; 0 l'annule
+3283	Appel : tout le monde est prêt.
+3284	pas prêts : %s
+3285	pas de réponse (absents ?) : %s
+3286	hors ligne : %s
+3287	Appel : %s.
