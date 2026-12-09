@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { default: "Warcrest: the guild add-on for WoW: Forever", template: "%s · Warcrest" },
   description: "Raid sign-ups, parties, boss plans and loot on the web and in Discord, fed by the Warcrest add-on: real PvP kills, DKP, guild rep and titles from the game.",
-  metadataBase: new URL(process.env.SITE_URL || "https://app.warcrest-addon.com"),
+  metadataBase: new URL(process.env.SITE_URL || "https://www.warcrest-addon.com"),
   openGraph: { siteName: "Warcrest", type: "website" },
 };
 

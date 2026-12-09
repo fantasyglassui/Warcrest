@@ -7,8 +7,8 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const site = process.env.SITE_URL || url.origin;
   if (!blizzardOn()) return NextResponse.redirect(`${site}/signin?error=${encodeURIComponent("Battle.net sign-in isn't set up on this site yet.")}`);
-  let next = url.searchParams.get("next") || "/guilds";
-  if (!next.startsWith("/") || next.startsWith("//")) next = "/guilds";
+  let next = url.searchParams.get("next") || "/my-guilds";
+  if (!next.startsWith("/") || next.startsWith("//")) next = "/my-guilds";
   const state = randomBytes(16).toString("hex");
   const res = NextResponse.redirect(authorizeUrl(state, `${site}/bnet/callback`));
   const opts = { httpOnly: true, secure: site.startsWith("https"), sameSite: "lax" as const, maxAge: 600, path: "/" };

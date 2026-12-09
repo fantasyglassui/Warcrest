@@ -14,7 +14,7 @@ const EMBERS = Array.from({ length: 28 }, (_, i) => {
 
 export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const q = await searchParams;
-  const next = q.next && q.next.startsWith("/") && !q.next.startsWith("//") ? q.next : "/guilds";
+  const next = q.next && q.next.startsWith("/") && !q.next.startsWith("//") ? q.next : "/my-guilds";
   const user = await currentUser();
   const bnet = blizzardOn();
   const { data: prof } = user ? await admin().from("profiles").select("discord_id, bnet_linked_at").eq("id", user.id).maybeSingle<{ discord_id: string | null; bnet_linked_at: string | null }>() : { data: null };

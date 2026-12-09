@@ -3,7 +3,8 @@ import { currentUser } from "@/lib/auth";
 
 export const DISCORD_URL = "https://discord.gg/qeSMwQWyPR";
 export const DOWNLOAD_URL = "https://www.curseforge.com/wow/addons/warcrest";
-export const MAIN_SITE = "https://warcrest-addon.com";
+// The main site's pages are served at this same address (see next.config.mjs).
+export const MAIN_SITE = "";
 
 // The public header: the name, the main links, and sign-in (or your guilds when signed in).
 export async function SiteHeader() {
@@ -20,7 +21,7 @@ export async function SiteHeader() {
           <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
         </nav>
         <a className="btn" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download the add-on</a>
-        {user ? <Link className="btn primary" href="/guilds">Your guilds</Link> : <Link className="btn primary" href="/signin">Sign in</Link>}
+        {user ? <Link className="btn primary" href="/my-guilds">Your guilds</Link> : <Link className="btn primary" href="/signin">Sign in</Link>}
       </div>
     </header>
   );
@@ -35,6 +36,7 @@ export function SiteFooter() {
         <nav style={{ display: "flex", gap: 18, marginLeft: "auto", flexWrap: "wrap" }}>
           <a className="muted" href={`${MAIN_SITE}/changelog/`}>Changelog</a>
           <a className="muted" href={`${MAIN_SITE}/roadmap/`}>Roadmap</a>
+          <a className="muted" href="/guilds/">Guild boards</a>
           <a className="muted" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">CurseForge</a>
           <a className="muted" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
         </nav>

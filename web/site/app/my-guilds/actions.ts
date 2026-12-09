@@ -12,7 +12,7 @@ export async function createGuild(form: FormData) {
   const name = clean(form.get("name"));
   const region = form.get("region") === "eu" ? "eu" : "us";
   const character = clean(form.get("character"), 40);
-  if (!name || !character) redirect("/guilds?error=" + encodeURIComponent("Give the guild's name and your character."));
+  if (!name || !character) redirect("/my-guilds?error=" + encodeURIComponent("Give the guild's name and your character."));
   const db = admin();
   let slug = slugify(name);
   for (let i = 2; ; i++) {
@@ -21,7 +21,7 @@ export async function createGuild(form: FormData) {
     slug = `${slugify(name)}-${i}`;
   }
   const { data: guild, error } = await db.from("guilds").insert({ slug, name, region, owner: user.id }).select("id, slug, name, region, blizzard_slug, auto_join, roster_synced_at").single();
-  if (error || !guild) redirect("/guilds?error=" + encodeURIComponent("Couldn't create the guild. Try again."));
+  if (error || !guild) redirect("/my-guilds?error=" + encodeURIComponent("Couldn't create the guild. Try again."));
   await db.from("guild_members").insert({ guild_id: guild.id, user_id: user.id, role: "owner", character });
   // Pull the roster from Blizzard now: linked players in the guild join on their own.
   await syncRoster(guild, true);
@@ -32,10 +32,10 @@ export async function joinGuild(form: FormData) {
   const user = await requireUser();
   const code = clean(form.get("code"), 40).toLowerCase();
   const character = clean(form.get("character"), 40);
-  if (!code || !character) redirect("/guilds?error=" + encodeURIComponent("Enter the join code and your character."));
+  if (!code || !character) redirect("/my-guilds?error=" + encodeURIComponent("Enter the join code and your character."));
   const db = admin();
   const { data: guild } = await db.from("guilds").select("id, slug").eq("join_code", code).maybeSingle();
-  if (!guild) redirect("/guilds?error=" + encodeURIComponent("No guild has that join code. Ask an officer for it."));
+  if (!guild) redirect("/my-guilds?error=" + encodeURIComponent("No guild has that join code. Ask an officer for it."));
   await db.from("guild_members").upsert({ guild_id: guild.id, user_id: user.id, character }, { onConflict: "guild_id,user_id", ignoreDuplicates: true });
   redirect(`/g/${guild.slug}`);
 }
