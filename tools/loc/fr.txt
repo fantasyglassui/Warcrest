@@ -3319,3 +3319,9 @@
 3319	%d titres obtenus.
 3320	Vous en avez %d en commun. Ils en ont %d que vous n'avez pas ; vous en avez %d qu'ils n'ont pas.
 3321	Les 8 dernières semaines, de la plus ancienne : %s
+3322	Les renforts sont là
+3323	Répondez à 10 appels à l'aide et arrivez sur place.
+3324	Gardien de la paix
+3325	Répondez à 5 appels à l'aide en une semaine.
+3326	Remercié
+3327	Soyez remercié 10 fois par des membres de la guilde.

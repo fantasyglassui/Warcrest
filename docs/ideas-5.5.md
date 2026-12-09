@@ -163,9 +163,9 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 144. [M] **Achievement points.** Points per achievement and a points leaderboard. · *Skipped: with every achievement worth the same, points would only repeat the Most achievements board*
 145. [M] **Achievement compare.** Compare your achievements with a guildmate's on their card. · **Done** (hover the achievements button on a guildmate's card: how many you both have, and each of you has that the other doesn't)
 146. [M] **Rep history graph.** A small bar for each of the last eight weeks on your card. · **Done** (as numbers when you hover the rep line on the card; the card has no room for bars)
-147. [M] **Achievement hints.** A short hint for hidden achievements once someone in the guild has them. · *To do*
-148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *To do*
-149. [M] **New achievements:** Help Arrived (answer 10 calls), Peacekeeper (answer 5 calls in a week), Thanked (10 shout-outs). · *To do*
+147. [M] **Achievement hints.** A short hint for hidden achievements once someone in the guild has them. · *Skipped: the only hidden achievement belongs to one named player, so a hint would give nothing away to anyone else*
+148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *Skipped: Home already shows today's rep against the 1,000-a-day cap, which is the goal that matters*
+149. [M] **New achievements:** Help Arrived (answer 10 calls), Peacekeeper (answer 5 calls in a week), Thanked (10 shout-outs). · **Done** (worked out from the help call and thanks records everyone already has)
 150. [M] **Title preview.** See how a title looks on a banner before picking it. · *To do*
 151. [M] **Rep for mentoring.** A buddy earns a small bonus when their new member hits level 60 (counted from shared data). · *To do*
 152. [L] **Achievement feed.** A scrolling list of everything earned in the guild today. · *To do*

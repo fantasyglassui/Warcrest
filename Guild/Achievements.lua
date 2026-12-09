@@ -313,6 +313,9 @@ local LIST = {
   { id = "wish25", cat = "loot", name = "Wish Upon a Star", desc = "Win 25 items that were on your wishlist.", stat = "wish", goal = 25 },
   { id = "wish40", cat = "loot", name = "Everything I Wanted", desc = "Win 40 items that were on your wishlist.", stat = "wish", goal = 40 },
   -- Social: events, profiles, crafting and the guild
+  { id = "help10", cat = "social", name = "Help Arrived", desc = "Answer 10 calls for help and get there.", stat = "helpAnswered", goal = 10 },
+  { id = "helpweek", cat = "social", name = "Peacekeeper", desc = "Answer 5 calls for help in one week.", stat = "helpWeek", goal = 1 },
+  { id = "thanked10", cat = "social", name = "Thanked", desc = "Be thanked by guildmates 10 times.", stat = "thanked", goal = 10 },
   { id = "event1", cat = "social", name = "Joining In", desc = "Attend a guild event.", stat = "events", goal = 1 },
   { id = "events5", cat = "social", name = "Showing Up", desc = "Attend 5 guild events.", stat = "events", goal = 5 },
   { id = "event10", cat = "social", name = "Regular", desc = "Attend 15 guild events.", stat = "events", goal = 15 },
@@ -729,6 +732,23 @@ local function statTimes(name, stat)
     return out
   end
   if stat == "claims" then return ns.BountyClaimTimes and ns.BountyClaimTimes(name) or {} end
+  if stat == "helpAnswered" or stat == "helpWeek" then
+    local times = {}
+    for _, t in ipairs(ns.HelpAnsweredTimes and ns.HelpAnsweredTimes(name) or {}) do times[#times + 1] = t end
+    table.sort(times)
+    if stat == "helpAnswered" then return times end
+    -- 5 within a week: the first time it happened.
+    for j = 5, #times do
+      if times[j] - times[j - 4] <= WEEK then return { times[j] } end
+    end
+    return {}
+  end
+  if stat == "thanked" then
+    local times = {}
+    for _, th in ipairs(ns.ThanksFor and ns.ThanksFor(name) or {}) do times[#times + 1] = th.t end
+    table.sort(times)
+    return times
+  end
   if stat == "bigNight" or stat == "bigNight10" then
     -- Boss kills you were at on one day: 5 (or 10).
     local need, perDay, out = stat == "bigNight" and 5 or 10, {}, {}

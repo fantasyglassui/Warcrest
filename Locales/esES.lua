@@ -3328,4 +3328,10 @@ ns.LOCALES.esES = {
   ["%d titles earned."] = "%d títulos conseguidos.",
   ["You both have %d. They have %d you don't; you have %d they don't."] = "Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.",
   ["The last 8 weeks, oldest first: %s"] = "Las últimas 8 semanas, de la más antigua: %s",
+  ["Help Arrived"] = "Llegó la ayuda",
+  ["Answer 10 calls for help and get there."] = "Responde a 10 llamadas de ayuda y llega a tiempo.",
+  ["Peacekeeper"] = "Pacificador",
+  ["Answer 5 calls for help in one week."] = "Responde a 5 llamadas de ayuda en una semana.",
+  ["Thanked"] = "Agradecido",
+  ["Be thanked by guildmates 10 times."] = "Recibe las gracias de miembros de la hermandad 10 veces.",
 }

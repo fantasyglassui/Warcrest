@@ -3319,3 +3319,9 @@
 3319	%d títulos conseguidos.
 3320	Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.
 3321	Las últimas 8 semanas, de la más antigua: %s
+3322	Llegó la ayuda
+3323	Responde a 10 llamadas de ayuda y llega a tiempo.
+3324	Pacificador
+3325	Responde a 5 llamadas de ayuda en una semana.
+3326	Agradecido
+3327	Recibe las gracias de miembros de la hermandad 10 veces.

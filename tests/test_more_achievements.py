@@ -177,3 +177,25 @@ def test_rare_achievements_are_marked():
     alice.ns.OpenPanel("achievements")
     alice.ns.RefreshPanel()
     assert not alice.errors()
+
+
+def test_help_and_thanks_achievements():
+    guild = Guild(MEMBERS)
+    alice, bob = guild["Alice"], guild["Bob"]
+    # Bob answers 5 calls in one week (each call ends with an HL record naming who came).
+    for i in range(5):
+        alice.ns.LedgerAdd("HL", alice.lua.eval('{ ref = "Alice:%d", zone = "STV", names = "Bob" }' % i))
+        guild.run(1)
+        guild.jump(3600)
+    guild.run(3)
+    got = earned(guild["Cara"], "Bob")
+    assert "helpweek" in got and "help10" not in got
+    assert guild["Cara"].ns.MemberAchievements("Bob")["help10"].progress == 5
+    # Thanked 10 times (once a day each, so over a few days).
+    for day in range(2):
+        for who in ("Alice", "Cara", "Dan", "Eve", "Finn"):
+            guild[who].ns.Thank("Bob", "carry")
+            guild.run(1)
+        guild.jump(86400)
+    guild.run(3)
+    assert "thanked10" in earned(guild["Dan"], "Bob")

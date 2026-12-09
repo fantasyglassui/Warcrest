@@ -71,6 +71,7 @@
 - **Recent alerts** (Settings > Alerts) and `/wc last`: the last alerts again. `/wc stats`: your own numbers in chat.
 - **Right-click a banner** about a guildmate to mute their alerts for the rest of the day (`/wc unmute` brings them back).
 - Player cards: hover the achievements button to **compare** with yours, and for their titles earned.
+- **3 new achievements:** Help Arrived (answer 10 calls for help), Peacekeeper (5 in one week) and Thanked (10 shout-outs).
 - Achievements earned by under 5% of the guild are marked **Rare**; hover any for how many guildmates have it.
 - Your Achievements page says which two you're **nearly done** with.
 - **Seasons:** three months each (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec). Achievements > Guild can show **most rep this season**, and whoever tops a season gets a **Season champion** badge on their card.

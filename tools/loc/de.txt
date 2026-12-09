@@ -3319,3 +3319,9 @@
 3319	%d Titel verdient.
 3320	Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.
 3321	Die letzten 8 Wochen, älteste zuerst: %s
+3322	Hilfe ist da
+3323	Beantworte 10 Hilferufe und komm auch an.
+3324	Friedenswahrer
+3325	Beantworte 5 Hilferufe in einer Woche.
+3326	Bedankt
+3327	Werde 10-mal von Gildenmitgliedern bedankt.

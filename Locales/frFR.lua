@@ -3328,4 +3328,10 @@ ns.LOCALES.frFR = {
   ["%d titles earned."] = "%d titres obtenus.",
   ["You both have %d. They have %d you don't; you have %d they don't."] = "Vous en avez %d en commun. Ils en ont %d que vous n'avez pas ; vous en avez %d qu'ils n'ont pas.",
   ["The last 8 weeks, oldest first: %s"] = "Les 8 dernières semaines, de la plus ancienne : %s",
+  ["Help Arrived"] = "Les renforts sont là",
+  ["Answer 10 calls for help and get there."] = "Répondez à 10 appels à l'aide et arrivez sur place.",
+  ["Peacekeeper"] = "Gardien de la paix",
+  ["Answer 5 calls for help in one week."] = "Répondez à 5 appels à l'aide en une semaine.",
+  ["Thanked"] = "Remercié",
+  ["Be thanked by guildmates 10 times."] = "Soyez remercié 10 fois par des membres de la guilde.",
 }
