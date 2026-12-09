@@ -3004,3 +3004,7 @@
 3004	Sans réponse
 3005	1 sans ta réponse
 3006	%d sans ta réponse
+3007	Couper les alertes sur %s pour le reste de la journée ? Elles restent dans le chat.
+3008	Les alertes sur %s sont coupées jusqu'à demain. /warcrest unmute les remet.
+3009	Les alertes sur tout le monde sont réactivées.
+3010	clic droit sur une bannière d'un membre pour le couper aujourd'hui ; ceci le réactive

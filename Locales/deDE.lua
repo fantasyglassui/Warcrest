@@ -3013,4 +3013,8 @@ ns.LOCALES.deDE = {
   ["Not answered"] = "Nicht geantwortet",
   ["you haven't answered 1"] = "1 noch nicht beantwortet",
   ["you haven't answered %d"] = "%d noch nicht beantwortet",
+  ["Mute alerts about %s for the rest of today? They still show in chat."] = "Alarme über %s für den Rest des Tages stummschalten? Im Chat erscheinen sie weiter.",
+  ["Alerts about %s are muted until tomorrow. /warcrest unmute brings them back."] = "Alarme über %s sind bis morgen stumm. /warcrest unmute schaltet sie wieder ein.",
+  ["Alerts about everyone are back on."] = "Alarme über alle sind wieder an.",
+  ["right-click a banner about a guildmate to mute them for today; this brings them back"] = "Rechtsklick auf ein Banner über ein Gildenmitglied schaltet es für heute stumm; das hier hebt es auf",
 }

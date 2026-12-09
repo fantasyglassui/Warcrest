@@ -3004,3 +3004,7 @@
 3004	Nicht geantwortet
 3005	1 noch nicht beantwortet
 3006	%d noch nicht beantwortet
+3007	Alarme über %s für den Rest des Tages stummschalten? Im Chat erscheinen sie weiter.
+3008	Alarme über %s sind bis morgen stumm. /warcrest unmute schaltet sie wieder ein.
+3009	Alarme über alle sind wieder an.
+3010	Rechtsklick auf ein Banner über ein Gildenmitglied schaltet es für heute stumm; das hier hebt es auf

@@ -182,7 +182,7 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 
 ## Alerts
 
-14. [S] **Fewer alerts about one player.** Right-click menu on a banner adds "Mute alerts about them for today", for a guildmate who's farming the same enemy all evening. · *To do*
+14. [S] **Fewer alerts about one player.** Right-click menu on a banner adds "Mute alerts about them for today", for a guildmate who's farming the same enemy all evening. · **Done**
 24. [S] **Repeat the last alert.** /wc last shows the last few alerts again, for when a banner went by too fast. · **Done**
 40. [S] **Alert history page.** Settings > Alerts gets a list of the last 50 alerts with times, so nothing is missed. · *To do*
 178. [S] **Quieter level-ups for alts.** Level-up alerts skip known alts of max-level mains. · *To do*

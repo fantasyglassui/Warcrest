@@ -3013,4 +3013,8 @@ ns.LOCALES.esES = {
   ["Not answered"] = "Sin responder",
   ["you haven't answered 1"] = "1 sin tu respuesta",
   ["you haven't answered %d"] = "%d sin tu respuesta",
+  ["Mute alerts about %s for the rest of today? They still show in chat."] = "¿Silenciar las alertas sobre %s el resto del día? Seguirán saliendo en el chat.",
+  ["Alerts about %s are muted until tomorrow. /warcrest unmute brings them back."] = "Las alertas sobre %s están silenciadas hasta mañana. /warcrest unmute las recupera.",
+  ["Alerts about everyone are back on."] = "Las alertas sobre todos vuelven a estar activas.",
+  ["right-click a banner about a guildmate to mute them for today; this brings them back"] = "clic derecho en un aviso sobre un compañero lo silencia hoy; esto lo recupera",
 }

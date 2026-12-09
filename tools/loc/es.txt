@@ -3004,3 +3004,7 @@
 3004	Sin responder
 3005	1 sin tu respuesta
 3006	%d sin tu respuesta
+3007	¿Silenciar las alertas sobre %s el resto del día? Seguirán saliendo en el chat.
+3008	Las alertas sobre %s están silenciadas hasta mañana. /warcrest unmute las recupera.
+3009	Las alertas sobre todos vuelven a estar activas.
+3010	clic derecho en un aviso sobre un compañero lo silencia hoy; esto lo recupera

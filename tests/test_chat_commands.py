@@ -38,3 +38,27 @@ def test_last_alerts_are_kept_and_shown_again():
     out = alice.said()
     assert any("The last 3 alerts:" in x for x in out)
     assert [x.strip()[7:] for x in out if "Alert number" in x] == ["Alert number 57", "Alert number 58", "Alert number 59"]
+
+
+def test_mute_alerts_about_one_guildmate_for_today():
+    guild = ready()
+    alice = guild["Alice"]
+    alice.ns.Notify("Bob killed Grak", None, None, False, "kill", None, "Bob")
+    assert alice.ns.MutedToday("Bob") is False
+    alice.ns.MuteToday("Bob-Realm")
+    assert alice.ns.MutedToday("Bob")
+    alice.said()
+    alice.lua.eval('function(ns) local show = ns.ShowBanner; ns.bannersShown = 0; '
+                   'ns.ShowBanner = function(...) ns.bannersShown = ns.bannersShown + 1; return show(...) end end')(alice.ns)
+    alice.ns.Notify("Bob killed Zug", None, None, False, "kill", None, "Bob")
+    assert alice.said("Bob killed Zug")                        # still in chat
+    assert alice.ns.bannersShown == 0                          # but no banner
+    alice.ns.Notify("Cara killed Zug", None, None, False, "kill", None, "Cara")
+    assert alice.ns.bannersShown == 1
+    # The next day it's over; /wc unmute ends it at once.
+    alice.ns.db.mutedWho.day = "2000-01-01"
+    assert not alice.ns.MutedToday("Bob")
+    alice.ns.MuteToday("Bob")
+    alice.run('SlashCmdList.WARCREST("unmute")')
+    assert not alice.ns.MutedToday("Bob")
+    assert not alice.errors()
