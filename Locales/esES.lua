@@ -3326,4 +3326,5 @@ ns.LOCALES.esES = {
   ["Earned by %d of %d guildmates."] = "Conseguido por %d de %d miembros.",
   ["1 title earned."] = "1 título conseguido.",
   ["%d titles earned."] = "%d títulos conseguidos.",
+  ["You both have %d. They have %d you don't; you have %d they don't."] = "Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.",
 }

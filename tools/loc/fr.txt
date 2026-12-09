@@ -3317,3 +3317,4 @@
 3317	Obtenu par %d membres sur %d.
 3318	1 titre obtenu.
 3319	%d titres obtenus.
+3320	Vous en avez %d en commun. Ils en ont %d que vous n'avez pas ; vous en avez %d qu'ils n'ont pas.

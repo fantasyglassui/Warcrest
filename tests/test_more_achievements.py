@@ -163,6 +163,17 @@ def test_rare_achievements_are_marked():
       return table.concat(out, "\\n")
     end""")()
     assert ("%d title" % n) in got
+    both, only_a, only_b = alice.ns.CompareAchievements("Alice", "M1")
+    assert only_a >= 1 and only_b == 0 and both >= 1      # Alice has the double kill
+    alice.ns.ShowPlayerCard("M1")
+    got = alice.lua.eval("""function()
+      local out = {}
+      GameTooltip.AddLine = function(_, text) out[#out + 1] = text end
+      local b = WarcrestPlayerCard.achievements
+      b:GetScript("OnEnter")(b)
+      return table.concat(out, "\\n")
+    end""")()
+    assert "You both have" in got
     alice.ns.OpenPanel("achievements")
     alice.ns.RefreshPanel()
     assert not alice.errors()

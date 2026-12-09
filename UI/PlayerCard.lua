@@ -152,6 +152,11 @@ local function Build()
     local n = shownName and ns.TitleCount and ns.TitleCount(shownName) or 0
     local text = ns.T("Opens their achievements in the guild window.")
     if n > 0 then text = text .. "\n" .. ns.TP(n, "1 title earned.", "%d titles earned.", n) end
+    -- Compared with yours.
+    if shownName and not ns.IsMe(shownName) and ns.CompareAchievements then
+      local both, theirs, mine = ns.CompareAchievements(shownName, UnitName("player"))
+      text = text .. "\n" .. ns.TF("You both have %d. They have %d you don't; you have %d they don't.", both, theirs, mine)
+    end
     return text
   end)
 

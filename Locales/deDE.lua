@@ -3326,4 +3326,5 @@ ns.LOCALES.deDE = {
   ["Earned by %d of %d guildmates."] = "Von %d von %d Gildenmitgliedern verdient.",
   ["1 title earned."] = "1 Titel verdient.",
   ["%d titles earned."] = "%d Titel verdient.",
+  ["You both have %d. They have %d you don't; you have %d they don't."] = "Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.",
 }

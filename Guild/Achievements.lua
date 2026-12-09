@@ -1033,6 +1033,17 @@ local function holderCounts()
   return counts
 end
 
+-- Compare two members' achievements: how many both have, only a has, only b has.
+function ns.CompareAchievements(a, b)
+  local ea, eb = ns.MemberAchievements(a), ns.MemberAchievements(b)
+  local both, onlyA, onlyB = 0, 0, 0
+  for _, def in ipairs(LIST) do
+    local ha, hb = ea[def.id] and ea[def.id].t ~= nil, eb[def.id] and eb[def.id].t ~= nil
+    if ha and hb then both = both + 1 elseif ha then onlyA = onlyA + 1 elseif hb then onlyB = onlyB + 1 end
+  end
+  return both, onlyA, onlyB
+end
+
 -- How many titles a member has earned.
 function ns.TitleCount(name)
   local n = 0

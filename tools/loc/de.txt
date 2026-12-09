@@ -3317,3 +3317,4 @@
 3317	Von %d von %d Gildenmitgliedern verdient.
 3318	1 Titel verdient.
 3319	%d Titel verdient.
+3320	Ihr habt beide %d. Sie haben %d, die du nicht hast; du hast %d, die sie nicht haben.

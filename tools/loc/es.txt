@@ -3317,3 +3317,4 @@
 3317	Conseguido por %d de %d miembros.
 3318	1 título conseguido.
 3319	%d títulos conseguidos.
+3320	Ambos tenéis %d. Tiene %d que tú no; tú tienes %d que no tiene.

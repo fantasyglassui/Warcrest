@@ -159,9 +159,9 @@ Rules kept throughout: WoW: Forever only (the part after the dash is a surname),
 140. [S] **Achievements nearly done.** Home lists your three achievements closest to done. · **Done** (on your Achievements page's heading rather than Home, which has no room: the two closest)
 141. [S] **Rare achievement highlight.** Achievements earned by under 5% of the guild get a small mark. · **Done** (a "Rare" mark on earned ones in guilds of 20 or more; every tile says how many have it on hover)
 142. [S] **Title count on card.** How many titles someone has earned. · **Done** (hover the achievements button on the card; the card has no room for another line)
-143. [M] **Guild-wide achievements.** Goals the whole guild works toward together, with a bar on Home. · *To do*
-144. [M] **Achievement points.** Points per achievement and a points leaderboard. · *To do*
-145. [M] **Achievement compare.** Compare your achievements with a guildmate's on their card. · *To do*
+143. [M] **Guild-wide achievements.** Goals the whole guild works toward together, with a bar on Home. · *Skipped: already there as guild goals (officers set them; the bar shows on Home's PvP card)*
+144. [M] **Achievement points.** Points per achievement and a points leaderboard. · *Skipped: with every achievement worth the same, points would only repeat the Most achievements board*
+145. [M] **Achievement compare.** Compare your achievements with a guildmate's on their card. · **Done** (hover the achievements button on a guildmate's card: how many you both have, and each of you has that the other doesn't)
 146. [M] **Rep history graph.** A small bar for each of the last eight weeks on your card. · *To do*
 147. [M] **Achievement hints.** A short hint for hidden achievements once someone in the guild has them. · *To do*
 148. [M] **Daily rep goal.** Pick a daily rep target; Home shows progress. · *To do*
