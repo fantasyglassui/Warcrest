@@ -78,3 +78,31 @@ def test_invites_skip_the_bench_and_arrange_moves_people():
         if p and p.group >= 1:
             assert alice.lua.eval("function(i) local _, _, g = GetRaidRosterInfo(i) return g end")(i) == p.group, n
     assert alice.said("Arranged the raid")
+
+
+def test_bench_goes_round():
+    """Auto-fill places those who sat on the bench last time first."""
+    guild = Guild(MEMBERS)
+    alice = guild["Alice"]
+    first = raid_with_signups(guild)
+    alice.ns.AutoPlan(first.id, 10)
+    guild.run(20)
+    _, bench, _ = alice.ns.RaidPlanGroups(first.id)
+    sat_out = sorted(p.name for p in bench.values() if p.name != "Maybe")
+    assert sat_out == ["Dps6", "Dps7", "Dps8"]
+    second = alice.ns.CreateRaid("Hyjal Summit", int(guild.clock) + 2 * 86400, "")
+    guild.run(3)
+    for n in NAMES[1:]:
+        role = "tank" if n.startswith("Tank") else ("healer" if n.startswith("Heal") else "dps")
+        guild[n].ns.SignUp(second.id, "tentative" if n == "Maybe" else "accept", role)
+    guild.run(5)
+    assert guild["Dps1"].ns.TimesBenched("Dps6", second.start) == (1, 1)
+    assert guild["Dps1"].ns.TimesBenched("Dps1", second.start) == (0, 1)
+    alice.ns.AutoPlan(second.id, 10)
+    guild.run(20)
+    groups, bench, _ = guild["Dps1"].ns.RaidPlanGroups(second.id)
+    placed = [p.name for g in range(1, 9) for p in groups[g].values()]
+    assert {"Dps6", "Dps7", "Dps8"} <= set(placed)       # last time's bench plays this time
+    assert sorted(p.name for p in bench.values() if p.name != "Maybe") == ["Dps3", "Dps4", "Dps5"]
+    alice.ns.OpenPanel("raids", "plan")
+    assert alice.errors() == []

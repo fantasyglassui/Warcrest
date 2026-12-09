@@ -362,7 +362,6 @@ ns.LOCALES.deDE = {
   ["Pioneer"] = "Pionier",
   ["Place a bounty"] = "Kopfgeld aussetzen",
   ["Place bounty"] = "Aussetzen",
-  ["Places everyone who accepted and isn't placed yet: tanks in group 1, a healer in each group, then everyone else, up to the raid size. Tentative sign-ups and anyone over the size go on the bench."] = "Teilt alle ein, die zugesagt haben und noch nicht eingeteilt sind: Tanks in Gruppe 1, ein Heiler in jede Gruppe, dann alle anderen bis zur Schlachtzuggröße. Vorläufige Anmeldungen und alle darüber kommen auf die Bank.",
   ["Plan"] = "Plan",
   ["Plan the raid after this one."] = "Den Schlachtzug danach planen.",
   ["Plan the raid before this one."] = "Den Schlachtzug davor planen.",
@@ -2938,4 +2937,6 @@ ns.LOCALES.deDE = {
   ["%d more"] = "%d weitere",
   ["Still on the wishlist of:"] = "Noch auf der Wunschliste von:",
   ["Click to list every time it was won."] = "Klicken, um jedes Mal aufzulisten, wann es gewonnen wurde.",
+  ["bench %d"] = "%d× Bank",
+  ["Places everyone who accepted and isn't placed yet: tanks in group 1, a healer in each group, then everyone else, up to the raid size. Tentative sign-ups and anyone over the size go on the bench. Those who sat on the bench most in the last raids are placed first, so the bench goes round."] = "Teilt alle ein, die zugesagt haben und noch nicht eingeteilt sind: Tanks in Gruppe 1, ein Heiler in jede Gruppe, dann alle anderen bis zur Schlachtzuggröße. Vorläufige Anmeldungen und alle darüber kommen auf die Bank. Wer in den letzten Schlachtzügen am öftesten auf der Bank saß, wird zuerst eingeteilt, damit die Bank reihum geht.",
 }

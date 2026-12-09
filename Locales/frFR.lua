@@ -362,7 +362,6 @@ ns.LOCALES.frFR = {
   ["Pioneer"] = "Pionnier",
   ["Place a bounty"] = "Poser une prime",
   ["Place bounty"] = "Poser la prime",
-  ["Places everyone who accepted and isn't placed yet: tanks in group 1, a healer in each group, then everyone else, up to the raid size. Tentative sign-ups and anyone over the size go on the bench."] = "Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve.",
   ["Plan"] = "Plan",
   ["Plan the raid after this one."] = "Planifier le raid suivant.",
   ["Plan the raid before this one."] = "Planifier le raid précédent.",
@@ -2938,4 +2937,6 @@ ns.LOCALES.frFR = {
   ["%d more"] = "%d de plus",
   ["Still on the wishlist of:"] = "Encore sur la liste de souhaits de :",
   ["Click to list every time it was won."] = "Cliquez pour lister chaque fois qu'il a été gagné.",
+  ["bench %d"] = "réserve %d",
+  ["Places everyone who accepted and isn't placed yet: tanks in group 1, a healer in each group, then everyone else, up to the raid size. Tentative sign-ups and anyone over the size go on the bench. Those who sat on the bench most in the last raids are placed first, so the bench goes round."] = "Place tous ceux qui ont accepté et ne sont pas encore placés : tanks dans le groupe 1, un soigneur par groupe, puis les autres, jusqu'à la taille du raid. Les incertains et le surplus vont en réserve. Ceux qui ont été le plus souvent en réserve lors des derniers raids sont placés en premier, pour que la réserve tourne.",
 }
