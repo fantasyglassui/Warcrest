@@ -5,6 +5,11 @@
   - **In the bank:** what's in each tab and the guild's gold, from anywhere. It updates whenever a guildmate with Warcrest opens the guild bank. Tabs only officers have looked in are shown to officers only, until a member looks in them too; officers can also set who sees each tab.
   - **Requests:** pick an item and ask for it, with how many and what it's for. Officers hear about it, then click **Give** (optionally charging DKP) or **Decline**, and you hear back.
   - **Log (officers):** the game keeps only the last 25 lines of each tab's log. Warcrest keeps every line, each time an officer opens the bank, with each guildmate's totals in and out.
+- **Talents:** Guild > **Talents** (or `/wc talents`).
+  - Everyone's build, read straight from the game: points in each tree and their spec, updated when they change talents.
+  - Pick a build to **copy** it as the game's own import string (talent window > Import).
+  - Officers pick a guildmate's build and make it the guild's **Tank**, **Healer**, **DPS** or **PvP** build for that class, with a note. Everyone sees how many points their build is from it.
+- **Talent calculator on the website** (www.warcrest-addon.com/talents): all nine classes, drawn from the trees players' games report through `/wc export`, so it matches the live game after every patch. Share a build by link. The guild's Talents page shows everyone's build and the guild's builds, each opening in the calculator.
 - **Website:** the export carries the guild bank and the loot won this season.
   - The site's Guild bank page shows what's in the bank, with an Ask button next to each item. Officers also see requests made in game.
   - The Loot page includes items won in game.

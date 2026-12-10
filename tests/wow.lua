@@ -606,3 +606,49 @@ function GetGuildBankMoneyTransaction(n)
   local h = l[4] or 0
   return l[1], l[2], l[3], 0, 0, math.floor(h / 24), h % 24
 end
+
+function GetBuildInfo() return "1.60.1", "71309", "Dec 4 2026", 16001 end
+
+-- Talents, through the game's trait system (WoW: Forever): one tree, three groups.
+-- talentTree.nodes[id] = { x, y, group, max, spell, name, rank, to = { ids } }
+talentTree = { config = 7, tree = 100, groups = { { 401, "Arms", 0 }, { 402, "Fury", 1 }, { 403, "Protection", 2 } }, nodes = {} }
+C_ClassTalents = { GetActiveConfigID = function() return talentTree.config end }
+C_Traits = {
+  GetConfigInfo = function(id) return { ID = id, treeIDs = { talentTree.tree }, name = "", type = 1 } end,
+  GetGroupDisplayInfoByTreeID = function()
+    local out = {}
+    for _, g in ipairs(talentTree.groups) do
+      out[#out + 1] = { groupID = g[1], treeID = talentTree.tree, displayName = g[2], orderIndex = g[3], icon = 1, skillLineID = 0 }
+    end
+    return out
+  end,
+  GetTreeNodes = function()
+    local ids = {}
+    for id in pairs(talentTree.nodes) do ids[#ids + 1] = id end
+    table.sort(ids)
+    return ids
+  end,
+  GetNodeInfo = function(_, id)
+    local n = talentTree.nodes[id]
+    if not n then return { ID = 0 } end
+    local edges = {}
+    for _, t in ipairs(n.to or {}) do edges[#edges + 1] = { targetNode = t, type = 0, visualStyle = 1, isActive = true } end
+    return { ID = id, posX = n.x, posY = n.y, maxRanks = n.max, ranksPurchased = n.rank or 0, currentRank = n.rank or 0,
+      isVisible = true, entryIDs = { id * 10 }, activeEntry = { entryID = id * 10, rank = n.rank or 0 },
+      groupIDs = { talentTree.groups[n.group][1] }, visibleEdges = edges }
+  end,
+  GetEntryInfo = function(_, entryID) return { definitionID = entryID * 10, maxRanks = 1, type = 0 } end,
+  GetDefinitionInfo = function(defID)
+    local n = talentTree.nodes[math.floor(defID / 100)]
+    return { spellID = n and n.spell }
+  end,
+  GenerateImportString = function() return talentTree.import or "BUILD" end,
+}
+spellNames = spellNames or {}
+C_Spell = C_Spell or {}
+C_Spell.GetSpellName = function(id)
+  for _, n in pairs(talentTree.nodes) do if n.spell == id then return n.name end end
+  return spellNames and spellNames[id]
+end
+C_Spell.GetSpellTexture = function(id) return 135000 + (id or 0) end
+C_Spell.GetSpellDescription = function(id) return "Does something (" .. tostring(id) .. ")." end

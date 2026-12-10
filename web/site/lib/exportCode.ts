@@ -19,13 +19,18 @@ export type LootWon = { t: number; name: string; item: string; id?: number; dkp:
 export type BankItem = { id: number; n: number; name: string };
 export type BankTab = { i: number; name: string; t: number; items: BankItem[] };
 export type BankRequest = { by: string; item: number; name: string; n: number; t: number };
+export type TalentNode = { id: number; x: number; y: number; tree: number; max: number; spell?: number; name: string; desc: string; to: number[] };
+export type TalentLayout = { class: string; build: string; t: number; trees: { id: number; name: string }[]; nodes: TalentNode[] };
+export type TalentBuild = { name: string; class: string; trees: string[]; split: number[]; ranks: Record<string, number>; import?: string; t: number };
+export type GuildTalentBuild = TalentBuild & { role: string; note: string; by: string };
+export type Talents = { layout?: TalentLayout; builds: TalentBuild[]; guild: GuildTalentBuild[] };
 export type Bank = { money?: number; moneyT?: number; tabs: BankTab[]; requests: BankRequest[] };
 export type Export = {
   v: number; addon: string; t: number; guild: string; realm: string; by: string;
   roster: Member[]; kills: Kill[]; deaths: Death[]; battles: Battle[]; raids: Raid[]; events: GuildEvent[];
   achievements: Achievement[];
   nights30?: number; lockouts?: Lockout[]; // add-on 5.5.2+
-  loot?: LootWon[]; bank?: Bank;            // add-on 5.6.0+
+  loot?: LootWon[]; bank?: Bank; talents?: Talents; // add-on 5.6.0+
 };
 
 export const PREFIX = "WCX1:";
@@ -36,6 +41,38 @@ export class ExportError extends Error {}
 const arr = (v: unknown) => (Array.isArray(v) ? v : []);
 const s = (v: unknown, max = 200) => (typeof v === "string" ? v.slice(0, max) : "");
 const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const CLASSES = ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"];
+function ranksOf(v: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (v && typeof v === "object" && !Array.isArray(v)) {
+    for (const [k, r] of Object.entries(v as Record<string, unknown>).slice(0, 200)) {
+      if (/^\d+$/.test(k) && typeof r === "number" && r > 0 && r <= 10) out[k] = Math.floor(r);
+    }
+  }
+  return out;
+}
+function buildOf(b: any): TalentBuild {
+  return { name: s(b.name, 40), class: CLASSES.includes(b.class) ? b.class : "", trees: arr(b.trees).slice(0, 3).map((x: any) => s(x, 40)),
+    split: arr(b.split).slice(0, 3).map(n), ranks: ranksOf(b.ranks), import: b.import ? s(b.import, 2000) : undefined, t: n(b.t) };
+}
+function talentsOf(raw: any): Talents | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const l = raw.layout;
+  const layout: TalentLayout | undefined = l && CLASSES.includes(l.class) ? {
+    class: l.class, build: s(l.build, 30), t: n(l.t),
+    trees: arr(l.trees).slice(0, 3).map((t: any) => ({ id: n(t.id), name: s(t.name, 40) })),
+    nodes: arr(l.nodes).slice(0, 200).map((x: any) => ({
+      id: n(x.id), x: n(x.x), y: n(x.y), tree: Math.min(3, Math.max(1, n(x.tree) || 1)), max: Math.min(10, Math.max(1, n(x.max) || 1)),
+      spell: n(x.spell) || undefined, name: s(x.name, 80), desc: s(x.desc, 600), to: arr(x.to).slice(0, 10).map(n).filter((v: number) => v > 0),
+    })).filter((x: TalentNode) => x.id > 0),
+  } : undefined;
+  return {
+    layout: layout && layout.nodes.length ? layout : undefined,
+    builds: arr(raw.builds).slice(0, 500).map(buildOf).filter((b: TalentBuild) => b.name && b.class),
+    guild: arr(raw.guild).slice(0, 60).map((g: any) => ({ ...buildOf(g), role: s(g.role, 10), note: s(g.note, 200), by: s(g.by, 40) }))
+      .filter((g: GuildTalentBuild) => g.class && ["tank", "healer", "dps", "pvp"].includes(g.role)),
+  };
+}
 
 // Read a code; throws ExportError with a message for people if it isn't one.
 export function decodeExport(code: string): Export {
@@ -104,6 +141,7 @@ export function decodeExport(code: string): Export {
       raid: l.raid ? s(l.raid, 120) : undefined,
       how: (["dkp", "roll", "council"].includes(l.how) ? l.how : "dkp") as LootWon["how"],
     })).filter((l: LootWon) => l.name && l.item) : undefined,
+    talents: talentsOf(raw.talents),
     bank: raw.bank && typeof raw.bank === "object" ? {
       money: typeof raw.bank.money === "number" ? n(raw.bank.money) : undefined,
       moneyT: typeof raw.bank.moneyT === "number" ? n(raw.bank.moneyT) : undefined,

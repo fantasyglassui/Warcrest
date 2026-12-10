@@ -3573,3 +3573,32 @@
 3573	1 demande en attente
 3574	%d demandes en attente
 3575	ce qu'il y a dans la banque de guilde, et demander un objet
+3576	Seuls les officiers peuvent définir les builds de la guilde.
+3577	Talents
+3578	Toutes les classes
+3579	Demande leurs talents aux membres en ligne (au plus une fois par minute).
+3580	SPÉ.
+3581	POINTS
+3582	BUILD DE GUILDE
+3583	Build de guilde : %s
+3584	Build de %s, choisi par %s.
+3585	Mis à jour %s.
+3586	Cliquez pour le copier ou (officiers) en faire un build de guilde.
+3587	Conforme : %s
+3588	1 point d'écart avec %s
+3589	%d points d'écart avec %s
+3590	Les builds viennent du Warcrest des membres, lus dans le jeu. Choisissez-en un pour le copier pour la fenêtre de talents du jeu (Importer).
+3591	Copier le build
+3592	Build de talents
+3593	Appuyez sur Ctrl+C, puis dans la fenêtre de talents du jeu cliquez sur Importer et collez-le.
+3594	En faire le build de guilde
+3595	Le build de %s est maintenant le build %s de la guilde pour %s.
+3596	Retirer le build de guilde
+3597	Build %s de la guilde : celui de %s
+3598	Aucun build pour l'instant. Les talents des membres s'affichent ici dès qu'ils se connectent avec Warcrest.
+3599	1 build
+3600	%d builds
+3601	1 build de guilde
+3602	%d builds de guilde
+3603	les builds de talents de chacun et ceux de la guilde
+3604	JcJ

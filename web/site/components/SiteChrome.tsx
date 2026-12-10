@@ -19,6 +19,7 @@ export async function SiteHeader() {
         <nav className="topnav">
           <Link href="/#features">Features</Link>
           <Link href="/finder">Guild finder</Link>
+          <Link href="/talents">Talents</Link>
           <Link href="/pugs">PUG raids</Link>
           <a href={`${MAIN_SITE}/changelog/`}>What's new</a>
           <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>

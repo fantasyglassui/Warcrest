@@ -1111,6 +1111,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then
     if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end
+  elseif msg == "talents" or msg == "talent" then
+    if ns.ShowTalents then ns.ShowTalents() end
   elseif msg == "bank" then
     if ns.ShowBank then ns.ShowBank("items") end
   elseif msg == "export" then

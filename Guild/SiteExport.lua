@@ -293,6 +293,7 @@ function ns.SiteExportData()
     achievements = achievements(now - DAYS_ACH * 86400),
     loot = loot(),
     bank = bank(),
+    talents = ns.TalentsForExport and ns.TalentsForExport() or nil,
   }
 end
 

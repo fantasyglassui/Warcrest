@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/supabase/admin";
 import { decodeExport, sameGuild, ExportError } from "@/lib/exportCode";
+import { keepLayout } from "@/lib/talents";
 
 // The companion app: POST the export code, with "Authorization: Bearer <upload key>".
 export async function POST(request: Request) {
@@ -28,5 +29,6 @@ export async function POST(request: Request) {
   }).select("id").single<{ id: number }>();
   if (error || !up) return NextResponse.json({ error: "Saving failed. Try again later." }, { status: 500 });
   await db.from("guilds").update({ latest_upload_id: up.id }).eq("id", guild.id);
+  await keepLayout(data).catch(() => {});
   return NextResponse.json({ ok: true, members: data.roster.length, kills: data.kills.length, raids: data.raids.length });
 }

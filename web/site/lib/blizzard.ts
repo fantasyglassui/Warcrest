@@ -162,6 +162,12 @@ export async function characterPictures(region: Region, slug: string): Promise<C
   };
 }
 
+// A spell's icon picture (talents).
+export async function spellIcon(region: Region, id: number): Promise<string | null> {
+  const r = await staticApi<{ assets?: { key?: string; value?: string }[] }>(region, `/data/wow/media/spell/${id}`);
+  return r?.assets?.find((x) => x.key === "icon")?.value ?? null;
+}
+
 // An item's icon picture.
 export async function itemIcon(region: Region, id: number): Promise<string | null> {
   const r = await staticApi<{ assets?: { key?: string; value?: string }[] }>(region, `/data/wow/media/item/${id}`);

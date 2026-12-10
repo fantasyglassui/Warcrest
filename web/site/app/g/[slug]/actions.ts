@@ -1,4 +1,5 @@
 "use server";
+import { keepLayout } from "@/lib/talents";
 import { createHash, randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -37,6 +38,7 @@ export async function uploadCode(form: FormData) {
   }).select("id").single<{ id: number }>();
   if (error || !up) back(slug, "upload", "Saving the upload didn't work. Try again.");
   await db.from("guilds").update({ latest_upload_id: up!.id }).eq("id", guild.id);
+  await keepLayout(data!).catch(() => {});
   revalidatePath(`/g/${slug}`, "layout");
   back(slug, "upload", `Uploaded: ${data!.roster.length} members, ${data!.kills.length} kills, ${data!.raids.length} raids.`, true);
 }

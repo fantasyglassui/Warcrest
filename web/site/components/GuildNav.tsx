@@ -13,8 +13,8 @@ const SECTIONS: Section[] = [
   { key: "loot", label: "Loot", match: ["loot", "bis", "gear", "dkp"], items: [
     { href: "loot", label: "History" }, { href: "loot/council", label: "Council", officer: true }, { href: "bis", label: "BiS lists" },
     { href: "gear", label: "Gear planner" }, { href: "dkp", label: "DKP" }] },
-  { key: "guild", label: "Guild", match: ["roster", "c", "events", "bank", "achievements", "upload"], items: [
-    { href: "roster", label: "Roster" }, { href: "events", label: "Events" }, { href: "achievements", label: "Rep and titles" },
+  { key: "guild", label: "Guild", match: ["roster", "c", "talents", "events", "bank", "achievements", "upload"], items: [
+    { href: "roster", label: "Roster" }, { href: "talents", label: "Talents" }, { href: "events", label: "Events" }, { href: "achievements", label: "Rep and titles" },
     { href: "bank", label: "Guild bank" }, { href: "upload", label: "Upload" }] },
   { key: "pvp", label: "PvP", match: ["pvp"], items: [] },
   { key: "officers", label: "Officers", officer: true, match: ["settings", "recruit"], items: [

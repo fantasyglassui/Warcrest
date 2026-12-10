@@ -3573,3 +3573,32 @@
 3573	1 petición pendiente
 3574	%d peticiones pendientes
 3575	qué hay en el banco de la hermandad, y pedir un objeto
+3576	Solo los oficiales pueden fijar las builds de la hermandad.
+3577	Talentos
+3578	Todas las clases
+3579	Pide sus talentos a los miembros conectados (como mucho una vez por minuto).
+3580	ESPEC.
+3581	PUNTOS
+3582	BUILD DE HERMANDAD
+3583	Build de la hermandad: %s
+3584	Build de %s, fijada por %s.
+3585	Actualizado %s.
+3586	Haz clic para copiarla o (oficiales) convertirla en build de la hermandad.
+3587	Coincide: %s
+3588	A 1 punto de %s
+3589	A %d puntos de %s
+3590	Las builds vienen del Warcrest de los miembros, leídas del juego. Elige una para copiarla para la ventana de talentos del juego (Importar).
+3591	Copiar build
+3592	Build de talentos
+3593	Pulsa Ctrl+C y, en la ventana de talentos del juego, haz clic en Importar y pégala.
+3594	Hacer build de la hermandad
+3595	La build de %s es ahora la build de %s de la hermandad para %s.
+3596	Quitar build de la hermandad
+3597	Build de %s de la hermandad: la de %s
+3598	Aún no hay builds. Los talentos de los miembros aparecen aquí cuando se conectan con Warcrest.
+3599	1 build
+3600	%d builds
+3601	1 build de la hermandad
+3602	%d builds de la hermandad
+3603	las builds de talentos de todos y las de la hermandad
+3604	JcJ

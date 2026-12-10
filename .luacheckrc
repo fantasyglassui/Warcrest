@@ -52,7 +52,7 @@ read_globals = {
   "UnitIsUnit", "UnitLevel", "UnitName", "UnitReaction",
   -- Game state
   "GetAddOnMetadata", "GetCursorPosition", "GetItemIcon", "GetItemInfoInstant", "GetMaxPlayerLevel",
-  "GetMinimapShape", "GetPVPLifetimeStats", "GetRealZoneText", "GetNumSavedInstances", "GetSavedInstanceInfo", "GetNumGuildBankTabs", "GetGuildBankTabInfo", "GetGuildBankItemLink", "GetGuildBankItemInfo", "GetNumGuildBankMoneyTransactions", "GetGuildBankMoneyTransaction", "GetNumGuildBankTransactions", "GetGuildBankTransaction", "QueryGuildBankLog", "QueryGuildBankTab", "MAX_GUILDBANK_TABS", "GetGuildBankMoney", "RequestRaidInfo", "GetNumLootItems", "GetLootSlotLink", "GetServerTime", "GetTime", "GetZoneText", "GetSubZoneText",
+  "GetMinimapShape", "GetPVPLifetimeStats", "GetRealZoneText", "GetNumSavedInstances", "GetSavedInstanceInfo", "C_ClassTalents", "C_Traits", "GetNumGuildBankTabs", "GetGuildBankTabInfo", "GetGuildBankItemLink", "GetGuildBankItemInfo", "GetNumGuildBankMoneyTransactions", "GetGuildBankMoneyTransaction", "GetNumGuildBankTransactions", "GetGuildBankTransaction", "QueryGuildBankLog", "QueryGuildBankTab", "MAX_GUILDBANK_TABS", "GetGuildBankMoney", "RequestRaidInfo", "GetNumLootItems", "GetLootSlotLink", "GetServerTime", "GetTime", "GetZoneText", "GetSubZoneText",
   "InCombatLockdown", "IsFalling", "IsHarmfulSpell", "IsShiftKeyDown", "IsControlKeyDown", "PlaySound", "PlaySoundFile", "LibStub", "RandomRoll",
   -- Interface
   "ChatEdit_InsertLink", "ChatFontNormal", "ChatFrameUtil", "ChatFrame_SendTell", "ChatTypeInfo", "CreateFont", "CreateFrame", "CreateFromMixins", "STANDARD_TEXT_FONT",

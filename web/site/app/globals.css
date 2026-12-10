@@ -16,7 +16,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; font-family: var(--f-head); letter-spacing: -0.02em; }
 h1 { font-size: 32px; } h2 { font-size: 18px; } h3 { font-size: 15px; }
-.muted { color: var(--muted); } .faint { color: var(--faint); } .good { color: var(--good); } .bad { color: var(--bad); }
+.muted { color: var(--muted); } .faint { color: var(--faint); } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
 .small { font-size: 13px; }
 .label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
@@ -216,3 +216,19 @@ details.chip summary { cursor: pointer; }
   display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 1px solid var(--edge); color: var(--muted); }
 .steps li.done::before { content: "✓"; background: var(--good, #6fd08c); border-color: transparent; color: #07090d; }
 .loot-icon { display: inline-block; width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--edge); background: #0a0e15 center / cover; vertical-align: middle; }
+/* Talent calculator */
+.tc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.tc-trees { display: flex; gap: 18px; flex-wrap: wrap; }
+.tc-tree { background: rgba(10,14,21,.55); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.tc-grid { position: relative; margin-top: 8px; }
+.tc-arrow { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tc-arrow line { stroke: var(--edge); stroke-width: 3; }
+.tc-arrow line.on { stroke: var(--accent); }
+.tc-node { position: absolute; width: 44px; height: 44px; border-radius: 8px; border: 2px solid #3f6e3f; background: #0a0e15 center / cover; cursor: pointer; padding: 0; color: inherit; }
+.tc-node.locked { filter: grayscale(1) brightness(.45); border-color: var(--edge); }
+.tc-node.on { border-color: #5ed36b; }
+.tc-node.max { border-color: var(--accent); }
+.tc-letter { font-weight: 700; font-size: 18px; }
+.tc-rank { position: absolute; right: -6px; bottom: -6px; font-size: 10px; font-weight: 700; background: #0a0e15; border: 1px solid var(--edge); border-radius: 6px; padding: 0 3px; }
+.tc-tip { display: none; position: absolute; z-index: 30; left: calc(100% + 8px); top: 0; width: 260px; padding: 10px 12px; border-radius: 8px; background: #0d121b; border: 1px solid var(--edge); text-align: left; flex-direction: column; gap: 4px; cursor: default; }
+.tc-node:hover .tc-tip, .tc-node:focus .tc-tip { display: flex; }

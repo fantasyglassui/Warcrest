@@ -106,7 +106,7 @@ local SECTIONS = {
   { id = "home", title = "Home", icon = "home", items = { { tab = "home" } } },
   { group = "Guild" },
   { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, badgeTip = onlineTip, items = {
-    { tab = "roster", label = "Roster" }, { tab = "profiles", label = "Profiles" },
+    { tab = "roster", label = "Roster" }, { tab = "profiles", label = "Profiles" }, { tab = "talents", label = "Talents" },
     { tab = "crafters", label = "Crafters" }, { tab = "bank", label = "Bank" }, { tab = "groups", label = "Groups" },
     { tab = "partners", label = "Levelling" },
     { tab = "addon", label = "Who has Warcrest" } } },

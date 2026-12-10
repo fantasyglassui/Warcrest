@@ -462,6 +462,31 @@ def demo_guild(guild_name=None, locale=None):
     guild["Lyra"].ns.RequestBankItem(13510, 1, "Naxx progression night")
     guild["Brakk"].ns.RequestBankItem(13452, 4, "")
     guild.run(3)
+    # Talents: each one's build from the game, and a guild build.
+    trees = {
+        "WARRIOR": ("Arms", "Fury", "Protection"), "MAGE": ("Arcane", "Fire", "Frost"),
+        "PRIEST": ("Discipline", "Holy", "Shadow"), "ROGUE": ("Assassination", "Combat", "Subtlety"),
+    }
+    for who, cls, split in [("Thorne", "WARRIOR", (31, 20, 0)), ("Lyra", "MAGE", (10, 0, 41)),
+                            ("Mira", "PRIEST", (21, 30, 0)), ("Brakk", "ROGUE", (15, 31, 5))]:
+        names = trees[cls]
+        nodes = []
+        for g in range(3):
+            left, nid = split[g], 0
+            while left > 0:
+                nid += 1
+                r = min(5, left)
+                left -= r
+                nodes.append('[%d] = { x = %d, y = %d, group = %d, max = 5, spell = %d, name = "T%d", rank = %d }'
+                             % (g * 100 + nid, nid, nid, g + 1, 9000 + g * 100 + nid, nid, r))
+        c = guild[who]
+        c.run('playerClass = "%s"' % cls)
+        c.run('talentTree.groups = { { 401, "%s", 0 }, { 402, "%s", 1 }, { 403, "%s", 2 } }' % names)
+        c.run("talentTree.nodes = { %s }" % ", ".join(nodes))
+        c.fire("TRAIT_CONFIG_UPDATED", 7)
+    guild.run(6)
+    me.ns.SetGuildBuild("dps", "Lyra", "Frost for raids, Arcane Power at 10")
+    guild.run(4)
     # Guild events, with answers.
     now = int(guild.clock)
     pvp = me.ns.CreateGuildEvent("pvp", "Tarren Mill raid", now + 26 * 3600, "Meet at the inn. Bring flasks.", 120)
@@ -566,7 +591,7 @@ if __name__ == "__main__":
         print(rd.render(panel, os.path.join(out, "panel-%s.png" % tab)))
     for tab, view in (("settings", "sounds"), ("settings", "general"), ("settings", "access"), ("achievements", "hunt"), ("achievements", "raid"), ("achievements", "loot"), ("achievements", "social"), ("achievements", "guild"), ("achievements", "titles"),
                       ("raids", "plan"), ("raids", "progress"), ("raids", "lockouts"), ("wanted", "guilds"), ("wanted", "battles"), ("credits", None),
-                      ("events", "polls"), ("officers", "inactive"), ("bank", "items"), ("bank", "requests"), ("bank", "log")):
+                      ("events", "polls"), ("officers", "inactive"), ("bank", "items"), ("bank", "requests"), ("bank", "log"), ("talents", None)):
         me.ns.OpenPanel(tab, view)
         print(rd.render(panel, os.path.join(out, "panel-%s-%s.png" % (tab, view))))
     me.ns.OpenPanel("settings", "alerts")
