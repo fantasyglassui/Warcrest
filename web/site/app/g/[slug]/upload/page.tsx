@@ -33,8 +33,8 @@ export default async function Upload({ params, searchParams }: { params: Promise
           ) : <p className="muted">Join the guild on the site to upload.</p>}
         </div>
         <div className="card">
-          <h2>Companion app: upload by itself</h2>
-          <p className="muted small">Warcrest saves an export when you log out of the game. The companion app watches for it and uploads it, so the site stays up to date without pasting. Warcrest itself never goes online; only the companion app sends it, and only to this site.</p>
+          <h2>Upload by itself with Warcrest Companion</h2>
+          <p className="muted small">Warcrest saves an export when you log out of the game. Warcrest Companion watches for it and uploads it, so the site stays up to date without pasting. Warcrest itself never goes online; only the Companion sends it, and only to this site.</p>
           {officer && sp.key && (
             <div className="notice" style={{ marginBottom: 10 }}>
               <div className="small"><b>Your upload key</b> (shown once, keep it private, it's like a password):</div>
@@ -47,10 +47,18 @@ export default async function Upload({ params, searchParams }: { params: Promise
               <button className="btn">{guild.upload_token_hash ? "Make a new upload key (the old one stops working)" : "Make an upload key"}</button>
             </form>
           ) : <p className="small">Ask an officer for the guild's upload key.</p>}
-          <div className="label" style={{ margin: "10px 0 4px" }}>Windows</div>
-          <p className="small muted">Download <a href="/warcrest-uploader.ps1" download>warcrest-uploader.ps1</a>, right-click it and choose <i>Run with PowerShell</i>. The first time, it asks for the site address (press Enter for <code>{site || "https://www.warcrest-addon.com"}</code>), the upload key and your WoW folder.</p>
-          <div className="label" style={{ margin: "10px 0 4px" }}>Mac</div>
-          <p className="small muted">Download <a href="/warcrest-uploader.sh" download>warcrest-uploader.sh</a>, then in Terminal: <code>bash ~/Downloads/warcrest-uploader.sh</code></p>
+          <div className="label" style={{ margin: "10px 0 6px" }}>Warcrest Companion</div>
+          <p className="small muted" style={{ marginTop: 0 }}>A small app that uploads for you whenever you log out of WoW (or /reload). It reads one file in your WoW folder and talks only to this website. Free and open source.</p>
+          <div className="row" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
+            <a className="btn primary" href="/download/companion/windows">Download for Windows</a>
+            <a className="btn" href="/download/companion/mac">Mac</a>
+            <a className="btn" href="/download/companion/linux">Linux</a>
+          </div>
+          <ol className="small muted" style={{ paddingLeft: 18, margin: "6px 0 0" }}>
+            <li>Install it and open it.</li>
+            <li>Paste the upload key above. It finds your WoW folder by itself (or click Browse).</li>
+            <li>That's it: it waits by the clock and starts with your computer.</li>
+          </ol>
         </div>
       </div>
     </>

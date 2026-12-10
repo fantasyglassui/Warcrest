@@ -1,0 +1,14 @@
+{
+  "name": "warcrest-companion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Uploads Warcrest's website export to warcrest-addon.com when you log out of WoW.",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build",
+    "dev": "tauri dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

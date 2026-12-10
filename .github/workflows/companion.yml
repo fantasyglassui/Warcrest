@@ -1,0 +1,106 @@
+name: Warcrest Companion
+
+# Builds the Companion app's installers for Windows, Mac and Linux and puts them
+# on a draft GitHub release named "Warcrest Companion x.y.z" (tag companion-vx.y.z),
+# published by hand once it has been tried.
+# Run it from the Actions page (Run workflow) after changing the version in
+# web/companion/src-tauri/tauri.conf.json. It never touches the add-on's releases.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: "--bundles nsis"
+          - os: macos-latest
+            args: "--target universal-apple-darwin --bundles dmg"
+          - os: ubuntu-22.04
+            args: "--bundles appimage,deb"
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: web/companion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - name: Linux libraries
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: web/companion/src-tauri
+      - run: npm ci || npm install
+      - name: Tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+      - name: Build
+        run: npx tauri build ${{ matrix.args }}
+        env:
+          # Signing, used once these secrets are set (see web/companion/README.md).
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - name: Name the installers
+        shell: bash
+        run: |
+          mkdir -p ../../out
+          T=src-tauri/target
+          case "${{ matrix.os }}" in
+            windows-latest) cp $T/release/bundle/nsis/*.exe "../../out/Warcrest-Companion-Setup.exe" ;;
+            macos-latest)   cp $T/universal-apple-darwin/release/bundle/dmg/*.dmg "../../out/Warcrest-Companion.dmg" ;;
+            ubuntu-22.04)   cp $T/release/bundle/appimage/*.AppImage "../../out/Warcrest-Companion.AppImage"
+                            cp $T/release/bundle/deb/*.deb "../../out/Warcrest-Companion.deb" ;;
+          esac
+          ls -la ../../out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: companion-${{ matrix.os }}
+          path: out/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: v
+        run: echo "version=$(jq -r .version web/companion/src-tauri/tauri.conf.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: companion-v${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Warcrest Companion ${{ steps.v.outputs.version }}
+          make_latest: "false"
+          # A draft until it's published by hand on the Releases page.
+          draft: true
+          body: |
+            The Warcrest Companion uploads your guild's Warcrest export to warcrest-addon.com whenever you log out of WoW: Forever (or /reload). It reads one file in your WoW folder and talks to one website, nothing else. Free and open source: the code is in [web/companion](https://github.com/fantasyglassui/Warcrest/tree/main/web/companion).
+
+            - **Windows:** Warcrest-Companion-Setup.exe
+            - **Mac:** Warcrest-Companion.dmg
+            - **Linux:** Warcrest-Companion.AppImage (or .deb)
+
+            Download it from your guild's Upload page at https://www.warcrest-addon.com.
+          files: out/*

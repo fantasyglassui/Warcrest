@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warcrest Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="crest.png" alt="" width="44" height="44">
+    <div>
+      <h1>Warcrest Companion</h1>
+      <p class="sub">Keeps your guild's page on warcrest-addon.com up to date</p>
+    </div>
+  </header>
+
+  <main id="setup" hidden>
+    <p class="intro">Whenever you log out of WoW (or /reload), this uploads your guild's Warcrest export to the website. It reads one file in your WoW folder and talks to one website. Nothing else.</p>
+
+    <label class="step"><span class="n">1</span> Your guild's upload key</label>
+    <div class="row">
+      <input id="key" type="password" placeholder="wck_…" autocomplete="off" spellcheck="false">
+      <button id="showKey" class="ghost" type="button">Show</button>
+    </div>
+    <p class="hint" id="keyHint">An officer makes it on your guild's <b>Upload</b> page at warcrest-addon.com. <a href="#" id="whereKey">Open the website</a></p>
+
+    <label class="step"><span class="n">2</span> Your World of Warcraft folder</label>
+    <div class="row">
+      <input id="wow" type="text" placeholder="Looking for it…" spellcheck="false">
+      <button id="browse" class="ghost" type="button">Browse…</button>
+    </div>
+    <p class="hint" id="wowHint"></p>
+
+    <label class="check"><input id="auto" type="checkbox" checked> Start with my computer (it waits quietly by the clock)</label>
+
+    <p class="error" id="setupError" hidden></p>
+    <div class="actions">
+      <button id="cancel" class="ghost" type="button" hidden>Cancel</button>
+      <button id="save" type="button">Save and start</button>
+    </div>
+  </main>
+
+  <main id="status" hidden>
+    <div class="card" id="card">
+      <div class="state"><span class="dot" id="dot"></span><b id="stateText"></b></div>
+      <p id="message"></p>
+      <dl>
+        <dt>Last upload</dt><dd id="last">Not yet</dd>
+        <dt>Uploads to</dt><dd id="site"></dd>
+        <dt>Reads</dt><dd id="file" class="path"></dd>
+      </dl>
+    </div>
+    <div class="actions wide">
+      <button id="uploadNow" type="button">Upload now</button>
+      <button id="openSite" class="ghost" type="button">Website</button>
+      <button id="settings" class="ghost" type="button">Settings</button>
+    </div>
+    <label class="check"><input id="auto2" type="checkbox"> Start with my computer</label>
+    <p class="hint">You can close this window: the Companion keeps running by the clock. To stop it, right-click its icon there and choose Quit.</p>
+  </main>
+
+  <footer><span id="version"></span> · Made by Fantasy Glass UI · Free and open source</footer>
+  <script src="app.js"></script>
+</body>
+</html>
