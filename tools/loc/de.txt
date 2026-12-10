@@ -3602,3 +3602,6 @@
 3602	%d Gilden-Builds
 3603	die Talent-Builds aller und die Gilden-Builds
 3604	PvP
+3605	Gildenbank: Gilde > Bank zeigt von überall, was in der Gildenbank ist. Bitte dort um einen Gegenstand; Offiziere behalten das ganze Bankprotokoll.
+3606	Talente: Gilde > Talente zeigt das Build von allen. Kopiere eines für das Talentfenster des Spiels; Offiziere legen die Gilden-Builds fest.
+3607	Die Website hat einen Talentrechner, deine gewonnene Beute auf der Seite deines Charakters und die Gildenbank.

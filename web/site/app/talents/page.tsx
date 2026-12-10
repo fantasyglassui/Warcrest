@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CLASSES, layoutsKnown } from "@/lib/talents";
 import { className, classColor, ago } from "@/lib/format";
 
-export const metadata = { title: "WoW: Forever talent calculator · Warcrest" };
+export const metadata = { title: "WoW: Forever talent calculator" };
 
 export default async function Talents() {
   const known = await layoutsKnown();

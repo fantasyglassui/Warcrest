@@ -3611,4 +3611,7 @@ ns.LOCALES.deDE = {
   ["%d guild builds"] = "%d Gilden-Builds",
   ["everyone's talent builds and the guild's builds"] = "die Talent-Builds aller und die Gilden-Builds",
   ["PvP"] = "PvP",
+  ["Guild bank: Guild > Bank shows what's in the guild bank from anywhere. Ask for an item there; officers keep the whole bank log."] = "Gildenbank: Gilde > Bank zeigt von überall, was in der Gildenbank ist. Bitte dort um einen Gegenstand; Offiziere behalten das ganze Bankprotokoll.",
+  ["Talents: Guild > Talents shows everyone's build. Copy one for the game's talent window; officers set the guild's builds."] = "Talente: Gilde > Talente zeigt das Build von allen. Kopiere eines für das Talentfenster des Spiels; Offiziere legen die Gilden-Builds fest.",
+  ["The website has a talent calculator, your loot won on your character's page, and the guild bank."] = "Die Website hat einen Talentrechner, deine gewonnene Beute auf der Seite deines Charakters und die Gildenbank.",
 }

@@ -3602,3 +3602,6 @@
 3602	%d builds de guilde
 3603	les builds de talents de chacun et ceux de la guilde
 3604	JcJ
+3605	Banque de guilde : Guilde > Banque montre ce qu'il y a dans la banque de guilde, où que vous soyez. Demandez-y un objet ; les officiers gardent tout le journal de la banque.
+3606	Talents : Guilde > Talents montre le build de chacun. Copiez-en un pour la fenêtre de talents du jeu ; les officiers choisissent les builds de la guilde.
+3607	Le site a un calculateur de talents, votre butin gagné sur la page de votre personnage, et la banque de guilde.

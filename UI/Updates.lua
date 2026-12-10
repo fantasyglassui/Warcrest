@@ -11,6 +11,11 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "5.6.0", date = "", items = {
+    "Guild bank: Guild > Bank shows what's in the guild bank from anywhere. Ask for an item there; officers keep the whole bank log.",
+    "Talents: Guild > Talents shows everyone's build. Copy one for the game's talent window; officers set the guild's builds.",
+    "The website has a talent calculator, your loot won on your character's page, and the guild bank.",
+  } },
   { version = "5.5.2", date = "Dec 9, 2026", items = {
     "/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot.",
     "Fix: \"No player named ... is currently playing\" lines after a guildmate logged off.",

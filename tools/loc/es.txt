@@ -3602,3 +3602,6 @@
 3602	%d builds de la hermandad
 3603	las builds de talentos de todos y las de la hermandad
 3604	JcJ
+3605	Banco de la hermandad: Hermandad > Banco muestra qué hay en el banco de la hermandad desde cualquier sitio. Pide ahí un objeto; los oficiales guardan todo el registro del banco.
+3606	Talentos: Hermandad > Talentos muestra la build de todos. Copia una para la ventana de talentos del juego; los oficiales fijan las builds de la hermandad.
+3607	La web tiene una calculadora de talentos, tu botín ganado en la página de tu personaje y el banco de la hermandad.
