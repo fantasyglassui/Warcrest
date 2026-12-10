@@ -13,6 +13,7 @@ local UI = ns.UI
 local CHANGES = {
   { version = "5.5.2", date = "", items = {
     "/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot.",
+    "Fix: \"No player named ... is currently playing\" lines after a guildmate logged off.",
   } },
   { version = "5.5.1", date = "Dec 9, 2026", items = {
     "Soft reserve: officers turn it on for a raid, and everyone reserves their items. On the night, tooltips and the loot window say who reserved what.",

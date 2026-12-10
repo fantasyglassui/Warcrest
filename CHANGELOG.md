@@ -2,6 +2,7 @@
 
 ## 5.5.2 (not released yet)
 - **The website export (`/wc export`) carries more:** raid nights each member came to in the last 30 days (who was really in the raid), each raid's soft reserves, and who is saved to which raid this week. The website's roster shows a **Raids (30 days)** column, and the Discord bot uses them for `/attendance`, `/reserves`, the new `/lockouts`, and a warning on raid posts about sign-ups already saved.
+- **Fix:** "No player named ... is currently playing" lines after a guildmate logged off. Warcrest now stops messaging someone the moment the game says they went offline (the guild roster only catches up a little later), and hides that line when it follows one of Warcrest's own messages. Whispers you type yourself still show it.
 
 ## 5.5.1
 - **Soft reserve:** loot by reserves instead of DKP, for any raid. On a raid's page, officers open **Soft reserve** and pick 1 or 2 reserves each. Everyone then reserves items from their wishlist or by Shift-clicking an item in. Reserves lock when the raid night starts. On the night, item tooltips and the loot window say who reserved what; when several reserved the same item, they roll for it. **Post to raid** puts the list in raid chat for players without Warcrest.

@@ -3509,3 +3509,4 @@
 3509	Bloqueos de banda: Bandas > Bloqueos muestra quién está guardado en qué banda esta semana, y se marcan los apuntados que ya están guardados.
 3510	La lista de buscados dice por qué está cada uno: a quién mató, dónde y cuántas muertes fueron a niveles bajos.
 3511	/wc export ahora incluye la asistencia a bandas, las reservas y los bloqueos, para la web y su bot de Discord.
+3512	Corregido: líneas "No hay ningún jugador llamado ... conectado" tras desconectarse un miembro.

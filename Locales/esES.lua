@@ -3518,4 +3518,5 @@ ns.LOCALES.esES = {
   ["Raid lockouts: Raids > Lockouts shows who is saved to which raid this week, and a raid's sign-ups who are already saved are marked."] = "Bloqueos de banda: Bandas > Bloqueos muestra quién está guardado en qué banda esta semana, y se marcan los apuntados que ya están guardados.",
   ["The Wanted list says why each player is on it: who they killed, where, and how many kills were on low levels."] = "La lista de buscados dice por qué está cada uno: a quién mató, dónde y cuántas muertes fueron a niveles bajos.",
   ["/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot."] = "/wc export ahora incluye la asistencia a bandas, las reservas y los bloqueos, para la web y su bot de Discord.",
+  ["Fix: \"No player named ... is currently playing\" lines after a guildmate logged off."] = "Corregido: líneas \"No hay ningún jugador llamado ... conectado\" tras desconectarse un miembro.",
 }

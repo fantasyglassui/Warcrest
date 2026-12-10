@@ -376,6 +376,7 @@ local function deliver(m)
     end
   end
   if ns.ChatLocked() then return "held" end
+  if m.channel == "WHISPER" then ns.NoteWhispered(m.target) end
   local ok, result = pcall(C_ChatInfo.SendAddonMessage, m.prefix, m.text, m.channel, m.target)
   if not ok then
     if ns.RecordIssue then ns.RecordIssue("transport API failure") end
@@ -391,6 +392,72 @@ local function deliver(m)
     C_Timer.After(0, function() ns.HandleAddonMessage(m.prefix, m.text, m.channel, me) end)
   end
   return true
+end
+
+------------------------------------------------------------------------
+-- Guildmates who just logged off
+--
+-- The game says "X has gone offline" at once, but the guild roster only
+-- catches up a little later. Messages queued for them in between (answers to
+-- what they asked at login) would each bring back "No player named X is
+-- currently playing". So: mark them offline the moment the game says so and
+-- drop what's queued for them; and if one gets through anyway, hide that line,
+-- but only for a name Warcrest itself whispered in the last half minute
+-- (whispers you send yourself still show it).
+------------------------------------------------------------------------
+local WHISPER_ECHO = 30 -- seconds a "No player named" line can follow our whisper
+local whisperedAt = {}
+
+-- Names compared without case, spaces or the dash ("Bambo Dreadborne", "Bambo-Dreadborne").
+local function plain(name)
+  return type(name) == "string" and name:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h%[?(.-)%]?|h", "%1")
+    :lower():gsub("[%s%-]", "") or ""
+end
+
+function ns.NoteWhispered(target)
+  whisperedAt[plain(target)] = GetTime()
+end
+
+-- A game message format ("%s has gone offline.") as a pattern that captures the name.
+local function formatPattern(fmt, fallback)
+  fmt = type(fmt) == "string" and fmt or fallback
+  local parts = {}
+  -- (the "%s" added at the end makes the text after the last one a piece too)
+  for piece in (fmt .. "%s"):gmatch("(.-)%%s") do parts[#parts + 1] = (piece:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")) end
+  return "^" .. table.concat(parts, "(.+)") .. "$"
+end
+local OFFLINE = formatPattern(_G.ERR_FRIEND_OFFLINE_S, "%s has gone offline.")
+local NOT_FOUND = formatPattern(_G.ERR_CHAT_PLAYER_NOT_FOUND_S, "No player named '%s' is currently playing.")
+
+-- Someone just logged off (or the server says they aren't on): stop messaging them.
+function ns.MarkOffline(name)
+  local m = ns.Member and ns.Member((name:gsub(" ", "-")))
+  if not m and ns.Member then m = ns.Member(name) end
+  if m then m.online = false end
+  local key = plain(name)
+  for _, q in ipairs(queues) do
+    for i = #q, 1, -1 do
+      if q[i].channel == "WHISPER" and plain(q[i].target) == key then table.remove(q, i) end
+    end
+  end
+end
+
+-- (Registered with the other events below, once ns.OnEvent exists.)
+local function onSystemMessage(msg)
+  if type(msg) ~= "string" then return end
+  local who = msg:match(OFFLINE) or msg:match(NOT_FOUND)
+  if who then ns.MarkOffline((who:gsub("|H.-|h%[?(.-)%]?|h", "%1"))) end
+end
+
+local function hideOurEcho(_, _, msg, ...)
+  local who = type(msg) == "string" and msg:match(NOT_FOUND)
+  local at = who and whisperedAt[plain(who)]
+  if at and GetTime() - at <= WHISPER_ECHO then return true end
+  return false, msg, ...
+end
+local function addEchoFilter()
+  local add = ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter or _G.ChatFrame_AddMessageEventFilter
+  if type(add) == "function" then pcall(add, "CHAT_MSG_SYSTEM", hideOurEcho) end
 end
 
 local locked    -- addon chat was locked last tick
@@ -584,6 +651,9 @@ function ns.OnEvent(event, fn)
 end
 
 function ns.OnMessage(kind, fn) handlers[kind] = fn end
+
+ns.OnEvent("CHAT_MSG_SYSTEM", onSystemMessage)
+ns.OnLoad(addEchoFilter)
 
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("CHAT_MSG_ADDON")
