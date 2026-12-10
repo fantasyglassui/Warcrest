@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.6.0 (not released yet)
+## 5.6.0
 - **Guild bank:** Guild > **Bank** (or `/wc bank`).
   - **In the bank:** what's in each tab and the guild's gold, from anywhere. It updates whenever a guildmate with Warcrest opens the guild bank. Tabs only officers have looked in are shown to officers only, until a member looks in them too; officers can also set who sees each tab.
   - **Requests:** pick an item and ask for it, with how many and what it's for. Officers hear about it, then click **Give** (optionally charging DKP) or **Decline**, and you hear back.
