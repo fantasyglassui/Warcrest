@@ -21,7 +21,8 @@ icon by the clock, `ui/` the window's page.
 - For a release: change `version` in `src-tauri/tauri.conf.json` (and `Cargo.toml`), then
   run **Warcrest Companion** on GitHub's Actions page. It builds all three, runs the tests
   and makes a draft release `companion-vX.Y.Z`; publish it on the Releases page. The site's
-  `/download/companion/windows` (`mac`, `linux`) always point at the newest one.
+  `/download/companion/windows` (`mac`, `linux`) point at the version in
+  `web/site/app/download/companion/[os]/route.ts`: change it there too.
 
 ## Signing
 Until the installers are signed, Windows shows "Windows protected your PC" (More info >
