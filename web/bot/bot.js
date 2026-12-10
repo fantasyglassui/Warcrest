@@ -1,12 +1,15 @@
-// Warcrest Discord bot: raid posts with sign-up buttons, /raids, /dkp, /pvp,
-// and /warcrest link to connect a Discord server to its guild on the site.
+// Warcrest Discord bot: raid posts with sign-up buttons and reminders; /next, /raids,
+// /away, /reserves, /loot, /dkp, /attendance, /armory, /pvp and /help; officer news
+// (applications, join requests, absences) and announcements (PUGs, the weekly recap),
+// each in the channel the guild picked with /warcrest channel.
 import {
   Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle,
-  SlashCommandBuilder, PermissionFlagsBits, MessageFlags,
+  SlashCommandBuilder, PermissionFlagsBits, MessageFlags, ActivityType,
 } from "discord.js";
 import { createClient } from "@supabase/supabase-js";
 import { ROLE_LABEL, STATUS_LABEL, signupId, parseSignupId, raidSummary, upcoming } from "./lib.js";
 import { parseRaidButton, raidEmbed, raidButtons, contentHash, postKey, signupFromButton } from "./siteRaids.js";
+import { CHANNEL_KINDS, channelFor, helpText, parseDay, lootLines, reserveLines, attendance, recapText, recapDue } from "./format.js";
 
 const { DISCORD_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "");
@@ -22,15 +25,55 @@ const CRON_MS = 10 * 60 * 1000;
 const AHEAD_DAYS = 14;
 
 const commands = [
-  new SlashCommandBuilder().setName("warcrest").setDescription("Warcrest guild tools")
+  new SlashCommandBuilder().setName("warcrest").setDescription("Warcrest guild tools (officers)")
     .addSubcommand((s) => s.setName("link").setDescription("Link this server to your guild on the Warcrest site")
       .addStringOption((o) => o.setName("code").setDescription("The guild's join code (site > Settings)").setRequired(true)))
+    .addSubcommand((s) => s.setName("channel").setDescription("Post this kind of news in this channel")
+      .addStringOption((o) => o.setName("type").setDescription("What goes here").setRequired(true)
+        .addChoices(...Object.entries(CHANNEL_KINDS).map(([value, k]) => ({ name: `${k.label}: ${k.what}`, value })))))
+    .addSubcommand((s) => s.setName("status").setDescription("What's linked, and where things are posted"))
+    .addSubcommand((s) => s.setName("recap").setDescription("The weekly recap on Mondays")
+      .addStringOption((o) => o.setName("turn").setDescription("On or off").setRequired(true)
+        .addChoices({ name: "on", value: "on" }, { name: "off", value: "off" })))
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
+  new SlashCommandBuilder().setName("help").setDescription("What the Warcrest bot can do"),
+  new SlashCommandBuilder().setName("next").setDescription("The next raid, and whether you're signed up"),
   new SlashCommandBuilder().setName("raids").setDescription("Upcoming raids, with sign-up buttons"),
+  new SlashCommandBuilder().setName("away").setDescription("Tell the officers you'll be away")
+    .addStringOption((o) => o.setName("from").setDescription("First day away: dec 12, 12/12, friday, tomorrow...").setRequired(true))
+    .addStringOption((o) => o.setName("to").setDescription("Last day away (leave out for one day)"))
+    .addStringOption((o) => o.setName("note").setDescription("Why, if you like").setMaxLength(120)),
+  new SlashCommandBuilder().setName("reserves").setDescription("Soft reserves for the next raid"),
+  new SlashCommandBuilder().setName("loot").setDescription("Recent loot, or one player's")
+    .addStringOption((o) => o.setName("name").setDescription("A character")),
   new SlashCommandBuilder().setName("dkp").setDescription("DKP standings, or one member's")
     .addStringOption((o) => o.setName("name").setDescription("A character")),
+  new SlashCommandBuilder().setName("attendance").setDescription("Raids signed up for in the last 30 days")
+    .addStringOption((o) => o.setName("name").setDescription("A character (yours if left out)")),
+  new SlashCommandBuilder().setName("armory").setDescription("A character's gear on the Warcrest site")
+    .addStringOption((o) => o.setName("name").setDescription("First name and surname").setRequired(true)),
   new SlashCommandBuilder().setName("pvp").setDescription("Top head hunters this week"),
 ];
+
+const quiet = (content) => ({ content, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+
+// The site member behind a Discord user, in a guild: { profile, member } or nulls.
+async function memberOf(discordId, guildId) {
+  const { data: profile } = await db.from("profiles").select("id, name").eq("discord_id", discordId).maybeSingle();
+  const { data: member } = profile
+    ? await db.from("guild_members").select("character, role").eq("guild_id", guildId).eq("user_id", profile.id).maybeSingle()
+    : { data: null };
+  return { profile, member };
+}
+
+async function sendTo(guild, kind, payload) {
+  const id = channelFor(guild, kind);
+  const ch = id ? await client.channels.fetch(id).catch(() => null) : null;
+  if (!ch?.isTextBased()) return null;
+  return ch.send(typeof payload === "string" ? { content: payload, allowedMentions: { parse: [] } } : payload).catch((e) => { console.error(e.message); return null; });
+}
+
+const pageLink = (slug, path = "") => (SITE ? `${SITE}/g/${slug}${path}` : "");
 
 // The site guild linked to a Discord server, with its latest upload.
 async function linkedGuild(serverId) {
@@ -64,18 +107,105 @@ const notLinked = "This server isn't linked to a Warcrest guild yet. An officer 
 client.on("interactionCreate", async (i) => {
   try {
     if (i.isChatInputCommand()) {
+      if (i.commandName === "help") return i.reply(quiet(helpText(SITE)));
       if (i.commandName === "warcrest" && i.options.getSubcommand() === "link") {
         const code = i.options.getString("code", true).trim().toLowerCase();
         const { data: guild } = await db.from("guilds").select("id, name, slug").eq("join_code", code).maybeSingle();
-        if (!guild) return i.reply({ content: "No guild has that join code.", flags: MessageFlags.Ephemeral });
-        await db.from("guilds").update({ discord_server_id: i.guildId, discord_channel_id: i.channelId }).eq("id", guild.id);
-        return i.reply(`Linked to **${guild.name}**. New raids will be posted in this channel with sign-up buttons.${SITE ? ` ${SITE}/g/${guild.slug}` : ""}`);
+        if (!guild) return i.reply(quiet("No guild has that join code."));
+        // A server can only be linked to one guild: let go of any other first.
+        await db.from("guilds").update({ discord_server_id: null }).eq("discord_server_id", i.guildId).neq("id", guild.id);
+        await db.from("guilds").update({
+          discord_server_id: i.guildId, discord_server_name: i.guild?.name || "",
+          discord_channel_id: i.channelId, discord_channel_name: i.channel?.name || "",
+        }).eq("id", guild.id);
+        return i.reply(`Linked to **${guild.name}**. Raids will be posted in this channel with sign-up buttons. To send officer news or announcements somewhere else, run \`/warcrest channel\` in those channels. \`/help\` lists everything.${SITE ? ` ${SITE}/g/${guild.slug}` : ""}`);
       }
       const linked = await linkedGuild(i.guildId);
-      if (!linked) return i.reply({ content: notLinked, flags: MessageFlags.Ephemeral });
+      if (!linked) return i.reply(quiet(notLinked));
       const { guild, data } = linked;
+      if (i.commandName === "warcrest") {
+        const sub = i.options.getSubcommand();
+        if (sub === "channel") {
+          const kind = CHANNEL_KINDS[i.options.getString("type", true)];
+          await db.from("guilds").update({ [kind.column]: i.channelId, [kind.name]: i.channel?.name || "" }).eq("id", guild.id);
+          return i.reply(`${kind.label} (${kind.what}) will be posted in this channel.`);
+        }
+        if (sub === "recap") {
+          const on = i.options.getString("turn", true) === "on";
+          await db.from("guilds").update({ discord_recap: on }).eq("id", guild.id);
+          return i.reply(quiet(on ? "The weekly recap is on: Mondays, in the announcements channel." : "The weekly recap is off."));
+        }
+        const where = (kind) => {
+          const id = channelFor(guild, kind);
+          return id ? `<#${id}>` : "nowhere yet";
+        };
+        return i.reply(quiet([
+          `Linked to **${guild.name}**${SITE ? ` (${SITE}/g/${guild.slug})` : ""}.`,
+          ...Object.entries(CHANNEL_KINDS).map(([kind, k]) => `${k.label} (${k.what}): ${where(kind)}`),
+          `Weekly recap: ${guild.discord_recap === false ? "off" : "on"}. Reminders: ${guild.remind_minutes ?? 60} minutes before a raid.`,
+        ].join("\n")));
+      }
+      if (i.commandName === "next") {
+        const [r] = await describeRaids(await siteRaidsAhead(guild.id, 1), guild);
+        if (!r) return i.reply(quiet("No raids planned in the next two weeks."));
+        const signups = await siteSignups([r.id]);
+        const { member } = await memberOf(i.user.id, guild.id);
+        const mine = member && signups.find((x) => x.character.toLowerCase() === member.character.toLowerCase());
+        const you = !member ? "Sign in on the site with Discord and join the guild to sign up from here."
+          : mine ? `You're ${mine.status === "signed" ? `signed up as ${mine.role}` : mine.status}.` : "You haven't signed up yet.";
+        return i.reply({ content: you, embeds: [raidEmbed(r, signups, SITE, guild.slug)], components: raidButtons(r, SITE, guild.slug), flags: MessageFlags.Ephemeral });
+      }
+      if (i.commandName === "away") {
+        const { profile, member } = await memberOf(i.user.id, guild.id);
+        if (!member) return i.reply(quiet(`Sign in on the site with Discord and join the guild first${SITE ? `: ${SITE}` : ""}.`));
+        const from = parseDay(i.options.getString("from", true));
+        const to = i.options.getString("to") ? parseDay(i.options.getString("to")) : from;
+        if (!from || !to) return i.reply(quiet("I couldn't read that date. Try `dec 12`, `12/12`, `friday` or `tomorrow`."));
+        if (to < from) return i.reply(quiet("The last day is before the first."));
+        const note = (i.options.getString("note") || "").slice(0, 120);
+        await db.from("absences").insert({ guild_id: guild.id, user_id: profile.id, character: member.character, from_date: from, to_date: to, note });
+        const span = from === to ? `<t:${Math.floor(Date.parse(from + "T12:00:00Z") / 1000)}:D>` : `<t:${Math.floor(Date.parse(from + "T12:00:00Z") / 1000)}:D> to <t:${Math.floor(Date.parse(to + "T12:00:00Z") / 1000)}:D>`;
+        await sendTo(guild, "officers", `🗓️ **${member.character}** will be away ${span}${note ? `: ${note}` : ""}.`);
+        return i.reply(quiet(`Noted: away ${span}. The officers can see it on the site's Absences page.`));
+      }
+      if (i.commandName === "reserves") {
+        const [r] = await siteRaidsAhead(guild.id, 1);
+        if (!r) return i.reply(quiet("No raids planned in the next two weeks."));
+        const { data: rows } = await db.from("site_reserves").select("item, character").eq("raid_id", r.id);
+        const lines = reserveLines(rows ?? []);
+        return i.reply({ content: [`**Soft reserves: ${r.title}${r.split ? ` · ${r.split}` : ""}** <t:${Math.floor(Date.parse(r.starts_at) / 1000)}:R>`,
+          ...(lines.length ? lines.slice(0, 25) : ["Nobody has reserved anything yet."]), pageLink(guild.slug, `/r/${r.id}`)].filter(Boolean).join("\n").slice(0, 1900), allowedMentions: { parse: [] } });
+      }
+      if (i.commandName === "loot") {
+        const name = (i.options.getString("name") || "").trim();
+        let q = db.from("loot_history").select("item, character, boss, awarded_at").eq("guild_id", guild.id).order("awarded_at", { ascending: false }).limit(10);
+        if (name) q = q.ilike("character", `${name}%`);
+        const { data: rows } = await q;
+        if (!rows?.length) return i.reply(quiet(name ? `No loot for ${name} yet.` : "No loot recorded yet."));
+        return i.reply({ content: [`**${name ? `Loot: ${name}` : "Recent loot"}**`, ...lootLines(rows), pageLink(guild.slug, "/loot")].filter(Boolean).join("\n").slice(0, 1900), allowedMentions: { parse: [] } });
+      }
+      if (i.commandName === "attendance") {
+        let name = (i.options.getString("name") || "").trim();
+        if (!name) name = (await memberOf(i.user.id, guild.id)).member?.character || "";
+        if (!name) return i.reply(quiet("Whose? Give a name, or sign in on the site with Discord and join the guild."));
+        const since = new Date(Date.now() - 30 * 86400_000).toISOString();
+        const { data: raids } = await db.from("site_raids").select("id").eq("guild_id", guild.id).neq("status", "cancelled")
+          .gte("starts_at", since).lte("starts_at", new Date().toISOString());
+        const su = await siteSignups((raids ?? []).map((r) => r.id));
+        const a = attendance(raids ?? [], su, name);
+        return i.reply({ content: a.of ? `**${name}** signed up for **${a.signed}** of ${a.of} raids in the last 30 days.` : "No raids in the last 30 days.", allowedMentions: { parse: [] } });
+      }
+      if (i.commandName === "armory") {
+        const name = i.options.getString("name", true).trim().replace(/\s+/g, " ");
+        const slug = name.toLowerCase().replace(/[ -]+/g, "-");
+        const region = guild.region || "us";
+        const { data: ch } = await db.from("characters").select("name, level, class, race, guild_name").eq("region", region).eq("slug", slug).maybeSingle();
+        const link = SITE ? `${SITE}/armory/${region}/${encodeURIComponent(slug)}` : "";
+        const who = ch ? `**${ch.name}**: level ${ch.level} ${ch.race} ${(ch.class || "").toLowerCase()}${ch.guild_name ? `, <${ch.guild_name}>` : ""}` : `**${name}**`;
+        return i.reply({ content: [who, link].filter(Boolean).join("\n"), allowedMentions: { parse: [] } });
+      }
       if (i.commandName === "raids") {
-        const site = await siteRaidsAhead(guild.id, 3);
+        const site = await describeRaids(await siteRaidsAhead(guild.id, 3), guild);
         if (site.length) {
           const all = await siteSignups(site.map((r) => r.id));
           const one = (r) => ({ embeds: [raidEmbed(r, all.filter((s) => s.raid_id === r.id), SITE, guild.slug)], components: raidButtons(r, SITE, guild.slug) });
@@ -200,11 +330,27 @@ async function siteRaidButton(i, { raidId, action }) {
   return i.followUp({ content: `${member.character}: ${next.status === "signed" ? `signed up as ${next.role}` : next.status}.`, flags: MessageFlags.Ephemeral });
 }
 
+// Who leads each raid (whoever planned it) and how many soft reserves it has, for the posts.
+async function describeRaids(raids, guild) {
+  const ids = [...new Set(raids.map((r) => r.created_by).filter(Boolean))];
+  const { data: people } = ids.length ? await db.from("profiles").select("id, name").in("id", ids) : { data: [] };
+  const name = new Map((people ?? []).map((p) => [p.id, p.name]));
+  const { data: res } = raids.length ? await db.from("site_reserves").select("raid_id").in("raid_id", raids.map((r) => r.id)) : { data: [] };
+  const count = new Map();
+  for (const x of res ?? []) count.set(x.raid_id, (count.get(x.raid_id) || 0) + 1);
+  for (const r of raids) {
+    r.leader = name.get(r.created_by) || "";
+    r.reserves = (guild.sr_per_raid ?? 0) > 0 ? count.get(r.id) || 0 : 0;
+  }
+  return raids;
+}
+
 // Post new site raids, update changed posts, and send reminders.
 async function syncSiteRaids() {
-  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes").not("discord_channel_id", "is", null);
+  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes, sr_per_raid").not("discord_channel_id", "is", null);
   for (const g of guilds ?? []) {
     const raids = await siteRaidsAhead(g.id);
+    await describeRaids(raids, g);
     const { data: cancelled } = await db.from("site_raids").select("*").eq("guild_id", g.id).eq("status", "cancelled")
       .gte("starts_at", new Date().toISOString()).lte("starts_at", new Date(Date.now() + AHEAD_DAYS * 86400_000).toISOString());
     const all = [...raids, ...(cancelled ?? [])];
@@ -246,18 +392,48 @@ async function syncSiteRaids() {
 
 // New applications and guild-hosted PUG raids, posted once in the guild's channel.
 async function announceCommunity() {
-  const { data: apps } = await db.from("applications").select("id, guild_id, character, class, level, spec, guilds!inner(slug, discord_channel_id)").eq("announced", false).not("guilds.discord_channel_id", "is", null).limit(20);
+  const G = "slug, name, discord_channel_id, discord_officer_channel_id, discord_announce_channel_id";
+  const { data: apps } = await db.from("applications").select(`id, guild_id, character, class, level, spec, guilds!inner(${G})`).eq("announced", false).not("guilds.discord_channel_id", "is", null).limit(20);
   for (const a of apps ?? []) {
-    const ch = await client.channels.fetch(a.guilds.discord_channel_id).catch(() => null);
-    if (ch?.isTextBased()) await ch.send(`📨 New application: **${a.character}**, level ${a.level} ${a.spec || (a.class || "").toLowerCase()}.${SITE ? ` ${SITE}/g/${a.guilds.slug}/recruit` : ""}`).catch((e) => console.error(e.message));
+    await sendTo(a.guilds, "officers", `📨 New application: **${a.character}**, level ${a.level} ${a.spec || (a.class || "").toLowerCase()}.${SITE ? ` ${SITE}/g/${a.guilds.slug}/recruit` : ""}`);
     await db.from("applications").update({ announced: true }).eq("id", a.id);
   }
-  const { data: pugs } = await db.from("pug_raids").select("id, title, instance, starts_at, size, loot_rules, host_character, guilds!inner(discord_channel_id)").eq("announced", false).neq("status", "cancelled").not("guilds.discord_channel_id", "is", null).limit(20);
+  const { data: joins } = await db.from("join_requests").select(`id, character, guilds!inner(${G})`).eq("announced", false).eq("status", "pending").not("guilds.discord_channel_id", "is", null).limit(20);
+  for (const j of joins ?? []) {
+    await sendTo(j.guilds, "officers", `🚪 **${j.character}** asked to join the guild on the site.${SITE ? ` Approve or decline: ${SITE}/g/${j.guilds.slug}/settings` : ""}`);
+    await db.from("join_requests").update({ announced: true }).eq("id", j.id);
+  }
+  const { data: pugs } = await db.from("pug_raids").select(`id, title, instance, starts_at, size, loot_rules, host_character, guilds!inner(${G})`).eq("announced", false).neq("status", "cancelled").not("guilds.discord_channel_id", "is", null).limit(20);
   for (const p of pugs ?? []) {
-    const ch = await client.channels.fetch(p.guilds.discord_channel_id).catch(() => null);
     const t = Math.floor(Date.parse(p.starts_at) / 1000);
-    if (ch?.isTextBased()) await ch.send(`📯 PUG raid: **${p.title}**${p.instance ? ` (${p.instance})` : ""}, <t:${t}:F>, ${p.size}-man, loot: ${p.loot_rules}. Host: ${p.host_character}.${SITE ? ` Sign up: ${SITE}/pugs/${p.id}` : ""}`).catch((e) => console.error(e.message));
+    await sendTo(p.guilds, "announcements", `📯 PUG raid: **${p.title}**${p.instance ? ` (${p.instance})` : ""}, <t:${t}:F>, ${p.size}-man, loot: ${p.loot_rules}. Host: ${p.host_character}.${SITE ? ` Sign up: ${SITE}/pugs/${p.id}` : ""}`);
     await db.from("pug_raids").update({ announced: true }).eq("id", p.id);
+  }
+}
+
+// The weekly recap: Mondays, in the announcements channel, for guilds that have it on.
+async function weeklyRecaps() {
+  const { data: guilds } = await db.from("guilds").select("*").not("discord_channel_id", "is", null).eq("discord_recap", true);
+  const now = Date.now();
+  const weekAgo = new Date(now - 7 * 86400_000).toISOString();
+  for (const g of guilds ?? []) {
+    if (!recapDue(g.discord_recap_at)) continue;
+    const { data: raids } = await db.from("site_raids").select("title").eq("guild_id", g.id).neq("status", "cancelled")
+      .gte("starts_at", weekAgo).lte("starts_at", new Date(now).toISOString());
+    const { data: loot } = await db.from("loot_history").select("item, character").eq("guild_id", g.id).gte("awarded_at", weekAgo).order("awarded_at", { ascending: false });
+    const { data: joined } = await db.from("guild_members").select("character").eq("guild_id", g.id).gte("joined_at", weekAgo);
+    const next = (await siteRaidsAhead(g.id)).filter((r) => Date.parse(r.starts_at) < now + 7 * 86400_000);
+    let hunters = [];
+    if (g.latest_upload_id) {
+      const { data: up } = await db.from("uploads").select("data").eq("id", g.latest_upload_id).maybeSingle();
+      const counts = new Map();
+      for (const k of up?.data?.kills ?? []) if (k.t >= now / 1000 - 7 * 86400 && k.killingBlow) counts.set(k.killingBlow, (counts.get(k.killingBlow) || 0) + 1);
+      hunters = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    }
+    const text = recapText(g.name, { raids: raids ?? [], loot: loot ?? [], hunters, next,
+      newMembers: (joined ?? []).map((m) => m.character).filter(Boolean) }, SITE, g.slug);
+    if (text) await sendTo(g, "announcements", text.slice(0, 1900));
+    await db.from("guilds").update({ discord_recap_at: new Date(now).toISOString() }).eq("id", g.id);
   }
 }
 
@@ -270,11 +446,12 @@ async function siteCron() {
 
 client.once("clientReady", async () => {
   console.log(`Warcrest bot signed in as ${client.user.tag}`);
+  client.user.setPresence({ activities: [{ name: "raid sign-ups · /help", type: ActivityType.Watching }] });
   await client.application.commands.set(commands.map((c) => c.toJSON()));
   setInterval(() => postNewRaids().catch(console.error), POLL_MS);
   postNewRaids().catch(console.error);
   setInterval(() => syncSiteRaids().then(() => announceCommunity()).catch(console.error), LIVE_MS);
-  setInterval(() => siteCron().then(() => syncSiteRaids()).catch(console.error), CRON_MS);
+  setInterval(() => siteCron().then(() => syncSiteRaids()).then(() => weeklyRecaps()).catch(console.error), CRON_MS);
   siteCron().then(() => syncSiteRaids()).catch(console.error);
 });
 

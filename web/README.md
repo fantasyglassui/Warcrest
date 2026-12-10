@@ -3,7 +3,7 @@
 Three parts, all in this folder (none of it goes in the add-on download):
 
 - `site/`: the website (Next.js). Discord sign-in, roster, raids and sign-ups, soft reserves, absences, DKP, PvP, rep and titles, uploads.
-- `bot/`: the Discord bot. Posts new raids with sign-up buttons; `/raids`, `/dkp`, `/pvp`, `/warcrest link`.
+- `bot/`: the Discord bot. Posts raids with sign-up buttons and reminders; officer news (applications, join requests, absences) and announcements (PUGs, a Monday recap), each in the channel picked with `/warcrest channel`; `/help`, `/next`, `/raids`, `/away`, `/reserves`, `/loot`, `/dkp`, `/attendance`, `/armory`, `/pvp`, `/warcrest link|channel|status|recap`.
 - `supabase/schema.sql`: the database. Run it once.
 - The companion uploaders are in `site/public/` (served from the site's Upload page).
 

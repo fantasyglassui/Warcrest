@@ -1,6 +1,6 @@
 import { guildFor, atLeast } from "@/lib/auth";
 import { admin } from "@/lib/supabase/admin";
-import { newJoinCode, setRole, setPublic, saveBlizzard, syncNow, answerRequest } from "../actions";
+import { newJoinCode, setRole, setPublic, saveBlizzard, syncNow, answerRequest, saveDiscord } from "../actions";
 import { blizzardOn, guildSlug } from "@/lib/blizzard";
 import { ago } from "@/lib/format";
 import { BOT_INVITE_URL } from "@/components/SiteChrome";
@@ -76,9 +76,37 @@ export default async function Settings({ params, searchParams }: { params: Promi
         </div>
         <div className="card">
           <h2>Discord bot</h2>
-          <p className="muted small">Invite the Warcrest bot to your Discord server, then in your raid channel type <code>/warcrest link {guild.join_code}</code>. The bot posts raids with sign-up buttons and answers <code>/dkp</code> and <code>/raids</code>.</p>
-          <p className="small">{guild.discord_server_id ? <span className="good">Linked to a Discord server.</span> : <span className="muted">Not linked yet.</span>}</p>
-          <p><a className="btn small primary" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to Discord</a></p>
+          <p className="muted small">The bot posts your raids with sign-up buttons, pings who&apos;s coming before the pull, tells officers about applications and absences, and answers <code>/next</code>, <code>/away</code>, <code>/loot</code>, <code>/dkp</code> and more (<code>/help</code> lists them).</p>
+          <ol className="steps">
+            <li className={guild.discord_server_id ? "done" : ""}>
+              <a href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to your Discord server</a>
+            </li>
+            <li className={guild.discord_server_id ? "done" : ""}>
+              In your raid channel, type <code>/warcrest link {guild.join_code}</code>
+              {guild.discord_server_id && <span className="good small"> · linked to {guild.discord_server_name || "a Discord server"}</span>}
+            </li>
+            <li className={guild.discord_officer_channel_id || guild.discord_announce_channel_id ? "done" : ""}>
+              Optional: in other channels, <code>/warcrest channel</code> to send officer news or announcements there
+            </li>
+          </ol>
+          {guild.discord_server_id && (
+            <table className="small" style={{ marginTop: 8 }}><tbody>
+              {([["Raids and reminders", guild.discord_channel_id, guild.discord_channel_name],
+                ["Officers: applications, join requests, absences", guild.discord_officer_channel_id, guild.discord_officer_channel_name],
+                ["Announcements: PUG raids, weekly recap", guild.discord_announce_channel_id, guild.discord_announce_channel_name]] as const).map(([what, id, name]) => (
+                <tr key={what}><td className="muted">{what}</td><td>{id ? `#${name || "channel"}` : <span className="faint">raid channel</span>}</td></tr>
+              ))}
+            </tbody></table>
+          )}
+          {guild.discord_server_id && atLeast(role!, "officer") && (
+            <form action={saveDiscord} className="row" style={{ marginTop: 10, flexWrap: "wrap", gap: 10 }}>
+              <input type="hidden" name="slug" value={slug} />
+              <label className="small"><input type="checkbox" name="discord_recap" defaultChecked={guild.discord_recap !== false} /> Weekly recap on Mondays</label>
+              <label className="small">Ping sign-ups <input name="remind_minutes" type="number" min={0} max={240} defaultValue={guild.remind_minutes ?? 60} style={{ width: 64 }} /> minutes before</label>
+              <button className="btn small">Save</button>
+            </form>
+          )}
+          {!guild.discord_server_id && <p style={{ marginTop: 10 }}><a className="btn small primary" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to Discord</a></p>}
         </div>
       </div>
       <div className="card">

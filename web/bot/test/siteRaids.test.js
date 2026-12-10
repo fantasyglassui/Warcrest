@@ -21,3 +21,12 @@ test("the post changes only when the raid or its sign-ups do", () => {
   assert.equal(a, b);
   assert.notEqual(a, contentHash({ ...raid, status: "locked" }, []));
 });
+
+test("raid posts name the leader and count soft reserves", async () => {
+  const { raidEmbed, contentHash } = await import("../siteRaids.js");
+  const raid = { id: "r1", title: "Molten Core", split: "", starts_at: "2026-12-10T01:00:00Z", size: 40, notes: "", status: "open", leader: "Thorne", reserves: 3 };
+  const d = raidEmbed(raid, [], "https://x", "g").toJSON().description;
+  assert.match(d, /Led by \*\*Thorne\*\*/);
+  assert.match(d, /3 soft reserves/);
+  assert.notEqual(contentHash(raid, []), contentHash({ ...raid, reserves: 4 }, []));
+});

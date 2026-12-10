@@ -85,7 +85,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <div className="eyebrow">Discord</div>
             <h2>Sign up without leaving Discord.</h2>
             <p className="lead" style={{ margin: "0 0 18px" }}>Every raid you plan is posted in your channel with buttons for tank, healer, melee and ranged, bench, tentative and absent. The post updates itself as people sign up, and the bot pings everyone coming before the pull.</p>
-            <p className="faint" style={{ margin: "0 0 22px" }}>Also: /raids, /dkp and /pvp from any channel.</p>
+            <p className="faint" style={{ margin: "0 0 22px" }}>Also: /next, /away, /loot, /reserves, /dkp, /armory and /pvp from any channel, applications and absences in your officer channel, and a recap every Monday.</p>
             <a className="btn primary" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to Discord</a>
             <p className="faint small" style={{ margin: "10px 0 0" }}>Then type <code>/warcrest link</code> and your guild&apos;s join code (from Settings on the site) in your raid channel.</p>
           </div>

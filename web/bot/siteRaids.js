@@ -33,7 +33,11 @@ export function raidEmbed(raid, signups, site, slug) {
   const status = raid.status === "cancelled" ? "❌ Cancelled" : raid.status === "locked" ? "🔒 Sign-ups closed" : "Sign-ups open";
   const e = new EmbedBuilder()
     .setTitle(`${raid.title}${raid.split ? ` · ${raid.split}` : ""}`)
-    .setDescription([`<t:${unix(raid.starts_at)}:F> (<t:${unix(raid.starts_at)}:R>)`, `${signed.length}/${raid.size} signed up · ${status}`, raid.notes ? `\n${raid.notes.slice(0, 600)}` : ""].join("\n"))
+    .setDescription([`<t:${unix(raid.starts_at)}:F> (<t:${unix(raid.starts_at)}:R>)`, `${signed.length}/${raid.size} signed up · ${status}`,
+      // Set by the bot when it knows them: who leads it, and how many soft reserves it has.
+      raid.leader ? `Led by **${raid.leader}**` : "",
+      raid.reserves ? `${raid.reserves} soft reserve${raid.reserves === 1 ? "" : "s"}: \`/reserves\` to see them, View on site to add yours.` : "",
+      raid.notes ? `\n${raid.notes.slice(0, 600)}` : ""].filter(Boolean).join("\n"))
     .addFields(...lines, ...[other("bench", "Bench"), other("tentative", "Tentative"), other("absent", "Absent")].filter(Boolean))
     .setColor(raid.status === "cancelled" ? 0xff6b6b : raid.status === "locked" ? 0xffad33 : 0xe0b94c);
   if (site) e.setURL(`${site}/g/${slug}/r/${raid.id}`);
@@ -55,7 +59,7 @@ export function raidButtons(raid, site, slug) {
 }
 
 export function contentHash(raid, signups) {
-  const key = JSON.stringify([raid.title, raid.split, raid.starts_at, raid.size, raid.notes, raid.status,
+  const key = JSON.stringify([raid.title, raid.split, raid.starts_at, raid.size, raid.notes, raid.status, raid.leader || "", raid.reserves || 0,
     signups.map((s) => [s.character, s.role, s.status]).sort()]);
   return createHash("sha1").update(key).digest("hex");
 }

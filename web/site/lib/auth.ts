@@ -10,6 +10,8 @@ export type Guild = {
   public: boolean; upload_token_hash: string | null;
   timezone: string; reset_weekday: number; remind_minutes: number; sr_per_raid: number; sr_weights: boolean; split_priority: string;
   listed: boolean; faction: string; pitch: string; raid_times: string; wanted: Record<string, string>; discord_invite: string; language: string;
+  discord_server_name?: string; discord_channel_name?: string; discord_officer_channel_id?: string | null; discord_officer_channel_name?: string;
+  discord_announce_channel_id?: string | null; discord_announce_channel_name?: string; discord_recap?: boolean;
   region: "us" | "eu"; blizzard_slug: string | null; auto_join: boolean; roster_synced_at: string | null;
 };
 

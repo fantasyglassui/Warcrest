@@ -136,6 +136,15 @@ export async function setPublic(form: FormData) {
   back(slug, "settings", "Saved.", true);
 }
 
+// The Discord bot: the weekly recap on or off, and how long before a raid it pings sign-ups.
+export async function saveDiscord(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  const remind = Math.max(0, Math.min(240, Number(form.get("remind_minutes")) || 0));
+  await admin().from("guilds").update({ discord_recap: form.get("discord_recap") === "on", remind_minutes: remind }).eq("id", guild.id);
+  back(slug, "settings", "Saved.", true);
+}
+
 // Where the guild is on Blizzard's armory, and whether linked players join on their own.
 export async function saveBlizzard(form: FormData) {
   const slug = text(form, "slug");
