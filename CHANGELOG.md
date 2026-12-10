@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.5.1 (not released yet)
+## 5.5.1
 - **Soft reserve:** loot by reserves instead of DKP, for any raid. On a raid's page, officers open **Soft reserve** and pick 1 or 2 reserves each. Everyone then reserves items from their wishlist or by Shift-clicking an item in. Reserves lock when the raid night starts. On the night, item tooltips and the loot window say who reserved what; when several reserved the same item, they roll for it. **Post to raid** puts the list in raid chat for players without Warcrest.
 - **Raid lockouts:** Raids > **Lockouts** shows who in the guild is saved to which raid this week and how many bosses are down. Hover for the lockout ID, when it resets and who else is on the same one. A raid's sign-ups who are already saved to it are marked "Saved 6/10". Each guildmate's Warcrest shares their own lockouts with the guild.
 - **Why they're Wanted:** each player on the Wanted list says why in words, under their name: who they killed (the most often first), where, and how many of the kills were on players under level 40. The details on the right and the hover say it in full: "Killed Bob 3 times, Alice and Cara, mostly in the Barrens. 4 of the kills were on players under level 40."

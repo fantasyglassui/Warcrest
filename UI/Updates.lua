@@ -11,7 +11,7 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
-  { version = "5.5.1", date = "", items = {
+  { version = "5.5.1", date = "Dec 9, 2026", items = {
     "Soft reserve: officers turn it on for a raid, and everyone reserves their items. On the night, tooltips and the loot window say who reserved what.",
     "Raid lockouts: Raids > Lockouts shows who is saved to which raid this week, and a raid's sign-ups who are already saved are marked.",
     "The Wanted list says why each player is on it: who they killed, where, and how many kills were on low levels.",
