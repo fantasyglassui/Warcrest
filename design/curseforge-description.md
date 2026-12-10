@@ -1,8 +1,8 @@
 # Warcrest
 
-**Guild tools for World of Warcraft: Forever.** Raids, guild events, DKP, loot, PvP alerts, achievements, member profiles and officer tools in one window, shared automatically with every guildmate who has it. Members don't have to set anything up: install it and it starts syncing. Built to stay fast in big guilds with a long history.
+**Guild tools for World of Warcraft: Forever.** Raids, guild events, DKP and soft reserves, the guild bank, talents, PvP alerts, achievements, member profiles and officer tools in one window, shared automatically with every guildmate who has it. Members don't have to set anything up: install it and it starts syncing. Built to stay fast in big guilds with a long history.
 
-**Website:** [warcrest-addon.com](https://warcrest-addon.com/) (also in [Deutsch](https://warcrest-addon.com/de/), [Français](https://warcrest-addon.com/fr/) and [Español](https://warcrest-addon.com/es/)): a tour of every section, what's new, [the full changelog](https://warcrest-addon.com/changelog/), all 315 achievements, and a contact form for bugs and ideas.
+**Website:** [warcrest-addon.com](https://www.warcrest-addon.com/) (also in [Deutsch](https://www.warcrest-addon.com/de/), [Français](https://www.warcrest-addon.com/fr/) and [Español](https://www.warcrest-addon.com/es/)): a tour of every section, what's new, [the full changelog](https://www.warcrest-addon.com/changelog/), all 319 achievements, a [talent calculator](https://www.warcrest-addon.com/talents) and a contact form for bugs and ideas. Your guild can have its own pages there too (see below).
 
 **[Join the Discord](https://discord.gg/qeSMwQWyPR)** for help with setting it up, news about new versions, and other guilds using Warcrest.
 
@@ -11,7 +11,7 @@ Formerly **The Imperium**. Updating keeps all your settings and history.
 ---
 
 ## For guild leaders: your whole guild on it in five minutes
-Warcrest is free, and everything is shared between the guildmates who have it. There's no website to log in to and nothing to host. The more of your guild installs it, the more it does.
+Warcrest is free, and everything is shared between the guildmates who have it. Nothing to host, and the website is optional. The more of your guild installs it, the more it does.
 1. **Install it** from CurseForge.
 2. **Run the setup:** the welcome window asks which ranks run Warcrest and whether your guild uses DKP. Save it, and every member gets the same settings.
 3. **Post the message in guild chat:** in **Guild > Who has Warcrest**, click **Invite the guild**. You see the message first, and it's posted only when you click Post. Warcrest never posts, whispers or advertises on its own.
@@ -29,6 +29,9 @@ New members see a short picture tour when they first open it, and officers get o
 - **Calendar** (under Events): the month's raids, raid nights, boss kills and guild events at a glance.
 - **Progress:** boss kills are recorded for the guild, raid by raid. Guild firsts and full clears are announced to everyone.
 - **Wipe tracking:** every boss pull is recorded, kill or wipe. See the wipes and the **best kill time** for each boss, and hear when the raid beats it.
+- **Raid lockouts:** who in the guild is saved to which raid this week and how many bosses are down. Sign-ups already saved are marked.
+- **Pull timer and ready checks:** `/wc pull 10` counts down for the whole raid, and the raid leader gets one line on who wasn't ready.
+- **Fair bench rotation:** the plan shows who sat out lately, and Auto-fill benches those who sat out least.
 - **Attunements:** who's attuned for Molten Core, Onyxia, Blackwing Lair and Naxxramas, and who has the UBRS and Scholomance keys. Sign-ups who aren't attuned are flagged.
 - **Raid assignments:** officers write who does what on each boss and post it to raid chat. Everyone sees their own job, and is reminded of it when the boss is pulled.
 - **Raid night recap:** when the raid night ends, the guild gets a summary of the bosses, loot, attendance and the DKP each person earned.
@@ -50,14 +53,17 @@ New members see a short picture tour when they first open it, and officers get o
   - Alts share their main's DKP.
   - Every change can be undone.
 - **Loot council:** vote on who gets an item instead. Officers see each candidate's wishlist, attendance and recent loot, then award it. This works with or without DKP.
-- **Wishlists:** mark the items you **Need** or **Want**. Officers and bidders see who wants an item when it drops.
+- **Soft reserve:** loot by reserves instead of DKP, for any raid. Officers turn it on with 1 or 2 reserves each, everyone picks their items, and on the night tooltips and the loot window say who reserved what.
+- **Wishlists:** mark the items you **Need** or **Want**. Officers and bidders see who wants an item when it drops, and item tooltips anywhere in the game say which guildmates want it.
 - **DKP is optional:** guilds that don't use it can turn it off, and everything else keeps working.
 
 ## PvP
 - **Kill alerts:** when a guildmate kills an enemy player, the guild hears about it, killing blows and assists included.
 - **Top Head Hunters:** a monthly board of the guild's top PvP killers. The champion is announced on the 1st.
 - **Kill streaks and revenge:** the guild hears about hot streaks, from Killing Spree at 3 kills to Godlike at 20 and Beyond Godlike at 30, ended streaks, and paybacks on a guildmate's killer.
-- **Wanted list:** enemy players who keep ganking your guild. When anyone spots one, everyone is alerted and the spot goes on the map.
+- **Call for help:** jumped in the open world? `/wc sos` (or a key binding) tells guildmates online where you are and how many enemies are around. They answer with a click, and those who come earn guild rep.
+- **Battle reports:** kills and deaths close together in one zone become one battle, with a short report afterwards: both sides, kills each way, the top killer and who won.
+- **Wanted list:** enemy players who keep ganking your guild, each with the reason spelled out: who they killed, where, and how many were low level. When anyone spots one, everyone is alerted and the spot goes on the map.
 - **War board:** the score against every enemy guild you've met. Officers mark **rival guilds**: they're listed first, the guild is alerted when a group of them is spotted, and the weekly recap says how the war went.
 - **Bounties:** officers can put a reward on a ganker's head, and the guildmate who kills them claims it. Bounties are off until an officer turns them on.
 - **Deaths on the map:** recent guild deaths and wanted sightings are marked on the world map, and inside **OpenMap** too. Click a mark to set a **TomTom** waypoint.
@@ -85,8 +91,12 @@ Every kind of alert has its own sound, and you can change any of them in **Setti
 - Hear any sound with one click, search by name or kind, and pick which volume channel alerts play on.
 
 ## Achievements, profiles and player cards
-- **315 achievements** across PvP, hunts, raids, loot and social life, with **78 titles** you can show after your name. Everything you've already done counts. They're kept with the guild, so they're never lost with one computer's saved data.
+- **319 achievements** across PvP, hunts, raids, loot and social life, with **94 titles** you can show after your name. Everything you've already done counts. They're kept with the guild, so they're never lost with one computer's saved data.
+- **Guild rep and seasons:** earn rep for raiding, helping and playing together, with rewards at Friendly, Honored, Revered and Exalted. Whoever tops each three-month season gets a **Season champion** badge.
+- **Say thanks:** `/wc thanks Name` gives a guildmate a shout-out they hear about.
 - **Guild goals:** officers set targets for the week or month (enemy players killed, bosses, raid nights, events and more). Everyone sees the progress, and the guild hears when one is reached.
+- **Guild bank** (in the Guild section): what's in each tab and the guild's gold, from anywhere. Ask for an item with one click; officers give it (optionally for DKP) or decline. Officers keep **the whole bank log**, not just the game's last 25 lines a tab, with each guildmate's totals.
+- **Talents** (in the Guild section): everyone's build, read straight from the game. Copy any build for the game's talent window, and officers set the guild's Tank, Healer, DPS and PvP build for each class, so everyone sees how close theirs is.
 - **Crafters** (in the Guild section): search what the guild can make, see who's online to make it, and send them a **crafting order** (say if you're bringing the materials). They accept, decline or mark it done, and you hear about it. Recipes are shared just by opening your profession windows.
 - **Profession cooldowns:** who has a transmute, Mooncloth, Cured Rugged Hide or a Salt Shaker, and when each is ready.
 - **Raid check:** every raid member's flask, elixirs, food and world buffs before the pull, even members without Warcrest.
@@ -94,7 +104,13 @@ Every kind of alert has its own sound, and you can change any of them in **Setti
 - **Guild profiles** (in the Guild section): everyone's spec, role, item level and play times in one list, sortable for a quick gear check.
 - **Birthdays and anniversaries** are celebrated with the guild.
 - **Player cards:** click any guildmate's name, online or offline, to see their profile, rank and guild, kills, deaths, nemesis, best streak, DKP, attendance and loot in one place.
-- **Weekly recap:** after the Tuesday reset, a summary of the guild's week in chat.
+- **Weekly recap:** after the Tuesday reset, a summary of the guild's week on Home and in chat, with **Copy for Discord**.
+
+## New members and levelling
+- **Buddies:** volunteers are paired with new members who play at similar times, for two weeks.
+- **Levelling partners:** guildmates online near your level, with Whisper and Invite. `/wc escort` asks max-level guildmates to see you through a dangerous zone.
+- **Ganker warning:** under level 40, a Wanted player spotted in your zone always shows on screen.
+- **Welcome message and guild rules** officers write once, shown to every new member.
 
 ## For officers
 - **Roster tools:** search, notes, promote, demote, remove, invite, and the Message of the Day.
@@ -103,7 +119,16 @@ Every kind of alert has its own sound, and you can change any of them in **Setti
 - **Officers without setup:** every rank that can read officer chat counts as an officer in Warcrest. The Guild Master can pick other ranks.
 - **Guild-wide settings:** choose which alerts the whole guild hears and which ranks manage Warcrest.
 - **Addon check:** see who has Warcrest and who's out of date.
+- **Promotion suggestions:** set rules (days in the guild, raid nights, rep) and see who's ready.
 - **Recruiting:** a recruit list shared by every officer (New, Contacted, Trial, Joined, Declined), trial tracking with raid and event attendance, players who whisper about joining, and a recruiting message you post with one click.
+
+## Your guild on the website (optional)
+Type `/wc export` (or click **Website export** on Guild > Roster) and paste the code on your guild's **Upload** page at [warcrest-addon.com](https://www.warcrest-addon.com/). Your guild gets:
+- Raid sign-ups and groups, loot and DKP, soft reserves, the roster with attendance, PvP, the guild bank and each character's gear in a **3D armory** with the loot they've won.
+- A **Discord bot** that posts your raids with sign-up buttons, answers `/next`, `/dkp`, `/attendance`, `/reserves` and `/lockouts`, and sends a Monday recap.
+- The **talent calculator**, with your guild's builds.
+
+Warcrest itself never goes online: the site only gets what you paste (or what the optional companion app uploads for you).
 
 ## Works with
 - **OpenMap:** guild death marks and wanted sightings show on OpenMap's map as well as the game's own.
@@ -112,7 +137,9 @@ Every kind of alert has its own sound, and you can change any of them in **Setti
 Both are optional. Warcrest works fine without them.
 
 ## Accessibility
-Settings > Accessibility (or **/warcrest access**): bigger text, colour-blind friendly colours, high contrast, and alert banners that stay longer or until you dismiss them, with no sliding or fading. All off until you turn them on.
+Settings > Accessibility (or **/warcrest access**): bigger text, colour-blind friendly colours, high contrast, and alert banners that stay longer or until you dismiss them, with no sliding or fading. All off until you turn them on. There's also an optional **WoW Forever look** in the game's own style.
+
+**Quiet hours:** no banners or sounds at set times (or only on weekdays), then a short summary in chat. Alerts are also held while you're away from the keyboard.
 
 ## Languages
 English, **Deutsch**, **Français** and **Español**, help included. Warcrest follows your game's language, or you can pick one in Settings.
@@ -138,6 +165,12 @@ Stuck? Click **Help** at the bottom of the side menu, or type **/warcrest help**
 | `/warcrest calendar` | The calendar |
 | `/warcrest profile` | Edit your profile |
 | `/warcrest craft [search]` | Who in the guild can craft what |
+| `/warcrest bank` | The guild bank, and asking for an item |
+| `/warcrest talents` | Everyone's talent builds and the guild's builds |
+| `/warcrest sos` | Call guildmates for help in the open world |
+| `/warcrest pull 10` | A pull timer for the raid |
+| `/warcrest thanks Name` | Thank a guildmate |
+| `/warcrest export` | The code for your guild's website |
 | `/warcrest recruit` | The Recruit tab (officers) |
 | `/warcrest check` | Why an achievement has or hasn't counted |
 | `/warcrest council` | The loot council vote (officers start one) |
@@ -162,4 +195,4 @@ Stuck? Click **Help** at the bottom of the side menu, or type **/warcrest help**
 Made by Fantasy Glass UI. Copyright © 2026 Fantasy Glass UI. Source code released under the MIT License.
 
 ## Bugs, ideas and questions
-Type `/warcrest report` in game and paste what it gives you, so the problem can be found quickly. Ask on the [Warcrest Discord](https://discord.gg/qeSMwQWyPR), or use the **contact form** on the [Warcrest website](https://warcrest-addon.com/#contact). It goes straight to the developer, and you get the reply by email. In game, `/warcrest website` shows the address, ready to copy.
+Type `/warcrest report` in game and paste what it gives you, so the problem can be found quickly. Ask on the [Warcrest Discord](https://discord.gg/qeSMwQWyPR), or use the **contact form** on the [Warcrest website](https://www.warcrest-addon.com/#contact). It goes straight to the developer, and you get the reply by email. In game, `/warcrest website` shows the address, ready to copy.
