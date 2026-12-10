@@ -287,3 +287,8 @@ button.busy::after, .btn.busy::after { content: ""; display: inline-block; width
 .sk-line { border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04)); background-size: 200% 100%; animation: sk 1.2s ease-in-out infinite; }
 @keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .sk-line { animation: none; } }
+.btn.danger { border-color: rgba(220,80,80,.5); color: #f08a8a; }
+.btn.danger:hover { background: rgba(220,80,80,.12); }
+.legal h2 { margin-top: 28px; }
+.legal h3 { margin: 18px 0 4px; font-size: 16px; }
+.legal p, .legal li { line-height: 1.65; }

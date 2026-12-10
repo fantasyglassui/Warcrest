@@ -5,7 +5,7 @@ import { blizzardOn, defaultRegion } from "@/lib/blizzard";
 import type { Character } from "@/lib/characters";
 import Name from "@/components/Name";
 import { className } from "@/lib/format";
-import { addCharacter, removeCharacter, refreshMine } from "./actions";
+import { addCharacter, removeCharacter, refreshMine, deleteAccount } from "./actions";
 import { picturesFor } from "@/lib/armory";
 import { classColor } from "@/lib/format";
 
@@ -104,6 +104,14 @@ export default async function Me({ searchParams }: { searchParams: Promise<Q> })
           <ul>{requests.map((r, i) => <li key={i}>{r.guilds?.name} as {r.character}: <span className={`pill ${r.status === "approved" ? "accept" : r.status === "declined" ? "decline" : "tentative"}`}>{r.status}</span></li>)}</ul>
         </div>
       )}
+      <details className="card" style={{ marginTop: 14 }}>
+        <summary style={{ cursor: "pointer" }}><b>Delete my account</b></summary>
+        <p className="muted small">Removes your sign-in, your profile and your Battle.net link. Your characters stay in their guilds' rosters but are no longer tied to you. Raids and posts you made for a guild stay, without your name. This can't be undone. <Link href="/privacy">Privacy policy</Link></p>
+        <form action={deleteAccount} style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input name="confirm" placeholder="Type DELETE" autoComplete="off" style={{ maxWidth: 200 }} />
+          <button className="btn danger">Delete my account</button>
+        </form>
+      </details>
     </main>
   );
 }

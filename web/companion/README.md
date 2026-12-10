@@ -31,5 +31,5 @@ Security > Open Anyway).
 - **Mac:** an Apple Developer account ($99 a year). Set the secrets APPLE_CERTIFICATE,
   APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD and
   APPLE_TEAM_ID; the workflow signs and notarizes with them.
-- **Windows:** a code signing certificate, Azure Trusted Signing, or SignPath's free
-  signing for open-source projects; then a `signCommand` in `tauri.conf.json`.
+- **Windows:** applying for SignPath Foundation's free
+  signing for open-source projects (see CODE_SIGNING_POLICY.md); once approved, the workflow sends the built installers to SignPath.

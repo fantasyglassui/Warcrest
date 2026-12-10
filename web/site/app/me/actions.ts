@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { admin } from "@/lib/supabase/admin";
+import { supabaseServer } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
 import { characterSlug, defaultRegion, blizzardOn, type Region } from "@/lib/blizzard";
 import { refreshCharacter, autoJoin, sameName, type Character } from "@/lib/characters";
@@ -52,4 +53,19 @@ export async function refreshMine() {
   for (const c of (data ?? []).slice(0, 40)) await refreshCharacter(c.region as Region, c.slug);
   const joined = await autoJoin(user.id);
   back(joined.length ? `joined=${encodeURIComponent(joined.join(", "))}` : "refreshed=1");
+}
+
+// Delete my account: the sign-in and profile go; my characters are let go,
+// and things I made for a guild (raids, posts) stay without my name on them.
+export async function deleteAccount(form: FormData) {
+  const user = await requireUser();
+  if (String(form.get("confirm") || "").trim().toLowerCase() !== "delete") return err("Type DELETE to confirm.");
+  const db = admin();
+  const { data: owned } = await db.from("guilds").select("name").eq("owner", user.id);
+  if (owned?.length) return err(`You own ${owned.map((g) => g.name).join(", ")}. Ask us on Discord to hand it to another officer first.`);
+  await db.from("characters").update({ user_id: null, verified: false }).eq("user_id", user.id);
+  const { error } = await db.auth.admin.deleteUser(user.id);
+  if (error) return err("Couldn't delete your account. Ask us on Discord and we'll do it.");
+  await (await supabaseServer()).auth.signOut().catch(() => {});
+  redirect("/?ok=" + encodeURIComponent("Your account is deleted."));
 }

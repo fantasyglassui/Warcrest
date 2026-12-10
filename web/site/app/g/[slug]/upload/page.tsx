@@ -59,6 +59,7 @@ export default async function Upload({ params, searchParams }: { params: Promise
             <li>Paste the upload key above. It finds your WoW folder by itself (or click Browse).</li>
             <li>That's it: it waits by the clock and starts with your computer.</li>
           </ol>
+          <p className="faint small" style={{ margin: "8px 0 0" }}><a href="https://github.com/fantasyglassui/Warcrest/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">Code signing policy</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/fantasyglassui/Warcrest/tree/main/web/companion" target="_blank" rel="noopener noreferrer">Source code</a></p>
         </div>
       </div>
     </>

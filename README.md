@@ -208,6 +208,10 @@ The [wiki](https://github.com/fantasyglassui/Imperium-Guild-Tools/wiki) has step
 
 Every change is checked automatically by luacheck and a test suite that runs the addon outside the game. See [CONTRIBUTING.md](CONTRIBUTING.md) for where things live in the code, how to run the tests yourself, and how releases work.
 
+## Code signing policy
+
+The Windows installers of Warcrest Companion are signed: see the [Code signing policy](CODE_SIGNING_POLICY.md). Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
 ## License
 
 Copyright (c) 2026 Fantasy Glass UI.

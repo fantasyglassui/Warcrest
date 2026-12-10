@@ -44,6 +44,8 @@ export function SiteFooter() {
           <a className="muted" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">CurseForge</a>
           <a className="muted" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
           <a className="muted" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add the bot</a>
+          <a className="muted" href="/privacy">Privacy</a>
+          <a className="muted" href="/terms">Terms</a>
         </nav>
       </div>
     </footer>
