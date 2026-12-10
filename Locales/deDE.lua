@@ -3517,4 +3517,5 @@ ns.LOCALES.deDE = {
   ["Soft reserve: officers turn it on for a raid, and everyone reserves their items. On the night, tooltips and the loot window say who reserved what."] = "Soft-Reserve: Offiziere schalten es für einen Schlachtzug ein, und jeder reserviert seine Gegenstände. Am Raidabend zeigen Tooltips und das Beutefenster, wer was reserviert hat.",
   ["Raid lockouts: Raids > Lockouts shows who is saved to which raid this week, and a raid's sign-ups who are already saved are marked."] = "Schlachtzug-IDs: Schlachtzüge > IDs zeigt, wer diese Woche in welchem Schlachtzug gespeichert ist, und markiert Anmeldungen, die schon gespeichert sind.",
   ["The Wanted list says why each player is on it: who they killed, where, and how many kills were on low levels."] = "Die Gesucht-Liste sagt, warum jeder darauf steht: wen er getötet hat, wo, und wie viele Kills an niedrigen Stufen waren.",
+  ["/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot."] = "/wc export enthält jetzt Raid-Teilnahme, Soft-Reserves und IDs, für die Website und ihren Discord-Bot.",
 }

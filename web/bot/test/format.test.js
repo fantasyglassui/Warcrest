@@ -72,3 +72,31 @@ test("loot lines and help", () => {
   assert.deepEqual(lootLines([{ item: "Thunderfury", character: "Bob", boss: "Garr", awarded_at: "2026-12-09T03:00:00Z" }]), ["**Thunderfury** · Bob · Garr · Dec 9"]);
   assert.match(helpText(""), /\/warcrest channel/);
 });
+
+test("raid titles to raids, and sign-ups already saved", async () => {
+  const { raidKeyForTitle, savedSignups } = await import("../format.js");
+  assert.equal(raidKeyForTitle("MC Thursday"), "mc");
+  assert.equal(raidKeyForTitle("Temple of Ahn'Qiraj"), "aq40");
+  assert.equal(raidKeyForTitle("Fishing night"), null);
+  assert.equal(raidKeyForTitle("Ragnaros farm (MC)"), "mc");
+  const lk = [{ name: "Bob", raid: "mc", id: 1, done: 6, total: 10, reset: 2000 }, { name: "Sue", raid: "mc", id: 2, done: 1, total: 10, reset: 500 }];
+  assert.deepEqual(savedSignups("MC", ["Bob", "Sue", "Dan"], lk, 1000), ["Bob (6/10)"]); // Sue's resets before the raid
+});
+
+test("/lockouts and /attendance from the add-on", async () => {
+  const { lockoutLines, attendanceFromExport } = await import("../format.js");
+  const lk = [
+    { name: "Bob", raid: "mc", raidName: "Molten Core", id: 1, done: 6, total: 10, reset: 2000 },
+    { name: "Ann", raid: "mc", raidName: "Molten Core", id: 2, done: 2, total: 10, reset: 2000 },
+    { name: "Bob", raid: "ony", raidName: "Onyxia's Lair", id: 9, done: 1, total: 1, reset: 2000 },
+    { name: "Old", raid: "ony", raidName: "Onyxia's Lair", id: 9, done: 1, total: 1, reset: 10 },
+  ];
+  assert.deepEqual(lockoutLines(lk, "", 1000), [
+    "**Molten Core** (2, 2 lockouts): Ann 2/10 #2, Bob 6/10 #1",
+    "**Onyxia's Lair** (1): Bob 1/1",
+  ]);
+  assert.deepEqual(lockoutLines(lk, "ony", 1000), ["**Onyxia's Lair** (1): Bob 1/1"]);
+  const data = { nights30: 9, roster: [{ name: "Bob", nights30: 7, lastRaid: 123 }] };
+  assert.deepEqual(attendanceFromExport(data, "bob"), { name: "Bob", attended: 7, of: 9, last: 123 });
+  assert.equal(attendanceFromExport({ roster: [{ name: "Bob" }] }, "Bob"), null); // older add-on
+});

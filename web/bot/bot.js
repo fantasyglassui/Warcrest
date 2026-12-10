@@ -9,7 +9,8 @@ import {
 import { createClient } from "@supabase/supabase-js";
 import { ROLE_LABEL, STATUS_LABEL, signupId, parseSignupId, raidSummary, upcoming } from "./lib.js";
 import { parseRaidButton, raidEmbed, raidButtons, contentHash, postKey, signupFromButton } from "./siteRaids.js";
-import { CHANNEL_KINDS, channelFor, helpText, parseDay, lootLines, reserveLines, attendance, recapText, recapDue } from "./format.js";
+import { CHANNEL_KINDS, channelFor, helpText, parseDay, lootLines, reserveLines, attendance, recapText, recapDue,
+  savedSignups, lockoutLines, attendanceFromExport } from "./format.js";
 
 const { DISCORD_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "");
@@ -52,8 +53,20 @@ const commands = [
     .addStringOption((o) => o.setName("name").setDescription("A character (yours if left out)")),
   new SlashCommandBuilder().setName("armory").setDescription("A character's gear on the Warcrest site")
     .addStringOption((o) => o.setName("name").setDescription("First name and surname").setRequired(true)),
+  new SlashCommandBuilder().setName("remind").setDescription("How you get raid reminders")
+    .addStringOption((o) => o.setName("how").setDescription("Where the reminder before a raid reaches you").setRequired(true)
+      .addChoices({ name: "pinged in the raid channel", value: "channel" }, { name: "direct message", value: "dm" }, { name: "off", value: "off" })),
+  new SlashCommandBuilder().setName("lockouts").setDescription("Who is saved to which raid this week")
+    .addStringOption((o) => o.setName("raid").setDescription("One raid: MC, BWL, Ony...")),
   new SlashCommandBuilder().setName("pvp").setDescription("Top head hunters this week"),
 ];
+
+// The latest add-on export's lockouts for a guild (who is saved to what).
+async function lockoutsOf(guild) {
+  if (!guild.latest_upload_id) return [];
+  const { data: up } = await db.from("uploads").select("data").eq("id", guild.latest_upload_id).maybeSingle();
+  return up?.data?.lockouts ?? [];
+}
 
 const quiet = (content) => ({ content, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
 
@@ -169,12 +182,35 @@ client.on("interactionCreate", async (i) => {
         return i.reply(quiet(`Noted: away ${span}. The officers can see it on the site's Absences page.`));
       }
       if (i.commandName === "reserves") {
+        // The next raid, planned on the site or in the add-on (whose reserves come with the export).
         const [r] = await siteRaidsAhead(guild.id, 1);
-        if (!r) return i.reply(quiet("No raids planned in the next two weeks."));
-        const { data: rows } = await db.from("site_reserves").select("item, character").eq("raid_id", r.id);
+        const game = upcoming(data?.raids).filter((x) => x.srPer)[0];
+        const siteFirst = r && (!game || Date.parse(r.starts_at) / 1000 <= game.start);
+        if (!r && !game) return i.reply(quiet("No raids planned in the next two weeks."));
+        let head, rows, link;
+        if (siteFirst) {
+          ({ data: rows } = await db.from("site_reserves").select("item, character").eq("raid_id", r.id));
+          head = `**Soft reserves: ${r.title}${r.split ? ` · ${r.split}` : ""}** <t:${Math.floor(Date.parse(r.starts_at) / 1000)}:R>`;
+          link = pageLink(guild.slug, `/r/${r.id}`);
+        } else {
+          rows = (game.reserves || []).map((x) => ({ item: x.item, character: x.name }));
+          head = `**Soft reserves: ${game.title}** <t:${game.start}:R> · ${game.srPer} each, from the add-on (reserve in game: the raid's Soft reserve window)`;
+          link = "";
+        }
         const lines = reserveLines(rows ?? []);
-        return i.reply({ content: [`**Soft reserves: ${r.title}${r.split ? ` · ${r.split}` : ""}** <t:${Math.floor(Date.parse(r.starts_at) / 1000)}:R>`,
-          ...(lines.length ? lines.slice(0, 25) : ["Nobody has reserved anything yet."]), pageLink(guild.slug, `/r/${r.id}`)].filter(Boolean).join("\n").slice(0, 1900), allowedMentions: { parse: [] } });
+        return i.reply({ content: [head, ...(lines.length ? lines.slice(0, 25) : ["Nobody has reserved anything yet."]), link].filter(Boolean).join("\n").slice(0, 1900), allowedMentions: { parse: [] } });
+      }
+      if (i.commandName === "remind") {
+        const how = i.options.getString("how", true);
+        const { profile } = await memberOf(i.user.id, guild.id);
+        if (!profile) return i.reply(quiet(`Sign in on the site with Discord first${SITE ? `: ${SITE}` : ""}.`));
+        await db.from("profiles").update({ discord_reminders: how }).eq("id", profile.id);
+        return i.reply(quiet(how === "dm" ? "Raid reminders will come by direct message." : how === "off" ? "No more raid reminders." : "Raid reminders will ping you in the raid channel."));
+      }
+      if (i.commandName === "lockouts") {
+        const lines = lockoutLines(data?.lockouts, i.options.getString("raid"));
+        if (!data?.lockouts) return i.reply(quiet("Lockouts come from the add-on: upload an export from Warcrest 5.5.2 or newer (/wc export in game)."));
+        return i.reply({ content: (lines.length ? ["**Saved this week**", ...lines] : ["Nobody is saved to that this week."]).join("\n").slice(0, 1900), allowedMentions: { parse: [] } });
       }
       if (i.commandName === "loot") {
         const name = (i.options.getString("name") || "").trim();
@@ -188,12 +224,16 @@ client.on("interactionCreate", async (i) => {
         let name = (i.options.getString("name") || "").trim();
         if (!name) name = (await memberOf(i.user.id, guild.id)).member?.character || "";
         if (!name) return i.reply(quiet("Whose? Give a name, or sign in on the site with Discord and join the guild."));
+        const real = attendanceFromExport(data, name);
+        if (real) {
+          return i.reply({ content: `**${real.name}** came to **${real.attended}** of ${real.of} raid nights in the last 30 days${real.last ? ` (last <t:${real.last}:R>)` : ""}.`, allowedMentions: { parse: [] } });
+        }
         const since = new Date(Date.now() - 30 * 86400_000).toISOString();
         const { data: raids } = await db.from("site_raids").select("id").eq("guild_id", guild.id).neq("status", "cancelled")
           .gte("starts_at", since).lte("starts_at", new Date().toISOString());
         const su = await siteSignups((raids ?? []).map((r) => r.id));
         const a = attendance(raids ?? [], su, name);
-        return i.reply({ content: a.of ? `**${name}** signed up for **${a.signed}** of ${a.of} raids in the last 30 days.` : "No raids in the last 30 days.", allowedMentions: { parse: [] } });
+        return i.reply({ content: a.of ? `**${name}** signed up for **${a.signed}** of ${a.of} raids in the last 30 days. (Upload from Warcrest 5.5.2 or newer for who actually came.)` : "No raids in the last 30 days.", allowedMentions: { parse: [] } });
       }
       if (i.commandName === "armory") {
         const name = i.options.getString("name", true).trim().replace(/\s+/g, " ");
@@ -282,6 +322,7 @@ async function postNewRaids() {
     const channel = await client.channels.fetch(g.discord_channel_id).catch(() => null);
     if (!channel?.isTextBased()) continue;
     const web = await webSignups(g.id);
+    for (const r of raids) r.saved = savedSignups(r.title, (r.signups || []).filter((x) => x.status === "accept").map((x) => x.name), up?.data?.lockouts, r.start);
     for (const r of raids.filter((r) => !done.has(r.id))) {
       const msg = await channel.send({ content: raidSummary(r, web, SITE, g.slug), components: buttons(r.id) }).catch((e) => console.error(e));
       if (msg) await db.from("bot_posts").insert({ guild_id: g.id, raid_id: r.id, message_id: msg.id });
@@ -347,7 +388,7 @@ async function describeRaids(raids, guild) {
 
 // Post new site raids, update changed posts, and send reminders.
 async function syncSiteRaids() {
-  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes, sr_per_raid").not("discord_channel_id", "is", null);
+  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes, sr_per_raid, latest_upload_id").not("discord_channel_id", "is", null);
   for (const g of guilds ?? []) {
     const raids = await siteRaidsAhead(g.id);
     await describeRaids(raids, g);
@@ -356,6 +397,10 @@ async function syncSiteRaids() {
     const all = [...raids, ...(cancelled ?? [])];
     if (!all.length) continue;
     const signups = await siteSignups(all.map((r) => r.id));
+    const lockouts = await lockoutsOf(g);
+    for (const r of all) {
+      r.saved = r.status === "open" ? savedSignups(r.title, signups.filter((x) => x.raid_id === r.id && x.status === "signed").map((x) => x.character), lockouts, Date.parse(r.starts_at) / 1000) : [];
+    }
     const { data: posts } = await db.from("bot_posts").select("*").eq("guild_id", g.id).in("raid_id", all.map((r) => postKey(r.id)));
     const byKey = new Map((posts ?? []).map((p) => [p.raid_id, p]));
     const channel = await client.channels.fetch(g.discord_channel_id).catch(() => null);
@@ -381,9 +426,17 @@ async function syncSiteRaids() {
       const remind = (g.remind_minutes ?? 60) * 60_000;
       if (remind > 0 && !post.reminded && r.status === "open" && Date.now() >= start - remind && Date.now() < start) {
         const ids = mine.filter((s) => s.status === "signed" && s.user_id).map((s) => s.user_id);
-        const { data: people } = ids.length ? await db.from("profiles").select("discord_id").in("id", ids) : { data: [] };
-        const pings = (people ?? []).map((p) => p.discord_id).filter(Boolean).map((d) => `<@${d}>`).join(" ");
-        await channel.send({ content: `**${r.title}${r.split ? ` · ${r.split}` : ""}** starts <t:${Math.floor(start / 1000)}:R>. ${pings || "Nobody has signed up yet."}`.slice(0, 1900), allowedMentions: { users: (people ?? []).map((p) => p.discord_id).filter(Boolean) } }).catch((e) => console.error(e.message));
+        const { data: people } = ids.length ? await db.from("profiles").select("discord_id, discord_reminders").in("id", ids) : { data: [] };
+        const how = (p) => p.discord_reminders || "channel";
+        const inChannel = (people ?? []).filter((p) => p.discord_id && how(p) === "channel").map((p) => p.discord_id);
+        const when = `**${r.title}${r.split ? ` · ${r.split}` : ""}** starts <t:${Math.floor(start / 1000)}:R>.`;
+        const pings = inChannel.map((d) => `<@${d}>`).join(" ");
+        await channel.send({ content: `${when} ${pings || (ids.length ? "" : "Nobody has signed up yet.")}`.trim().slice(0, 1900), allowedMentions: { users: inChannel } }).catch((e) => console.error(e.message));
+        // Those who asked for a direct message (/remind dm).
+        for (const p of (people ?? []).filter((x) => x.discord_id && how(x) === "dm")) {
+          const u = await client.users.fetch(p.discord_id).catch(() => null);
+          await u?.send(`${when}${SITE ? ` ${SITE}/g/${g.slug}/r/${r.id}` : ""}`).catch(() => {});
+        }
         await db.from("bot_posts").update({ reminded: true }).eq("guild_id", g.id).eq("raid_id", post.raid_id);
       }
     }

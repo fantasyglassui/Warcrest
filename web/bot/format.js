@@ -22,7 +22,9 @@ export function helpText(site) {
     "`/reserves`: soft reserves for the next raid",
     "`/loot [name]`: recent loot, or one player's",
     "`/dkp [name]`: DKP standings, or one player's",
-    "`/attendance [name]`: raids signed up for in the last 30 days",
+    "`/attendance [name]`: raid nights attended in the last 30 days",
+    "`/lockouts [raid]`: who is saved to which raid this week",
+    "`/remind dm|channel|off`: how raid reminders reach you",
     "`/armory name`: a character's gear on the site",
     "`/pvp`: top head hunters this week",
     "",
@@ -114,4 +116,58 @@ export function recapText(guildName, week, site, slug) {
 export function recapDue(lastAt, now = new Date()) {
   if (now.getUTCDay() !== 1 || now.getUTCHours() < 15) return false;
   return !lastAt || now.getTime() - Date.parse(lastAt) > 3 * 86400000;
+}
+
+// Raid names and short names, as the add-on keys them, to match a raid's title.
+const RAIDS = [
+  ["mc", "Molten Core", "MC"], ["ony", "Onyxia's Lair", "Ony"], ["bwl", "Blackwing Lair", "BWL"], ["zg", "Zul'Gurub", "ZG"],
+  ["aq20", "Ruins of Ahn'Qiraj", "AQ20"], ["aq40", "Temple of Ahn'Qiraj", "AQ40"], ["naxx", "Naxxramas", "Naxx"],
+  ["barrow", "Barrow Deeps", "Barrow"], ["hyjal", "Hyjal Summit", "Hyjal"],
+];
+
+// The raid key for a raid title ("MC Thursday", "Molten Core"), or null.
+export function raidKeyForTitle(title) {
+  const t = String(title || "").toLowerCase();
+  for (const [key, name, short] of RAIDS) {
+    if (t.includes(name.toLowerCase()) || new RegExp(`(^|[^a-z0-9])${short.toLowerCase()}([^a-z0-9]|$)`).test(t)) return key;
+  }
+  return null;
+}
+
+// Sign-ups already saved to a raid's instance before it starts: ["Bob (6/10)"].
+// lockouts: from the latest add-on export. names: who signed up. start: unix seconds.
+export function savedSignups(title, names, lockouts, start) {
+  const key = raidKeyForTitle(title);
+  if (!key || !lockouts?.length) return [];
+  const want = new Set(names.map((n) => n.toLowerCase()));
+  return lockouts.filter((l) => l.raid === key && l.reset > start && want.has(l.name.toLowerCase()))
+    .map((l) => `${l.name} (${l.done}/${l.total})`).sort();
+}
+
+// /lockouts: who is saved to what, raid by raid. Only lockouts that haven't reset.
+export function lockoutLines(lockouts, filter, now = Date.now() / 1000) {
+  const f = String(filter || "").trim().toLowerCase();
+  const key = f ? raidKeyForTitle(f) : null;
+  const live = (lockouts || []).filter((l) => l.reset > now && (!f || l.raid === key || l.raidName.toLowerCase().includes(f)));
+  const by = new Map();
+  for (const l of live) {
+    const list = by.get(l.raidName) || [];
+    list.push(l);
+    by.set(l.raidName, list);
+  }
+  return [...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([raid, list]) => {
+    const ids = new Set(list.map((l) => l.id));
+    const people = list.sort((a, b) => a.name.localeCompare(b.name))
+      .map((l) => `${l.name} ${l.done}/${l.total}${ids.size > 1 ? ` #${l.id}` : ""}`);
+    return `**${raid}** (${list.length}${ids.size > 1 ? `, ${ids.size} lockouts` : ""}): ${people.join(", ")}`;
+  });
+}
+
+// /attendance from the add-on: "Bob attended 7 of 9 raid nights in the last 30 days".
+export function attendanceFromExport(data, name) {
+  if (typeof data?.nights30 !== "number") return null;
+  const me = String(name || "").toLowerCase();
+  const m = (data.roster || []).find((x) => x.name.toLowerCase() === me);
+  if (!m || typeof m.nights30 !== "number") return null;
+  return { name: m.name, attended: m.nights30, of: data.nights30, last: m.lastRaid || null };
 }

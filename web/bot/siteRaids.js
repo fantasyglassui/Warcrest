@@ -34,8 +34,9 @@ export function raidEmbed(raid, signups, site, slug) {
   const e = new EmbedBuilder()
     .setTitle(`${raid.title}${raid.split ? ` · ${raid.split}` : ""}`)
     .setDescription([`<t:${unix(raid.starts_at)}:F> (<t:${unix(raid.starts_at)}:R>)`, `${signed.length}/${raid.size} signed up · ${status}`,
-      // Set by the bot when it knows them: who leads it, and how many soft reserves it has.
+      // Set by the bot when it knows them: who leads it, sign-ups already saved, and soft reserves.
       raid.leader ? `Led by **${raid.leader}**` : "",
+      raid.saved?.length ? `⚠️ Already saved this week: ${raid.saved.join(", ")}` : "",
       raid.reserves ? `${raid.reserves} soft reserve${raid.reserves === 1 ? "" : "s"}: \`/reserves\` to see them, View on site to add yours.` : "",
       raid.notes ? `\n${raid.notes.slice(0, 600)}` : ""].filter(Boolean).join("\n"))
     .addFields(...lines, ...[other("bench", "Bench"), other("tentative", "Tentative"), other("absent", "Absent")].filter(Boolean))
@@ -59,7 +60,7 @@ export function raidButtons(raid, site, slug) {
 }
 
 export function contentHash(raid, signups) {
-  const key = JSON.stringify([raid.title, raid.split, raid.starts_at, raid.size, raid.notes, raid.status, raid.leader || "", raid.reserves || 0,
+  const key = JSON.stringify([raid.title, raid.split, raid.starts_at, raid.size, raid.notes, raid.status, raid.leader || "", raid.reserves || 0, raid.saved || [],
     signups.map((s) => [s.character, s.role, s.status]).sort()]);
   return createHash("sha1").update(key).digest("hex");
 }

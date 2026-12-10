@@ -4,18 +4,22 @@ export type Member = {
   name: string; surname?: string; class: string; level: number; rank: string; rankIndex: number;
   online: boolean; offlineDays: number; main: string; dkp: number; rep: number; repRank: string;
   title?: string; since?: number;
+  nights30?: number; lastRaid?: number; // raid nights attended in the last 30 days (add-on 5.5.2+)
 };
 export type Kill = { t: number; victim: string; killers: string[]; killingBlow: string; zone: string; kind: string; level?: number; guild?: string };
 export type Death = { t: number; who: string; kind: string; sub?: string; killer?: string; zone: string };
 export type Battle = { from: number; to: number; zone: string; ourKills: number; theirKills: number; result: string; top?: string; guilds: string };
 export type Signup = { name: string; status: "accept" | "tentative" | "decline"; role: "tank" | "healer" | "dps" };
-export type Raid = { id: string; title: string; start: number; notes: string; by: string; signups: Signup[] };
+export type Reserve = { name: string; item: string; id?: number };
+export type Raid = { id: string; title: string; start: number; notes: string; by: string; signups: Signup[]; srPer?: number; reserves?: Reserve[] };
+export type Lockout = { name: string; raid: string; raidName: string; id: number; done: number; total: number; reset: number };
 export type GuildEvent = { id: string; title: string; start: number; type: string; mins: number; notes: string; by: string; going: { name: string; status: string }[] };
 export type Achievement = { t: number; name: string; id: string; achievement: string; title?: string };
 export type Export = {
   v: number; addon: string; t: number; guild: string; realm: string; by: string;
   roster: Member[]; kills: Kill[]; deaths: Death[]; battles: Battle[]; raids: Raid[]; events: GuildEvent[];
   achievements: Achievement[];
+  nights30?: number; lockouts?: Lockout[]; // add-on 5.5.2+
 };
 
 export const PREFIX = "WCX1:";
@@ -48,6 +52,7 @@ export function decodeExport(code: string): Export {
       rank: s(m.rank, 40), rankIndex: n(m.rankIndex), online: !!m.online, offlineDays: n(m.offlineDays),
       main: s(m.main, 40) || s(m.name, 40), dkp: n(m.dkp), rep: n(m.rep), repRank: s(m.repRank, 20),
       title: m.title ? s(m.title, 60) : undefined, since: m.since ? n(m.since) : undefined,
+      nights30: typeof m.nights30 === "number" ? n(m.nights30) : undefined, lastRaid: m.lastRaid ? n(m.lastRaid) : undefined,
     })).filter((m: Member) => m.name),
     kills: arr(raw.kills).slice(0, 1000).map((k: any) => ({
       t: n(k.t), victim: s(k.victim, 40), killers: arr(k.killers).slice(0, 40).map((x: any) => s(x, 40)),
@@ -69,6 +74,10 @@ export function decodeExport(code: string): Export {
         status: ["accept", "tentative", "decline"].includes(x.status) ? x.status : "tentative",
         role: ["tank", "healer", "dps"].includes(x.role) ? x.role : "dps",
       })),
+      srPer: r.srPer ? n(r.srPer) : undefined,
+      reserves: Array.isArray(r.reserves) ? arr(r.reserves).slice(0, 200).map((x: any) => ({
+        name: s(x.name, 40), item: s(x.item, 120), id: n(x.id) || undefined,
+      })).filter((x: Reserve) => x.name && x.item) : undefined,
     })).filter((r: Raid) => r.id),
     events: arr(raw.events).slice(0, 100).map((e: any) => ({
       id: s(e.id, 80), title: s(e.title, 120), start: n(e.start), type: s(e.type, 20), mins: n(e.mins) || 120,
@@ -79,6 +88,11 @@ export function decodeExport(code: string): Export {
       t: n(a.t), name: s(a.name, 40), id: s(a.id, 40), achievement: s(a.achievement, 80),
       title: a.title ? s(a.title, 60) : undefined,
     })),
+    nights30: typeof raw.nights30 === "number" ? n(raw.nights30) : undefined,
+    lockouts: Array.isArray(raw.lockouts) ? arr(raw.lockouts).slice(0, 2000).map((l: any) => ({
+      name: s(l.name, 40), raid: s(l.raid, 60), raidName: s(l.raidName, 80) || s(l.raid, 60), id: n(l.id),
+      done: n(l.done), total: n(l.total), reset: n(l.reset),
+    })).filter((l: Lockout) => l.name && l.raid) : undefined,
   };
 }
 

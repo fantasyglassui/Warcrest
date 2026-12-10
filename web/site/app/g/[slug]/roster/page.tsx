@@ -57,6 +57,8 @@ export default async function Roster({ params, searchParams }: { params: Promise
   // Blizzard knows some members the last upload doesn't (joined since, or the uploader's roster was filtered).
   const known = new Set(ex.data.roster.map((m) => characterSlug(m.surname ? `${m.name}-${m.surname}` : m.name)));
   const extra = (bz?.members ?? []).filter((m) => !known.has(m.slug) && !known.has(m.slug.split("-")[0]));
+  // Raid attendance comes with exports from add-on 5.5.2 on.
+  const att = typeof ex.data.nights30 === "number" && ex.data.nights30 > 0;
   return (
     <>
       <div className="head"><div><div className="label">Guild</div><h1>Roster</h1></div><span className="muted">{ex.data.roster.length} members</span></div>
@@ -67,7 +69,8 @@ export default async function Roster({ params, searchParams }: { params: Promise
       </form>
       <div className="card scroll" style={{ padding: 0 }}>
         <table>
-          <thead><tr><th>Name</th><th>Class</th><th className="num">Level</th><th>Rank</th><th className="num">DKP</th><th>Rep</th><th>Last seen</th></tr></thead>
+          <thead><tr><th>Name</th><th>Class</th><th className="num">Level</th><th>Rank</th><th className="num">DKP</th><th>Rep</th>
+            {att && <th className="num" title="Raid nights attended in the last 30 days, from the add-on">Raids (30 days)</th>}<th>Last seen</th></tr></thead>
           <tbody>
             {list.map((m) => (
               <tr key={m.name}>
@@ -77,6 +80,7 @@ export default async function Roster({ params, searchParams }: { params: Promise
                 <td>{m.rank}</td>
                 <td className="num">{num(m.dkp)}</td>
                 <td><span className="muted">{m.repRank}</span> <span className="faint small">{num(m.rep)}</span></td>
+                {att && <td className="num">{m.nights30 ?? 0}<span className="faint small">/{ex.data.nights30}</span></td>}
                 <td className={m.online ? "good" : "muted"}>{m.online ? "Online" : m.offlineDays < 1 ? "Today" : `${Math.floor(m.offlineDays)} days ago`}</td>
               </tr>
             ))}

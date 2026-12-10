@@ -36,7 +36,9 @@ export function raidSummary(raid, web, site, slug) {
     roles.healer.length ? `Healers: ${roles.healer.join(", ")}` : null,
     roles.dps.length ? `DPS: ${roles.dps.join(", ")}` : null,
     maybe.length ? `Maybe: ${maybe.join(", ")}` : null,
-    site && slug ? `Soft reserves and more: ${site}/g/${slug}/raids` : null,
+    raid.srPer ? `Soft reserve: ${raid.srPer} each, ${(raid.reserves || []).length} reserved so far (\`/reserves\`, or the raid's Soft reserve window in game)` : null,
+    raid.saved?.length ? `⚠️ Already saved this week: ${raid.saved.join(", ")}` : null,
+    site && slug ? `More: ${site}/g/${slug}/raids` : null,
   ];
   return lines.filter(Boolean).join("\n");
 }

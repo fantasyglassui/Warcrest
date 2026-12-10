@@ -3508,3 +3508,4 @@
 3508	Soft-Reserve: Offiziere schalten es für einen Schlachtzug ein, und jeder reserviert seine Gegenstände. Am Raidabend zeigen Tooltips und das Beutefenster, wer was reserviert hat.
 3509	Schlachtzug-IDs: Schlachtzüge > IDs zeigt, wer diese Woche in welchem Schlachtzug gespeichert ist, und markiert Anmeldungen, die schon gespeichert sind.
 3510	Die Gesucht-Liste sagt, warum jeder darauf steht: wen er getötet hat, wo, und wie viele Kills an niedrigen Stufen waren.
+3511	/wc export enthält jetzt Raid-Teilnahme, Soft-Reserves und IDs, für die Website und ihren Discord-Bot.

@@ -3517,4 +3517,5 @@ ns.LOCALES.frFR = {
   ["Soft reserve: officers turn it on for a raid, and everyone reserves their items. On the night, tooltips and the loot window say who reserved what."] = "Réservation : les officiers l'activent pour un raid et chacun réserve ses objets. Le soir du raid, les infobulles et la fenêtre de butin disent qui a réservé quoi.",
   ["Raid lockouts: Raids > Lockouts shows who is saved to which raid this week, and a raid's sign-ups who are already saved are marked."] = "Verrouillages : Raids > Verrouillages montre qui est verrouillé sur quel raid cette semaine, et les inscrits déjà verrouillés sont signalés.",
   ["The Wanted list says why each player is on it: who they killed, where, and how many kills were on low levels."] = "La liste des recherchés dit pourquoi chacun y figure : qui il a tué, où, et combien de victimes étaient de bas niveau.",
+  ["/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot."] = "/wc export contient maintenant la présence aux raids, les réservations et les verrouillages, pour le site et son bot Discord.",
 }

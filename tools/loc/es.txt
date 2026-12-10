@@ -3508,3 +3508,4 @@
 3508	Reserva: los oficiales la activan para una banda y cada uno reserva sus objetos. La noche de la banda, las descripciones y la ventana de botín dicen quién reservó qué.
 3509	Bloqueos de banda: Bandas > Bloqueos muestra quién está guardado en qué banda esta semana, y se marcan los apuntados que ya están guardados.
 3510	La lista de buscados dice por qué está cada uno: a quién mató, dónde y cuántas muertes fueron a niveles bajos.
+3511	/wc export ahora incluye la asistencia a bandas, las reservas y los bloqueos, para la web y su bot de Discord.

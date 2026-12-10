@@ -1,8 +1,9 @@
 --[[
   Warcrest
   The Warcrest website: an export code with the guild's roster, DKP, rep,
-  titles, raids and sign-ups, events, PvP kills and deaths, battles and
-  recent achievements, for the site. /wc export shows it to copy and paste
+  titles, raid attendance, raids with their sign-ups and soft reserves, who is
+  saved to which raid, events, PvP kills and deaths, battles and recent
+  achievements, for the site. /wc export shows it to copy and paste
   on the site's Upload page.
 
   The same code is kept in Warcrest's saved data when you log out
@@ -104,7 +105,18 @@ end
 ------------------------------------------------------------------------
 local function short(n) return n and Ambiguate(n, "short") or "" end
 
-local function roster()
+local DAYS_ATT = 30
+
+-- Raid nights held in the last 30 days (sessions started), and when.
+local function nightsSince(since)
+  local n = 0
+  for _, st in ipairs(ns.LedgerEntries and ns.LedgerEntries("RS") or {}) do
+    if st.t >= since then n = n + 1 end
+  end
+  return n
+end
+
+local function roster(now)
   local out = {}
   local balances = ns.DKPBalances and ns.DKPBalances() or {}
   for _, m in ipairs(ns.GetRoster()) do
@@ -121,6 +133,15 @@ local function roster()
       dkp = b and b.dkp or 0, rep = rep or 0, repRank = rank and ns.REP_RANKS[rank] and ns.REP_RANKS[rank].name or "",
       title = title or nil, since = ns.MemberSince and ns.MemberSince(m.name) or nil,
     }
+    -- Raid nights they (or their main) were at in the last 30 days, and the last one.
+    if ns.RaidNightsAttended then
+      local n, last = 0, nil
+      for _, t in ipairs(ns.RaidNightsAttended(m.name)) do
+        if t >= now - DAYS_ATT * 86400 then n = n + 1 end
+        if not last or t > last then last = t end
+      end
+      out[#out].nights30, out[#out].lastRaid = n, last
+    end
   end
   return out
 end
@@ -159,9 +180,31 @@ local function raids()
     for _, s in ipairs((ns.Signups(e.id))) do
       signups[#signups + 1] = { name = short(s.name), status = s.status, role = s.role }
     end
+    -- The raid's soft reserves, when an officer turned it on.
+    local per, reserves = ns.SoftReserveLimit and ns.SoftReserveLimit(e.id) or 0, {}
+    if per > 0 then
+      for _, it in ipairs(ns.SoftReserves(e.id).items) do
+        for _, who in ipairs(it.who) do reserves[#reserves + 1] = { name = who, item = it.name, id = it.id } end
+      end
+    end
     out[#out + 1] = { id = e.id, title = e.title or "", start = e.start, notes = e.notes or "", by = short(e.a),
-      signups = signups }
+      signups = signups, srPer = per > 0 and per or nil, reserves = per > 0 and reserves or nil }
   end
+  return out
+end
+
+-- Who is saved to which raid this week, from what guildmates' Warcrest shared.
+local function lockouts()
+  local out = {}
+  if not ns.GuildLockouts then return out end
+  local rows = ns.GuildLockouts()
+  for _, r in ipairs(rows) do
+    for key, l in pairs(r.by) do
+      local name = ns.LockoutRaidName(key)
+      out[#out + 1] = { name = r.name, raid = key, raidName = name, id = l.id, done = l.done, total = l.total, reset = l.reset }
+    end
+  end
+  table.sort(out, function(a, b) if a.raid ~= b.raid then return a.raid < b.raid end return a.name < b.name end)
   return out
 end
 
@@ -207,7 +250,9 @@ function ns.SiteExportData()
     guild = ns.GuildName and ns.GuildName() or (GetGuildInfo("player")) or "",
     realm = GetNormalizedRealmName and GetNormalizedRealmName() or "",
     by = short(UnitName("player")),
-    roster = roster(),
+    roster = roster(now),
+    nights30 = nightsSince(now - DAYS_ATT * 86400),
+    lockouts = lockouts(),
     kills = kills(now - DAYS_PVP * 86400),
     deaths = deaths(now - DAYS_PVP * 86400),
     battles = battles(now - DAYS_PVP * 86400),

@@ -39,3 +39,18 @@ test("reads a real export made by the add-on", async () => {
   assert.equal(e.raids[0].notes, "Bring fire resist\nand pots");
   assert.deepEqual(e.raids[0].signups[0], { name: "Bob", status: "accept", role: "tank" });
 });
+
+test("reads attendance, soft reserves and lockouts (add-on 5.5.2), and older exports without them", () => {
+  const e = decodeExport(code({ v: 1, guild: "G", nights30: 4,
+    roster: [{ name: "Bob", nights30: 3, lastRaid: 100 }, { name: "Cara" }],
+    raids: [{ id: "a:1", title: "MC", srPer: 1, reserves: [{ name: "Bob", item: "Choker", id: 18814 }, { name: "", item: "x" }] }],
+    lockouts: [{ name: "Bob", raid: "ony", raidName: "Onyxia's Lair", id: 9, done: 1, total: 1, reset: 999 }] }));
+  assert.equal(e.nights30, 4);
+  assert.equal(e.roster[0].nights30, 3);
+  assert.equal(e.roster[1].nights30, undefined);
+  assert.deepEqual(e.raids[0].reserves, [{ name: "Bob", item: "Choker", id: 18814 }]);
+  assert.equal(e.lockouts?.[0].raidName, "Onyxia's Lair");
+  const old = decodeExport(code({ v: 1, guild: "G", raids: [{ id: "a:1" }] }));
+  assert.equal(old.lockouts, undefined);
+  assert.equal(old.raids[0].reserves, undefined);
+});

@@ -42,3 +42,31 @@ def test_slash_command_and_saved_at_logout():
     bob.fire("PLAYER_LOGOUT")
     assert bob.ns.db.siteExport is None
     assert not bob.errors()
+
+
+def test_export_has_attendance_reserves_and_lockouts():
+    guild = Guild([("Alice", 1, "WARRIOR"), ("Bob", 3, "PRIEST"), ("Cara", 3, "MAGE")])
+    alice, bob = guild["Alice"], guild["Bob"]
+    t = int(guild.clock)
+    ev = alice.ns.CreateRaid("Molten Core", t + 1800, "")
+    guild.run(2)
+    alice.ns.SetSoftReserve(ev.id, 1)
+    guild.run(2)
+    bob.ns.SoftReserve(ev.id, "|cffa335ee|Hitem:16922::::::::60:::::|h[Leggings of Transcendence]|h|r")
+    bob.run('savedRaids = { { "Onyxia\'s Lair", 9001, 86400, 1, 1, 249 } }')
+    bob.fire("UPDATE_INSTANCE_INFO")
+    guild.run(3)
+    # A raid night with Alice and Bob in it.
+    guild.set_raid(["Alice", "Bob"])
+    alice.ns.StartRaidSession(ev.id, "Molten Core", 0, 0, 0)
+    guild.run(5)
+    data = decode(alice.ns.SiteExportCode())
+    raid = [r for r in data["raids"] if r["id"] == ev.id][0]
+    assert raid["srPer"] == 1
+    assert raid["reserves"] == [{"name": "Bob", "item": "Leggings of Transcendence", "id": 16922}]
+    by = {m["name"]: m for m in data["roster"]}
+    assert data["nights30"] == 1
+    assert by["Bob"]["nights30"] == 1 and by["Cara"]["nights30"] == 0
+    assert by["Bob"]["lastRaid"] >= t
+    lk = [l for l in data["lockouts"] if l["name"] == "Bob"][0]
+    assert (lk["raid"], lk["id"], lk["done"], lk["total"]) == ("ony", 9001, 1, 1)

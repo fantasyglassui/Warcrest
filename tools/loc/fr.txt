@@ -3508,3 +3508,4 @@
 3508	Réservation : les officiers l'activent pour un raid et chacun réserve ses objets. Le soir du raid, les infobulles et la fenêtre de butin disent qui a réservé quoi.
 3509	Verrouillages : Raids > Verrouillages montre qui est verrouillé sur quel raid cette semaine, et les inscrits déjà verrouillés sont signalés.
 3510	La liste des recherchés dit pourquoi chacun y figure : qui il a tué, où, et combien de victimes étaient de bas niveau.
+3511	/wc export contient maintenant la présence aux raids, les réservations et les verrouillages, pour le site et son bot Discord.
