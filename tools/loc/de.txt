@@ -3474,8 +3474,8 @@
 3474	Aus. Wähle, wie viele Reserves jeder bekommt, um es einzuschalten.
 3475	Gesperrt: Der Raidabend hat %s begonnen.
 3476	1 Reserve pro Spieler
-3477	%d Reserves pro Spieler
-3478	wird beim Start des Raidabends gesperrt
+3477	%d pro Spieler
+3478	gesperrt ab Raidbeginn
 3479	Frei
 3480	Von deiner Wunschliste...
 3481	1 Gegenstand reserviert
@@ -3510,3 +3510,5 @@
 3510	Die Gesucht-Liste sagt, warum jeder darauf steht: wen er getötet hat, wo, und wie viele Kills an niedrigen Stufen waren.
 3511	/wc export enthält jetzt Raid-Teilnahme, Soft-Reserves und IDs, für die Website und ihren Discord-Bot.
 3512	Fehler behoben: „Kein Spieler namens ... spielt gerade“ nachdem sich ein Gildenmitglied ausgeloggt hat.
+3513	Website-Export
+3514	Ein Code mit Mitgliederliste, DKP, Schlachtzügen, Teilnahme, IDs und PvP der Gilde, zum Einfügen auf der Upload-Seite von www.warcrest-addon.com. Dasselbe wie /wc export. Warcrest selbst geht nie online.

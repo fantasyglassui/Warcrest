@@ -2,6 +2,7 @@
 
 ## 5.5.2 (not released yet)
 - **The website export (`/wc export`) carries more:** raid nights each member came to in the last 30 days (who was really in the raid), each raid's soft reserves, and who is saved to which raid this week. The website's roster shows a **Raids (30 days)** column, and the Discord bot uses them for `/attendance`, `/reserves`, the new `/lockouts`, and a warning on raid posts about sign-ups already saved.
+- **Website export button:** Guild > Roster has a **Website export** button next to Copy roster. It opens the same code as `/wc export`.
 - **Fix:** "No player named ... is currently playing" lines after a guildmate logged off. Warcrest now stops messaging someone the moment the game says they went offline (the guild roster only catches up a little later), and hides that line when it follows one of Warcrest's own messages. Whispers you type yourself still show it.
 
 ## 5.5.1

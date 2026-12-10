@@ -693,6 +693,12 @@ local function Build(page)
     ns.ShowRecapCopy(ns.RosterText(ns.RosterRows(ns.GetRoster(), filterText:lower(), P.offline:GetChecked())))
   end)
   UI.Tooltip(copy, "Copy roster", "The members listed (with your search and filters) as text: name, level, class, rank, guild rep and last online. Paste it into a spreadsheet or Discord.")
+  -- The same as /wc export: the code to paste on the Warcrest website's Upload page.
+  local export = UI.Button(page.headerBar, "Website export", 130)
+  export:SetHeight(26)
+  export:SetPoint("RIGHT", copy, "LEFT", -8, 0)
+  export:SetScript("OnClick", function() ns.ShowSiteExport() end)
+  UI.Tooltip(export, "Website export", "A code with the guild's roster, DKP, raids, attendance, lockouts and PvP, to paste on the Upload page at www.warcrest-addon.com. The same as /wc export. Warcrest itself never goes online.")
 
   BuildTable(page)
   local side = CreateFrame("Frame", nil, page)

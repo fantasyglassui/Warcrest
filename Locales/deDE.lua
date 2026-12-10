@@ -3483,8 +3483,8 @@ ns.LOCALES.deDE = {
   ["Off. Pick how many reserves each player gets to turn it on."] = "Aus. Wähle, wie viele Reserves jeder bekommt, um es einzuschalten.",
   ["Locked: the raid night started %s."] = "Gesperrt: Der Raidabend hat %s begonnen.",
   ["1 reserve each"] = "1 Reserve pro Spieler",
-  ["%d reserves each"] = "%d Reserves pro Spieler",
-  ["locks when the raid night starts"] = "wird beim Start des Raidabends gesperrt",
+  ["%d reserves each"] = "%d pro Spieler",
+  ["locks when the raid night starts"] = "gesperrt ab Raidbeginn",
   ["Free"] = "Frei",
   ["From your wishlist..."] = "Von deiner Wunschliste...",
   ["1 item reserved"] = "1 Gegenstand reserviert",
@@ -3519,4 +3519,6 @@ ns.LOCALES.deDE = {
   ["The Wanted list says why each player is on it: who they killed, where, and how many kills were on low levels."] = "Die Gesucht-Liste sagt, warum jeder darauf steht: wen er getötet hat, wo, und wie viele Kills an niedrigen Stufen waren.",
   ["/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot."] = "/wc export enthält jetzt Raid-Teilnahme, Soft-Reserves und IDs, für die Website und ihren Discord-Bot.",
   ["Fix: \"No player named ... is currently playing\" lines after a guildmate logged off."] = "Fehler behoben: „Kein Spieler namens ... spielt gerade“ nachdem sich ein Gildenmitglied ausgeloggt hat.",
+  ["Website export"] = "Website-Export",
+  ["A code with the guild's roster, DKP, raids, attendance, lockouts and PvP, to paste on the Upload page at www.warcrest-addon.com. The same as /wc export. Warcrest itself never goes online."] = "Ein Code mit Mitgliederliste, DKP, Schlachtzügen, Teilnahme, IDs und PvP der Gilde, zum Einfügen auf der Upload-Seite von www.warcrest-addon.com. Dasselbe wie /wc export. Warcrest selbst geht nie online.",
 }

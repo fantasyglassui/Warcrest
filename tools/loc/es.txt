@@ -3510,3 +3510,5 @@
 3510	La lista de buscados dice por qué está cada uno: a quién mató, dónde y cuántas muertes fueron a niveles bajos.
 3511	/wc export ahora incluye la asistencia a bandas, las reservas y los bloqueos, para la web y su bot de Discord.
 3512	Corregido: líneas "No hay ningún jugador llamado ... conectado" tras desconectarse un miembro.
+3513	Exportar a la web
+3514	Un código con la lista, los DKP, las bandas, la asistencia, los bloqueos y el JcJ de la hermandad, para pegarlo en la página Upload de www.warcrest-addon.com. Lo mismo que /wc export. Warcrest nunca se conecta a internet por sí mismo.

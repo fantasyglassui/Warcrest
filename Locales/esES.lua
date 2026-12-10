@@ -3519,4 +3519,6 @@ ns.LOCALES.esES = {
   ["The Wanted list says why each player is on it: who they killed, where, and how many kills were on low levels."] = "La lista de buscados dice por qué está cada uno: a quién mató, dónde y cuántas muertes fueron a niveles bajos.",
   ["/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot."] = "/wc export ahora incluye la asistencia a bandas, las reservas y los bloqueos, para la web y su bot de Discord.",
   ["Fix: \"No player named ... is currently playing\" lines after a guildmate logged off."] = "Corregido: líneas \"No hay ningún jugador llamado ... conectado\" tras desconectarse un miembro.",
+  ["Website export"] = "Exportar a la web",
+  ["A code with the guild's roster, DKP, raids, attendance, lockouts and PvP, to paste on the Upload page at www.warcrest-addon.com. The same as /wc export. Warcrest itself never goes online."] = "Un código con la lista, los DKP, las bandas, la asistencia, los bloqueos y el JcJ de la hermandad, para pegarlo en la página Upload de www.warcrest-addon.com. Lo mismo que /wc export. Warcrest nunca se conecta a internet por sí mismo.",
 }
