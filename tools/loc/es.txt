@@ -3603,3 +3603,5 @@
 3603	Mostrar apellidos (Sathryus Wraithblade)
 3604	Apellidos
 3605	Muestra nombre y apellido en la página JcJ y en los avisos JcJ, para los jugadores cuyo apellido conoce Warcrest (los aprende de los jugadores que seleccionas o señalas con el ratón). Desactivado: solo nombres.
+3606	Apellidos en JcJ: la opción está ahora en Ajustes > General > JcJ. Los apellidos aparecen mucho antes, y la hermandad comparte los que aprende.
+3607	Warcrest Companion: una aplicación de verdad para Windows, Mac y Linux que sube los datos a la web de tu hermandad al desconectarte. Descárgala en la página Upload de tu hermandad.

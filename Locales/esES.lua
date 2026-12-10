@@ -3612,4 +3612,6 @@ ns.LOCALES.esES = {
   ["Show surnames (Sathryus Wraithblade)"] = "Mostrar apellidos (Sathryus Wraithblade)",
   ["Surnames"] = "Apellidos",
   ["Shows first name and surname on the PvP page and in PvP alerts, for players whose surname Warcrest knows (it learns them from players you target or mouse over). Off: first names only."] = "Muestra nombre y apellido en la página JcJ y en los avisos JcJ, para los jugadores cuyo apellido conoce Warcrest (los aprende de los jugadores que seleccionas o señalas con el ratón). Desactivado: solo nombres.",
+  ["Surnames in PvP: the switch is now in Settings > General > PvP. Surnames show up much sooner, and the guild shares the ones it learns."] = "Apellidos en JcJ: la opción está ahora en Ajustes > General > JcJ. Los apellidos aparecen mucho antes, y la hermandad comparte los que aprende.",
+  ["Warcrest Companion: a proper app for Windows, Mac and Linux that uploads to your guild's website when you log out. Get it on your guild's Upload page."] = "Warcrest Companion: una aplicación de verdad para Windows, Mac y Linux que sube los datos a la web de tu hermandad al desconectarte. Descárgala en la página Upload de tu hermandad.",
 }

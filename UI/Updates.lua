@@ -11,6 +11,10 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "5.6.1", date = "Dec 10, 2026", items = {
+    "Surnames in PvP: the switch is now in Settings > General > PvP. Surnames show up much sooner, and the guild shares the ones it learns.",
+    "Warcrest Companion: a proper app for Windows, Mac and Linux that uploads to your guild's website when you log out. Get it on your guild's Upload page.",
+  } },
   { version = "5.6.0", date = "Dec 10, 2026", items = {
     "Guild bank: Guild > Bank shows what's in the guild bank from anywhere. Ask for an item there; officers keep the whole bank log.",
     "Talents: Guild > Talents shows everyone's build. Copy one for the game's talent window; officers set the guild's builds.",

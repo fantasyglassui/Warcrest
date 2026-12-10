@@ -3612,4 +3612,6 @@ ns.LOCALES.frFR = {
   ["Show surnames (Sathryus Wraithblade)"] = "Afficher les noms de famille (Sathryus Wraithblade)",
   ["Surnames"] = "Noms de famille",
   ["Shows first name and surname on the PvP page and in PvP alerts, for players whose surname Warcrest knows (it learns them from players you target or mouse over). Off: first names only."] = "Affiche le prénom et le nom de famille sur la page JcJ et dans les alertes JcJ, pour les joueurs dont Warcrest connaît le nom (il les apprend des joueurs que vous ciblez ou survolez). Désactivé : prénoms seulement.",
+  ["Surnames in PvP: the switch is now in Settings > General > PvP. Surnames show up much sooner, and the guild shares the ones it learns."] = "Noms de famille en JcJ : l'option est maintenant dans Paramètres > Général > JcJ. Les noms de famille apparaissent bien plus tôt, et la guilde partage ceux qu'elle apprend.",
+  ["Warcrest Companion: a proper app for Windows, Mac and Linux that uploads to your guild's website when you log out. Get it on your guild's Upload page."] = "Warcrest Companion : une vraie application pour Windows, Mac et Linux qui envoie les données sur le site de votre guilde quand vous vous déconnectez. Téléchargez-la sur la page Upload de votre guilde.",
 }
