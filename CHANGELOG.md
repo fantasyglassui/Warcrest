@@ -1,7 +1,8 @@
 # Changelog
 
 ## 5.6.1 (not released yet)
-- **Surnames in PvP** moved off the PvP page into **Settings > General > PvP**, as a checkbox: "Show surnames". It shows first name and surname for players whose surname Warcrest has learned (from players you target or mouse over).
+- **Surnames in PvP** moved off the PvP page into **Settings > General > PvP**, as a checkbox: "Show surnames".
+- **Surnames show up much sooner:** Warcrest now reads an enemy's surname at the moment of a kill or death (from your target, focus, mouseover or name plates), and **shares the surnames it learns with the guild**, so once one guildmate has seen a player, everyone shows their full name. Kill and death alerts carry the surname too. Names already in the PvP log fill in as soon as the surname is known.
 - **Warcrest Companion:** the uploader is now a proper app for Windows, Mac and Linux instead of a PowerShell or Terminal script. Paste your guild's upload key, and it finds your WoW folder, waits by the clock and uploads whenever you log out. Download it from your guild's Upload page.
 
 ## 5.6.0

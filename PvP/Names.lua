@@ -1,13 +1,15 @@
 --[[
   Warcrest
   Names in PvP: first names only (the default), or first name and surname
-  ("Sathryus Wraithblade"), picked with the Names switch on the PvP tab.
+  ("Sathryus Wraithblade"), picked in Settings > General > PvP.
 
   On WoW: Forever the part after the dash in a full name is the character's
   surname. Guildmates' surnames come from the guild roster; enemies'
-  surnames are learned when you see them (target, mouseover, name plates)
-  and kept on this computer. Kill and death records stay first names only,
-  so nothing changes in what's sent between guildmates.
+  surnames are learned when anyone in the guild sees them (target, focus,
+  mouseover, name plates, and the moment of a kill or death) and shared with
+  the guild (SN, "name=surname;..."), and the kill and death messages carry
+  the other player's surname too. Kill and death records stay first names
+  only; the surname is put on when they're shown, so older ones fill in too.
 ]]
 
 local _, ns = ...
@@ -39,7 +41,44 @@ function ns.LearnSurname(name, surname)
     if n >= MAX_LEARNED then return end
   end
   book[k] = surname
+  return true
 end
+
+-- Surnames you learned yourself, shared with the guild a few at a time.
+local SHARE_EVERY, SHARE_MAX, QUEUE_MAX = 10, 200, 300
+local queue, queued = {}, {}
+local function share(name, surname)
+  local k = name:lower()
+  if queued[k] or #queue >= QUEUE_MAX then return end
+  if ns.Member and ns.Member(name) then return end -- guildmates' come from the roster
+  queued[k] = true
+  queue[#queue + 1] = name .. "=" .. surname
+end
+
+local function flush()
+  if #queue == 0 or not IsInGuild() then return end
+  local parts, size = {}, 0
+  while #queue > 0 and size + #queue[1] + 1 <= SHARE_MAX do
+    local item = table.remove(queue, 1)
+    parts[#parts + 1] = item
+    size = size + #item + 1
+  end
+  if #parts > 0 then ns.Send("SN", table.concat(parts, ";")) end
+end
+
+ns.OnLoad(function() C_Timer.NewTicker(SHARE_EVERY, flush) end)
+
+ns.OnMessage("SN", function(p, sender)
+  if ns.IsMe(sender) or ns.RankOf(sender) == nil then return end
+  for name, surname in tostring(p[2] or ""):gmatch("([^=;]+)=([^=;]+)") do
+    if #name <= 24 and #surname <= 24 then
+      local short = Ambiguate(name, "short"):lower()
+      queued[short] = true -- someone else shared it: no need to share it again
+      ns.LearnSurname(name, surname)
+    end
+  end
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end)
 
 -- A player's surname, if known.
 function ns.Surname(name)
@@ -76,9 +115,17 @@ local function learnUnit(unit)
   local ok, isPlayer = pcall(UnitIsPlayer, unit)
   if not ok or not ns.Usable(isPlayer) then return end
   local ok2, name, surname = pcall(UnitName, unit)
-  if ok2 then ns.LearnSurname(name, surname) end
+  if ok2 and ns.LearnSurname(name, surname) then share(Ambiguate(name, "short"), surname) end
 end
+-- Learn the surname of the player on a unit (target, focus, a name plate...).
+ns.LearnSurnameFromUnit = learnUnit
 
 ns.OnEvent("PLAYER_TARGET_CHANGED", function() learnUnit("target") end)
 ns.OnEvent("UPDATE_MOUSEOVER_UNIT", function() learnUnit("mouseover") end)
 ns.OnEvent("NAME_PLATE_UNIT_ADDED", function(unit) if unit then learnUnit(unit) end end)
+ns.OnEvent("PLAYER_FOCUS_CHANGED", function() learnUnit("focus") end)
+
+-- From a kill or death message: the other player's surname, as the sender saw it.
+function ns.LearnSurnameFrom(name, surname)
+  if type(surname) == "string" and surname ~= "" and #surname <= 24 then ns.LearnSurname(name, surname) end
+end

@@ -150,7 +150,7 @@ local function report(e)
     end
     if ns.db.debug then ns.Say(("Kill check: you killed %s. Sent to the guild."):format(e.name)) end
     ns.Send("K", kind, e.name, zone, stamp, ("%.1f"):format(gap), e.level or "", "1",
-      ns.EnemyGuild and ns.EnemyGuild(e.name) or "")
+      ns.EnemyGuild and ns.EnemyGuild(e.name) or "", ns.Surname(e.name) or "")
   end)
 end
 
@@ -158,6 +158,7 @@ end
 local function markAttack(unit)
   local name, isPlayer = ns.UnitInfo(unit)
   if name and isPlayer then
+    if ns.LearnSurnameFromUnit then ns.LearnSurnameFromUnit(unit) end
     local ok, level = pcall(UnitLevel, unit)
     level = ok and tonumber(ns.Usable(level)) or nil
     local k = key(name)
@@ -226,6 +227,7 @@ local function scan()
       if dead then
         local e = engaged[k]
         if e and GetTime() - e.time <= ENGAGE_WINDOW then
+          if ns.LearnSurnameFromUnit then ns.LearnSurnameFromUnit(unit) end
           engaged[k] = nil
           report(e)
         end
@@ -714,6 +716,7 @@ ns.OnMessage("K", function(parts, sender)
   local k = key(victim)
   local who = Ambiguate(sender, "short")
   local vg = parts[9] ~= "" and parts[9] or nil -- the victim's guild, from 3.7
+  if ns.LearnSurnameFrom then ns.LearnSurnameFrom(victim, parts[10]) end -- the victim's surname, from 5.6.1
   if vg and ns.NoteEnemyGuild then ns.NoteEnemyGuild(victim, vg, stamp) end
   if ns.IsMe(sender) then ns.lastOwnKillHeard = { victim = victim, at = GetServerTime() } end
   local thisReport = { killers = { who }, gaps = { [who] = gap }, level = level, honor = honor }

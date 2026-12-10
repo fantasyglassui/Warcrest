@@ -113,7 +113,10 @@ end
 
 local function note(unit)
   local name, isPlayer = unitInfo(unit)
-  if name and isPlayer then lastHostile.name, lastHostile.time = name, GetTime() end
+  if name and isPlayer then
+    lastHostile.name, lastHostile.time = name, GetTime()
+    if ns.LearnSurnameFromUnit then ns.LearnSurnameFromUnit(unit) end
+  end
 end
 
 -- The units around you: target, focus, (mouseover,) and every nameplate.
@@ -273,7 +276,7 @@ ns.OnEvent("PLAYER_DEAD", function()
   C_Timer.After(0.5, function()
     ns.Send("D2", kind, sub or "", zone, killer or "", UnitLevel("player") or 0,
       mapID or "", x and ("%.4f"):format(x) or "", y and ("%.4f"):format(y) or "", GetServerTime(),
-      killer and ns.EnemyGuild and ns.EnemyGuild(killer) or "")
+      killer and ns.EnemyGuild and ns.EnemyGuild(killer) or "", killer and ns.Surname(killer) or "")
   end)
 end)
 
@@ -404,6 +407,7 @@ ns.OnMessage("D2", function(parts, sender)
   local kg = parts[11] ~= "" and parts[11] or nil -- the killer's guild, from 3.7
   local t = tonumber(parts[10]) or time()
   if kg and parts[5] and parts[5] ~= "" and ns.NoteEnemyGuild then ns.NoteEnemyGuild(parts[5], kg, t) end
+  if parts[5] and parts[5] ~= "" and ns.LearnSurnameFrom then ns.LearnSurnameFrom(parts[5], parts[12]) end -- from 5.6.1
   record({
     t = t, who = Ambiguate(sender, "short"), kind = kind, sub = parts[3] or "",
     zone = parts[4] or "Unknown", killer = parts[5] or "", level = tonumber(parts[6]) or 0,
