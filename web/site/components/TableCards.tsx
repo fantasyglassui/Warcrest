@@ -6,7 +6,7 @@ import { useEffect } from "react";
 function label(root: ParentNode) {
   root.querySelectorAll?.("table:not(.no-cards)").forEach((t) => {
     const heads = [...t.querySelectorAll(":scope > thead th")].map((th) => (th.textContent || "").trim());
-    if (heads.length < 3) return; // two columns read fine as they are
+    if (heads.length < 4) return; // up to three columns fit a phone as they are
     t.classList.add("auto-cards");
     t.querySelectorAll(":scope > tbody > tr").forEach((tr) => {
       [...tr.children].forEach((td, i) => {
