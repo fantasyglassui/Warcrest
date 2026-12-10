@@ -100,9 +100,6 @@ local function Refresh()
   local kills, period, fromT, toT = shownKills()
   local deaths = ns.PvPDeathCounts(fromT, toT)
   P.clear:SetShown(ns.IsGuildMaster()) -- only the Guild Master can clear logs
-  for i, o in ipairs(P.names.options) do
-    if o[1] == ns.PvPFullNames() then P.names.index, P.names.value = i, o[1]; P.names:SetText(o[2]) end
-  end
   local open = ns.HelpCalls()[1]
   P.sos:SetText(ns.T(ns.MyHelpCall() and "Your call" or (open and not ns.IsMe(open.who) and "I'm coming" or "Call for help")))
   -- The zone picker: every zone with kills in the period (and the one picked, even if empty now).
@@ -587,14 +584,6 @@ local function BuildHeader(bar)
     elseif open and not ns.IsMe(open.who) then ns.AnswerHelpCall(open.id)
     else ns.CallForHelp() end
   end)
-  -- First names only, or first name and surname.
-  P.names = UI.Cycle(bar, 130, { { false, "First names" }, { true, "Full names" } }, function(v)
-    ns.db.pvpFullNames = v and true or false
-    ns.RefreshPanel()
-  end)
-  P.names:SetHeight(26)
-  P.names:SetPoint("RIGHT", P.sos, "LEFT", -10, 0)
-  UI.Tooltip(P.names, "Names", "Show first names only, or first name and surname (Sathryus Wraithblade), here and in PvP alerts.")
   UI.Tooltip(P.sos, "Call for help", function()
     local open = ns.HelpCalls()[1]
     if open and not ns.IsMe(open.who) then return ns.DescribeHelpCall(open) .. ". " .. ns.T("Click to say you're on the way.") end

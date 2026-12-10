@@ -110,6 +110,7 @@ local function RefreshGeneral()
   P.scaleSlider:SetQuietly(pct)
   P.scaleValue:SetText(pct .. "%")
   P.pins:SetChecked(db.mapPins)
+  P.fullNames:SetChecked(ns.PvPFullNames())
   P.pinSlider:SetQuietly(db.pinHours)
   P.pinValue:SetText(formatHours(db.pinHours))
   UI.SetEnabled(P.pinSlider, db.mapPins)
@@ -445,23 +446,26 @@ local function BuildGeneral(page)
   UI.Tooltip(reset, "Reset size and position", "Puts the window back to its normal size, in the middle of the screen.")
 
   -- Commands
-  local h = UI.Box(f, x2, -144, COL_W, 196, "Good to know")
+  local h = UI.Box(f, x2, -144, COL_W, 136, "Good to know")
+  -- Names in PvP: first names only, or first name and surname.
+  local pv = UI.Box(f, x2, -294, COL_W, 66, "PvP")
+  P.fullNames = UI.Check(pv, "Show surnames (Sathryus Wraithblade)", 10, -36)
+  P.fullNames:SetScript("OnClick", function(self)
+    ns.db.pvpFullNames = self:GetChecked() and true or false
+    ns.RefreshPanel()
+  end)
+  UI.Tooltip(P.fullNames, "Surnames", "Shows first name and surname on the PvP page and in PvP alerts, for players whose surname Warcrest knows (it learns them from players you target or mouse over). Off: first names only.")
   -- Buddies for new members
-  local bd = UI.Box(f, x2, -354, COL_W, 96, "Buddies")
+  local bd = UI.Box(f, x2, -374, COL_W, 76, "Buddies")
   P.buddy = UI.Check(bd, "I'll be a buddy for new members", 10, -36)
   P.buddy:SetScript("OnClick", function(self) ns.SetBuddyVolunteer(self:GetChecked() and true or false) end)
   UI.Tooltip(P.buddy, "Buddies", "When someone new joins, volunteers who play at similar times are asked on Home to look after them for two weeks. Grouped time together earns twice the guild rep.")
   local bhint = UI.Label(bd, "Asked on Home when someone new joins.", "MutedSmall")
-  bhint:SetPoint("TOPLEFT", 14, -66)
+  bhint:SetPoint("TOPLEFT", 14, -60)
   bhint:SetWidth(inner)
   local tips = UI.Label(h, "/warcrest card Name opens a guild member's player card, and /warcrest profile "
     .. "your own profile. /warcrest check explains an achievement that hasn't shown up, and /warcrest updates "
     .. "shows what's new. /warcrest help lists every command in chat.", "Small")
-  local titles = UI.Label(h, "Your title is chosen in Achievements, at the top right. Everyone's profiles "
-    .. "are in Guild > Profiles.", "Small")
-  titles:SetPoint("TOPLEFT", tips, "BOTTOMLEFT", 0, -12)
-  titles:SetWidth(inner)
-  titles:SetSpacing(3)
   tips:SetPoint("TOPLEFT", 14, -38)
   tips:SetWidth(inner)
   tips:SetSpacing(3)

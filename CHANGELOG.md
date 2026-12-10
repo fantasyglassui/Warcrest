@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.6.1 (not released yet)
+- **Surnames in PvP** moved off the PvP page into **Settings > General > PvP**, as a checkbox: "Show surnames". It shows first name and surname for players whose surname Warcrest has learned (from players you target or mouse over).
+- **Warcrest Companion:** the uploader is now a proper app for Windows, Mac and Linux instead of a PowerShell or Terminal script. Paste your guild's upload key, and it finds your WoW folder, waits by the clock and uploads whenever you log out. Download it from your guild's Upload page.
+
 ## 5.6.0
 - **Guild bank:** Guild > **Bank** (or `/wc bank`).
   - **In the bank:** what's in each tab and the guild's gold, from anywhere. It updates whenever a guildmate with Warcrest opens the guild bank. Tabs only officers have looked in are shown to officers only, until a member looks in them too; officers can also set who sees each tab.
