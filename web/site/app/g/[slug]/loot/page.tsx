@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { guildFor, atLeast } from "@/lib/auth";
+import { guildFor, atLeast, latestExport } from "@/lib/auth";
+import { itemUrl } from "@/lib/format";
 import { admin } from "@/lib/supabase/admin";
 import { addAward, deleteAward, importRclc, saveLootSettings } from "../loot-actions";
 
@@ -13,8 +14,17 @@ export default async function Loot({ params, searchParams }: { params: Promise<{
   const q = (sp.q ?? "").trim();
   let query = admin().from("loot_history").select("*").eq("guild_id", guild.id).order("awarded_at", { ascending: false }).limit(300);
   if (q) query = query.or(`character.ilike.%${q.replace(/[%,()]/g, "")}%,item.ilike.%${q.replace(/[%,()]/g, "")}%`);
-  const { data } = await query;
-  const list = (data ?? []) as Award[];
+  const [{ data }, ex] = await Promise.all([query, latestExport(guild)]);
+  // Items won in game (DKP auctions, rolls, council), from the add-on's latest upload.
+  const qq = q.toLowerCase();
+  const fromGame: Award[] = (ex?.data.loot ?? [])
+    .filter((l) => !qq || l.name.toLowerCase().includes(qq) || l.item.toLowerCase().includes(qq))
+    .map((l, i) => ({ id: -1 - i, character: l.name, item: l.item, item_id: l.id ?? null, boss: l.raid ?? "",
+      response: l.how === "roll" ? "Free roll" : l.how === "council" ? "Council" : `${l.dkp} DKP`, note: "", source: "addon",
+      awarded_at: new Date(l.t * 1000).toISOString() }));
+  const seen = new Set(fromGame.map((a) => `${a.character.toLowerCase()}|${a.item.toLowerCase()}|${a.awarded_at.slice(0, 10)}`));
+  const list = [...((data ?? []) as Award[]).filter((a) => !seen.has(`${a.character.toLowerCase()}|${a.item.toLowerCase()}|${a.awarded_at.slice(0, 10)}`)), ...fromGame]
+    .sort((a, b) => b.awarded_at.localeCompare(a.awarded_at)).slice(0, 400);
   const counts = new Map<string, number>();
   for (const a of list) counts.set(a.character, (counts.get(a.character) ?? 0) + 1);
   return (
@@ -36,10 +46,10 @@ export default async function Loot({ params, searchParams }: { params: Promise<{
             <tr key={a.id}>
               <td className="muted small">{new Date(a.awarded_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "2-digit", timeZone: guild.timezone || "America/New_York" })}</td>
               <td><b>{a.character}</b> <span className="faint small">{counts.get(a.character)}</span></td>
-              <td>{a.item_id ? <a href={`https://www.wowhead.com/classic/item=${a.item_id}`} target="_blank" rel="noopener noreferrer">{a.item}</a> : a.item}</td>
+              <td>{a.item_id ? <a href={itemUrl(a.item_id)} target="_blank" rel="noopener noreferrer">{a.item}</a> : a.item}</td>
               <td className="muted small">{a.boss}</td>
-              <td className="small">{a.response}{a.source === "rclc" ? <span className="faint"> · RCLC</span> : a.source === "council" ? <span className="faint"> · council</span> : null}</td>
-              <td className="num">{officer && <form action={deleteAward}><input type="hidden" name="slug" value={slug} /><input type="hidden" name="id" value={a.id} /><button className="btn small">×</button></form>}</td>
+              <td className="small">{a.response}{a.source === "rclc" ? <span className="faint"> · RCLC</span> : a.source === "council" ? <span className="faint"> · council</span> : a.source === "addon" ? <span className="faint"> · in game</span> : null}</td>
+              <td className="num">{officer && a.id > 0 && <form action={deleteAward}><input type="hidden" name="slug" value={slug} /><input type="hidden" name="id" value={a.id} /><button className="btn small">×</button></form>}</td>
             </tr>))}</tbody>
         </table>
         {list.length === 0 && <p className="muted" style={{ padding: 14 }}>No loot recorded{q ? " for that search" : " yet"}.</p>}

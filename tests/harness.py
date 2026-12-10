@@ -187,6 +187,10 @@ class Guild:
                     ok = True
                 elif channel == "RAID":
                     ok = c.in_raid and self.clients[who].in_raid
+                elif channel == "OFFICER":
+                    # Officers' chat: those whose rank can hear it (ranks 0 and 1 here).
+                    rank = next((m[1] for m in self.members if m[0] == c.name), 9)
+                    ok = rank <= 1 and c.name != who
                 elif channel == "WHISPER":
                     if target is not None and " " in target:
                         if c.name == who:

@@ -54,3 +54,17 @@ test("reads attendance, soft reserves and lockouts (add-on 5.5.2), and older exp
   assert.equal(old.lockouts, undefined);
   assert.equal(old.raids[0].reserves, undefined);
 });
+
+test("reads loot won and the guild bank (add-on 5.6.0)", () => {
+  const e = decodeExport(code({ v: 1, guild: "G", by: "Bob",
+    loot: [{ t: 9, name: "Bob", item: "Leggings of Transcendence", id: 16922, dkp: 40, how: "dkp" }, { name: "x" }, { t: 1, name: "Cara", item: "Ring", how: "magic" }],
+    bank: { money: 5000000, tabs: [{ i: 1, name: "Mats", t: 3, items: [{ id: 14047, n: 20, name: "Runecloth" }, { id: 0, n: 1 }] }],
+      requests: [{ by: "Bob", item: 14047, name: "Runecloth", n: 5, t: 4 }, { by: "", item: 1 }] } }));
+  assert.equal(e.loot?.length, 2);
+  assert.equal(e.loot?.[0].dkp, 40);
+  assert.equal(e.loot?.[1].how, "dkp");
+  assert.equal(e.bank?.money, 5000000);
+  assert.deepEqual(e.bank?.tabs[0].items, [{ id: 14047, n: 20, name: "Runecloth" }]);
+  assert.equal(e.bank?.requests.length, 1);
+  assert.equal(decodeExport(code({ v: 1, guild: "G" })).bank, undefined);
+});

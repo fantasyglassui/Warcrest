@@ -3512,3 +3512,64 @@
 3512	Fehler behoben: „Kein Spieler namens ... spielt gerade“ nachdem sich ein Gildenmitglied ausgeloggt hat.
 3513	Website-Export
 3514	Ein Code mit Mitgliederliste, DKP, Schlachtzügen, Teilnahme, IDs und PvP der Gilde, zum Einfügen auf der Upload-Seite von www.warcrest-addon.com. Dasselbe wie /wc export. Warcrest selbst geht nie online.
+3515	Ausgegeben
+3516	Darum hast du schon gebeten.
+3517	Gildenbank: %s
+3518	%s bittet die Gildenbank um %s. Siehe Gilde > Bank > Anfragen.
+3519	Gildenbank
+3520	Deine Anfrage an die Gildenbank für %s wurde ausgegeben%s. Sieh in deine Post.
+3521	Deine Anfrage an die Gildenbank für %s wurde abgelehnt.
+3522	%s eingelagert
+3523	%s entnommen
+3524	%s verschoben
+3525	Für %s repariert
+3526	Fach für %s gekauft
+3527	%s eingezahlt
+3528	%s abgehoben
+3529	Fach %d
+3530	Alle Fächer
+3531	In der Bank
+3532	Anfragen
+3533	Protokoll
+3534	Bank
+3535	ANZAHL
+3536	FACH
+3537	ANGEFRAGT VON
+3538	WAS
+3539	Gegenstände suchen
+3540	Noch keine Fächer gesehen
+3541	Sichtbar: automatisch
+3542	Sichtbar: Offiziere
+3543	Sichtbar: alle
+3544	Wer dieses Fach sieht
+3545	Wem Warcrest dieses Fach zeigt. Automatisch: allen, sobald ein Gildenmitglied, das kein Offizier ist, hineingeschaut hat, sonst nur Offizieren. Wer etwas herausnehmen darf, bestimmen weiterhin die Rangrechte im Spiel.
+3546	Klicke, um darum zu bitten.
+3547	Wofür (optional)
+3548	Anfragen
+3549	Bei der Gildenbank um %s gebeten. Offiziere sehen es unter Anfragen.
+3550	In der Bank: %d
+3551	Hat %d DKP gekostet
+3552	Ausgeben
+3553	DKP-Kosten beim Ausgeben
+3554	Gib es selbst aus der Bank (per Post oder Handel), dann klicke auf Ausgeben.
+3555	Personen oder Gegenstände suchen
+3556	%d Gegenstände eingelagert, %d entnommen.
+3557	Gold: %s
+3558	Die Gildenbank um %s bitten
+3559	%d in der Bank
+3560	Gildengold: %s
+3561	Zuletzt angesehen %s von %s
+3562	Öffne die Gildenbank mit Warcrest, um das zu aktualisieren.
+3563	So etwas ist nicht in der Bank.
+3564	Noch nichts gesehen. Sobald ein Gildenmitglied mit Warcrest die Gildenbank öffnet, erscheinen ihre Fächer hier.
+3565	Keine Anfragen. Gildenmitglieder bitten unter In der Bank um Gegenstände.
+3566	Du hast um nichts gebeten. Wähle unter In der Bank einen Gegenstand, um darum zu bitten.
+3567	Das Bankprotokoll ist für Offiziere. Im Spiel zeigt der Reiter Protokoll der Gildenbank, was dein Rang sehen darf.
+3568	So etwas ist nicht im Protokoll.
+3569	Noch nichts gespeichert. Warcrest speichert das Bankprotokoll jedes Mal, wenn ein Offizier die Gildenbank öffnet.
+3570	%d Zeilen gespeichert. Das Spiel zeigt nur die letzten 25 je Fach; Warcrest speichert alle, jedes Mal, wenn ein Offizier die Bank öffnet. Fahre über einen Namen für seine Summen.
+3571	1 Fach
+3572	%d Fächer
+3573	1 Anfrage offen
+3574	%d Anfragen offen
+3575	was in der Gildenbank ist, und um einen Gegenstand bitten

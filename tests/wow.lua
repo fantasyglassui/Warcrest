@@ -567,3 +567,42 @@ function RequestRaidInfo() C_Timer.After(0.5, function() fire("UPDATE_INSTANCE_I
 lootSlots = {}
 function GetNumLootItems() return #lootSlots end
 function GetLootSlotLink(slot) return lootSlots[slot] end
+
+-- The guild bank: guildBank.tabs[i] = { name, icon, viewable, slots = { [slot] = { id, count } },
+-- log = { { type, name, itemID, count, tab1, tab2, hoursAgo } } }; guildBank.moneyLog = { { type, name, amount, hoursAgo } }
+guildBank = { money = 0, tabs = {}, moneyLog = {} }
+MAX_GUILDBANK_TABS = 8
+local function bankLink(id)
+  if not id then return nil end
+  return "|cffffffff|Hitem:" .. id .. "::::::::60:::::|h[" .. (itemNames[id] or ("Item " .. id)) .. "]|h|r"
+end
+function GetNumGuildBankTabs() return #guildBank.tabs end
+function GetGuildBankTabInfo(i)
+  local t = guildBank.tabs[i]
+  if not t then return nil end
+  return t.name, t.icon or 134400, t.viewable ~= false, true, 0, 0, false
+end
+function QueryGuildBankTab() end
+function QueryGuildBankLog() end
+function GetGuildBankItemLink(i, slot)
+  local s = guildBank.tabs[i] and guildBank.tabs[i].slots and guildBank.tabs[i].slots[slot]
+  return s and bankLink(s[1])
+end
+function GetGuildBankItemInfo(i, slot)
+  local s = guildBank.tabs[i] and guildBank.tabs[i].slots and guildBank.tabs[i].slots[slot]
+  if not s then return nil, 0 end
+  return 134400, s[2] or 1, false, false, 1
+end
+function GetGuildBankMoney() return guildBank.money end
+function GetNumGuildBankTransactions(i) return #((guildBank.tabs[i] or {}).log or {}) end
+function GetGuildBankTransaction(i, n)
+  local l = guildBank.tabs[i].log[n]
+  local h = l[7] or 0
+  return l[1], l[2], bankLink(l[3]), l[4], l[5], l[6], 0, 0, math.floor(h / 24), h % 24
+end
+function GetNumGuildBankMoneyTransactions() return #guildBank.moneyLog end
+function GetGuildBankMoneyTransaction(n)
+  local l = guildBank.moneyLog[n]
+  local h = l[4] or 0
+  return l[1], l[2], l[3], 0, 0, math.floor(h / 24), h % 24
+end

@@ -3512,3 +3512,64 @@
 3512	Correction : lignes « Aucun joueur nommé ... ne joue actuellement » après la déconnexion d'un membre.
 3513	Export pour le site
 3514	Un code avec la liste, les DKP, les raids, la présence, les verrouillages et le JcJ de la guilde, à coller sur la page Upload de www.warcrest-addon.com. Comme /wc export. Warcrest ne va jamais en ligne lui-même.
+3515	Donné
+3516	Vous l'avez déjà demandé.
+3517	Banque de guilde : %s
+3518	%s demande %s à la banque de guilde. Voir Guilde > Banque > Demandes.
+3519	Banque de guilde
+3520	Votre demande de %s à la banque de guilde a été donnée%s. Regardez votre courrier.
+3521	Votre demande de %s à la banque de guilde a été refusée.
+3522	A déposé %s
+3523	A retiré %s
+3524	A déplacé %s
+3525	Réparations pour %s
+3526	A acheté un onglet pour %s
+3527	A versé %s
+3528	A retiré %s
+3529	Onglet %d
+3530	Tous les onglets
+3531	Dans la banque
+3532	Demandes
+3533	Journal
+3534	Banque
+3535	QUANTITÉ
+3536	ONGLET
+3537	DEMANDÉ PAR
+3538	QUOI
+3539	Chercher un objet
+3540	Aucun onglet vu
+3541	Visible : automatique
+3542	Visible : officiers
+3543	Visible : tout le monde
+3544	Qui voit cet onglet
+3545	À qui Warcrest montre cet onglet. Automatique : à tout le monde dès qu'un membre qui n'est pas officier l'a ouvert, sinon aux officiers seulement. Ce sont toujours les droits des rangs dans le jeu qui décident qui peut retirer des objets.
+3546	Cliquez pour le demander.
+3547	Pour quoi faire (facultatif)
+3548	Demander
+3549	%s demandé à la banque de guilde. Les officiers le verront dans Demandes.
+3550	Dans la banque : %d
+3551	A coûté %d DKP
+3552	Donner
+3553	DKP retirés en cliquant sur Donner
+3554	Sortez-le vous-même de la banque (par courrier ou échange), puis cliquez sur Donner.
+3555	Chercher un joueur ou un objet
+3556	A déposé %d objets, en a retiré %d.
+3557	Or : %s
+3558	Demander %s à la banque de guilde
+3559	%d dans la banque
+3560	Or de la guilde : %s
+3561	Vue pour la dernière fois %s par %s
+3562	Ouvrez la banque de guilde avec Warcrest pour mettre ceci à jour.
+3563	Rien de tel dans la banque.
+3564	Rien vu pour l'instant. Quand un membre avec Warcrest ouvre la banque de guilde, ses onglets s'affichent ici.
+3565	Aucune demande. Les membres demandent des objets depuis Dans la banque.
+3566	Vous n'avez rien demandé. Choisissez un objet dans Dans la banque pour le demander.
+3567	Le journal de la banque est réservé aux officiers. Dans le jeu, l'onglet Journal de la banque de guilde montre ce que votre rang peut voir.
+3568	Rien de tel dans le journal.
+3569	Rien de gardé pour l'instant. Warcrest garde le journal de la banque chaque fois qu'un officier ouvre la banque de guilde.
+3570	%d lignes gardées. Le jeu ne montre que les 25 dernières de chaque onglet ; Warcrest les garde toutes, chaque fois qu'un officier ouvre la banque. Survolez un nom pour ses totaux.
+3571	1 onglet
+3572	%d onglets
+3573	1 demande en attente
+3574	%d demandes en attente
+3575	ce qu'il y a dans la banque de guilde, et demander un objet

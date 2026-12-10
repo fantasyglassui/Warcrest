@@ -3512,3 +3512,64 @@
 3512	Corregido: líneas "No hay ningún jugador llamado ... conectado" tras desconectarse un miembro.
 3513	Exportar a la web
 3514	Un código con la lista, los DKP, las bandas, la asistencia, los bloqueos y el JcJ de la hermandad, para pegarlo en la página Upload de www.warcrest-addon.com. Lo mismo que /wc export. Warcrest nunca se conecta a internet por sí mismo.
+3515	Entregado
+3516	Ya lo has pedido.
+3517	Banco de la hermandad: %s
+3518	%s pide %s al banco de la hermandad. Mira Hermandad > Banco > Peticiones.
+3519	Banco de la hermandad
+3520	Tu petición de %s al banco de la hermandad se ha entregado%s. Mira tu correo.
+3521	Tu petición de %s al banco de la hermandad se ha rechazado.
+3522	Depositó %s
+3523	Retiró %s
+3524	Movió %s
+3525	Reparó por %s
+3526	Compró una pestaña por %s
+3527	Ingresó %s
+3528	Sacó %s
+3529	Pestaña %d
+3530	Todas las pestañas
+3531	En el banco
+3532	Peticiones
+3533	Registro
+3534	Banco
+3535	CANTIDAD
+3536	PESTAÑA
+3537	PEDIDO POR
+3538	QUÉ
+3539	Buscar objetos
+3540	Aún no se ha visto ninguna pestaña
+3541	Visible: automático
+3542	Visible: oficiales
+3543	Visible: todos
+3544	Quién ve esta pestaña
+3545	A quién le muestra Warcrest esta pestaña. Automático: a todos en cuanto un miembro que no es oficial la ha mirado; si no, solo a los oficiales. Quién puede sacar cosas lo siguen decidiendo los permisos de rango del juego.
+3546	Haz clic para pedirlo.
+3547	Para qué (opcional)
+3548	Pedirlo
+3549	Has pedido %s al banco de la hermandad. Los oficiales lo verán en Peticiones.
+3550	En el banco: %d
+3551	Costó %d DKP
+3552	Entregar
+3553	DKP que cuesta al pulsar Entregar
+3554	Sácalo tú del banco (por correo o comercio) y pulsa Entregar.
+3555	Buscar personas u objetos
+3556	Ha depositado %d objetos y sacado %d.
+3557	Oro: %s
+3558	Pedir %s al banco de la hermandad
+3559	%d en el banco
+3560	Oro de la hermandad: %s
+3561	Visto por última vez %s por %s
+3562	Abre el banco de la hermandad con Warcrest para ponerlo al día.
+3563	No hay nada así en el banco.
+3564	Aún no se ha visto nada. Cuando un miembro con Warcrest abra el banco de la hermandad, sus pestañas aparecerán aquí.
+3565	No hay peticiones. Los miembros piden objetos desde En el banco.
+3566	No has pedido nada. Elige un objeto en En el banco para pedirlo.
+3567	El registro del banco es para los oficiales. En el juego, la pestaña Registro del banco de la hermandad muestra lo que tu rango puede ver.
+3568	No hay nada así en el registro.
+3569	Aún no se ha guardado nada. Warcrest guarda el registro del banco cada vez que un oficial abre el banco de la hermandad.
+3570	%d líneas guardadas. El juego solo muestra las 25 últimas de cada pestaña; Warcrest las guarda todas cada vez que un oficial abre el banco. Pasa el ratón por un nombre para ver sus totales.
+3571	1 pestaña
+3572	%d pestañas
+3573	1 petición pendiente
+3574	%d peticiones pendientes
+3575	qué hay en el banco de la hermandad, y pedir un objeto

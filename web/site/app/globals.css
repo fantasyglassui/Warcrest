@@ -215,3 +215,4 @@ details.chip summary { cursor: pointer; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%;
   display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 1px solid var(--edge); color: var(--muted); }
 .steps li.done::before { content: "✓"; background: var(--good, #6fd08c); border-color: transparent; color: #07090d; }
+.loot-icon { display: inline-block; width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--edge); background: #0a0e15 center / cover; vertical-align: middle; }

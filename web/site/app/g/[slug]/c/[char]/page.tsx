@@ -7,16 +7,19 @@ import { characterProfile, type Character } from "@/lib/characters";
 import Name from "@/components/Name";
 import PaperDoll from "@/components/PaperDoll";
 import { picturesFor, iconsFor } from "@/lib/armory";
+import LootWon from "@/components/LootWon";
+import { lootFor } from "@/lib/lootWon";
 
 export default async function CharacterPage({ params }: { params: Promise<{ slug: string; char: string }> }) {
   const { slug, char } = await params;
   const { guild } = await guildFor(slug);
   const cslug = characterSlug(decodeURIComponent(char));
   const first = cslug.split("-")[0];
-  const [prof, ex, { data: known }] = await Promise.all([
+  const [prof, ex, { data: known }, { data: hist }] = await Promise.all([
     characterProfile(guild.region, cslug),
     latestExport(guild),
     admin().from("characters").select("*").eq("region", guild.region).eq("slug", cslug).maybeSingle<Character>(),
+    admin().from("loot_history").select("character, item, item_id, boss, response, source, awarded_at").eq("guild_id", guild.id).ilike("character", first).limit(200),
   ]);
   const s = prof?.summary ?? null;
   const gear = prof?.equipment?.equipped_items ?? [];
@@ -27,6 +30,8 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
   const member = ex?.data.roster.find((m) => characterSlug(m.surname ? `${m.name}-${m.surname}` : m.name) === cslug)
     ?? ex?.data.roster.find((m) => m.name.toLowerCase() === first && !m.surname);
   const short = member?.name ?? displayName(first);
+  const won = lootFor(short, hist ?? [], ex?.data.loot ?? []);
+  const lootIcons = await iconsFor(won.slice(0, 60).map((r) => r.itemId ?? 0).filter((id) => id > 0));
   const kills = ex ? ex.data.kills.filter((k) => k.killingBlow === short) : [];
   const deaths = ex ? ex.data.deaths.filter((d) => d.who === short && d.kind === "pvp") : [];
   const achievements = ex ? ex.data.achievements.filter((a) => a.name === short).slice(-10).reverse() : [];
@@ -60,6 +65,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ slug
           {gear.length ? null : s ? "No gear on Blizzard's armory. " : "Blizzard's armory has nothing for this character (it shows characters from level 10). "}
           {prof?.fetched_at ? `From Blizzard ${ago(prof.fetched_at)}. ` : ""}Hover an item for its details.
         </p>
+        <LootWon rows={won} icons={lootIcons} timezone={guild.timezone} />
       </div>
       <div className="grid cols-2">
         <>

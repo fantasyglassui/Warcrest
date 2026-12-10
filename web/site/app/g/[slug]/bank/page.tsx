@@ -1,16 +1,26 @@
-import { guildFor, atLeast } from "@/lib/auth";
+import { guildFor, atLeast, latestExport } from "@/lib/auth";
+import { iconsFor } from "@/lib/armory";
+import { gold, itemUrl, when } from "@/lib/format";
 import { admin } from "@/lib/supabase/admin";
 import { bankRequest, bankDecide, loanPayment, cancelBankRequest } from "../../../community-actions";
 
 type Req = { id: number; user_id: string | null; character: string; kind: string; item: string; qty: number; gold: number; repaid: number; due: string | null; reason: string; status: string; created_at: string };
 const STATUS_PILL: Record<string, string> = { pending: "tentative", approved: "accept", given: "accept", repaid: "accept", declined: "decline" };
 
-export default async function Bank({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function Bank({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ ok?: string; error?: string; item?: string; q?: string }> }) {
   const { slug } = await params;
   const sp = await searchParams;
   const { guild, role, user } = await guildFor(slug);
   const officer = role ? atLeast(role, "officer") : false;
-  const { data } = await admin().from("bank_requests").select("*").eq("guild_id", guild.id).order("created_at", { ascending: false }).limit(200);
+  const [{ data }, ex] = await Promise.all([
+    admin().from("bank_requests").select("*").eq("guild_id", guild.id).order("created_at", { ascending: false }).limit(200),
+    role ? latestExport(guild) : Promise.resolve(null),
+  ]);
+  // What's in the bank, from the add-on (members only: the tabs everyone in the guild can see in game).
+  const bank = ex?.data.bank;
+  const q = (sp.q ?? "").trim().toLowerCase();
+  const tabs = (bank?.tabs ?? []).map((t) => ({ ...t, items: t.items.filter((it) => !q || it.name.toLowerCase().includes(q)) }));
+  const bankIcons = bank ? await iconsFor(tabs.flatMap((t) => t.items.map((it) => it.id)).slice(0, 400)) : new Map<number, string>();
   const list = (data ?? []) as Req[];
   const mine = list.filter((r) => r.user_id === user?.id);
   const pending = list.filter((r) => r.status === "pending");
@@ -23,14 +33,52 @@ export default async function Bank({ params, searchParams }: { params: Promise<{
       <div className="head"><div><div className="label">Guild</div><h1>Guild bank</h1></div>{officer && <span className="muted">{owed}g out on loan</span>}</div>
       {sp.ok && <p className="notice">{sp.ok}</p>}
       {sp.error && <p className="notice error">{sp.error}</p>}
+      {bank && (
+        <div className="card" style={{ marginBottom: 14 }}>
+          <div className="row" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
+            <h2 style={{ margin: 0 }}>In the bank</h2>
+            <span className="muted small">{bank.money !== undefined ? <>Guild gold <b style={{ color: "var(--accent)" }}>{gold(bank.money)}</b> · </> : null}from the add-on{bank.moneyT ? `, ${when(bank.moneyT)}` : ""}</span>
+          </div>
+          <form className="row" style={{ margin: "10px 0" }}><input name="q" defaultValue={sp.q ?? ""} placeholder="Search the bank" /><button className="btn">Search</button></form>
+          {tabs.length === 0 && <p className="muted small">No tabs in the last upload. In game, open the guild bank with Warcrest, then /wc export.</p>}
+          <div className="grid cols-2">
+            {tabs.map((t) => (
+              <div key={t.i}>
+                <div className="label">{t.name} <span className="faint">· {when(t.t)}</span></div>
+                {t.items.length === 0 && <p className="muted small">{q ? "Nothing like that here." : "Empty."}</p>}
+                <table><tbody>{t.items.map((it) => {
+                  const icon = bankIcons.get(it.id);
+                  return (
+                    <tr key={it.id}>
+                      <td style={{ width: 30 }}>{icon ? <span className="loot-icon" style={{ backgroundImage: `url(${icon})` }} /> : null}</td>
+                      <td><a href={itemUrl(it.id)} target="_blank" rel="noopener noreferrer">{it.name}</a></td>
+                      <td className="num">{it.n}</td>
+                      <td className="num"><a className="btn small" href={`?item=${encodeURIComponent(it.name)}#ask`}>Ask</a></td>
+                    </tr>
+                  );
+                })}</tbody></table>
+              </div>
+            ))}
+          </div>
+          {officer && bank.requests.length > 0 && (
+            <>
+              <h2 style={{ marginTop: 16 }}>Asked for in game ({bank.requests.length})</h2>
+              <p className="muted small">Answer these in game, in Guild &gt; Bank &gt; Requests.</p>
+              <table><tbody>{bank.requests.map((r, i) => (
+                <tr key={i}><td><b>{r.by}</b></td><td>{r.n > 1 ? `${r.n}× ` : ""}<a href={itemUrl(r.item)} target="_blank" rel="noopener noreferrer">{r.name}</a></td><td className="muted small num">{when(r.t)}</td></tr>
+              ))}</tbody></table>
+            </>
+          )}
+        </div>
+      )}
       <div className="grid cols-2" style={{ marginBottom: 14 }}>
         {role && (
-          <div className="card">
+          <div className="card" id="ask">
             <h2>Ask the bank</h2>
             <form action={bankRequest} className="list">
               <input type="hidden" name="slug" value={slug} />
               <select name="kind" defaultValue="item"><option value="item">An item</option><option value="gold">Gold</option><option value="loan">A gold loan (paid back)</option></select>
-              <div className="row" style={{ display: "flex", gap: 8 }}><input name="item" placeholder="Item (for an item)" /><input type="number" name="qty" defaultValue={1} min={1} max={200} style={{ flex: "0 0 80px" }} title="How many" /></div>
+              <div className="row" style={{ display: "flex", gap: 8 }}><input name="item" placeholder="Item (for an item)" defaultValue={sp.item ?? ""} /><input type="number" name="qty" defaultValue={1} min={1} max={200} style={{ flex: "0 0 80px" }} title="How many" /></div>
               <div className="row" style={{ display: "flex", gap: 8 }}><input type="number" name="gold" placeholder="Gold" min={0} /><input type="date" name="due" title="Loans: pay back by" /></div>
               <textarea name="reason" rows={2} placeholder="What it's for" />
               <button className="btn primary">Send request</button>

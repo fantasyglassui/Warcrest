@@ -15,11 +15,17 @@ export type Raid = { id: string; title: string; start: number; notes: string; by
 export type Lockout = { name: string; raid: string; raidName: string; id: number; done: number; total: number; reset: number };
 export type GuildEvent = { id: string; title: string; start: number; type: string; mins: number; notes: string; by: string; going: { name: string; status: string }[] };
 export type Achievement = { t: number; name: string; id: string; achievement: string; title?: string };
+export type LootWon = { t: number; name: string; item: string; id?: number; dkp: number; raid?: string; how: "dkp" | "roll" | "council" };
+export type BankItem = { id: number; n: number; name: string };
+export type BankTab = { i: number; name: string; t: number; items: BankItem[] };
+export type BankRequest = { by: string; item: number; name: string; n: number; t: number };
+export type Bank = { money?: number; moneyT?: number; tabs: BankTab[]; requests: BankRequest[] };
 export type Export = {
   v: number; addon: string; t: number; guild: string; realm: string; by: string;
   roster: Member[]; kills: Kill[]; deaths: Death[]; battles: Battle[]; raids: Raid[]; events: GuildEvent[];
   achievements: Achievement[];
   nights30?: number; lockouts?: Lockout[]; // add-on 5.5.2+
+  loot?: LootWon[]; bank?: Bank;            // add-on 5.6.0+
 };
 
 export const PREFIX = "WCX1:";
@@ -93,6 +99,22 @@ export function decodeExport(code: string): Export {
       name: s(l.name, 40), raid: s(l.raid, 60), raidName: s(l.raidName, 80) || s(l.raid, 60), id: n(l.id),
       done: n(l.done), total: n(l.total), reset: n(l.reset),
     })).filter((l: Lockout) => l.name && l.raid) : undefined,
+    loot: Array.isArray(raw.loot) ? arr(raw.loot).slice(0, 1000).map((l: any) => ({
+      t: n(l.t), name: s(l.name, 40), item: s(l.item, 120), id: n(l.id) || undefined, dkp: n(l.dkp),
+      raid: l.raid ? s(l.raid, 120) : undefined,
+      how: (["dkp", "roll", "council"].includes(l.how) ? l.how : "dkp") as LootWon["how"],
+    })).filter((l: LootWon) => l.name && l.item) : undefined,
+    bank: raw.bank && typeof raw.bank === "object" ? {
+      money: typeof raw.bank.money === "number" ? n(raw.bank.money) : undefined,
+      moneyT: typeof raw.bank.moneyT === "number" ? n(raw.bank.moneyT) : undefined,
+      tabs: arr(raw.bank.tabs).slice(0, 8).map((t: any) => ({
+        i: n(t.i), name: s(t.name, 60), t: n(t.t),
+        items: arr(t.items).slice(0, 400).map((x: any) => ({ id: n(x.id), n: n(x.n), name: s(x.name, 120) })).filter((x: BankItem) => x.id > 0),
+      })),
+      requests: arr(raw.bank.requests).slice(0, 200).map((r: any) => ({
+        by: s(r.by, 40), item: n(r.item), name: s(r.name, 120), n: n(r.n) || 1, t: n(r.t),
+      })).filter((r: BankRequest) => r.by && r.item > 0),
+    } : undefined,
   };
 }
 

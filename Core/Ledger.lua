@@ -21,13 +21,13 @@ local _, ns = ...
 local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, KD = true,
   AT = true, SB = true, DS = true, UN = true, SN = true, SS = true, BO = true, BX = true, BC = true,
   RG = true, AG = true, RC = true, RM = true, WR = true,
-  GG = true, GQ = true, RA = true, QT = true, SX = true }
+  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true }
 -- Member entries that must come straight from the player who made them (or
 -- be passed along by an officer), so nobody can make one in someone else's name.
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
   GE = true, GX = true, GS = true, GT = true, PF = true, AN = true,
   PO = true, PV = true, PC = true, CO = true, CU = true, BP = true, GR = true, HL = true, BU = true, BY = true,
-  TY = true, SR = true }
+  TY = true, SR = true, IR = true, IU = true }
 -- Fields of each kind, in message order.
 local FIELDS = {
   EV = { "title", "start", "notes" },          -- a scheduled raid
@@ -85,10 +85,14 @@ local FIELDS = {
   QT = { "who", "text", "ref" },               -- officer: a guild quote pinned (ref "") or taken down (ref = its id)
   SX = { "ref", "per" },                       -- officer: soft reserve for a raid, "per" reserves each (0: off)
   SR = { "ref", "item", "name", "state" },     -- a soft reserve for a raid: item ID, its name, "on" or "off"
+  GL = { "tab", "lines" },                     -- officer: lines of the guild bank log ("op,who,item,n,hour,occ,to;...")
+  GH = { "tab", "state" },                     -- officer: a bank tab "officers" only, for the "guild", or "" (decided by itself)
+  IR = { "item", "name", "n", "note" },        -- asking the guild bank for an item: item ID, its name, how many
+  IU = { "ref", "status", "dkp" },             -- a bank request "given" (DKP it cost) or "declined" (officer), "cancelled"
 }
 local NUMERIC = { start = true, amount = true, onTime = true, hourly = true, decay = true, boss = true,
   parts = true, size = true, when = true, group = true, mins = true, ilvl = true, level = true, part = true,
-  choice = true, lasts = true, secs = true, from = true, per = true }
+  choice = true, lasts = true, secs = true, from = true, per = true, n = true, dkp = true }
 local CLAIM_WINDOW = 30
 
 local counter = 0

@@ -107,7 +107,7 @@ local SECTIONS = {
   { group = "Guild" },
   { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, badgeTip = onlineTip, items = {
     { tab = "roster", label = "Roster" }, { tab = "profiles", label = "Profiles" },
-    { tab = "crafters", label = "Crafters" }, { tab = "groups", label = "Groups" },
+    { tab = "crafters", label = "Crafters" }, { tab = "bank", label = "Bank" }, { tab = "groups", label = "Groups" },
     { tab = "partners", label = "Levelling" },
     { tab = "addon", label = "Who has Warcrest" } } },
   { id = "events", title = "Events", icon = "events", badge = pollBadge, items = {

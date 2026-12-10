@@ -437,6 +437,31 @@ def demo_guild(guild_name=None, locale=None):
     guild.run(3)
     me.ns.AwardDKP(me.lua.table_from(["Lyra", "Mira"]), 25, "Ragnaros bonus")
     guild.run(3)
+    # The guild bank: what's in it, the log, and a request.
+    bank_items = {14047: "Runecloth", 13444: "Major Mana Potion", 12360: "Arcanite Bar", 13452: "Elixir of the Mongoose",
+                  13457: "Greater Fire Protection Potion", 13510: "Flask of the Titans", 12809: "Guardian Stone"}
+    for c in guild.clients.values():
+        c.run(" ".join('itemNames[%d] = "%s"' % kv for kv in bank_items.items()))
+    me.run("""guildBank.money = 48273150
+      guildBank.tabs = {
+        { name = "Raid consumables", slots = { [1] = { 13444, 20 }, [2] = { 13444, 18 }, [3] = { 13452, 12 },
+            [4] = { 13457, 15 }, [5] = { 13510, 2 } },
+          log = { { "deposit", "Mira", 13444, 20, 1, 1, 30 }, { "withdraw", "Brakk", 13452, 4, 1, 1, 5 },
+                  { "deposit", "Lyra", 13457, 15, 1, 1, 2 } } },
+        { name = "Mats", slots = { [1] = { 14047, 20 }, [2] = { 14047, 20 }, [3] = { 14047, 7 }, [4] = { 12360, 6 },
+            [5] = { 12809, 9 } },
+          log = { { "deposit", "Seren", 14047, 20, 2, 2, 50 }, { "deposit", "Seren", 14047, 20, 2, 2, 50 },
+                  { "withdraw", "Aldric", 12360, 2, 2, 2, 8 } } },
+      }
+      guildBank.moneyLog = { { "deposit", "Lyra", 1500000, 20 }, { "repair", "Brakk", 23450, 4 } }""")
+    me.fire("GUILDBANKFRAME_OPENED")
+    guild.run(8)
+    me.ns.SetBankTab(1, "guild")
+    me.ns.SetBankTab(2, "guild")
+    guild.run(3)
+    guild["Lyra"].ns.RequestBankItem(13510, 1, "Naxx progression night")
+    guild["Brakk"].ns.RequestBankItem(13452, 4, "")
+    guild.run(3)
     # Guild events, with answers.
     now = int(guild.clock)
     pvp = me.ns.CreateGuildEvent("pvp", "Tarren Mill raid", now + 26 * 3600, "Meet at the inn. Bring flasks.", 120)
@@ -541,7 +566,7 @@ if __name__ == "__main__":
         print(rd.render(panel, os.path.join(out, "panel-%s.png" % tab)))
     for tab, view in (("settings", "sounds"), ("settings", "general"), ("settings", "access"), ("achievements", "hunt"), ("achievements", "raid"), ("achievements", "loot"), ("achievements", "social"), ("achievements", "guild"), ("achievements", "titles"),
                       ("raids", "plan"), ("raids", "progress"), ("raids", "lockouts"), ("wanted", "guilds"), ("wanted", "battles"), ("credits", None),
-                      ("events", "polls"), ("officers", "inactive")):
+                      ("events", "polls"), ("officers", "inactive"), ("bank", "items"), ("bank", "requests"), ("bank", "log")):
         me.ns.OpenPanel(tab, view)
         print(rd.render(panel, os.path.join(out, "panel-%s-%s.png" % (tab, view))))
     me.ns.OpenPanel("settings", "alerts")

@@ -2,7 +2,7 @@
   Warcrest
   The Warcrest website: an export code with the guild's roster, DKP, rep,
   titles, raid attendance, raids with their sign-ups and soft reserves, who is
-  saved to which raid, events, PvP kills and deaths, battles and recent
+  saved to which raid, loot won, the guild bank, events, PvP kills and deaths, battles and recent
   achievements, for the site. /wc export shows it to copy and paste
   on the site's Upload page.
 
@@ -22,6 +22,7 @@ local Ambiguate = ns.Ambiguate
 ns.EXPORT_PREFIX = "WCX1:"
 local DAYS_PVP, MAX_KILLS, MAX_DEATHS = 30, 300, 200
 local DAYS_ACH, MAX_ACH = 90, 300
+local MAX_LOOT, MAX_BANK_ITEMS = 300, 300
 
 ------------------------------------------------------------------------
 -- JSON
@@ -242,6 +243,37 @@ local function battles(since)
   return out
 end
 
+-- Items won this DKP season, newest first: for each character's page on the site.
+local function loot()
+  local out = {}
+  for _, l in ipairs(ns.LootHistory and ns.LootHistory() or {}) do
+    if #out >= MAX_LOOT then break end
+    local id = tonumber((ns.ItemID(l.item)))
+    local name = l.item:match("|h%[(.-)%]|h") or l.item:match("%[(.-)%]") or l.item
+    out[#out + 1] = { t = l.t, name = short(l.winner), item = name, id = id, dkp = l.amount, raid = l.raid,
+      how = l.council and "council" or l.roll and "roll" or "dkp" }
+  end
+  return out
+end
+
+-- What's in the guild bank (the tabs everyone can see), the gold and open requests.
+local function bank()
+  if not ns.BankForExport then return nil end
+  local b = ns.BankForExport()
+  if not b.money and #b.tabs == 0 then return nil end
+  local left = MAX_BANK_ITEMS
+  for _, tab in ipairs(b.tabs) do
+    local keep = {}
+    for _, it in ipairs(tab.items) do
+      if left <= 0 then break end
+      keep[#keep + 1] = it
+      left = left - 1
+    end
+    tab.items = keep
+  end
+  return b
+end
+
 -- Everything the site shows, as a table.
 function ns.SiteExportData()
   local now = GetServerTime()
@@ -259,6 +291,8 @@ function ns.SiteExportData()
     raids = raids(),
     events = events(),
     achievements = achievements(now - DAYS_ACH * 86400),
+    loot = loot(),
+    bank = bank(),
   }
 end
 

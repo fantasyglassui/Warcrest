@@ -23,3 +23,14 @@ export function ago(iso: string | number) {
 }
 export const num = (n: number) => Math.round(n).toLocaleString("en-US");
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "guild";
+
+// An item's page on Wowhead's WoW: Forever database.
+export const itemUrl = (id: number) => `https://www.wowhead.com/forever/item=${id}`;
+
+// Copper as "123g 45s" (silver and copper left out when there is gold).
+export function gold(copper: number) {
+  const g = Math.floor(copper / 10000), s = Math.floor(copper / 100) % 100, c = copper % 100;
+  if (g > 0) return `${g.toLocaleString("en-US")}g${s ? ` ${s}s` : ""}`;
+  if (s > 0) return `${s}s${c ? ` ${c}c` : ""}`;
+  return `${c}c`;
+}

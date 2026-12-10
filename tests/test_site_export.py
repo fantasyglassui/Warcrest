@@ -70,3 +70,24 @@ def test_export_has_attendance_reserves_and_lockouts():
     assert by["Bob"]["lastRaid"] >= t
     lk = [l for l in data["lockouts"] if l["name"] == "Bob"][0]
     assert (lk["raid"], lk["id"], lk["done"], lk["total"]) == ("ony", 9001, 1, 1)
+
+
+def test_export_has_loot_won_and_the_guild_bank():
+    guild = Guild([("Alice", 1, "WARRIOR"), ("Bob", 3, "PRIEST"), ("Cara", 3, "MAGE")])
+    alice, bob = guild["Alice"], guild["Bob"]
+    alice.ns.AwardDKP(alice.lua.table_from(["Bob"]), -40,
+                      "Won |cffa335ee|Hitem:16922::::::::60:::::|h[Leggings of Transcendence]|h|r")
+    guild.run(3)
+    bob.run('itemNames[14047] = "Runecloth"')
+    bob.run('guildBank.money = 5000000; guildBank.tabs = { { name = "Mats", slots = { [1] = { 14047, 20 } }, log = {} } }')
+    bob.fire("GUILDBANKFRAME_OPENED")
+    guild.run(8)
+    bob.ns.RequestBankItem(14047, 5, "bags")
+    guild.run(3)
+    data = decode(bob.ns.SiteExportCode())
+    assert data["loot"][0] == {"t": data["loot"][0]["t"], "name": "Bob", "item": "Leggings of Transcendence",
+                               "id": 16922, "dkp": 40, "how": "dkp"}
+    b = data["bank"]
+    assert b["money"] == 5000000
+    assert b["tabs"][0]["name"] == "Mats" and b["tabs"][0]["items"] == [{"id": 14047, "n": 20, "name": "Runecloth"}]
+    assert b["requests"][0]["by"] == "Bob" and b["requests"][0]["n"] == 5

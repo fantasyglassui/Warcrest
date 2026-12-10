@@ -329,7 +329,7 @@ end
 function ns.HandleAddonMessage(prefix, text, channel, sender)
   -- Private messages are only accepted from guild members.
   local member = sender and ns.RankOf and ns.RankOf(sender) ~= nil
-  local trusted = channel == "GUILD" or ((channel == "WHISPER" or channel == "RAID") and member)
+  local trusted = channel == "GUILD" or ((channel == "WHISPER" or channel == "RAID" or channel == "OFFICER") and member)
   if (prefix == ns.PREFIX or prefix == ns.PREFIX_BULK) and trusted and sender and type(text) == "string" and #text <= 255 then
     local parts = { strsplit(ns.SEP, text) }
     local handler = handlers[parts[1]]
@@ -366,7 +366,7 @@ local function deliver(m)
     if ns.RecordIssue then ns.RecordIssue("queued message cancelled after guild change") end
     return true
   end
-  if m.channel == "GUILD" and not IsInGuild() then return true end
+  if (m.channel == "GUILD" or m.channel == "OFFICER") and not IsInGuild() then return true end
   if m.channel == "RAID" and not IsInRaid() then return true end
   if m.channel == "WHISPER" then
     m.target = ns.WhisperName(m.target)
@@ -563,6 +563,12 @@ end
 function ns.Send(...)
   if not IsInGuild() then return end
   enqueue(URGENT[(...)] and 1 or 2, ns.PREFIX, "GUILD", nil, encode(...))
+end
+
+-- Send a message to the guild's officers only (those who can hear officer chat).
+function ns.SendOfficers(...)
+  if not IsInGuild() then return end
+  enqueue(2, ns.PREFIX, "OFFICER", nil, encode(...))
 end
 
 -- How many messages are waiting (for troubleshooting).
@@ -1105,6 +1111,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("events", "polls") end
   elseif msg == "orders" then
     if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end
+  elseif msg == "bank" then
+    if ns.ShowBank then ns.ShowBank("items") end
   elseif msg == "export" then
     if ns.ShowSiteExport then ns.ShowSiteExport() end
   elseif msg == "sos" then

@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.6.0 (not released yet)
+- **Guild bank:** Guild > **Bank** (or `/wc bank`).
+  - **In the bank:** what's in each tab and the guild's gold, from anywhere. It updates whenever a guildmate with Warcrest opens the guild bank. Tabs only officers have looked in are shown to officers only, until a member looks in them too; officers can also set who sees each tab.
+  - **Requests:** pick an item and ask for it, with how many and what it's for. Officers hear about it, then click **Give** (optionally charging DKP) or **Decline**, and you hear back.
+  - **Log (officers):** the game keeps only the last 25 lines of each tab's log. Warcrest keeps every line, each time an officer opens the bank, with each guildmate's totals in and out.
+- **Website:** the export carries the guild bank and the loot won this season.
+  - The site's Guild bank page shows what's in the bank, with an Ask button next to each item. Officers also see requests made in game.
+  - The Loot page includes items won in game.
+  - Each character's page and armory page list the loot they've won.
+  - Item links go to Wowhead's WoW: Forever database.
+
 ## 5.5.2
 - **The website export (`/wc export`) carries more:** raid nights each member came to in the last 30 days (who was really in the raid), each raid's soft reserves, and who is saved to which raid this week. The website's roster shows a **Raids (30 days)** column, and the Discord bot uses them for `/attendance`, `/reserves`, the new `/lockouts`, and a warning on raid posts about sign-ups already saved.
 - **Website export button:** Guild > Roster has a **Website export** button next to Copy roster. It opens the same code as `/wc export`.

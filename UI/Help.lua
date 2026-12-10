@@ -149,6 +149,7 @@ local TOPICS = {
     CMD("/warcrest last", "the last few alerts again, if a banner went by too fast"),
     CMD("/warcrest unmute", "right-click a banner about a guildmate to mute them for today; this brings them back"),
     CMD("/warcrest orders", "your crafting orders"),
+    CMD("/warcrest bank", "what's in the guild bank, and asking for an item"),
     CMD("/warcrest flex", "show your title off to everyone nearby"),
     CMD("/warcrest inactive", "members who haven't logged in lately (officers)"),
     CMD("/warcrest recap", "last week's guild recap"),

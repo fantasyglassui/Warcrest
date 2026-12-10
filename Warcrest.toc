@@ -74,6 +74,7 @@ Guild\Achievements.lua
 Guild\Goals.lua
 Guild\Crafters.lua
 Guild\CraftOrders.lua
+Guild\Bank.lua
 Guild\Attunements.lua
 Guild\Polls.lua
 Guild\WorldBuffs.lua
@@ -126,6 +127,7 @@ UI\Tabs\OfficerLog.lua
 UI\Tabs\Recruit.lua
 UI\Tabs\Profiles.lua
 UI\Tabs\Crafters.lua
+UI\Tabs\Bank.lua
 UI\Tabs\AddonUsers.lua
 UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
