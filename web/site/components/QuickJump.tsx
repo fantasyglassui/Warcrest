@@ -7,7 +7,7 @@ type Hit = { label: string; hint: string; href: string };
 
 // Ctrl+K (or / or the Search button): type a page, a raid or a guildmate, Enter to go.
 export default function QuickJump({ base, officer, raids, people }: {
-  base: string; officer: boolean; raids: { id: string; title: string; starts_at: string }[]; people: string[];
+  base: string; officer: boolean; raids: { id: string; title: string; split?: string; starts_at: string }[]; people: string[];
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -24,7 +24,7 @@ export default function QuickJump({ base, officer, raids, people }: {
     const when = (iso: string) => new Date(iso).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     return [
       ...pages,
-      ...raids.map((r) => ({ label: r.title, hint: `Raid · ${when(r.starts_at)}`, href: `${base}/r/${r.id}` })),
+      ...raids.map((r) => ({ label: r.split ? `${r.title} · ${r.split}` : r.title, hint: `Raid · ${when(r.starts_at)}`, href: `${base}/r/${r.id}` })),
       ...people.map((p) => ({ label: p, hint: "Character", href: `${base}/c/${encodeURIComponent(p.toLowerCase().replace(/\s+/g, "-"))}` })),
     ];
   }, [base, officer, raids, people]);

@@ -13,7 +13,7 @@ export default async function GuildLayout({ children, params }: { children: Reac
   const db = admin();
   const [{ data: me }, { data: raids }, { data: people }] = await Promise.all([
     user ? db.from("guild_members").select("character").eq("guild_id", guild.id).eq("user_id", user.id).maybeSingle<{ character: string }>() : Promise.resolve({ data: null }),
-    db.from("site_raids").select("id, title, starts_at").eq("guild_id", guild.id).gte("starts_at", new Date(Date.now() - 6 * 3600e3).toISOString()).order("starts_at").limit(12),
+    db.from("site_raids").select("id, title, split, starts_at").eq("guild_id", guild.id).gte("starts_at", new Date(Date.now() - 6 * 3600e3).toISOString()).order("starts_at").limit(12),
     db.from("guild_members").select("character").eq("guild_id", guild.id).limit(500),
   ]);
   return (
@@ -41,7 +41,7 @@ export default async function GuildLayout({ children, params }: { children: Reac
         <GuildSubnav base={base} officer={officer} />
         {children}
       </main>
-      <QuickJump base={base} officer={officer} raids={(raids ?? []) as { id: string; title: string; starts_at: string }[]}
+      <QuickJump base={base} officer={officer} raids={(raids ?? []) as { id: string; title: string; split?: string; starts_at: string }[]}
         people={[...new Set(((people ?? []) as { character: string }[]).map((p) => p.character).filter(Boolean))].sort()} />
       <LiveRefresh />
     </>

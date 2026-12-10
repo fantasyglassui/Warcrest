@@ -46,7 +46,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
               <a className="btn big" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download free</a>
             </div>
             <div className="muted" style={{ display: "flex", gap: 28, marginTop: 36, fontSize: 14, flexWrap: "wrap" }}>
-              <span><b style={{ color: "var(--text)", fontSize: 20 }}>315</b> achievements</span>
+              <span><b style={{ color: "var(--text)", fontSize: 20 }}>319</b> achievements</span>
               <span><b style={{ color: "var(--text)", fontSize: 20 }}>4</b> languages</span>
               <span><b style={{ color: "var(--text)", fontSize: 20 }}>0</b> setup: install and it syncs</span>
             </div>
@@ -87,7 +87,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <p className="lead" style={{ margin: "0 0 18px" }}>Every raid you plan is posted in your channel with buttons for tank, healer, melee and ranged, bench, tentative and absent. The post updates itself as people sign up, and the bot pings everyone coming before the pull.</p>
             <p className="faint" style={{ margin: "0 0 22px" }}>Also: /next, /away, /loot, /reserves, /dkp, /armory and /pvp from any channel, applications and absences in your officer channel, and a recap every Monday.</p>
             <a className="btn primary" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to Discord</a>
-            <p className="faint small" style={{ margin: "10px 0 0" }}>Then type <code>/warcrest link</code> and your guild&apos;s join code (from Settings on the site) in your raid channel.</p>
+            <p className="faint small" style={{ margin: "10px 0 0" }}>Officers: add it from your guild&apos;s Settings page and it connects in one step, then pick its channels right there.</p>
           </div>
           <div style={{ flex: "1 1 480px", minWidth: 0, background: "#313338", borderRadius: 10, padding: "18px 20px" }}>
             <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
