@@ -11,7 +11,7 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
-  { version = "5.5.2", date = "", items = {
+  { version = "5.5.2", date = "Dec 9, 2026", items = {
     "/wc export now carries raid attendance, soft reserves and lockouts, for the website and its Discord bot.",
     "Fix: \"No player named ... is currently playing\" lines after a guildmate logged off.",
   } },
