@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DISCORD_URL } from "@/components/SiteChrome";
 
-export const metadata = { title: "Terms of service · Warcrest" };
+export const metadata = { title: "Terms of service" };
 const UPDATED = "December 10, 2026";
 const EMAIL = "fantasyglassui@gmail.com";
 
