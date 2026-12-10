@@ -148,7 +148,7 @@ English, **Deutsch**, **Français** and **Español**, help included. Warcrest fo
 
 ## Getting started
 1. Install Warcrest. Ask your guildmates to install it too, because it works best when everyone has it.
-2. The first time you log in, the **Getting started** checklist opens: sign up for a raid, fill in your profile, share your recipes and pick a title. Each step ticks itself off. Open it again with **/warcrest start**.
+2. The first time you log in, the **Getting started** checklist opens: sign up for a raid, fill in your profile, share your recipes, pick a title and thank a guildmate. Each step ticks itself off. Open it again with **/warcrest start**.
 3. Officers: **Guild setup** in that window sets whether your guild uses DKP and which alerts it hears.
 
 Works with WoW: Forever's addon limits: during boss fights and PvP matches the game blocks addon messages, so Warcrest holds what it has to send and sends it when the fight ends.
