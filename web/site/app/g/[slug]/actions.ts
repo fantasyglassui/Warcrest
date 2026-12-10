@@ -7,6 +7,7 @@ import { admin } from "@/lib/supabase/admin";
 import { guildFor, requireUser, type Role } from "@/lib/auth";
 import { decodeExport, sameGuild, ExportError } from "@/lib/exportCode";
 import { syncRoster } from "@/lib/characters";
+import { botStatus, botTest } from "@/lib/discordBot";
 
 const text = (f: FormData, k: string, max = 60) => String(f.get(k) ?? "").trim().slice(0, max);
 const back = (slug: string, page: string, msg?: string, ok = false) =>
@@ -145,6 +146,53 @@ export async function saveDiscord(form: FormData) {
   const remind = Math.max(0, Math.min(240, Number(form.get("remind_minutes")) || 0));
   await admin().from("guilds").update({ discord_recap: form.get("discord_recap") === "on", remind_minutes: remind }).eq("id", guild.id);
   back(slug, "settings", "Saved.", true);
+}
+
+// Where the bot posts: a channel each for raids, officer news and announcements,
+// picked on Settings from the channels the bot can see.
+const KINDS = {
+  raids: ["discord_channel_id", "discord_channel_name"],
+  officers: ["discord_officer_channel_id", "discord_officer_channel_name"],
+  announcements: ["discord_announce_channel_id", "discord_announce_channel_name"],
+} as const;
+
+export async function saveChannels(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  if (!guild.discord_server_id) back(slug, "settings", "Connect Discord first.");
+  const status = await botStatus(guild.discord_server_id!);
+  if (!status.online || !status.inServer) back(slug, "settings", "Couldn't reach the bot in your server. Try again in a minute.");
+  const channels = status.online && status.inServer ? status.channels : [];
+  const patch: Record<string, string | null> = {};
+  for (const [kind, [idCol, nameCol]] of Object.entries(KINDS)) {
+    const id = text(form, kind, 40);
+    const ch = channels.find((c) => c.id === id);
+    patch[idCol] = ch ? ch.id : null;
+    patch[nameCol] = ch ? ch.name : null;
+  }
+  if (!patch.discord_channel_id) back(slug, "settings", "Pick a channel for raids.");
+  await admin().from("guilds").update(patch).eq("id", guild.id);
+  revalidatePath(`/g/${slug}`, "layout");
+  back(slug, "settings", "Saved. The bot posts there from now on.", true);
+}
+
+export async function testChannel(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild, character } = await member(slug, "officer");
+  const kind = text(form, "kind") as keyof typeof KINDS;
+  const id = (KINDS[kind] ? (guild as Record<string, unknown>)[KINDS[kind][0]] : null) as string | null
+    ?? (guild.discord_channel_id as string | null);
+  if (!guild.discord_server_id || !id) back(slug, "settings", "Pick a channel and save it first.");
+  const r = await botTest(guild.discord_server_id!, id!, `👋 Warcrest test message from ${character || "an officer"}: this is where ${kind === "officers" ? "officer news" : kind === "announcements" ? "announcements" : "raids"} will be posted.`);
+  back(slug, "settings", r.ok ? "Test message sent. Check Discord." : r.reason ?? "Couldn't send it.", r.ok);
+}
+
+export async function disconnectDiscord(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  await admin().from("guilds").update({ discord_server_id: null, discord_server_name: null }).eq("id", guild.id);
+  revalidatePath(`/g/${slug}`, "layout");
+  back(slug, "settings", "Discord disconnected. The bot stays in your server until you remove it there.", true);
 }
 
 // Where the guild is on Blizzard's armory, and whether linked players join on their own.

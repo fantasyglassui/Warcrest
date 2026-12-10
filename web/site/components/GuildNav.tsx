@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 type Item = { href: string; label: string; officer?: boolean };
 type Section = { key: string; label: string; officer?: boolean; match: string[]; items: Item[] };
 
-const SECTIONS: Section[] = [
+export const SECTIONS: Section[] = [
   { key: "home", label: "Home", match: [""], items: [] },
   { key: "raids", label: "Raids", match: ["schedule", "split", "comps", "raids", "absences", "r"], items: [
     { href: "schedule", label: "Schedule" }, { href: "absences", label: "Absences" }, { href: "split", label: "Auto split", officer: true },

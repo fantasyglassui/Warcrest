@@ -10,6 +10,8 @@ import {
 } from "@/lib/schedule";
 import { targetsFor, type Targets } from "@/lib/autosplit";
 import ClassBadge from "@/components/ClassBadge";
+import SetupChecklist from "@/components/SetupChecklist";
+import { atLeast } from "@/lib/auth";
 import { raidSignUp } from "./schedule/actions";
 
 const BAR: Record<RaidRole, string> = { tank: "#7ab8ff", healer: "#6fd08c", melee: "#ff8c6b", ranged: "#c79cff" };
@@ -65,6 +67,7 @@ export default async function GuildHome({ params }: { params: Promise<{ slug: st
         </div>
         {role && <Link className="btn" href={`/g/${slug}/upload`}>Upload from the add-on</Link>}
       </div>
+      {role && atLeast(role, "officer") && guild.slug !== "demo" && <SetupChecklist guild={guild} slug={slug} />}
       <div className="gh">
         <div className="l">
           {next ? (

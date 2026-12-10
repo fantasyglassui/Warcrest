@@ -9,6 +9,7 @@ import {
 import { createClient } from "@supabase/supabase-js";
 import { ROLE_LABEL, STATUS_LABEL, signupId, parseSignupId, raidSummary, upcoming } from "./lib.js";
 import { parseRaidButton, raidEmbed, raidButtons, contentHash, postKey, signupFromButton } from "./siteRaids.js";
+import { startApi } from "./api.js";
 import { CHANNEL_KINDS, channelFor, helpText, parseDay, lootLines, reserveLines, attendance, recapText, recapDue,
   savedSignups, lockoutLines, attendanceFromExport } from "./format.js";
 
@@ -115,7 +116,7 @@ function buttons(raidId) {
   return [row1, row2];
 }
 
-const notLinked = "This server isn't linked to a Warcrest guild yet. An officer can run `/warcrest link <join code>` (the code is on the site's Settings page).";
+const notLinked = `This server isn't linked to a Warcrest guild yet. An officer can connect it on the guild's Settings page${SITE ? ` (${SITE})` : ""}, or run \`/warcrest link <join code>\` here.`;
 
 client.on("interactionCreate", async (i) => {
   try {
@@ -508,4 +509,5 @@ client.once("clientReady", async () => {
   siteCron().then(() => syncSiteRaids()).catch(console.error);
 });
 
+startApi(client);
 client.login(DISCORD_TOKEN);

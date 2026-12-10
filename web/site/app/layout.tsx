@@ -1,5 +1,8 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import FormFeel from "@/components/FormFeel";
+import TableCards from "@/components/TableCards";
 
 export const metadata: Metadata = {
   title: { default: "Warcrest: the guild add-on for WoW: Forever", template: "%s · Warcrest" },
@@ -16,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body>{children}</body>
+      <body>{children}<Suspense fallback={null}><FormFeel /></Suspense><TableCards /></body>
     </html>
   );
 }
