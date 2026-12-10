@@ -3,6 +3,7 @@ import { admin } from "@/lib/supabase/admin";
 import { newJoinCode, setRole, setPublic, saveBlizzard, syncNow, answerRequest } from "../actions";
 import { blizzardOn, guildSlug } from "@/lib/blizzard";
 import { ago } from "@/lib/format";
+import { BOT_INVITE_URL } from "@/components/SiteChrome";
 
 type Row = { user_id: string; role: string; character: string; profiles: { name: string } | null };
 
@@ -77,6 +78,7 @@ export default async function Settings({ params, searchParams }: { params: Promi
           <h2>Discord bot</h2>
           <p className="muted small">Invite the Warcrest bot to your Discord server, then in your raid channel type <code>/warcrest link {guild.join_code}</code>. The bot posts raids with sign-up buttons and answers <code>/dkp</code> and <code>/raids</code>.</p>
           <p className="small">{guild.discord_server_id ? <span className="good">Linked to a Discord server.</span> : <span className="muted">Not linked yet.</span>}</p>
+          <p><a className="btn small primary" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to Discord</a></p>
         </div>
       </div>
       <div className="card">

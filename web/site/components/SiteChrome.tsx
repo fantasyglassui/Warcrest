@@ -2,6 +2,9 @@ import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 
 export const DISCORD_URL = "https://discord.gg/qeSMwQWyPR";
+// Adds the Warcrest bot to a Discord server. Its app ID is public (the same app as Discord sign-in).
+// Permissions: view channels, send messages, embed links, read message history (84992); plus slash commands.
+export const BOT_INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1580244388586455264&permissions=84992&scope=bot+applications.commands";
 export const DOWNLOAD_URL = "https://www.curseforge.com/wow/addons/warcrest";
 // The main site's pages are served at this same address (see next.config.mjs).
 export const MAIN_SITE = "";
@@ -39,6 +42,7 @@ export function SiteFooter() {
           <a className="muted" href="/guilds/">Guild boards</a>
           <a className="muted" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">CurseForge</a>
           <a className="muted" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
+          <a className="muted" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add the bot</a>
         </nav>
       </div>
     </footer>

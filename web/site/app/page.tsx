@@ -2,7 +2,7 @@ import Link from "next/link";
 import { admin } from "@/lib/supabase/admin";
 import { classColor } from "@/lib/format";
 import ClassBadge from "@/components/ClassBadge";
-import { SiteHeader, SiteFooter, DOWNLOAD_URL } from "@/components/SiteChrome";
+import { SiteHeader, SiteFooter, DOWNLOAD_URL, BOT_INVITE_URL } from "@/components/SiteChrome";
 
 const PARTIES: [string, string][][] = [
   [["Bram Ironvale", "WARRIOR"], ["Hesk Duneborn", "WARRIOR"], ["Aldric Brightwell", "PALADIN"], ["Mira Dawnsong", "PRIEST"], ["Tess Quickfen", "ROGUE"]],
@@ -85,7 +85,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             <div className="eyebrow">Discord</div>
             <h2>Sign up without leaving Discord.</h2>
             <p className="lead" style={{ margin: "0 0 18px" }}>Every raid you plan is posted in your channel with buttons for tank, healer, melee and ranged, bench, tentative and absent. The post updates itself as people sign up, and the bot pings everyone coming before the pull.</p>
-            <p className="faint" style={{ margin: 0 }}>Also: /raids, /dkp and /pvp from any channel.</p>
+            <p className="faint" style={{ margin: "0 0 22px" }}>Also: /raids, /dkp and /pvp from any channel.</p>
+            <a className="btn primary" href={BOT_INVITE_URL} target="_blank" rel="noopener noreferrer">Add Warcrest to Discord</a>
+            <p className="faint small" style={{ margin: "10px 0 0" }}>Then type <code>/warcrest link</code> and your guild&apos;s join code (from Settings on the site) in your raid channel.</p>
           </div>
           <div style={{ flex: "1 1 480px", minWidth: 0, background: "#313338", borderRadius: 10, padding: "18px 20px" }}>
             <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
