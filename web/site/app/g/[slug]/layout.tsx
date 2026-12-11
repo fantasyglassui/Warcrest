@@ -47,6 +47,7 @@ export default async function GuildLayout({ children, params }: { children: Reac
         </aside>
         <div className="gbody">
           <header className="gtop">
+            <Link href="/my-guilds" className="gname"><span className="crestbox sm">{guild.name.charAt(0)}</span>{guild.name}</Link>
             <JumpButton />
             <span className="status" title={guild.discord_channel_id ? "The Discord bot posts raids for this guild" : "Discord isn't connected"}>
               <span className={`dot${guild.discord_channel_id ? " on" : ""}`} />

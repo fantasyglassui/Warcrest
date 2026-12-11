@@ -323,8 +323,11 @@ button.busy::after, .btn.busy::after { content: ""; display: inline-block; width
 .gtop .me .av { width: 32px; height: 32px; border-radius: 50%; background: var(--control-hi); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
 .gbody .main { max-width: 1200px; margin: 0; padding: 26px 28px 56px; }
 .gtabs { display: none; }
+.gname { display: none; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--text); min-width: 0; }
+.gname:hover { text-decoration: none; }
 @media (max-width: 900px) {
   .gside { display: none; }
+  .gname { display: flex; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .gtop { padding: 10px 14px; } .gtop .status span.t { display: none; }
   .gbody .main { padding: 18px 14px 96px; }
   .gtabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--sidebar); border-top: 1px solid var(--card-edge); justify-content: space-around; padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
