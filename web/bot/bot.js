@@ -8,7 +8,7 @@ import {
 } from "discord.js";
 import { createClient } from "@supabase/supabase-js";
 import { ROLE_LABEL, STATUS_LABEL, signupId, parseSignupId, raidSummary, upcoming } from "./lib.js";
-import { parseRaidButton, raidEmbed, raidButtons, contentHash, postKey, signupFromButton } from "./siteRaids.js";
+import { parseRaidButton, raidEmbed, raidButtons, contentHash, postKey, signupFromButton, specsFor, specMenu, parseSpecMenu, askButtons, askKey, askDue } from "./siteRaids.js";
 import { startApi } from "./api.js";
 import { CHANNEL_KINDS, channelFor, helpText, parseDay, lootLines, reserveLines, attendance, recapText, recapDue,
   savedSignups, lockoutLines, attendanceFromExport } from "./format.js";
@@ -283,6 +283,7 @@ client.on("interactionCreate", async (i) => {
       }
     }
     if (i.isButton() && parseRaidButton(i.customId)) return siteRaidButton(i, parseRaidButton(i.customId));
+    if (i.isStringSelectMenu() && parseSpecMenu(i.customId)) return pickSpec(i, parseSpecMenu(i.customId));
     if (i.isButton()) {
       const su = parseSignupId(i.customId);
       if (!su) return;
@@ -357,19 +358,68 @@ async function siteRaidButton(i, { raidId, action }) {
     ? await db.from("guild_members").select("character").eq("guild_id", raid.guild_id).eq("user_id", profile.id).maybeSingle()
     : { data: null };
   if (!member) return i.reply({ content: `Sign in on the Warcrest site with Discord and join the guild first${SITE ? `: ${SITE}` : ""}.`, flags: MessageFlags.Ephemeral });
-  const { data: prev } = await db.from("raid_signups").select("role").eq("raid_id", raidId).eq("character", member.character).maybeSingle();
+  const { data: prev } = await db.from("raid_signups").select("role, spec").eq("raid_id", raidId).eq("character", member.character).maybeSingle();
   const { data: ch } = await db.from("characters").select("class").eq("user_id", profile.id).ilike("name", `${member.character}%`).limit(1).maybeSingle();
   const cls = (ch?.class || "").toUpperCase();
   const guess = cls === "PRIEST" ? "healer" : cls === "WARRIOR" || cls === "ROGUE" ? "melee" : "ranged";
   const next = signupFromButton(action, prev, guess);
+  // The spec: kept if it still fits the role; the only one there is otherwise (a warrior tank is Protection).
+  const fits = specsFor(cls, next.role);
+  const spec = prev?.spec && fits.includes(prev.spec) ? prev.spec : fits.length === 1 ? fits[0] : "";
   await db.from("raid_signups").upsert({
     raid_id: raidId, guild_id: raid.guild_id, user_id: profile.id, character: member.character, class: cls,
-    role: next.role, status: next.status, source: "discord", updated_at: new Date().toISOString(),
+    role: next.role, status: next.status, spec, source: "discord", updated_at: new Date().toISOString(),
   }, { onConflict: "raid_id,character" });
-  const signups = await siteSignups([raidId]);
-  await i.update({ embeds: [raidEmbed(raid, signups, SITE, guild?.slug)], components: raidButtons(raid, SITE, guild?.slug) });
-  await db.from("bot_posts").update({ content_hash: contentHash(raid, signups) }).eq("guild_id", raid.guild_id).eq("raid_id", postKey(raidId));
-  return i.followUp({ content: `${member.character}: ${next.status === "signed" ? `signed up as ${next.role}` : next.status}.`, flags: MessageFlags.Ephemeral });
+  const said = `${member.character}: ${next.status === "signed" ? `signed up as ${next.role}${spec ? ` (${spec})` : ""}` : next.status === "absent" ? "can't make it" : next.status}.`;
+  // A direct message (the "are you coming?" one): answer there and take the buttons away.
+  if (!i.guildId) {
+    await i.update({ content: `${i.message.content.split("\n")[0]}\n**${said}** Change it on the raid's post or the site.`, components: [] });
+  } else {
+    const signups = await siteSignups([raidId]);
+    await i.update({ embeds: [raidEmbed(raid, signups, SITE, guild?.slug)], components: raidButtons(raid, SITE, guild?.slug) });
+    await db.from("bot_posts").update({ content_hash: contentHash(raid, signups) }).eq("guild_id", raid.guild_id).eq("raid_id", postKey(raidId));
+  }
+  // Several specs fit: ask which (only after a role button, and only if none is set).
+  const choose = next.status === "signed" && !spec && fits.length > 1;
+  if (!i.guildId) return choose ? i.followUp({ content: "Which spec?", components: [specMenu(raidId, member.character, fits)] }) : null;
+  return i.followUp({ content: choose ? `${said} Which spec?` : said, components: choose ? [specMenu(raidId, member.character, fits)] : [], flags: MessageFlags.Ephemeral });
+}
+
+// The spec picked after signing up.
+async function pickSpec(i, { raidId, character }) {
+  const spec = i.values?.[0] || "";
+  const { data: profile } = await db.from("profiles").select("id").eq("discord_id", i.user.id).maybeSingle();
+  const { data: row } = profile ? await db.from("raid_signups").select("id, user_id").eq("raid_id", raidId).eq("character", character).maybeSingle() : { data: null };
+  if (!row || row.user_id !== profile.id) return i.reply({ content: "That sign-up isn't yours.", flags: MessageFlags.Ephemeral });
+  await db.from("raid_signups").update({ spec: spec.slice(0, 20), updated_at: new Date().toISOString() }).eq("id", row.id);
+  // The raid's post shows it at the next sync (within a minute).
+  return i.update({ content: `${character}: ${spec}. Thanks!`, components: [] });
+}
+
+// "Are you coming?": a direct message to each member who hasn't answered a raid, with
+// Going / Can't make it buttons. Not for those who turned reminders off (/remind off).
+async function askMissing(raid, slug) {
+  const [{ data: members }, signups] = await Promise.all([
+    db.from("guild_members").select("user_id, character").eq("guild_id", raid.guild_id).not("user_id", "is", null),
+    siteSignups([raid.id]),
+  ]);
+  const answered = new Set(signups.map((x) => x.character.toLowerCase()));
+  const answeredUsers = new Set(signups.map((x) => x.user_id).filter(Boolean));
+  const todo = (members ?? []).filter((m) => m.character && !answered.has(m.character.toLowerCase()) && !answeredUsers.has(m.user_id));
+  if (!todo.length) return 0;
+  const { data: people } = await db.from("profiles").select("id, discord_id, discord_reminders").in("id", todo.map((m) => m.user_id));
+  const start = Math.floor(Date.parse(raid.starts_at) / 1000);
+  let sent = 0;
+  for (const p of (people ?? []).filter((x) => x.discord_id && x.discord_reminders !== "off")) {
+    const who = todo.find((m) => m.user_id === p.id)?.character || "";
+    const u = await client.users.fetch(p.discord_id).catch(() => null);
+    const ok = await u?.send({
+      content: `**${raid.title}${raid.split ? ` · ${raid.split}` : ""}** is <t:${start}:F> (<t:${start}:R>). Are you coming${who ? `, ${who}` : ""}?${SITE && slug ? `\n${SITE}/g/${slug}/r/${raid.id}` : ""}`,
+      components: askButtons(raid.id),
+    }).catch(() => null);
+    if (ok) sent++;
+  }
+  return sent;
 }
 
 // Who leads each raid (whoever planned it) and how many soft reserves it has, for the posts.
@@ -389,7 +439,7 @@ async function describeRaids(raids, guild) {
 
 // Post new site raids, update changed posts, and send reminders.
 async function syncSiteRaids() {
-  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes, sr_per_raid, latest_upload_id").not("discord_channel_id", "is", null);
+  const { data: guilds } = await db.from("guilds").select("id, slug, discord_channel_id, remind_minutes, sr_per_raid, latest_upload_id, timezone").not("discord_channel_id", "is", null);
   for (const g of guilds ?? []) {
     const raids = await siteRaidsAhead(g.id);
     await describeRaids(raids, g);
@@ -403,6 +453,8 @@ async function syncSiteRaids() {
       r.saved = r.status === "open" ? savedSignups(r.title, signups.filter((x) => x.raid_id === r.id && x.status === "signed").map((x) => x.character), lockouts, Date.parse(r.starts_at) / 1000) : [];
     }
     const { data: posts } = await db.from("bot_posts").select("*").eq("guild_id", g.id).in("raid_id", all.map((r) => postKey(r.id)));
+    const { data: asks } = await db.from("bot_posts").select("raid_id").eq("guild_id", g.id).in("raid_id", all.map((r) => askKey(r.id)));
+    const asked = new Set((asks ?? []).map((a) => a.raid_id));
     const byKey = new Map((posts ?? []).map((p) => [p.raid_id, p]));
     const channel = await client.channels.fetch(g.discord_channel_id).catch(() => null);
     if (!channel?.isTextBased()) continue;
@@ -414,7 +466,12 @@ async function syncSiteRaids() {
       if (!post) {
         if (r.status === "cancelled") continue;
         const msg = await channel.send(body).catch((e) => console.error(e.message));
-        if (msg) await db.from("bot_posts").insert({ guild_id: g.id, raid_id: postKey(r.id), message_id: msg.id, channel_id: channel.id, content_hash: hash });
+        if (msg) {
+          await db.from("bot_posts").insert({ guild_id: g.id, raid_id: postKey(r.id), message_id: msg.id, channel_id: channel.id, content_hash: hash });
+          // A thread under the post for talk about this raid; Discord tidies it away a day after it goes quiet.
+          const day = new Date(r.starts_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: g.timezone || "America/New_York" });
+          await msg.startThread({ name: `${r.title}${r.split ? ` · ${r.split}` : ""} · ${day}`.slice(0, 100), autoArchiveDuration: 1440 }).catch(() => {});
+        }
         continue;
       }
       if (post.content_hash !== hash) {
@@ -424,6 +481,12 @@ async function syncSiteRaids() {
         await db.from("bot_posts").update({ content_hash: hash }).eq("guild_id", g.id).eq("raid_id", post.raid_id);
       }
       const start = Date.parse(r.starts_at);
+      // A day before: ask everyone who hasn't answered (once per raid).
+      if (askDue(r, Date.now()) && !asked.has(askKey(r.id))) {
+        asked.add(askKey(r.id));
+        await db.from("bot_posts").insert({ guild_id: g.id, raid_id: askKey(r.id), message_id: "-", content_hash: "" });
+        await askMissing(r, g.slug).catch((e) => console.error("ask", e.message));
+      }
       const remind = (g.remind_minutes ?? 60) * 60_000;
       if (remind > 0 && !post.reminded && r.status === "open" && Date.now() >= start - remind && Date.now() < start) {
         const ids = mine.filter((s) => s.status === "signed" && s.user_id).map((s) => s.user_id);
@@ -509,5 +572,10 @@ client.once("clientReady", async () => {
   siteCron().then(() => syncSiteRaids()).catch(console.error);
 });
 
-startApi(client);
+startApi(client, { ask: async (raidId) => {
+  const { data: raid } = await db.from("site_raids").select("*").eq("id", raidId).maybeSingle();
+  if (!raid || raid.status !== "open") return { ok: false, reason: "That raid isn't open for sign-ups." };
+  const { data: g } = await db.from("guilds").select("slug").eq("id", raid.guild_id).maybeSingle();
+  return { ok: true, sent: await askMissing(raid, g?.slug) };
+} });
 client.login(DISCORD_TOKEN);

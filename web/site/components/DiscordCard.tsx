@@ -39,6 +39,11 @@ export default async function DiscordCard({ guild, slug, officer }: { guild: Gui
       });
     }
     if (!chosen("discord_channel_id")) problems.push({ text: "Pick a channel for raids below, so the bot knows where to post." });
+    const raidCh = ready.channels.find((c) => c.id === chosen("discord_channel_id"));
+    if (raidCh && !raidCh.missing.length && raidCh.threads === false) problems.push({
+      text: `Raid posts can't get a thread for talk in #${raidCh.name}: the bot needs Create Public Threads and Send Messages in Threads. Adding the bot again asks for them.`,
+      href: `/api/discord/add?slug=${slug}`, fix: "Add it again",
+    });
   }
   return (
     <div className="card" id="discord">

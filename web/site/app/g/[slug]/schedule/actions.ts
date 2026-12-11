@@ -99,9 +99,13 @@ export async function raidSignUp(form: FormData) {
   const slug = text(form, "slug");
   const { guild, user, role, character } = await member(slug);
   const id = text(form, "id", 40);
-  const page = `/g/${slug}/r/${id}`;
-  const status = text(form, "status") as RaidStatus;
-  const r = text(form, "role") as RaidRole;
+  // Back to the page the form was on (the guild home's quick answer), else the raid.
+  const back = text(form, "back", 200);
+  const page = back.startsWith(`/g/${slug}`) && !back.includes("//") ? back : `/g/${slug}/r/${id}`;
+  // One-tap buttons send both at once: pick = "signed:tank".
+  const [pickStatus, pickRole] = text(form, "pick", 30).split(":");
+  const status = (pickStatus || text(form, "status")) as RaidStatus;
+  const r = (pickRole || text(form, "role")) as RaidRole;
   if (!["signed", "bench", "tentative", "absent"].includes(status) || !ROLES.includes(r)) go(page);
   const db = admin();
   const { data: raid } = await db.from("site_raids").select("status, guild_id").eq("id", id).maybeSingle<{ status: string; guild_id: string }>();
@@ -112,7 +116,8 @@ export async function raidSignUp(form: FormData) {
   if (!who) go(page, "Set your main character first (Your guilds).");
   await db.from("raid_signups").upsert({
     raid_id: id, guild_id: guild.id, user_id: who === character ? user.id : null, character: who, class: text(form, "class", 20).toUpperCase(),
-    role: r, status, note: text(form, "note", 120), source: "web", updated_at: new Date().toISOString(),
+    role: r, status, ...(form.has("note") ? { note: text(form, "note", 120) } : {}), ...(form.has("spec") ? { spec: text(form, "spec", 20) } : {}),
+    source: "web", updated_at: new Date().toISOString(),
   }, { onConflict: "raid_id,character" });
   refresh(slug);
   go(page, `${who}: ${status === "signed" ? "signed up" : status}.`, true);
@@ -136,4 +141,17 @@ export async function saveScheduleSettings(form: FormData) {
   await admin().from("guilds").update({ timezone: tz, reset_weekday: int(form, "reset", 2, 0, 6), remind_minutes: int(form, "remind", 60, 0, 1440) }).eq("id", guild.id);
   refresh(slug);
   go(`/g/${slug}/schedule`, "Saved.", true);
+}
+
+// Officer: direct-message everyone who hasn't answered this raid (the bot does it).
+export async function pingMissing(form: FormData) {
+  const slug = text(form, "slug");
+  const { guild } = await member(slug, "officer");
+  const id = text(form, "id", 40);
+  const page = `/g/${slug}/r/${id}`;
+  if (!guild.discord_server_id) go(page, "Connect Discord in Settings first.");
+  const { botAsk } = await import("@/lib/discordBot");
+  const res = await botAsk(id);
+  if (!res.ok) go(page, res.reason || "Couldn't reach the bot.");
+  go(page, res.sent ? `Sent ${res.sent} message${res.sent === 1 ? "" : "s"} on Discord.` : "Everyone with Discord linked has answered already.", true);
 }

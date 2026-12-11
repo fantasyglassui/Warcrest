@@ -4,6 +4,7 @@
 //   POST /status  { server }                    what the bot sees in a server
 //   POST /verify  { server, user }              did this person just add the bot, and can they manage the server?
 //   POST /test    { server, channel, text }     post a test message
+//   POST /ask     { raid }                      DM everyone who hasn't answered a raid
 import http from "node:http";
 import { PermissionFlagsBits, ChannelType } from "discord.js";
 
@@ -18,7 +19,9 @@ const NEED = [
 export function channelInfo(ch, me) {
   const perms = ch.permissionsFor(me);
   const missing = NEED.filter(([flag]) => !perms?.has(flag)).map(([, what]) => what);
-  return { id: ch.id, name: ch.name, category: ch.parent?.name || "", position: ch.rawPosition ?? 0, missing };
+  // Not needed to post, but raid posts get a thread for talk when it can.
+  const threads = Boolean(perms?.has(PermissionFlagsBits.CreatePublicThreads) && perms?.has(PermissionFlagsBits.SendMessagesInThreads));
+  return { id: ch.id, name: ch.name, category: ch.parent?.name || "", position: ch.rawPosition ?? 0, missing, threads };
 }
 
 export function serverStatus(client, serverId) {
@@ -60,7 +63,7 @@ function readBody(req) {
   });
 }
 
-export function startApi(client, { port = Number(process.env.PORT) || 8080, secret = process.env.CRON_SECRET } = {}) {
+export function startApi(client, { port = Number(process.env.PORT) || 8080, secret = process.env.CRON_SECRET, ask = null } = {}) {
   if (!secret) { console.log("Bot API off: no CRON_SECRET"); return null; }
   const server = http.createServer(async (req, res) => {
     const send = (code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
@@ -72,6 +75,7 @@ export function startApi(client, { port = Number(process.env.PORT) || 8080, secr
       if (req.url === "/status") return send(200, serverStatus(client, body.server));
       if (req.url === "/verify") return send(200, await verify(client, body.server, body.user));
       if (req.url === "/test") return send(200, await test(client, body.server, body.channel, body.text));
+      if (req.url === "/ask" && ask) return send(200, await ask(String(body.raid || "").slice(0, 40)));
       return send(404, { error: "not found" });
     } catch (e) {
       console.error("api", req.url, e.message);

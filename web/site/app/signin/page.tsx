@@ -30,7 +30,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
       </div>
       <header style={{ position: "relative", zIndex: 1, maxWidth: 1240, width: "100%", margin: "0 auto", padding: "20px 32px", display: "flex", alignItems: "center" }}>
         <Link href="/" className="wordmark" style={{ fontSize: 22 }}>WARCREST</Link>
-        <Link href="/" className="muted" style={{ marginLeft: "auto", fontSize: 14 }}>Back to the front page</Link>
+        <Link href="/about" className="muted" style={{ marginLeft: "auto", fontSize: 14 }}>What is Warcrest?</Link>
       </header>
       <main style={{ position: "relative", zIndex: 1, flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 20px 80px" }}>
         <div style={{ width: "100%", maxWidth: 480 }}>

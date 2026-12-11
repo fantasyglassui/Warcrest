@@ -3,9 +3,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const DISCORD_CLIENT_ID = "1580244388586455264";
-export const BOT_PERMISSIONS = "84992"; // view channels, send messages, embed links, read message history
+// View channels, send messages, embed links, read message history, create public threads, send in threads.
+export const BOT_PERMISSIONS = "309237730304";
 
-export type BotChannel = { id: string; name: string; category: string; position: number; missing: string[] };
+export type BotChannel = { id: string; name: string; category: string; position: number; missing: string[]; threads?: boolean };
 export type BotStatus =
   | { online: false }
   | { online: true; inServer: false }
@@ -38,6 +39,12 @@ export async function botVerify(server: string, user: string) {
 
 export async function botTest(server: string, channel: string, text: string) {
   return (await call<{ ok: boolean; reason?: string }>("/test", { server, channel, text }))
+    ?? { ok: false, reason: "Couldn't reach the bot. Try again in a minute." };
+}
+
+// Direct-message everyone who hasn't answered a raid, with Going / Can't make it buttons.
+export async function botAsk(raid: string) {
+  return (await call<{ ok: boolean; sent?: number; reason?: string }>("/ask", { raid }))
     ?? { ok: false, reason: "Couldn't reach the bot. Try again in a minute." };
 }
 

@@ -1,3 +1,4 @@
+import { raidHue } from "@/lib/raidArt";
 import Link from "next/link";
 import { guildFor, atLeast } from "@/lib/auth";
 import { admin } from "@/lib/supabase/admin";
@@ -60,7 +61,7 @@ export default async function Schedule({ params, searchParams }: { params: Promi
                 const c = roleCounts(list);
                 const signed = list.filter((s) => s.status === "signed").length;
                 return (
-                  <Link key={r.id} href={`/g/${slug}/r/${r.id}`} className={`cal-raid ${r.status}`}>
+                  <Link key={r.id} href={`/g/${slug}/r/${r.id}`} className={`cal-raid ${r.status}`} style={r.status === "open" ? { borderLeftColor: `hsl(${raidHue(r.title)} 60% 50%)` } : undefined}>
                     <b>{timeIn(r.starts_at, tz)}</b> {r.title}{r.split ? <span className="faint"> · {r.split}</span> : null}
                     <div className="small">{signed}/{r.size} · {c.tank}/{c.healer}/{c.melee}/{c.ranged}{r.status !== "open" ? ` · ${r.status}` : ""}</div>
                   </Link>

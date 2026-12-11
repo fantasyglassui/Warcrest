@@ -9,10 +9,10 @@ import {
   WEEKDAYS, ROLES, ROLE_NAME, type RaidRole,
 } from "@/lib/schedule";
 import { targetsFor, type Targets } from "@/lib/autosplit";
-import ClassBadge from "@/components/ClassBadge";
 import SetupChecklist from "@/components/SetupChecklist";
 import { atLeast } from "@/lib/auth";
 import { raidSignUp } from "./schedule/actions";
+import { raidArt, raidSquare } from "@/lib/raidArt";
 
 const BAR: Record<RaidRole, string> = { tank: "#7ab8ff", healer: "#6fd08c", melee: "#ff8c6b", ranged: "#c79cff" };
 const QUALITY = ["#a335ee", "#0070dd"];
@@ -54,124 +54,137 @@ export default async function GuildHome({ params }: { params: Promise<{ slug: st
   const kills = ex ? ex.data.kills.filter((k) => k.t >= week) : [];
   const deaths = ex ? ex.data.deaths.filter((d) => d.t >= week && d.kind === "pvp") : [];
   const hunters = ex ? topHunters(ex.data, week, 3) : [];
-  const earned = ex ? [...ex.data.achievements].sort((a, b) => b.t - a.t).slice(0, 3) : [];
+  const officer = role ? atLeast(role, "officer") : false;
+  const need = next && counts ? ROLES.filter((r) => counts[r] < want[r]).map((r) => `${want[r] - counts[r]} ${ROLE_NAME[r].toLowerCase().replace(/s$/, "")}${want[r] - counts[r] === 1 ? "" : (r === "melee" || r === "ranged" ? "" : "s")}`) : [];
+  const myRole = myNext?.role ?? defaultRole(classOf(mine));
+  const hour = Number(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: tz }).slice(0, 2));
+  const hello = hour < 5 ? "Good evening" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  // One feed: loot, titles and rep, PvP kills and who's away, newest first.
+  type Ev = { t: number; who: string; what: string; dot: string };
+  const feed: Ev[] = [
+    ...(loot ?? []).map((l) => ({ t: Date.parse(l.awarded_at) / 1000, who: l.character.split(" ")[0], what: `won ${l.item}`, dot: "#a335ee" })),
+    ...(ex ? [...ex.data.achievements].sort((a, b) => b.t - a.t).slice(0, 6).map((a) => ({ t: a.t, who: a.name, what: `earned ${a.achievement}${a.title ? ` (${a.title})` : ""}`, dot: "#e3ad57" })) : []),
+    ...kills.slice().sort((a, b) => b.t - a.t).slice(0, 6).filter((k) => k.killingBlow).map((k) => ({ t: k.t, who: k.killingBlow, what: `killed ${k.victim}${k.zone ? ` in ${k.zone}` : ""}`, dot: "#e0664f" })),
+  ].sort((a, b) => b.t - a.t).slice(0, 8);
   return (
     <>
-      <div style={{ display: "flex", gap: 18, alignItems: "center", marginBottom: 24, flexWrap: "wrap" }}>
-        <div className="crestbox">{guild.name.charAt(0)}</div>
-        <div style={{ flex: 1, minWidth: 240 }}>
-          <h1 style={{ margin: 0 }}>{guild.name}</h1>
-          <div className="muted small" style={{ marginTop: 2 }}>
-            {[memberCount ? `${memberCount} members` : null, online != null ? `${online} online at the last upload` : null, `weekly reset ${WEEKDAYS[guild.reset_weekday ?? 2]}`, ex ? `add-on data from ${ago(ex.at)}` : "no add-on upload yet"].filter(Boolean).join(" · ")}
+      <div className="head" style={{ alignItems: "flex-end" }}>
+        <div>
+          <div className="muted small">{user && mine ? `${hello}, ${mine.split(" ")[0]}` : guild.realm || "Guild"}</div>
+          <h1 style={{ margin: "2px 0 2px" }}>{guild.name}</h1>
+          <div className="faint small">
+            {[memberCount ? `${memberCount} members` : null, online != null ? `${online} online at the last upload` : null, `weekly reset ${WEEKDAYS[guild.reset_weekday ?? 2]}`, ex ? null : "no add-on upload yet"].filter(Boolean).join(" · ")}
           </div>
         </div>
-        {role && <Link className="btn" href={`/g/${slug}/upload`}>Upload from the add-on</Link>}
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {role && <Link className="btn" href={`/g/${slug}/upload`}>Upload</Link>}
+          {officer && <Link className="btn primary" href={`/g/${slug}/schedule`}>Plan a raid</Link>}
+        </div>
       </div>
-      {role && atLeast(role, "officer") && guild.slug !== "demo" && <SetupChecklist guild={guild} slug={slug} />}
-      <div className="gh">
-        <div className="l">
-          {next ? (
-            <section className="card next">
-              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-                <div>
-                  <div className="eyebrow">Next raid · {ago(next.starts_at).includes("ago") ? "now" : relTime(next.starts_at)}</div>
-                  <h2 style={{ fontSize: 28, margin: "6px 0 2px" }}><Link href={`/g/${slug}/r/${next.id}`} style={{ color: "var(--text)" }}>{next.title}{next.split ? ` · ${next.split}` : ""}</Link></h2>
-                  <div className="muted small">{dateIn(next.starts_at, tz)} · {timeIn(next.starts_at, tz)} · {next.size}-man{next.status === "locked" ? " · sign-ups closed" : ""}</div>
-                </div>
-                <div style={{ textAlign: "right" }}><div style={{ fontFamily: "var(--f-head)", fontSize: 32, fontWeight: 700 }}>{signedNext}<span className="faint" style={{ fontSize: 18 }}> / {next.size}</span></div><div className="faint small">signed up</div></div>
-              </div>
-              <div className="grid cols-4" style={{ gap: 12, margin: "20px 0" }}>
-                {ROLES.map((r) => (
-                  <div key={r}>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 6 }}><span className="muted">{ROLE_NAME[r]}</span><b style={{ color: counts![r] < want[r] ? "var(--warn)" : undefined }}>{counts![r]} / {want[r]}</b></div>
-                    <div className="bar"><i style={{ width: `${Math.min(100, want[r] ? (counts![r] / want[r]) * 100 : 100)}%`, background: BAR[r] }} /></div>
-                  </div>))}
-              </div>
-              {role && next.status === "open" && (
-                <form action={raidSignUp} style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", paddingTop: 16, borderTop: "1px solid #222b38" }}>
-                  <input type="hidden" name="slug" value={slug} /><input type="hidden" name="id" value={next.id} /><input type="hidden" name="class" value={classOf(mine)} />
-                  <span style={{ fontSize: 14, marginRight: 6 }}>You: {myNext ? <b className={myNext.status === "signed" ? "good" : ""}>{myNext.status === "signed" ? `signed up as ${myNext.role}` : myNext.status}</b> : <b className="muted">not signed up</b>}</span>
-                  <select name="role" defaultValue={myNext?.role ?? defaultRole(classOf(mine))} style={{ width: "auto" }} aria-label="Role">{ROLES.map((r) => <option key={r} value={r}>{ROLE_NAME[r].replace(/s$/, "")}</option>)}</select>
-                  <button className={`btn${myNext?.status === "signed" ? " primary" : ""}`} name="status" value="signed">Sign up</button>
-                  <button className="btn" name="status" value="bench">Bench</button>
-                  <button className="btn" name="status" value="tentative">Tentative</button>
-                  <button className="btn" name="status" value="absent">Absent</button>
-                  <Link href={`/g/${slug}/r/${next.id}/groups`} style={{ marginLeft: "auto", fontSize: 14, fontWeight: 600 }}>Parties and boss plans</Link>
-                </form>
-              )}
-            </section>
-          ) : (
-            <section className="card next">
-              <div className="eyebrow">Next raid</div>
-              <h2 style={{ fontSize: 24, margin: "6px 0" }}>Nothing planned yet</h2>
-              <p className="muted" style={{ margin: "0 0 14px" }}>Officers plan raids on the schedule; they're posted in Discord with sign-up buttons.</p>
-              <Link className="btn primary" href={`/g/${slug}/schedule`}>Open the raid schedule</Link>
-            </section>
-          )}
+      {officer && guild.slug !== "demo" && <SetupChecklist guild={guild} slug={slug} />}
 
-          <section className="card">
-            <div className="ph"><h2>This week</h2><Link href={`/g/${slug}/schedule`}>Raid schedule</Link></div>
-            {live.length === 0 && <p className="muted small" style={{ margin: 0 }}>No raids in the next 7 days.</p>}
-            {live.map((r) => {
-              const s = myIn(r.id);
-              const n = signups.filter((x) => x.raid_id === r.id && x.status === "signed").length;
-              return (
-                <div key={r.id} className="li">
-                  <span className="faint" style={{ width: 110 }}>{dateIn(r.starts_at, tz).split(",")[0]} {timeIn(r.starts_at, tz)}</span>
-                  <Link href={`/g/${slug}/r/${r.id}`} style={{ flex: 1, color: "var(--text)", fontWeight: 600 }}>{r.title}{r.split ? <span className="faint" style={{ fontWeight: 500 }}> · {r.split}</span> : null}</Link>
-                  <span className="muted">{n}/{r.size}</span>
-                  {s ? <span className={`small ${s.status === "signed" ? "good" : s.status === "absent" ? "bad" : ""}`} style={{ fontWeight: 700, width: 74, textAlign: "right" }}>{s.status === "signed" ? "You're in" : s.status[0].toUpperCase() + s.status.slice(1)}</span>
-                    : <Link href={`/g/${slug}/r/${r.id}`} className="small" style={{ fontWeight: 700, width: 74, textAlign: "right" }}>{role ? "Sign up" : "View"}</Link>}
-                </div>);
-            })}
-          </section>
-
-          <div className="grid cols-2" style={{ gap: 20 }}>
-            <section className="card">
-              <div className="ph"><h2>Recent loot</h2><Link href={`/g/${slug}/loot`}>Loot history</Link></div>
-              {(loot ?? []).length === 0 && <p className="muted small" style={{ margin: 0 }}>Nothing recorded yet.</p>}
-              {(loot ?? []).map((l, i) => (
-                <div key={i} className="li"><ClassBadge cls={classOf(l.character)} /><span style={{ color: classColor(classOf(l.character)), fontWeight: 600 }}>{l.character.split(" ")[0]}</span>
-                  <span style={{ color: QUALITY[0], flex: 1, textAlign: "right" }}>{l.item}</span></div>))}
-            </section>
-            <section className="card">
-              <div className="ph"><h2>Your soft reserves</h2>{next && <Link href={`/g/${slug}/r/${next.id}`}>Change</Link>}</div>
-              {(myRes ?? []).length === 0 && <p className="muted small" style={{ margin: 0 }}>{role ? "None for the raids coming up." : "Members reserve items here."}</p>}
-              {(myRes ?? []).map((r, i) => {
-                const contested = (allRes ?? []).filter((a) => a.raid_id === r.raid_id && a.item.toLowerCase() === r.item.toLowerCase()).length > 1;
-                return <div key={i} className="li"><span style={{ color: QUALITY[0], flex: 1 }}>{r.item}</span>{contested ? <span className="bad small" style={{ fontWeight: 700 }}>contested</span> : <span className="faint small">only you</span>}</div>;
-              })}
-              <div className="muted small" style={{ paddingTop: 10, borderTop: "1px solid var(--line)" }}><Link href={`/g/${slug}/bis`}>Your BiS lists</Link> · <Link href={`/g/${slug}/gear`}>Gear planner</Link></div>
-            </section>
+      {next ? (
+        <section className="rhero" style={{ marginBottom: 20 }}>
+          <div className="pic" style={{ background: raidArt(next.title) }}>
+            <div className="k">Next raid · {ago(next.starts_at).includes("ago") ? "now" : relTime(next.starts_at)}</div>
+            <h2><Link href={`/g/${slug}/r/${next.id}`}>{next.title}{next.split ? ` · ${next.split}` : ""}</Link></h2>
+            <div className="w">{dateIn(next.starts_at, tz)} · {timeIn(next.starts_at, tz)} · {next.size}-man · {signedNext}/{next.size} signed up</div>
           </div>
-        </div>
-
-        <div className="r">
-          <section className="card">
-            <div className="ph"><h2>Away this week</h2><Link href={`/g/${slug}/absences`}>Absences</Link></div>
-            {abs.length === 0 && <p className="muted small" style={{ margin: 0 }}>Nobody's away.</p>}
-            {abs.map((a) => <div key={a.id} className="li"><span style={{ color: classColor(classOf(a.character)), fontWeight: 600, flex: 1 }}>{a.character}</span><span className="faint">{a.from_date === a.to_date ? a.from_date.slice(5) : `${a.from_date.slice(5)} to ${a.to_date.slice(5)}`}</span></div>)}
-            {role && <Link className="btn" href={`/g/${slug}/absences`} style={{ width: "100%", marginTop: 10 }}>I'll be away</Link>}
-          </section>
-          <section className="card">
-            <div className="ph"><h2>PvP this week</h2><Link href={`/g/${slug}/pvp`}>PvP</Link></div>
-            {ex ? <>
-              <div style={{ display: "flex", gap: 22, marginBottom: 8 }}>
-                <div><div style={{ fontFamily: "var(--f-head)", fontSize: 26, fontWeight: 700 }}>{kills.length}</div><div className="faint small">kills</div></div>
-                <div><div style={{ fontFamily: "var(--f-head)", fontSize: 26, fontWeight: 700 }}>{deaths.length ? (kills.length / deaths.length).toFixed(1) : kills.length ? "∞" : "–"}</div><div className="faint small">guild K/D</div></div>
+          <div className="info">
+            <div className="roles4">
+              {ROLES.map((r) => (
+                <div key={r}>
+                  <div className="t">{ROLE_NAME[r]}<b style={{ color: counts![r] < want[r] ? "var(--warn)" : undefined }}>{counts![r]}/{want[r]}</b></div>
+                  <div className="bar"><i style={{ width: `${Math.min(100, want[r] ? (counts![r] / want[r]) * 100 : 100)}%`, background: BAR[r] }} /></div>
+                </div>))}
+            </div>
+            {!role ? (
+              <div className="youbox"><span className="ic">?</span><div className="txt"><b>{user ? "Join the guild to sign up" : "Sign in to sign up"}</b><span>Members sign up here, in Discord or in game.</span></div>
+                <Link className="btn small" href={user ? "/my-guilds" : `/signin?next=/g/${slug}`}>{user ? "Join" : "Sign in"}</Link></div>
+            ) : myNext ? (
+              <div className={`youbox${myNext.status === "signed" ? " in" : ""}`}>
+                <span className="ic">{myNext.status === "signed" ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> : "–"}</span>
+                <div className="txt"><b>{myNext.status === "signed" ? `You're in as ${myNext.role} on ${myNext.character}` : `You're ${myNext.status} for this one`}</b><span>{myNext.status === "signed" ? "Nothing to do. See you there." : "Change it any time before the raid."}</span></div>
+                <Link className="btn small" href={`/g/${slug}/r/${next.id}`}>Change</Link>
               </div>
-              {hunters.map(([n, c], i) => <div key={n} className="li"><span className="faint" style={{ width: 14 }}>{i + 1}</span><span style={{ color: classColor(classOf(n)), fontWeight: 600, flex: 1 }}>{n}</span><b>{c}</b></div>)}
-              {hunters.length === 0 && <p className="muted small" style={{ margin: 0 }}>No kills this week.</p>}
-            </> : <p className="muted small" style={{ margin: 0 }}>Comes from the add-on: upload with <code>/wc export</code>.</p>}
-          </section>
-          <section className="card">
-            <div className="ph"><h2>Just earned</h2><Link href={`/g/${slug}/achievements`}>Rep and titles</Link></div>
-            {earned.length === 0 && <p className="muted small" style={{ margin: 0 }}>{ex ? "Nothing new." : "Comes from the add-on."}</p>}
-            {earned.map((a, i) => (
-              <div key={i} className="li" style={{ alignItems: "flex-start" }}><span style={{ color: "var(--accent)", fontWeight: 700 }}>◆</span>
-                <span><span style={{ color: classColor(classOf(a.name)), fontWeight: 600 }}>{a.name}</span> {a.achievement}{a.title ? <span className="muted"> ({a.title})</span> : null}<div className="faint small">{ago(a.t)}</div></span></div>))}
-          </section>
-        </div>
+            ) : next.status === "open" ? (
+              <form action={raidSignUp} className="youbox ask">
+                <input type="hidden" name="slug" value={slug} /><input type="hidden" name="id" value={next.id} /><input type="hidden" name="class" value={classOf(mine)} /><input type="hidden" name="role" value={myRole} /><input type="hidden" name="back" value={`/g/${slug}`} />
+                <span className="ic">!</span>
+                <div className="txt"><b>You haven't answered yet</b><span>One tap: you'll be down as {myRole}{mine ? ` on ${mine}` : ""}.</span></div>
+                <button className="btn primary small" name="status" value="signed">I'm going</button>
+                <button className="btn small" name="status" value="absent">Can't make it</button>
+                <Link className="small" href={`/g/${slug}/r/${next.id}`}>More options</Link>
+              </form>
+            ) : (
+              <div className="youbox"><span className="ic">–</span><div className="txt"><b>Sign-ups are closed</b><span>Ask an officer if you still want in.</span></div></div>
+            )}
+            {need.length > 0 && <div className="need">Still need <b>{need.join(" · ")}</b></div>}
+          </div>
+        </section>
+      ) : (
+        <section className="card" style={{ marginBottom: 20 }}>
+          <div className="eyebrow">Next raid</div>
+          <h2 style={{ fontSize: 24, margin: "6px 0" }}>Nothing planned yet</h2>
+          <p className="muted" style={{ margin: "0 0 14px" }}>Officers plan raids on the schedule; they're posted in Discord with sign-up buttons.</p>
+          <Link className="btn primary" href={`/g/${slug}/schedule`}>Open the raid schedule</Link>
+        </section>
+      )}
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 20, marginBottom: 20 }}>
+        <section className="card" style={{ flex: "3 1 420px" }}>
+          <div className="ph"><h2>This week</h2><Link href={`/g/${slug}/schedule`}>Calendar</Link></div>
+          {live.length === 0 && <p className="muted small" style={{ margin: 0 }}>No raids in the next 7 days.</p>}
+          {live.map((r) => {
+            const s = myIn(r.id);
+            const n = signups.filter((x) => x.raid_id === r.id && x.status === "signed").length;
+            return (
+              <div key={r.id} className="wk">
+                <span className="sq" style={{ background: raidSquare(r.title) }} />
+                <div className="nm"><Link href={`/g/${slug}/r/${r.id}`}>{r.title}{r.split ? <span className="faint" style={{ fontWeight: 500 }}> · {r.split}</span> : null}</Link>
+                  <div>{dateIn(r.starts_at, tz).split(",")[0]} {timeIn(r.starts_at, tz)} · {n}/{r.size}</div></div>
+                {s ? <span className={`tag ${s.status === "signed" ? "good" : s.status === "absent" ? "bad" : "warn"}`}>{s.status === "signed" ? "Going" : s.status[0].toUpperCase() + s.status.slice(1)}</span>
+                  : role && r.status === "open" ? <Link href={`/g/${slug}/r/${r.id}`} className="btn primary small">Sign up</Link>
+                  : <Link href={`/g/${slug}/r/${r.id}`} className="small">View</Link>}
+              </div>);
+          })}
+        </section>
+        <section className="card" style={{ flex: "2 1 300px" }}>
+          <div className="ph"><h2>Guild activity</h2><Link href={`/g/${slug}/loot`}>Loot</Link></div>
+          {feed.length === 0 && <p className="muted small" style={{ margin: 0 }}>{ex ? "Quiet week so far." : "Loot, titles and PvP show up here after an upload from the add-on."}</p>}
+          {feed.map((f, i) => (
+            <div key={i} className="feed"><span className="d" style={{ background: f.dot }} />
+              <div style={{ flex: 1 }}><b style={{ color: classColor(classOf(f.who)) || "var(--text)" }}>{f.who}</b> <span className="muted">{f.what}</span><div className="when">{ago(f.t)}</div></div></div>))}
+        </section>
+      </div>
+
+      <div className="grid cols-3" style={{ gap: 20 }}>
+        <section className="card">
+          <div className="ph"><h2>Away this week</h2><Link href={`/g/${slug}/absences`}>Absences</Link></div>
+          {abs.length === 0 && <p className="muted small" style={{ margin: 0 }}>Nobody's away.</p>}
+          {abs.map((a) => <div key={a.id} className="li"><span style={{ color: classColor(classOf(a.character)), fontWeight: 600, flex: 1 }}>{a.character}</span><span className="faint">{a.from_date === a.to_date ? a.from_date.slice(5) : `${a.from_date.slice(5)} to ${a.to_date.slice(5)}`}</span></div>)}
+          {role && <Link className="btn" href={`/g/${slug}/absences`} style={{ width: "100%", marginTop: 10 }}>I'll be away</Link>}
+        </section>
+        <section className="card">
+          <div className="ph"><h2>Your soft reserves</h2>{next && <Link href={`/g/${slug}/r/${next.id}`}>Change</Link>}</div>
+          {(myRes ?? []).length === 0 && <p className="muted small" style={{ margin: 0 }}>{role ? "None for the raids coming up." : "Members reserve items here."}</p>}
+          {(myRes ?? []).map((r, i) => {
+            const contested = (allRes ?? []).filter((a) => a.raid_id === r.raid_id && a.item.toLowerCase() === r.item.toLowerCase()).length > 1;
+            return <div key={i} className="li"><span style={{ color: QUALITY[0], flex: 1 }}>{r.item}</span>{contested ? <span className="bad small" style={{ fontWeight: 700 }}>contested</span> : <span className="faint small">only you</span>}</div>;
+          })}
+          <div className="muted small" style={{ paddingTop: 10, borderTop: "1px solid var(--line)" }}><Link href={`/g/${slug}/bis`}>Your BiS lists</Link> · <Link href={`/g/${slug}/gear`}>Gear planner</Link></div>
+        </section>
+        <section className="card">
+          <div className="ph"><h2>PvP this week</h2><Link href={`/g/${slug}/pvp`}>PvP</Link></div>
+          {ex ? <>
+            <div style={{ display: "flex", gap: 22, marginBottom: 8 }}>
+              <div><div style={{ fontFamily: "var(--f-head)", fontSize: 26, fontWeight: 700 }}>{kills.length}</div><div className="faint small">kills</div></div>
+              <div><div style={{ fontFamily: "var(--f-head)", fontSize: 26, fontWeight: 700 }}>{deaths.length ? (kills.length / deaths.length).toFixed(1) : kills.length ? "∞" : "–"}</div><div className="faint small">guild K/D</div></div>
+            </div>
+            {hunters.map(([n, c], i) => <div key={n} className="li"><span className="faint" style={{ width: 14 }}>{i + 1}</span><span style={{ color: classColor(classOf(n)), fontWeight: 600, flex: 1 }}>{n}</span><b>{c}</b></div>)}
+            {hunters.length === 0 && <p className="muted small" style={{ margin: 0 }}>No kills this week.</p>}
+          </> : <p className="muted small" style={{ margin: 0 }}>Comes from the add-on: upload with <code>/wc export</code>.</p>}
+        </section>
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+import { admin } from "@/lib/supabase/admin";
 import Link from "next/link";
 import { guildFor, latestExport } from "@/lib/auth";
 import { className, num, ago } from "@/lib/format";
@@ -10,10 +11,10 @@ const SORTS = { name: "Name", rank: "Rank", level: "Level", dkp: "DKP", rep: "Re
 
 const charLink = (slug: string, name: string, surname?: string) => `/g/${slug}/c/${encodeURIComponent(characterSlug(surname ? `${name}-${surname}` : name))}`;
 
-export default async function Roster({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ q?: string; sort?: string }> }) {
+export default async function Roster({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ q?: string; sort?: string; mine?: string }> }) {
   const { slug } = await params;
-  const { q = "", sort = "rank" } = await searchParams;
-  const { guild } = await guildFor(slug);
+  const { q = "", sort = "rank", mine: mineOnly } = await searchParams;
+  const { guild, user } = await guildFor(slug);
   await syncRoster(guild);
   const [ex, bz] = await Promise.all([latestExport(guild), blizzardRoster(guild.id)]);
   const needle = q.toLowerCase();
@@ -47,7 +48,19 @@ export default async function Roster({ params, searchParams }: { params: Promise
     );
   }
 
-  const list = ex.data.roster.filter((m) => !needle || m.name.toLowerCase().includes(needle) || m.rank.toLowerCase().includes(needle) || m.class.toLowerCase().includes(needle));
+  // "My characters": the ones linked to you (Battle.net or typed in) and your main here.
+  const myNames = new Set<string>();
+  if (user && mineOnly) {
+    const db = admin();
+    const [{ data: chars }, { data: me }] = await Promise.all([
+      db.from("characters").select("name").eq("user_id", user.id),
+      db.from("guild_members").select("character").eq("guild_id", guild.id).eq("user_id", user.id).maybeSingle<{ character: string }>(),
+    ]);
+    for (const c of chars ?? []) myNames.add(String(c.name).split(" ")[0].split("-")[0].toLowerCase());
+    if (me?.character) myNames.add(me.character.split(" ")[0].toLowerCase());
+  }
+  const list = ex.data.roster.filter((m) => (!mineOnly || !user || myNames.has(m.name.split(" ")[0].toLowerCase()))
+    && (!needle || m.name.toLowerCase().includes(needle) || m.rank.toLowerCase().includes(needle) || m.class.toLowerCase().includes(needle)));
   const by: Record<string, (a: typeof list[0], b: typeof list[0]) => number> = {
     name: (a, b) => a.name.localeCompare(b.name), rank: (a, b) => a.rankIndex - b.rankIndex || a.name.localeCompare(b.name),
     level: (a, b) => b.level - a.level, dkp: (a, b) => b.dkp - a.dkp, rep: (a, b) => b.rep - a.rep,
@@ -61,8 +74,18 @@ export default async function Roster({ params, searchParams }: { params: Promise
   const att = typeof ex.data.nights30 === "number" && ex.data.nights30 > 0;
   return (
     <>
-      <div className="head"><div><div className="label">Guild</div><h1>Roster</h1></div><span className="muted">{ex.data.roster.length} members</span></div>
+      <div className="head"><div><div className="label">Guild</div><h1>Roster</h1></div>
+        <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+          <span className="muted">{ex.data.roster.length} members</span>
+          {user && <nav className="seg" aria-label="Whose characters">
+            <Link href={`/g/${slug}/roster?mine=1${sort !== "rank" ? `&sort=${sort}` : ""}`} className={mineOnly ? "on" : undefined}>My characters</Link>
+            <Link href={`/g/${slug}/roster${sort !== "rank" ? `?sort=${sort}` : ""}`} className={mineOnly ? undefined : "on"}>Whole guild</Link>
+          </nav>}
+        </div>
+      </div>
+      {mineOnly && list.length === 0 && <p className="notice">None of your characters are on the last upload. Add them on <Link href="/me">your page</Link>.</p>}
       <form className="row" style={{ marginBottom: 12 }}>
+        {mineOnly && <input type="hidden" name="mine" value="1" />}
         <input name="q" defaultValue={q} placeholder="Search name, rank or class" />
         <select name="sort" defaultValue={sort}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>Sort: {v}</option>)}</select>
         <button className="btn">Show</button>

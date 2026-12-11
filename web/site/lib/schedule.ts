@@ -12,7 +12,7 @@ export type RaidRole = "tank" | "healer" | "melee" | "ranged";
 export type RaidStatus = "signed" | "bench" | "tentative" | "absent";
 export type RaidSignup = {
   id: number; raid_id: string; user_id: string | null; character: string; class: string; role: RaidRole; status: RaidStatus;
-  note: string; source: string; updated_at: string;
+  note: string; source: string; updated_at: string; spec?: string;
 };
 export type Absence = { id: number; user_id: string | null; character: string; from_date: string; to_date: string; note: string };
 
