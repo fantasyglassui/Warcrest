@@ -22,6 +22,9 @@ STATIC = "namespace=static-forever-us&locale=en_US"
 MAX_CALLS = 20000          # per run (Blizzard allows 36,000 an hour)
 STATS_EVERY = 24 * 3600    # refresh a member's statistics at least daily, more often when they've played
 ACTIVE_DAYS = 7
+# "Most active" was reset on Dec 12, 2026 (07:01 New York time): only logins after this count,
+# so it started from 0 and builds up; after 7 days it is a plain rolling week again.
+ACTIVE_FROM = 1797076884
 MIN_LEVEL = 10             # characters only appear on the API from level 10
 MAX_LEVEL = 60
 
@@ -217,7 +220,8 @@ def summarize(state, slug, g, members, now):
         return "#%02x%02x%02x" % (c.get("r", 60), c.get("g", 60), c.get("b", 60)) if c else None
     tracked = [m for m in members if m.get("level", 0) >= MIN_LEVEL]
     at60 = [m for m in members if m.get("level", 0) >= MAX_LEVEL]
-    active = [m for m in members if m.get("last") and now - m["last"] <= ACTIVE_DAYS * 86400]
+    since = max(now - ACTIVE_DAYS * 86400, ACTIVE_FROM)
+    active = [m for m in members if m.get("last") and m["last"] > since]
     gear = sorted((m["ilvl"] for m in members if m.get("ilvl")), reverse=True)[:10]
     total = lambda k: sum((m.get("stats") or {}).get(k, 0) for m in members)
     gb = state.get("firsts", {}).get("bosses", {}).get(slug, {})
