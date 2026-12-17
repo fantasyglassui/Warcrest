@@ -100,3 +100,26 @@ def test_secret_values_are_ignored():
     bob.fire("CHAT_MSG_SYSTEM", "SECRET")
     assert bob.errors() == []
     assert bob.ns.RemindAssignment("SECRET") is None
+
+
+def test_secret_system_lines_in_battlegrounds():
+    """In a battleground the game hands over system lines ("3 players have joined the
+    battle") as secret strings: reading one is an error. The chat filter and the
+    system-message handlers must pass them through untouched."""
+    guild = raid_night()
+    bob = guild["Bob"]
+    # A secret string: still a string, but any string method on it errors, as in the game.
+    bob.run('''
+      issecretvalue = function(v) return v == "SECRET battle line" end
+      local mt = getmetatable("")
+      local plain = mt.__index
+      mt.__index = function(s, k)
+        if s == "SECRET battle line" then error("attempt to index a secret value") end
+        return plain[k]
+      end
+    ''')
+    bob.fire("CHAT_MSG_SYSTEM", "SECRET battle line")
+    shown = bob.run('return ShowChat("CHAT_MSG_SYSTEM", "SECRET battle line", "")')
+    bob.run('getmetatable("").__index = string')
+    assert bob.errors() == []
+    assert shown == "SECRET battle line"   # shown once, as the game sent it

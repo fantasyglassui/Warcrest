@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.6.2 (not released yet)
+- **Fixed: errors in battlegrounds.** Lines like "3 players have joined the battle" made Warcrest throw an error each time one showed in chat, which brought up the game's "Your AddOns are experiencing a large number of errors" warning. Warcrest now leaves lines the game keeps hidden from add-ons alone.
+
 ## 5.6.1
 - **Surnames in PvP** moved off the PvP page into **Settings > General > PvP**, as a checkbox: "Show surnames".
 - **Surnames show up much sooner:** Warcrest now reads an enemy's surname at the moment of a kill or death (from your target, focus, mouseover or name plates), and **shares the surnames it learns with the guild**, so once one guildmate has seen a player, everyone shows their full name. Kill and death alerts carry the surname too. Names already in the PvP log fill in as soon as the surname is known.

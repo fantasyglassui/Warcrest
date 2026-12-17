@@ -444,13 +444,19 @@ end
 
 -- (Registered with the other events below, once ns.OnEvent exists.)
 local function onSystemMessage(msg)
+  -- In battlegrounds and instances the game can hand over "secret" lines that
+  -- can't be read; touching one is an error, so leave those alone.
+  msg = ns.Usable(msg)
   if type(msg) ~= "string" then return end
   local who = msg:match(OFFLINE) or msg:match(NOT_FOUND)
   if who then ns.MarkOffline((who:gsub("|H.-|h%[?(.-)%]?|h", "%1"))) end
 end
 
 local function hideOurEcho(_, _, msg, ...)
-  local who = type(msg) == "string" and msg:match(NOT_FOUND)
+  -- This runs for every system line shown in chat: a secret one (battlegrounds)
+  -- must pass through untouched, or the chat window errors on each one.
+  local readable = ns.Usable(msg)
+  local who = type(readable) == "string" and readable:match(NOT_FOUND)
   local at = who and whisperedAt[plain(who)]
   if at and GetTime() - at <= WHISPER_ECHO then return true end
   return false, msg, ...
