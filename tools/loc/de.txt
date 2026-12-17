@@ -3605,3 +3605,4 @@
 3605	Zeigt Vor- und Nachnamen auf der PvP-Seite und in PvP-Meldungen, für Spieler, deren Nachnamen Warcrest kennt (es lernt sie von Spielern, die du anvisierst oder mit der Maus berührst). Aus: nur Vornamen.
 3606	Nachnamen im PvP: Der Schalter ist jetzt unter Einstellungen > Allgemein > PvP. Nachnamen erscheinen viel früher, und die Gilde teilt die, die sie lernt.
 3607	Warcrest Companion: eine richtige App für Windows, Mac und Linux, die beim Ausloggen auf die Website deiner Gilde hochlädt. Du findest sie auf der Upload-Seite deiner Gilde.
+3608	Behoben: Zeilen wie "3 Spieler sind der Schlacht beigetreten" auf Schlachtfeldern verursachen keine Fehler und keine Spielwarnung über "sehr viele Fehler" mehr.

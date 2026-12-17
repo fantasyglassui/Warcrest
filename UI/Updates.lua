@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "5.6.2", date = "Dec 17, 2026", items = {
+    "Fix: lines like \"3 players have joined the battle\" in battlegrounds no longer cause errors or the game's \"large number of errors\" warning.",
+  } },
   { version = "5.6.1", date = "Dec 10, 2026", items = {
     "Surnames in PvP: the switch is now in Settings > General > PvP. Surnames show up much sooner, and the guild shares the ones it learns.",
     "Warcrest Companion: a proper app for Windows, Mac and Linux that uploads to your guild's website when you log out. Get it on your guild's Upload page.",

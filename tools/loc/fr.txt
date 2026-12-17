@@ -3605,3 +3605,4 @@
 3605	Affiche le prénom et le nom de famille sur la page JcJ et dans les alertes JcJ, pour les joueurs dont Warcrest connaît le nom (il les apprend des joueurs que vous ciblez ou survolez). Désactivé : prénoms seulement.
 3606	Noms de famille en JcJ : l'option est maintenant dans Paramètres > Général > JcJ. Les noms de famille apparaissent bien plus tôt, et la guilde partage ceux qu'elle apprend.
 3607	Warcrest Companion : une vraie application pour Windows, Mac et Linux qui envoie les données sur le site de votre guilde quand vous vous déconnectez. Téléchargez-la sur la page Upload de votre guilde.
+3608	Corrigé : les lignes comme « 3 joueurs ont rejoint la bataille » en champ de bataille ne causent plus d'erreurs ni l'avertissement du jeu sur un « grand nombre d'erreurs ».
