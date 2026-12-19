@@ -147,10 +147,11 @@ end
 ------------------------------------------------------------------------
 -- The guild's own texts: the welcome message and the rules
 ------------------------------------------------------------------------
-local TEXTS = { welcome = true, rules = true }
+local TEXTS = { welcome = true, rules = true, discord = true }
 local TEXT_LONG = 240
 
--- The latest text of a kind ("welcome" or "rules"): { text, t, by, id }, or nil.
+-- The latest text of a kind ("welcome", "rules" or "discord", the guild's
+-- Discord invite): { text, t, by, id }, or nil.
 function ns.GuildText(which)
   local found
   for _, e in ipairs(ns.LedgerEntries("QT")) do
@@ -179,10 +180,12 @@ function ns.GuildTextCommand(which, arg)
   local g = ns.GuildText(which)
   if not g then
     ns.Say(which == "welcome" and ns.T("The guild has no welcome message yet. Officers: /wc welcome set your text.")
+      or which == "discord" and ns.T("The guild hasn't set its Discord invite yet. Officers: /wc guilddiscord set the invite link.")
       or ns.T("The guild has no rules written yet. Officers: /wc rules set your text."))
     return false
   end
-  ns.Say((which == "welcome" and ns.T("Welcome message:") or ns.T("Guild rules:")) .. " |cffffffff" .. g.text .. "|r")
+  ns.Say((which == "welcome" and ns.T("Welcome message:") or which == "discord" and ns.T("The guild's Discord:")
+    or ns.T("Guild rules:")) .. " |cffffffff" .. g.text .. "|r")
   if which == "welcome" then ns.db.welcomeSeen = g.id end
   return true
 end

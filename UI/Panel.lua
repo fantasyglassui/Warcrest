@@ -112,7 +112,8 @@ local SECTIONS = {
     { tab = "addon", label = "Who has Warcrest" } } },
   { id = "events", title = "Events", icon = "events", badge = pollBadge, items = {
     { tab = "events", view = "events", label = "Events" }, { tab = "events", view = "polls", label = "Polls" },
-    { tab = "calendar", label = "Calendar" }, { tab = "worldbuffs", label = "World buffs" } } },
+    { tab = "calendar", label = "Calendar" }, { tab = "contests", label = "Contests" },
+    { tab = "worldbuffs", label = "World buffs" } } },
   { group = "Raids & loot" },
   { id = "raids", title = "Raids", icon = "raids", badge = raidBadge, items = { { tab = "raids" } } },
   { id = "loot", title = "Loot", icon = "dkp", badge = lootBadge, items = {

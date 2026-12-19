@@ -22,6 +22,13 @@ local function Refresh()
     or "Nobody online is near your level right now. Try again later, or post a group in Guild > Groups.")
   P.list:SetItems(list)
   P.escort:SetShown(not atMax)
+  -- A dungeon for you and who's near your level, one click to post it.
+  local sug = not atMax and ns.DungeonSuggestion and ns.DungeonSuggestion()
+  P.dungeon:SetShown(sug and true or false)
+  P.post:SetShown(sug and true or false)
+  if sug then
+    P.dungeon:SetText(ns.TF("A dungeon for you and %s: %s", table.concat(sug.names, ", "), sug.dungeon))
+  end
 end
 
 local function Build(page)
@@ -37,7 +44,18 @@ local function Build(page)
   P.escort:SetScript("OnClick", function() ns.AskForEscort() end)
   UI.Tooltip(P.escort, "Ask for an escort",
     "Asks guildmates at max level to come and see you through a dangerous zone. They get a banner and a mark on the map. Or type /wc escort.")
-  P.list = UI.List(box, W - 24, H - 64, 44,
+  P.dungeon = UI.Label(box, "", "Small")
+  P.dungeon:SetPoint("BOTTOMLEFT", 14, 14)
+  P.dungeon:SetWidth(W - 220)
+  P.dungeon:SetWordWrap(false)
+  P.post = UI.Button(box, "Post it in Groups", 170)
+  P.post:SetHeight(24)
+  P.post:SetPoint("BOTTOMRIGHT", -12, 10)
+  P.post:SetScript("OnClick", function()
+    if ns.PostDungeonSuggestion() then ns.Say(ns.T("Posted in Guild > Groups.")) end
+  end)
+  UI.Tooltip(P.post, "Post it in Groups", "Shows it to guildmates with Warcrest in Guild > Groups for an hour. Nothing goes in chat.")
+  P.list = UI.List(box, W - 24, H - 100, 44,
     function(row)
       row.name = UI.Label(row, "", "Subheading")
       row.name:SetPoint("TOPLEFT", 12, -5)

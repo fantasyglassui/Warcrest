@@ -990,7 +990,7 @@ local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "qu
   "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
   "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
   "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
-  "feed", "pull", "rules", "chars", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
+  "feed", "pull", "rules", "chars", "guilddiscord", "newmember", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
 
 local function distance(a, b)
   local prev, cur = {}, {}
@@ -1151,6 +1151,11 @@ SlashCmdList.WARCREST = function(input)
     if ns.GuildTextCommand then ns.GuildTextCommand("welcome", input:match("^%s*%S+%s+(.-)%s*$")) end
   elseif msg == "rules" or msg:find("^rules ") then
     if ns.GuildTextCommand then ns.GuildTextCommand("rules", input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "guilddiscord" or msg:find("^guilddiscord ") then
+    -- (The link keeps its letter case: read it from what was typed.)
+    if ns.GuildTextCommand then ns.GuildTextCommand("discord", input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "newmember" or msg == "joined" then
+    if ns.ShowNewMemberWelcome then ns.ShowNewMemberWelcome(true) end
   elseif msg == "pull" or msg:find("^pull %d") then
     if ns.StartPullTimer then ns.StartPullTimer(msg:match("%d+")) end
   elseif msg == "wishtips" then

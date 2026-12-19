@@ -35,3 +35,26 @@ def test_levelling_page_draws():
     assert alice.errors() == []
     assert alice.ns.InviteName("Bob")
     assert "Bob" in str(alice.lua.eval("invited[#invited]"))
+
+
+def test_a_dungeon_that_suits_everyone_near_your_level():
+    guild = Guild([("Alice", 1, "MAGE", 30), ("Bob", 3, "PRIEST", 32), ("Cara", 3, "ROGUE", 29)])
+    alice = guild["Alice"]
+    alice.run("playerLevel = 30")
+    s = alice.ns.DungeonSuggestion()
+    assert s is not None
+    ok = {d.name for d in alice.ns.DungeonsFor(alice.lua.table_from([30, 32, 29])).values()}
+    assert s.dungeon in ok
+    assert "Gnomeregan" in ok and "Ragefire Chasm" not in ok and "Stratholme" not in ok
+    assert alice.ns.PostDungeonSuggestion()
+    alice.ns.OpenPanel("partners")
+    assert alice.errors() == []
+
+
+def test_no_suggestion_at_max_level_or_alone():
+    guild = Guild([("Alice", 1, "MAGE", 60), ("Bob", 3, "PRIEST", 12)])
+    alice = guild["Alice"]
+    alice.run("playerLevel = 60")
+    assert alice.ns.DungeonSuggestion() is None
+    guild["Bob"].run("playerLevel = 12")
+    assert guild["Bob"].ns.DungeonSuggestion() is None

@@ -660,3 +660,6 @@ function GetRealmName() return "Forever" end
 bagFree = { [0] = 4, 6, 6, 6, 6 }
 C_Container.GetContainerNumFreeSlots = function(bag) return bagFree[bag] or 0 end
 C_Container.GetContainerNumSlots = function(bag) return bag == 0 and 16 or 14 end
+fishingLoot = false
+function IsFishingLoot() return fishingLoot end
+function GetLootSlotInfo(slot) local s = lootSlots[slot] or {} return nil, s.name or "Fish", s.count or 1 end

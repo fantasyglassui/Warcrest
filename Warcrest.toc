@@ -81,6 +81,8 @@ Guild\Attunements.lua
 Guild\Polls.lua
 Guild\WorldBuffs.lua
 Guild\Groups.lua
+Guild\Dungeons.lua
+Guild\Contests.lua
 Guild\Rep.lua
 Guild\Buddies.lua
 Guild\Thanks.lua
@@ -91,6 +93,7 @@ Guild\SiteExport.lua
 Guild\Cooldowns.lua
 Guild\MyCharacters.lua
 Guild\ItemAsks.lua
+Guild\NewMembers.lua
 Raids\RaidCheck.lua
 Raids\Resistances.lua
 Raids\BringList.lua
@@ -138,6 +141,7 @@ UI\Tabs\Crafters.lua
 UI\Tabs\Bank.lua
 UI\Tabs\Talents.lua
 UI\Tabs\AddonUsers.lua
+UI\Tabs\Contests.lua
 UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
 UI\Tabs\Partners.lua
@@ -164,6 +168,7 @@ UI\Announce.lua
 UI\Broker.lua
 UI\Away.lua
 UI\MyCharacters.lua
+UI\NewMember.lua
 UI\Welcome.lua
 UI\GettingStarted.lua
 UI\Help.lua

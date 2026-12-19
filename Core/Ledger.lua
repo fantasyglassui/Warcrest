@@ -21,13 +21,13 @@ local _, ns = ...
 local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, KD = true,
   AT = true, SB = true, DS = true, UN = true, SN = true, SS = true, BO = true, BX = true, BC = true,
   RG = true, AG = true, RC = true, RM = true, WR = true,
-  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true, TG = true, BN = true }
+  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true, TG = true, BN = true, CT = true }
 -- Member entries that must come straight from the player who made them (or
 -- be passed along by an officer), so nobody can make one in someone else's name.
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
   GE = true, GX = true, GS = true, GT = true, PF = true, AN = true,
   PO = true, PV = true, PC = true, CO = true, CU = true, BP = true, GR = true, HL = true, BU = true, BY = true,
-  TY = true, SR = true, IR = true, IU = true, MQ = true, MG = true }
+  TY = true, SR = true, IR = true, IU = true, MQ = true, MG = true, RU = true, CS = true }
 -- Fields of each kind, in message order.
 local FIELDS = {
   EV = { "title", "start", "notes" },          -- a scheduled raid
@@ -90,6 +90,9 @@ local FIELDS = {
   IR = { "item", "name", "n", "note" },        -- asking the guild bank for an item: item ID, its name, how many
   IU = { "ref", "status", "dkp" },
   TG = { "class", "role", "v", "part", "parts", "text" },
+  RU = { "ref" },
+  CT = { "kind", "mins", "title" },            -- officer: a guild contest starts now: "kills" or "fish", for so many minutes
+  CS = { "ref", "n" },                         -- your score in a contest (the latest counts)                              -- accepting the guild's rules (ref: the rules' entry id)
   BN = { "item", "name", "n" },                -- officer: the guild bank wants n of an item (0: no longer)
   MQ = { "item", "name", "n", "note" },        -- asking guildmates for materials (n of an item; the latest of yours counts, 0 closes it)
   MG = { "ref", "n", "state" },                -- offering n towards an MQ (ref: "asker:item"), "on", or taking it back, "off"

@@ -89,6 +89,21 @@ function ns.MentoredBy(name)
   return out
 end
 
+-- When each of those two weeks ended, sorted: for the mentor achievements.
+function ns.MentoredTimes(name)
+  local k, now, out = key(name), GetServerTime(), {}
+  local taken = {}
+  for _, e in ipairs(ns.LedgerEntries("BY")) do
+    local newbie = key(e.who or "")
+    if not taken[newbie] then
+      taken[newbie] = true
+      if ns.Key(e.a) == k and now - e.t >= WINDOW then out[#out + 1] = e.t + WINDOW end
+    end
+  end
+  table.sort(out)
+  return out
+end
+
 -- New members: joined in the last two weeks (after this version first ran), without a buddy yet.
 function ns.NewMembersWithoutBuddy()
   local out, now = {}, GetServerTime()

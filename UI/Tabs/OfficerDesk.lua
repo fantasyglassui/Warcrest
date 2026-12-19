@@ -114,4 +114,8 @@ local function Build(page)
 end
 
 UI.AddTab({ id = "officerdesk", title = "To-do", build = Build, refresh = Refresh, visible = ns.IsAddonOfficer,
-  subtitle = function() return "Officers only: a shared to-do list and notes on members" end })
+  subtitle = function()
+    local waiting = ns.NewMembersWithoutRules and ns.NewMembersWithoutRules() or {}
+    if #waiting == 0 then return "Officers only: a shared to-do list and notes on members" end
+    return ns.TF("New members who haven't accepted the rules: %s", table.concat(waiting, ", "))
+  end })

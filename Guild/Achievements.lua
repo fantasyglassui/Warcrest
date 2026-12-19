@@ -316,6 +316,9 @@ local LIST = {
   { id = "help10", cat = "social", name = "Help Arrived", desc = "Answer 10 calls for help and get there.", stat = "helpAnswered", goal = 10 },
   { id = "helpweek", cat = "social", name = "Peacekeeper", desc = "Answer 5 calls for help in one week.", stat = "helpWeek", goal = 1 },
   { id = "thanked10", cat = "social", name = "Thanked", desc = "Be thanked by guildmates 10 times.", stat = "thanked", goal = 10 },
+  { id = "mentor1", cat = "social", name = "Welcome Wagon", desc = "Be a new member's buddy for their first two weeks.", stat = "mentored", goal = 1 },
+  { id = "mentor3", cat = "social", name = "Mentor", desc = "Be the buddy of 3 new members.", stat = "mentored", goal = 3, title = "the Mentor" },
+  { id = "mentor8", cat = "social", name = "Guild Elder", desc = "Be the buddy of 8 new members.", stat = "mentored", goal = 8, title = "the Elder" },
   { id = "event1", cat = "social", name = "Joining In", desc = "Attend a guild event.", stat = "events", goal = 1 },
   { id = "events5", cat = "social", name = "Showing Up", desc = "Attend 5 guild events.", stat = "events", goal = 5 },
   { id = "event10", cat = "social", name = "Regular", desc = "Attend 15 guild events.", stat = "events", goal = 15 },
@@ -742,6 +745,9 @@ local function statTimes(name, stat)
       if times[j] - times[j - 4] <= WEEK then return { times[j] } end
     end
     return {}
+  end
+  if stat == "mentored" then
+    return ns.MentoredTimes and ns.MentoredTimes(name) or {}
   end
   if stat == "thanked" then
     local times = {}
