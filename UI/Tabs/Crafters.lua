@@ -12,7 +12,7 @@ local UI = ns.UI
 local W = UI.PAGE_W
 local win -- the page
 local query, prof = "", nil
-local view = "recipes" -- "recipes", "orders" or "cooldowns"
+local view = "recipes" -- "recipes", "orders", "materials" or "cooldowns"
 local picked           -- the recipe row picked: { id, name, crafters }
 local orderTo          -- the crafter to order it from
 
@@ -51,7 +51,7 @@ local function Build(page)
   win.prof:SetPoint("LEFT", win.search, "RIGHT", 8, 0)
   ns.CraftersProfButton = function() return win.prof end -- for tests
   UI.Tooltip(win.prof, "Profession", "Click to pick a profession and show only its recipes.")
-  win.view = UI.Segmented(page.headerBar, { { "recipes", "Recipes" }, { "orders", "Orders" }, { "cooldowns", "Cooldowns" } }, function(v)
+  win.view = UI.Segmented(page.headerBar, { { "recipes", "Recipes" }, { "orders", "Orders" }, { "materials", "Materials" }, { "cooldowns", "Cooldowns" } }, function(v)
     view = v
     ns.RefreshPanel()
   end)
@@ -258,6 +258,9 @@ local function Build(page)
     end, true)
   win.cooldowns.frame:SetPoint("TOPLEFT", cb, "TOPLEFT", 0, cy - 1)
 
+  -- Materials guildmates are asking for (UI/ItemAskViews.lua)
+  win.materialsBox = ns.BuildMaterialAsks(page)
+
   -- A bigger window: the lists get the room, the order line stays under them.
   UI.Grow(page, box, 1, 1)
   UI.Grow(page, win.rows, 1, 1)
@@ -290,6 +293,7 @@ local function Refresh()
   win.recipeBox:SetShown(view == "recipes")
   win.ordersBox:SetShown(view == "orders")
   win.cooldownsBox:SetShown(view == "cooldowns")
+  win.materialsBox:SetShown(view == "materials")
   win.search:SetShown(view == "recipes")
   win.prof:SetShown(view == "recipes")
   win.hint:SetText(ns.T(view == "orders" and (waiting > 0 and "Orders waiting for you: accept or decline them." or "Your orders, and the orders for you to make.")
@@ -297,6 +301,13 @@ local function Refresh()
   if view == "orders" then
     win.order:Hide()
     refreshOrders()
+    return
+  end
+  if view == "materials" then
+    win.order:Hide()
+    win.hint:SetShown(true)
+    win.hint:SetText(ns.T("Materials guildmates are asking for. They show on the item's tooltip in your bags too."))
+    ns.RefreshMaterialAsks(win.materialsBox)
     return
   end
   if view == "cooldowns" then
@@ -375,4 +386,4 @@ end
 TAB.build, TAB.refresh, TAB.subtitle = Build, Refresh, Subtitle
 UI.AddTab(TAB)
 
-ns.OnLoad(function() ns.OnLedgerChanged(function() if view == "orders" then ns.RefreshCrafters() end end) end)
+ns.OnLoad(function() ns.OnLedgerChanged(function() if view == "orders" or view == "materials" then ns.RefreshCrafters() end end) end)

@@ -10,7 +10,7 @@ local UI = ns.UI
 
 local W = UI.PAGE_W
 local win
-local view = "items" -- "items", "requests" or "log"
+local view = "items" -- "items", "needs", "requests" or "log"
 local query, logQuery = "", ""
 local tabFilter        -- a tab's number, or nil for all
 local picked           -- the item row picked: { id, name, n, tab }
@@ -60,7 +60,7 @@ end
 
 local function Build(page)
   win = page
-  win.view = UI.Segmented(page.headerBar, { { "items", "In the bank" }, { "requests", "Requests" }, { "log", "Log" } },
+  win.view = UI.Segmented(page.headerBar, { { "items", "In the bank" }, { "needs", "Needs" }, { "requests", "Requests" }, { "log", "Log" } },
     function(v) view = v; picked = nil; ns.RefreshPanel() end)
   win.view:SetPoint("RIGHT")
   TAB.view = win.view -- so OpenPanel("bank", "requests") picks the view
@@ -164,6 +164,9 @@ local function Build(page)
       ns.RefreshBank()
     end
   end)
+
+  -- The bank needs (UI/ItemAskViews.lua)
+  win.needsBox = ns.BuildBankNeeds(page)
 
   ----------------------------------------------------------------------
   -- Requests
@@ -364,6 +367,8 @@ local function Refresh()
   win.logSearch:SetShown(log)
   win.logBox:SetShown(log)
   win.logHint:SetShown(log)
+  win.needsBox:SetShown(view == "needs")
+  if view == "needs" then ns.RefreshBankNeeds(win.needsBox) return end
   if items then refreshItems() return end
   if reqs then
     win.requests:SetEmptyText(ns.IsAddonOfficer() and ns.T("No requests. Guildmates ask for items from In the bank.")
@@ -397,7 +402,7 @@ local function Subtitle()
   return table.concat(parts, " · ")
 end
 
--- Opens Guild > Bank; which: "items", "requests" or "log".
+-- Opens Guild > Bank; which: "items", "needs", "requests" or "log".
 function ns.ShowBank(which)
   if which then view = which end
   ns.OpenPanel("bank", which)

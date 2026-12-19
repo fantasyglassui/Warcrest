@@ -90,6 +90,7 @@ Guild\Promotions.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
 Guild\MyCharacters.lua
+Guild\ItemAsks.lua
 Raids\RaidCheck.lua
 Raids\Resistances.lua
 Raids\BringList.lua
@@ -132,6 +133,7 @@ UI\Tabs\OfficerDesk.lua
 UI\Tabs\ReliabilityView.lua
 UI\Tabs\Recruit.lua
 UI\Tabs\Profiles.lua
+UI\ItemAskViews.lua
 UI\Tabs\Crafters.lua
 UI\Tabs\Bank.lua
 UI\Tabs\Talents.lua

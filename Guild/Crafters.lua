@@ -320,20 +320,29 @@ function ns.CraftSearch(query, onlyProf)
   return out, waiting
 end
 
--- Guildmates who make an item (by item ID), online ones first.
-function ns.CraftersOf(itemID)
-  local id, out = tostring(itemID), {}
+-- Guildmates who make an item (by item ID), online ones first. An index from
+-- item to crafters is built once per change to the lists, since item tooltips
+-- ask on every hover.
+local index, indexVersion
+local function crafterIndex()
+  if index and indexVersion == version then return index end
+  index, indexVersion = {}, version
   for _, c in pairs(ns.db.crafters or {}) do
-    local m = ns.Member(c.name)
-    if m then
-      for _, p in pairs(c.profs) do
-        local found = false
-        for _, have in ipairs(p.ids) do
-          if have == id then found = true break end
-        end
-        if found then out[#out + 1] = { name = c.name, online = m.online and true or false } break end
+    for _, p in pairs(c.profs or {}) do
+      for _, have in ipairs(p.ids or {}) do
+        index[have] = index[have] or {}
+        index[have][c.name] = true
       end
     end
+  end
+  return index
+end
+
+function ns.CraftersOf(itemID)
+  local out = {}
+  for name in pairs(crafterIndex()[tostring(itemID)] or {}) do
+    local m = ns.Member(name)
+    if m then out[#out + 1] = { name = name, online = m.online and true or false } end
   end
   table.sort(out, function(a, b)
     if a.online ~= b.online then return a.online end

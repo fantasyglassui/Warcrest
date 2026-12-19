@@ -35,6 +35,11 @@ local function addWishes(tooltip)
   if ok3 and who then tooltip:AddLine("|cff4fc1ff" .. ns.ReserveText(who) .. "|r", 1, 1, 1, true) end
   local ok2, line = pcall(ns.WishTooltipLine, link)
   if ok2 and line then tooltip:AddLine(line, 1, 1, 1, true) end
+  -- The bank wants it, a guildmate asked for it, who in the guild makes it.
+  local ok4, more = pcall(ns.ItemAskLines, link)
+  if ok4 and type(more) == "table" then
+    for _, l in ipairs(more) do tooltip:AddLine(l, 1, 1, 1, true) end
+  end
 end
 
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
