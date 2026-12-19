@@ -313,6 +313,7 @@ function ns.SetEnemyNote(name, text)
   text = strtrim(tostring(text or "")):gsub("[\r\n|]", " "):sub(1, NOTE_MAX)
   ns.db.enemyNotes[noteKey(name)] = text ~= "" and text or nil
   if ns.RefreshPanel then ns.RefreshPanel() end
+  if ns.RefreshPlateMarks then ns.RefreshPlateMarks() end
 end
 
 function ns.ShowSighting(s, force)

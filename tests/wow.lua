@@ -672,3 +672,19 @@ end
 function EventRegistry:TriggerEvent(event, ...)
   for _, c in ipairs(self.callbacks[event] or {}) do c.fn(c.owner, ...) end
 end
+-- A battleground's scoreboard: bgScores = { { name, killingBlows, honorableKills, deaths, damageDone, healingDone, faction } },
+-- bgWinner = 0 (Horde) or 1 (Alliance) once it's over.
+bgScores, bgWinner = {}, nil
+C_PvP = C_PvP or {}
+function C_PvP.GetScoreInfo(i) return bgScores[i] end
+function GetNumBattlefieldScores() return #bgScores end
+function GetBattlefieldWinner() return bgWinner end
+playerHealth, playerHealthMax = 1000, 1000
+function UnitHealth(unit) if unit == "player" then return playerHealth end return 1 end
+function UnitHealthMax(unit) if unit == "player" then return playerHealthMax end return 1 end
+plateFrames = {}
+function C_NamePlate.GetNamePlateForUnit(unit)
+  if not units[unit] then return nil end
+  plateFrames[unit] = plateFrames[unit] or CreateFrame("Frame")
+  return plateFrames[unit]
+end

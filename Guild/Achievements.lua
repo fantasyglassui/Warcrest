@@ -319,6 +319,9 @@ local LIST = {
   { id = "mentor1", cat = "social", name = "Welcome Wagon", desc = "Be a new member's buddy for their first two weeks.", stat = "mentored", goal = 1 },
   { id = "mentor3", cat = "social", name = "Mentor", desc = "Be the buddy of 3 new members.", stat = "mentored", goal = 3, title = "the Mentor" },
   { id = "mentor8", cat = "social", name = "Guild Elder", desc = "Be the buddy of 8 new members.", stat = "mentored", goal = 8, title = "the Elder" },
+  { id = "bgwin1", cat = "pvp", name = "Victory!", desc = "Win a battleground.", stat = "bgWins", goal = 1 },
+  { id = "bgwin10", cat = "pvp", name = "Flag Runner", desc = "Win 10 battlegrounds.", stat = "bgWins", goal = 10 },
+  { id = "bgwin50", cat = "pvp", name = "Battle-Hardened", desc = "Win 50 battlegrounds.", stat = "bgWins", goal = 50, title = "the Battle-Hardened" },
   { id = "event1", cat = "social", name = "Joining In", desc = "Attend a guild event.", stat = "events", goal = 1 },
   { id = "events5", cat = "social", name = "Showing Up", desc = "Attend 5 guild events.", stat = "events", goal = 5 },
   { id = "event10", cat = "social", name = "Regular", desc = "Attend 15 guild events.", stat = "events", goal = 15 },
@@ -748,6 +751,9 @@ local function statTimes(name, stat)
   end
   if stat == "mentored" then
     return ns.MentoredTimes and ns.MentoredTimes(name) or {}
+  end
+  if stat == "bgWins" then
+    return ns.BattlegroundWinTimes and ns.BattlegroundWinTimes(name) or {}
   end
   if stat == "thanked" then
     local times = {}

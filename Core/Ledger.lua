@@ -27,7 +27,7 @@ local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, K
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
   GE = true, GX = true, GS = true, GT = true, PF = true, AN = true,
   PO = true, PV = true, PC = true, CO = true, CU = true, BP = true, GR = true, HL = true, BU = true, BY = true,
-  TY = true, SR = true, IR = true, IU = true, MQ = true, MG = true, RU = true, CS = true }
+  TY = true, SR = true, IR = true, IU = true, MQ = true, MG = true, RU = true, CS = true, BG = true }
 -- Fields of each kind, in message order.
 local FIELDS = {
   EV = { "title", "start", "notes" },          -- a scheduled raid
@@ -93,7 +93,8 @@ local FIELDS = {
   RU = { "ref" },
   BT = { "enc", "role", "text" },              -- officer: a boss's (enc) tactic card line for a role ("all", "tank", "healer", "dps")
   CT = { "kind", "mins", "title" },            -- officer: a guild contest starts now: "kills" or "fish", for so many minutes
-  CS = { "ref", "n" },                         -- your score in a contest (the latest counts)                              -- accepting the guild's rules (ref: the rules' entry id)
+  CS = { "ref", "n" },
+  BG = { "map", "won", "kb", "hk", "deaths", "dmg", "heal" }, -- a battleground you played: the map, won ("1"), and your own score                         -- your score in a contest (the latest counts)                              -- accepting the guild's rules (ref: the rules' entry id)
   BN = { "item", "name", "n" },                -- officer: the guild bank wants n of an item (0: no longer)
   MQ = { "item", "name", "n", "note" },        -- asking guildmates for materials (n of an item; the latest of yours counts, 0 closes it)
   MG = { "ref", "n", "state" },                -- offering n towards an MQ (ref: "asker:item"), "on", or taking it back, "off"

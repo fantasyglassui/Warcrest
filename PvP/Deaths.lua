@@ -159,6 +159,7 @@ local function scanAttackers()
   for _, unit in ipairs(ns.NearbyUnits()) do
     if isTargetingMe(unit) then
       local name, isPlayer = unitInfo(unit)
+      if name and isPlayer and ns.NoteAttacker then ns.NoteAttacker(unit, name) end
       if name and (not found or (isPlayer and not foundPlayer)) then
         found, foundPlayer = name, isPlayer and true or false
       end
@@ -272,6 +273,7 @@ ns.OnEvent("PLAYER_DEAD", function()
   lastDeathSent = GetTime()
   local kind, sub, killer = classify()
   if not kind then return end
+  if kind == "pvp" and killer and ns.OnPvPDeath then ns.OnPvPDeath(killer) end
   -- (Recorded even with the alert turned off: deaths count for nemesis and
   -- revenge. The alert settings only decide what's shown.)
   local zone = GetRealZoneText() or GetZoneText() or "Unknown"

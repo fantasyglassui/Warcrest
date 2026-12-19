@@ -38,6 +38,8 @@ PvP\Streaks.lua
 PvP\Bounties.lua
 PvP\Help.lua
 PvP\Battles.lua
+PvP\Scoreboard.lua
+PvP\DeathRecap.lua
 PvP\EnemyGuilds.lua
 Guild\Celebrations.lua
 
@@ -150,6 +152,9 @@ UI\Tabs\AddonUsers.lua
 UI\Tabs\Contests.lua
 UI\Tactics.lua
 UI\Tabs\Timeline.lua
+UI\Tabs\BattlegroundsView.lua
+UI\DeathRecap.lua
+UI\PlateMarks.lua
 UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
 UI\Tabs\Partners.lua
