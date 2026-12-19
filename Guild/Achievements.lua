@@ -1130,11 +1130,7 @@ end
 
 -- Shift-click an achievement: its line goes in the chat box (nothing is sent).
 function ns.ShareAchievement(id, name)
-  local text = ns.AchievementShareText(id, name)
-  if not text then return false end
-  if ChatEdit_InsertLink and ChatEdit_InsertLink(text) then return true end
-  if ChatFrame_OpenChat then ChatFrame_OpenChat(text) return true end
-  return false
+  return ns.ShareToChatBox(ns.AchievementShareText(id, name), "ach", id)
 end
 
 -- How many titles a member has earned.

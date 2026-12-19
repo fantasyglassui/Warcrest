@@ -383,6 +383,8 @@ local function BuildTable(page)
           if ns.IsAddonOfficer() then
             StaticPopup_Show("IMPERIUM_REMOVE_KILL", ns.DescribeKill(self.item), nil, self.item)
           end
+        elseif IsShiftKeyDown() then
+          ns.ShareKill(self.item)
         else
           ns.ShowPlayerCard(ns.KillingBlow(self.item))
         end
@@ -396,6 +398,7 @@ local function BuildTable(page)
         if #assists > 0 then GameTooltip:AddLine("Assists: " .. table.concat(assists, ", "), 0.8, 0.8, 0.8, true) end
         GameTooltip:AddLine(k.zone .. ", " .. UI.FormatTime(k.t), 0.7, 0.7, 0.7)
         GameTooltip:AddLine("Click for " .. ns.KillingBlow(k) .. "'s player card.", 0.6, 0.6, 0.6)
+        GameTooltip:AddLine(ns.T("Shift-click to share it in guild chat."), 0.6, 0.6, 0.6)
         if ns.IsAddonOfficer() then GameTooltip:AddLine("Right-click to remove this kill for the guild.", 1, 0.5, 0.5) end
         GameTooltip:Show()
       end)

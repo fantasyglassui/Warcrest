@@ -797,14 +797,14 @@ function ns.Notify(chat, warning, sound, force, kind, title, who)
   local style = ns.AlertStyle()
   if style == "banner" and ns.ShowBanner then
     -- The banner has its own icon: drop the little ones around the text.
-    local text = (warning or chat):gsub("|T.-|t", ""):gsub("^%s+", ""):gsub("%s+$", "")
+    local text = (ns.Unlink and ns.Unlink(warning or chat) or (warning or chat)):gsub("|T.-|t", ""):gsub("^%s+", ""):gsub("%s+$", "")
     -- One colour around everything: the banner's own white reads better under its coloured heading.
     local inner = text:match("^|c%x%x%x%x%x%x%x%x(.*)|r$")
     if inner and not inner:find("|c", 1, true) then text = inner end
     local _, merged = ns.ShowBanner(kind, text, title, who)
     if merged then return end -- counted into the banner already showing: no second sound
   elseif style ~= "off" then
-    pcall(RaidWarningUtil.AddMessage, warning or chat, ChatTypeInfo["RAID_WARNING"])
+    pcall(RaidWarningUtil.AddMessage, ns.Unlink and ns.Unlink(warning or chat) or (warning or chat), ChatTypeInfo["RAID_WARNING"])
   end
   if sound then
     if ns.db.sound then pcall(PlaySound, sound, ns.db.soundChannel or "Master") end

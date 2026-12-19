@@ -45,6 +45,7 @@ Guild\Celebrations.lua
 Core\Sync.lua
 Core\Wipes.lua
 Core\Ledger.lua
+Core\Links.lua
 
 # 4. Raids and DKP (kept in the ledger)
 Raids\Raids.lua
@@ -83,6 +84,7 @@ Guild\WorldBuffs.lua
 Guild\Groups.lua
 Guild\Dungeons.lua
 Guild\Contests.lua
+Guild\Share.lua
 Guild\Rep.lua
 Guild\Buddies.lua
 Guild\Thanks.lua

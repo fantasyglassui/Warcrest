@@ -663,3 +663,12 @@ C_Container.GetContainerNumSlots = function(bag) return bag == 0 and 16 or 14 en
 fishingLoot = false
 function IsFishingLoot() return fishingLoot end
 function GetLootSlotInfo(slot) local s = lootSlots[slot] or {} return nil, s.name or "Fish", s.count or 1 end
+-- The game's EventRegistry, enough for "SetItemRef" (clicking an addon link).
+EventRegistry = { callbacks = {} }
+function EventRegistry:RegisterCallback(event, fn, owner)
+  self.callbacks[event] = self.callbacks[event] or {}
+  table.insert(self.callbacks[event], { fn = fn, owner = owner })
+end
+function EventRegistry:TriggerEvent(event, ...)
+  for _, c in ipairs(self.callbacks[event] or {}) do c.fn(c.owner, ...) end
+end

@@ -210,7 +210,7 @@ def test_share_an_achievement_in_chat():
     assert alice.ns.AchievementShareText("kills3", "Alice").startswith("[")
     assert ": earned " in alice.ns.AchievementShareText("kills3", "Alice")
     assert alice.ns.AchievementShareText("kill5", "Alice").endswith(": 4 / 10")
-    alice.run("chatOpened = nil; ChatFrame_OpenChat = function(t) chatOpened = t end; ChatEdit_InsertLink = nil")
+    alice.run("chatOpened = nil; ChatFrameUtil.OpenChat = function(t) chatOpened = t end; ChatFrameUtil.InsertLink = function() return false end")
     assert alice.ns.ShareAchievement("kill5")
     assert alice.lua.eval("chatOpened").endswith("4 / 10")
 

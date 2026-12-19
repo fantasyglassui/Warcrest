@@ -754,7 +754,7 @@ local function remind()
       ns.db.reminded[e.id .. "#makeup"] = true
       local mk = ns.RaidMakeup(e.id)
       if #mk.warnings > 0 then
-        ns.Say(ns.TF("|cffff9900%s in %d min, %d signed up:|r %s.", e.title,
+        ns.Say(ns.TF("|cffff9900%s in %d min, %d signed up:|r %s.", ns.Link("raid", e.id, e.title),
           math.max(1, math.floor((e.start - now) / 60)), mk.accept, table.concat(mk.warnings, "; ")))
       end
     end
@@ -763,7 +763,7 @@ local function remind()
         and mine and mine.status ~= "decline" then
       ns.db.reminded[e.id] = true
       local mins = math.max(1, math.floor((e.start - now) / 60))
-      ns.Notify(ns.TF("|cff66ccffRaid reminder: %s starts at %s (in %d min).|r", e.title,
+      ns.Notify(ns.TF("|cff66ccffRaid reminder: %s starts at %s (in %d min).|r", ns.Link("raid", e.id, e.title),
         ns.Date("%H:%M", e.start), mins), nil, nil, nil, "raid", "Raid reminder")
     end
   end
