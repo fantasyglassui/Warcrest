@@ -22,6 +22,8 @@ function showStatus(s) {
   $("stateText").textContent = text;
   $("message").textContent = s.message || "";
   $("last").textContent = s.last_upload_at ? `${s.last_upload_at}: ${s.last_result}` : "Not yet";
+  // Sign-ups from the website and Discord, written for the game to read at login or /reload.
+  $("inbox").textContent = s.inbox_at ? `${s.inbox_at} (the game shows it after you log in or /reload)` : "Not yet";
   $("file").textContent = s.file || (current && current.wow) || "";
 }
 

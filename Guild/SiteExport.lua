@@ -179,7 +179,8 @@ local function raids()
   for _, e in ipairs(ns.RaidEvents and ns.RaidEvents() or {}) do
     local signups = {}
     for _, s in ipairs((ns.Signups(e.id))) do
-      signups[#signups + 1] = { name = short(s.name), status = s.status, role = s.role }
+      -- (Ones that came from the website are the website's already.)
+      if not s.web then signups[#signups + 1] = { name = short(s.name), status = s.status, role = s.role } end
     end
     -- The raid's soft reserves, when an officer turned it on.
     local per, reserves = ns.SoftReserveLimit and ns.SoftReserveLimit(e.id) or 0, {}

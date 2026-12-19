@@ -314,6 +314,12 @@ local function fill(p)
       or "No profile shared yet.") .. "|r"
   end
   local extra = {}
+  -- Away (from the website, if the Companion brought it in).
+  local away = ns.InboxAbsence and ns.InboxAbsence(p.name)
+  if away then
+    extra[#extra + 1] = UI.Code("warn") .. ns.TF("Away %s to %s", away.from:sub(6), away.to:sub(6)) .. "|r"
+      .. (away.note ~= "" and (UI.Code("muted") .. "  \"" .. away.note .. "\"|r") or "")
+  end
   -- Officers: their own private note on this member (Officers > To-do).
   local onote = ns.IsAddonOfficer() and ns.OfficerNote and ns.OfficerNote(p.name)
   if onote then extra[#extra + 1] = UI.Code("warn") .. ns.TF("Officer note: %s", onote.text) .. "|r" end

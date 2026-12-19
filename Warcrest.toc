@@ -17,6 +17,7 @@
 # Keep the order when moving or adding files.
 
 # 1. Foundations: namespace, events and messages; the release reset; guild roster and settings
+Inbox.lua
 Core\Core.lua
 Core\Reliability.lua
 Core\SavedData.lua
@@ -51,6 +52,7 @@ Core\Links.lua
 
 # 4. Raids and DKP (kept in the ledger)
 Raids\Raids.lua
+Guild\Inbox.lua
 Raids\Bosses.lua
 Raids\Assignments.lua
 Raids\Pulls.lua
@@ -155,6 +157,7 @@ UI\Tabs\Timeline.lua
 UI\Tabs\BattlegroundsView.lua
 UI\DeathRecap.lua
 UI\PlateMarks.lua
+UI\SiteRaids.lua
 UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
 UI\Tabs\Partners.lua

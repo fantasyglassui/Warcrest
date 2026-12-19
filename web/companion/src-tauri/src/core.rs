@@ -2,8 +2,9 @@
 //! read the website export the add-on saves there when you log out (or /reload),
 //! and upload it to the guild's site with the guild's upload key.
 //!
-//! It reads one file (Warcrest.lua in a SavedVariables folder) and talks to one
-//! address (the site's /api/upload). Nothing else.
+//! It reads one file (Warcrest.lua in a SavedVariables folder), writes one
+//! (Inbox.lua in the add-on's folder: the website's sign-ups and absences, for
+//! the game to show), and talks to the site's /api/upload and /api/inbox. Nothing else.
 
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -264,6 +265,82 @@ pub async fn upload(site: &str, key: &str, code: &str) -> Result<Uploaded, Strin
         .unwrap_or_else(|| format!("The website said no ({status}).")))
 }
 
+/// The website's news for the game (sign-ups made on the site or in Discord,
+/// absences, raids planned on the site).
+pub async fn fetch_inbox(site: &str, key: &str) -> Result<serde_json::Value, String> {
+    let client = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(30))
+        .user_agent(concat!("WarcrestCompanion/", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let res = client.get(format!("{site}/api/inbox")).bearer_auth(key).send().await.map_err(|e| e.to_string())?;
+    let status = res.status();
+    let body: serde_json::Value = res.json().await.unwrap_or(serde_json::Value::Null);
+    if status.is_success() && body.get("v").is_some() {
+        return Ok(body);
+    }
+    Err(body.get("error").and_then(|e| e.as_str()).map(str::to_string).unwrap_or_else(|| format!("The website said no ({status}).")))
+}
+
+/// The add-on's own folder (Interface/AddOns/Warcrest) for a SavedVariables
+/// file under the same game folder, if Warcrest is installed there.
+pub fn addon_dir(saved: &Path) -> Option<PathBuf> {
+    let wtf = saved.ancestors().find(|p| p.file_name().map(|n| n.eq_ignore_ascii_case("WTF")).unwrap_or(false))?;
+    let dir = wtf.parent()?.join("Interface").join("AddOns").join("Warcrest");
+    if dir.join("Warcrest.toc").is_file() { Some(dir) } else { None }
+}
+
+/// A Lua string literal: anything that isn't plain printable text is written as
+/// a \ddd escape, so nothing from the website can ever become code.
+fn lua_string(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for b in s.bytes() {
+        match b {
+            b'"' | b'\\' => { out.push('\\'); out.push(b as char); }
+            0x20..=0x7e => out.push(b as char),
+            _ => out.push_str(&format!("\\{b:03}")),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// JSON as a Lua value: tables, strings, numbers, true/false. Deep nesting stops at nil.
+pub fn to_lua(v: &serde_json::Value, depth: usize) -> String {
+    use serde_json::Value;
+    if depth > 8 { return "nil".into(); }
+    match v {
+        Value::Null => "nil".into(),
+        Value::Bool(b) => b.to_string(),
+        Value::Number(n) => match n.as_f64() {
+            Some(f) if f.is_finite() => if f.fract() == 0.0 && f.abs() < 9.0e15 { format!("{}", f as i64) } else { format!("{f}") },
+            _ => "nil".into(),
+        },
+        Value::String(s) => lua_string(s),
+        Value::Array(a) => format!("{{ {} }}", a.iter().map(|x| to_lua(x, depth + 1)).collect::<Vec<_>>().join(", ")),
+        Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, x)| format!("[{}] = {}", lua_string(k), to_lua(x, depth + 1))).collect::<Vec<_>>().join(", ")),
+    }
+}
+
+pub fn inbox_lua(v: &serde_json::Value) -> String {
+    format!("-- Written by Warcrest Companion: the guild website's news (sign-ups from the\n-- website and Discord, absences, website raids). The game reads it at login.\nWarcrestInbox = {}\n", to_lua(v, 0))
+}
+
+/// Write Inbox.lua in the add-on's folder. Ok(false) when nothing changed.
+pub fn write_inbox(dir: &Path, v: &serde_json::Value) -> Result<bool, String> {
+    let text = inbox_lua(v);
+    if text.len() > 2_000_000 { return Err("The website's news is too big.".into()); }
+    let path = dir.join("Inbox.lua");
+    if fs::read_to_string(&path).map(|old| old == text).unwrap_or(false) {
+        return Ok(false);
+    }
+    let tmp = dir.join("Inbox.lua.tmp");
+    fs::write(&tmp, &text).map_err(|e| format!("Couldn't write to the add-on's folder ({e})."))?;
+    fs::rename(&tmp, &path).map_err(|e| format!("Couldn't write to the add-on's folder ({e})."))?;
+    Ok(true)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -312,6 +389,33 @@ mod tests {
     fn old_shell_settings() {
         assert_eq!(unquote_shell("/Applications/World\\ of\\ Warcraft"), "/Applications/World of Warcraft");
         assert_eq!(unquote_shell("wck_abc"), "wck_abc");
+    }
+
+    #[test]
+    fn inbox_is_data_not_code() {
+        let v: serde_json::Value = serde_json::from_str(r#"{"v":1,"t":1765000000,"guild":"Imp\"]] os.exit() --","signups":[{"name":"Bob\n","n":2.5}]}"#).unwrap();
+        let lua = inbox_lua(&v);
+        assert!(lua.contains(r#"["guild"] = "Imp\"]] os.exit() --""#));
+        assert!(lua.contains(r#""Bob\010""#));
+        assert!(lua.contains(r#"["t"] = 1765000000"#) && lua.contains("2.5"));
+        assert!(!lua.contains('\n') || lua.matches('\n').count() == 3);
+    }
+
+    #[test]
+    fn finds_the_addon_folder() {
+        let root = std::env::temp_dir().join(format!("wcc-addon-{}", std::process::id()));
+        let saved = root.join("_forever_/WTF/Account/ONE/SavedVariables/Warcrest.lua");
+        let addon = root.join("_forever_/Interface/AddOns/Warcrest");
+        fs::create_dir_all(saved.parent().unwrap()).unwrap();
+        assert!(addon_dir(&saved).is_none());
+        fs::create_dir_all(&addon).unwrap();
+        fs::write(addon.join("Warcrest.toc"), "## Title: Warcrest").unwrap();
+        assert_eq!(addon_dir(&saved).unwrap(), addon);
+        let v: serde_json::Value = serde_json::from_str(r#"{"v":1,"signups":[]}"#).unwrap();
+        assert!(write_inbox(&addon, &v).unwrap());
+        assert!(!write_inbox(&addon, &v).unwrap());
+        assert!(fs::read_to_string(addon.join("Inbox.lua")).unwrap().contains("WarcrestInbox = {"));
+        let _ = fs::remove_dir_all(&root);
     }
 
     #[test]

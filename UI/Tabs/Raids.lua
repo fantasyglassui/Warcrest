@@ -141,7 +141,7 @@ local function RefreshEvent(event)
     rows[#rows + 1] = { name = su.name, role = su.role, status = su.status, classFile = mk.classOf[ns.Key(su.name)],
       noShow = attended ~= nil and su.status == "accept" and not attended[ns.Key(su.name)],
       notAttuned = set ~= nil and su.status ~= "decline" and not set[need.key] and need or nil,
-      saved = saved[ns.Key(su.name)] }
+      saved = saved[ns.Key(su.name)], web = su.web, away = ns.InboxAbsence and ns.InboxAbsence(su.name) }
   end
   P.signups:SetEmptyText("Nobody has signed up yet.")
   P.signups:SetItems(rows)
@@ -257,6 +257,9 @@ local function RefreshSession()
 end
 
 local function Refresh()
+  local site = ns.InboxSiteRaids and ns.InboxSiteRaids() or {}
+  P.siteRaids:SetShown(#site > 0)
+  P.siteRaids:SetText(ns.TF("Website raids (%d)", #site))
   -- The switch at the top was set from outside (ns.OpenPanel with a view).
   if view ~= "new" and P.view.value ~= view then view = P.view.value end
   local events = ns.RaidEvents()
@@ -476,6 +479,9 @@ local function BuildEventView(parent)
       elseif s.saved and not s.noShow then
         row.status:SetText(statusText(s.status) .. "  " .. UI.Code("warn")
           .. ns.TF("Saved %d/%d", s.saved.done, s.saved.total) .. "|r")
+      elseif s.web and not s.noShow then
+        row.status:SetText(statusText(s.status) .. "  " .. UI.Code("faint")
+          .. (s.web == "discord" and ns.T("(on Discord)") or ns.T("(on the website)")) .. "|r")
       end
     end, true)
   P.signups.frame:SetPoint("TOPLEFT", d.signupBox, "TOPLEFT", 0, -25)
@@ -663,6 +669,12 @@ local function Build(page)
   check:SetPoint("RIGHT", P.view, "LEFT", -8, 0)
   check:SetScript("OnClick", function() ns.ShowRaidCheck() end)
   UI.Tooltip(check, "Raid check", "Each raid member's flask, elixirs, food and world buffs, the least prepared first. Outside combat only.")
+  -- Raids planned on the website (brought in by the Companion app).
+  P.siteRaids = UI.Button(page.headerBar, "", 130)
+  P.siteRaids:SetHeight(26)
+  P.siteRaids:SetPoint("RIGHT", check, "LEFT", -8, 0)
+  P.siteRaids:SetScript("OnClick", function() ns.ShowSiteRaids() end)
+  UI.Tooltip(P.siteRaids, "Website raids", "Raids planned on the guild's website, with who signed up there and on Discord. The Warcrest Companion app brings them in when you log in or /reload.")
   UI.Tooltip(P.view, "Switch view", "Raid: the selected raid's sign-ups. Plan: its groups and bench. Group: everyone in your raid group right now. "
     .. "Progress: the bosses the guild has killed in each raid. Lockouts: who is saved to which raid this week. (The calendar is in Events > Calendar.)")
 

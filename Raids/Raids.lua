@@ -62,6 +62,16 @@ function ns.Signups(eventId)
       byKey[ns.Key(e.a)] = { name = e.a, status = e.status, role = ROLES[e.role] and e.role or "dps", t = e.t }
     end
   end
+  -- Sign-ups from the website and Discord (if the Companion brought them in): the newest answer counts.
+  if ns.InboxSignups then
+    for _, w in ipairs(ns.InboxSignups(eventId)) do
+      local k = ns.Key(w.name)
+      local cur = byKey[k]
+      if not cur or w.t > cur.t then
+        byKey[k] = { name = w.name, status = w.status, role = w.role, t = w.t, web = w.source, note = w.note }
+      end
+    end
+  end
   local list = {}
   for _, s in pairs(byKey) do list[#list + 1] = s end
   local order = { accept = 1, tentative = 2, decline = 3 }

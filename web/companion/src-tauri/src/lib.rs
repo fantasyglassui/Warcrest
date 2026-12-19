@@ -13,6 +13,8 @@ use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
 
 const CHECK_EVERY: Duration = Duration::from_secs(15);
 const RETRY_AFTER: Duration = Duration::from_secs(300);
+/// How often the website's news (sign-ups, absences) is brought into the game's Inbox.lua.
+const INBOX_EVERY: Duration = Duration::from_secs(600);
 
 #[derive(Clone, Serialize, Default)]
 struct Status {
@@ -22,6 +24,8 @@ struct Status {
     file: String,
     last_upload_at: String,
     last_result: String,
+    /// When the website's news last reached the game ("" if never).
+    inbox_at: String,
 }
 
 struct App {
@@ -30,6 +34,8 @@ struct App {
     /// When an upload last failed (and of which export), to wait before trying again.
     failed: Mutex<Option<(String, Instant)>>,
     busy: Mutex<bool>,
+    /// When the website's news was last fetched.
+    inbox: Mutex<Option<Instant>>,
 }
 
 #[derive(Serialize)]
@@ -172,6 +178,26 @@ async fn check_inner(app: &AppHandle, force: bool) -> Result<(), String> {
     }
 }
 
+/// Every INBOX_EVERY: fetch the website's news and write it to the add-on's
+/// Inbox.lua, which the game reads at login and /reload. Quietly: a failure
+/// here only means the game shows older news, so it just tries again later.
+async fn sync_inbox(app: &AppHandle) {
+    let st = app.state::<App>();
+    {
+        let mut at = st.inbox.lock().unwrap();
+        if at.map(|t| t.elapsed() < INBOX_EVERY).unwrap_or(false) { return; }
+        *at = Some(Instant::now());
+    }
+    let cfg = st.config.lock().unwrap().clone();
+    if !cfg.ready() { return; }
+    let Some((saved, _)) = core::find_saved(std::path::Path::new(&cfg.wow)) else { return };
+    let Some(dir) = core::addon_dir(&saved) else { return };
+    let Ok(news) = core::fetch_inbox(&cfg.site(), &cfg.key).await else { return };
+    if core::write_inbox(&dir, &news).is_ok() {
+        set_status(app, |s| s.inbox_at = now_text());
+    }
+}
+
 #[tauri::command]
 fn get_view(app: AppHandle, st: State<App>) -> View {
     view(&app, &st)
@@ -226,6 +252,8 @@ async fn save_setup(app: AppHandle, key: String, wow: String, autostart: bool) -
 #[tauri::command]
 async fn upload_now(app: AppHandle) -> View {
     check(&app, true).await;
+    *app.state::<App>().inbox.lock().unwrap() = None;
+    sync_inbox(&app).await;
     let st = app.state::<App>();
     view(&app, &st)
 }
@@ -257,6 +285,7 @@ pub fn run() {
             status: Mutex::new(Status { state: "setup".into(), ..Default::default() }),
             failed: Mutex::new(None),
             busy: Mutex::new(false),
+            inbox: Mutex::new(None),
         })
         .invoke_handler(tauri::generate_handler![get_view, detect_wow, check_folder, save_setup, upload_now, set_autostart])
         .setup(|app| {
@@ -292,10 +321,11 @@ pub fn run() {
             if hidden && ready {
                 if let Some(w) = app.get_webview_window("main") { let _ = w.hide(); }
             }
-            // Keep an eye on Warcrest's saved data.
+            // Keep an eye on Warcrest's saved data, and bring the website's news in.
             tauri::async_runtime::spawn(async move {
                 loop {
                     check(&handle, false).await;
+                    sync_inbox(&handle).await;
                     tokio::time::sleep(CHECK_EVERY).await;
                 }
             });

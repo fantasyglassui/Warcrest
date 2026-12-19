@@ -7,6 +7,9 @@ up their settings the first time it runs.
 
 What it does, and nothing else:
 - Reads one file: `SavedVariables/Warcrest.lua` in your World of Warcraft folder.
+- Writes one file: `Interface/AddOns/Warcrest/Inbox.lua`, the guild website's news (sign-ups made on
+  the website or in Discord, absences, raids planned on the site), fetched from `/api/inbox` every
+  10 minutes. The game reads it when you log in or /reload. It holds only data, never code.
 - Sends the export saved there (`WCX1:...`) to one address: the site's `/api/upload`,
   with your guild's upload key. Only when the export has changed.
 - Keeps its settings in `Warcrest/companion.json` in your user settings folder.
