@@ -1096,7 +1096,7 @@ SlashCmdList.WARCREST = function(input)
     if ns.ShowHelp then ns.ShowHelp() end
   elseif msg == "website" or msg == "site" or msg == "feedback" or msg == "contact" then
     ns.Say(ns.TF("Guides, every achievement and a contact form for bugs and ideas: %s", "|cffffffff" .. ns.WEBSITE .. "|r"))
-    if ns.ShowHelp then ns.ShowHelp(nil, true) end
+    if ns.ShowAnnouncement then ns.ShowAnnouncement() elseif ns.ShowHelp then ns.ShowHelp(nil, true) end
   elseif msg == "attune" or msg == "attunements" or msg == "attunement" then
     if ns.ShowAttunements then ns.ShowAttunements() end
   elseif msg == "assign" or msg == "assignments" or msg:find("^assign ") then

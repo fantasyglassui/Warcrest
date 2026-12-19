@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.6.3 (not released yet)
+- **"Warcrest has a website":** a window shows once, a little after you log in, about www.warcrest-addon.com and your guild's own pages: raid sign-ups, DKP, loot and the roster on your computer or phone, and the Discord bot. It waits until you're out of combat and out of dungeons. Officers get a button for the upload code. Open it again any time with **/wc website**.
+
 ## 5.6.2
 - **Fixed: errors in battlegrounds.** Lines like "3 players have joined the battle" made Warcrest throw an error each time one showed in chat, which brought up the game's "Your AddOns are experiencing a large number of errors" warning. Warcrest now leaves lines the game keeps hidden from add-ons alone.
 

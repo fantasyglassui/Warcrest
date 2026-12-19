@@ -166,7 +166,7 @@ local TOPICS = {
     CMD("/warcrest bosses", "the last raid bosses that died, and whether each counted"),
     CMD("/warcrest check [name]", "why achievements have or haven't counted (kills, honor, the guild record)"),
     CMD("/warcrest debug", "show error details (and boss checks) in chat"),
-    CMD("/warcrest website", "the website, with guides and a contact form"),
+    CMD("/warcrest website", "the website: your guild's pages, guides and a contact form"),
     CMD("/warcrest discord", "the Warcrest Discord invite"),
     CMD("/warcrest report", "a bug report to copy into the Discord or the contact form"),
     CMD("/warcrest setup", "set Warcrest up for your guild (officers)"),
