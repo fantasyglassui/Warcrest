@@ -56,11 +56,13 @@ Raids\PullTimer.lua
 Raids\ReadyCheck.lua
 Raids\RaidPlan.lua
 Raids\DKP.lua
+Raids\BidHelper.lua
 Raids\Wishlist.lua
 Raids\Council.lua
 Raids\SoftReserve.lua
 Raids\Lockouts.lua
 Raids\RaidRecap.lua
+Raids\Timeline.lua
 
 # 4b. Guild events, member profiles and recruiting (kept in the ledger)
 Guild\Events.lua
@@ -78,6 +80,7 @@ Guild\Crafters.lua
 Guild\CraftOrders.lua
 Guild\Bank.lua
 Guild\Talents.lua
+Guild\TalentRole.lua
 Guild\Attunements.lua
 Guild\Polls.lua
 Guild\WorldBuffs.lua
@@ -98,6 +101,7 @@ Guild\ItemAsks.lua
 Guild\NewMembers.lua
 Raids\RaidCheck.lua
 Raids\Resistances.lua
+Raids\Tactics.lua
 Raids\BringList.lua
 
 # 6. Interface: the theme, shared widgets and the guild panel
@@ -144,6 +148,8 @@ UI\Tabs\Bank.lua
 UI\Tabs\Talents.lua
 UI\Tabs\AddonUsers.lua
 UI\Tabs\Contests.lua
+UI\Tactics.lua
+UI\Tabs\Timeline.lua
 UI\Tabs\WorldBuffs.lua
 UI\Tabs\Groups.lua
 UI\Tabs\Partners.lua

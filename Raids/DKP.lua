@@ -834,6 +834,7 @@ ns.OnMessage("B3", function(p, sender)
   a.high, a.leader = tonumber(p[3]) or a.high, (p[4] ~= "" and p[4]) or a.leader
   a.ends = GetTime() + (tonumber(p[5]) or 0)
   if ns.RefreshAuctionWindow then ns.RefreshAuctionWindow() end
+  if ns.OnBidUpdate then ns.OnBidUpdate(a) end
 end)
 
 ns.OnMessage("B4", function(p, sender)

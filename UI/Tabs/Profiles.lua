@@ -29,8 +29,11 @@ end
 
 local function load()
   local p = ns.MemberProfile(UnitName("player"))
-  win.spec:SetText(p and p.spec or "")
-  role = p and p.role or ""
+  -- Nothing typed yet: start from your talents.
+  local tSpec, tRole
+  if ns.MemberTalentSpec then tSpec, tRole = ns.MemberTalentSpec(UnitName("player")) end
+  win.spec:SetText(p and p.spec ~= "" and p.spec or tSpec or "")
+  role = p and p.role ~= "" and p.role or tRole or ""
   win.role:SetValue(role)
   for i = 1, 7 do days[i] = p and p.days[i] or false end
   paintDays()

@@ -178,6 +178,7 @@ local function shareMine(force, to)
   if not b then return end
   b.t = GetServerTime()
   keep(UnitName("player"), b.class, b.trees, b.split, b.ranks, b.import or "", b.t)
+  if ns.OnMyTalents then ns.OnMyTalents(b) end
   -- Your class's whole tree, for the website.
   local version, build = GetBuildInfo()
   ns.db.talentLayout = { class = b.class, build = tostring(version) .. "." .. tostring(build), t = b.t, trees = b.layout.trees, nodes = b.layout.nodes }

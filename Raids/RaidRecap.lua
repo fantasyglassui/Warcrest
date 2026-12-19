@@ -134,7 +134,7 @@ end
 
 function ns.PrintRaidNightRecap(r)
   ns.Say(HEADER .. ns.TF("Raid night recap: %s", r.title) .. "|r  (" .. ns.Date("%a %b %d", r.from) .. ", "
-    .. duration(r.to - r.from) .. ")")
+    .. duration(r.to - r.from) .. ")  " .. ns.Link("tab", "timeline", ns.T("Timeline")))
   for _, line in ipairs(ns.RaidNightRecapLines(r)) do print("  " .. line) end
 end
 

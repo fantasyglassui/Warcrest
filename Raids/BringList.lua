@@ -199,5 +199,9 @@ function ns.MyRaidRole(eventId)
   if mine and mine.role and ROLES[mine.role] then return mine.role end
   local p = ns.MemberProfile and ns.MemberProfile(UnitName("player"))
   if p and ROLES[p.role] then return p.role end
+  if ns.MemberTalentSpec then
+    local _, fromTalents = ns.MemberTalentSpec(UnitName("player"))
+    if ROLES[fromTalents] then return fromTalents end
+  end
   return "dps"
 end

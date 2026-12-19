@@ -15,7 +15,7 @@ end
 
 local function create()
   -- Escape doesn't close it: bidding shouldn't vanish by accident mid-raid.
-  local f = UI.Window("WarcrestAuction", 340, 256, "Loot auction", true)
+  local f = UI.Window("WarcrestAuction", 340, 300, "Loot auction", true)
   win = f
   f:ClearAllPoints()
   f:SetPoint("TOP", 0, -140)
@@ -65,7 +65,11 @@ local function create()
       StaticPopup_Show("IMPERIUM_BID_UNUSABLE", nil, nil, f.bid:GetText())
       return
     end
-    ns.PlaceBid(f.bid:GetText())
+    if f.auto:GetChecked() and not a.hidden then
+      if not ns.BidUpTo(f.bid:GetText()) then ns.PlaceBid(f.bid:GetText()) end
+    else
+      ns.PlaceBid(f.bid:GetText())
+    end
   end
   f.bid:SetScript("OnTextChanged", function() if win then ns.RefreshAuctionWindow() end end)
   f.bid:SetScript("OnEnterPressed", function(self)
@@ -79,6 +83,23 @@ local function create()
   f.warn = UI.Label(f, "", "GameFontHighlightSmall")
   f.warn:SetPoint("TOPLEFT", 16, -170)
   f.warn:SetWidth(308)
+
+  -- The bidding helper: past prices, a rival, a suggestion, and keep outbidding.
+  f.help = UI.Label(f, "", "MutedSmall")
+  f.help:SetPoint("TOPLEFT", 16, -190)
+  f.help:SetWidth(308)
+  f.help:SetWordWrap(true)
+  f.suggest = UI.Button(f, "", 120)
+  f.suggest:SetHeight(20)
+  f.suggest:SetPoint("TOPLEFT", 16, -222)
+  f.suggest:SetScript("OnClick", function(self) if self.amount then f.bid:SetText(self.amount) end end)
+  UI.Tooltip(f.suggest, "Suggested bid", "Enough to lead, about what it usually goes for (or enough to beat the strongest rival on the wishlist), and never more than you have.")
+  f.auto = UI.CheckBox(f)
+  f.auto:SetPoint("LEFT", f.suggest, "RIGHT", 12, 0)
+  f.autoLabel = UI.Label(f, "Keep outbidding, up to my bid", "GameFontHighlightSmall")
+  f.autoLabel:SetPoint("LEFT", f.auto, "RIGHT", 4, 0)
+  f.auto:SetScript("OnClick", function(self) if not self:GetChecked() then ns.StopBidUpTo() end end)
+  UI.Tooltip(f.auto, "Keep outbidding", "Bids the lowest that leads, then raises it by 1 whenever someone outbids you, up to the number you typed. It never goes over it.")
 
   f.rollButton = UI.Button(f, "Roll (1-100)", 120, "primary")
   f.rollButton:SetPoint("TOPLEFT", 16, -140)
@@ -212,6 +233,16 @@ function ns.RefreshAuctionWindow()
   else
     win.wish:SetText("")
   end
+  local suggestion = not a.done and not a.rolling and ns.SuggestedBid and ns.SuggestedBid(a)
+  win.help:SetText(open and ns.BidHelpText(a) or "")
+  win.suggest.amount = suggestion
+  win.suggest:SetText(suggestion and ns.TF("Suggest: %d", suggestion) or ns.T("Suggest"))
+  UI.SetEnabled(win.suggest, suggestion ~= nil)
+  win.suggest:SetShown(open)
+  win.auto:SetShown(open and not a.hidden)
+  win.autoLabel:SetShown(open and not a.hidden)
+  if a.upTo then win.autoLabel:SetText(ns.TF("Keep outbidding, up to %d", a.upTo))
+  else win.autoLabel:SetText(ns.T("Keep outbidding, up to my bid")) end
   win.result:SetText(a.result or "")
   if a.done then win.time:SetText("Finished") end
   win.pass:SetText(a.done and "Close" or "Pass")
@@ -220,6 +251,7 @@ end
 function ns.ShowAuctionWindow()
   if not win then create() end
   win.bid:SetText("")
+  win.auto:SetChecked(false)
   win.rollButton.rolled = false
   ns.RefreshAuctionWindow()
   win:Show()

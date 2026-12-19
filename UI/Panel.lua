@@ -115,7 +115,8 @@ local SECTIONS = {
     { tab = "calendar", label = "Calendar" }, { tab = "contests", label = "Contests" },
     { tab = "worldbuffs", label = "World buffs" } } },
   { group = "Raids & loot" },
-  { id = "raids", title = "Raids", icon = "raids", badge = raidBadge, items = { { tab = "raids" } } },
+  { id = "raids", title = "Raids", icon = "raids", badge = raidBadge, items = {
+    { tab = "raids", label = "Raids" }, { tab = "tactics", label = "Tactics" }, { tab = "timeline", label = "Raid nights" } } },
   { id = "loot", title = "Loot", icon = "dkp", badge = lootBadge, items = {
     { tab = "dkp", view = "standings", label = "Standings" }, { tab = "dkp", view = "loot", label = "Loot history" },
     { tab = "dkp", view = "changes", label = "All changes" }, { tab = "wishlist", label = "Wishlist" } } },

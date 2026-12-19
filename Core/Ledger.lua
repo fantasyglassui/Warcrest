@@ -21,7 +21,7 @@ local _, ns = ...
 local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, KD = true,
   AT = true, SB = true, DS = true, UN = true, SN = true, SS = true, BO = true, BX = true, BC = true,
   RG = true, AG = true, RC = true, RM = true, WR = true,
-  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true, TG = true, BN = true, CT = true }
+  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true, TG = true, BN = true, CT = true, BT = true }
 -- Member entries that must come straight from the player who made them (or
 -- be passed along by an officer), so nobody can make one in someone else's name.
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
@@ -55,7 +55,7 @@ local FIELDS = {
   PC = { "ref" },
   CO = { "crafter", "recipe", "mats", "note" }, -- a crafting order: who should make it, the recipe, bringing materials
   CU = { "ref", "status" },
-  BP = { "raid", "enc", "ok", "secs" },        -- a boss pull: the raid, the boss, killed ("1") or wiped, how long                    -- a crafting order changed: accepted, declined, done or cancelled                              -- a poll closed (by whoever asked, or an officer)                             -- a member's attunements and keys ("mc,ony,ubrs")
+  BP = { "raid", "enc", "ok", "secs" },        -- a boss pull: the raid, the boss, killed ("1") or wiped, how long
   AG = { "who", "list" },                      -- officer: achievements a member had earned, put back after
                                                -- they lost them ("id.when,id.when")
   AW = { "who", "list" },                      -- a guildmate vouching for achievements a member had earned;
@@ -70,7 +70,7 @@ local FIELDS = {
   WR = { "guild", "on" },
   RA = { "raid", "enc", "v", "part", "parts", "text" }, -- officer: a part of the raid assignments for a boss ("enc")
   GG = { "kind", "amount", "period" },         -- officer: a guild goal: what to count ("kills", ...), how many, "week" or "month"
-  GQ = { "ref" },                              -- officer: a guild goal removed                      -- officer: an enemy guild marked as a rival ("1") or not ("0")
+  GQ = { "ref" },                              -- officer: a guild goal removed
   TI = { "title" },                            -- the title a member shows: an achievement's id, or "" for none
   RG = { "ref", "name", "group" },             -- a raid plan: someone put in group 1-8, the bench (0), or out (-1)
   BO = { "target", "amount", "note" },         -- a bounty on an enemy player (DKP reward)
@@ -91,6 +91,7 @@ local FIELDS = {
   IU = { "ref", "status", "dkp" },
   TG = { "class", "role", "v", "part", "parts", "text" },
   RU = { "ref" },
+  BT = { "enc", "role", "text" },              -- officer: a boss's (enc) tactic card line for a role ("all", "tank", "healer", "dps")
   CT = { "kind", "mins", "title" },            -- officer: a guild contest starts now: "kills" or "fish", for so many minutes
   CS = { "ref", "n" },                         -- your score in a contest (the latest counts)                              -- accepting the guild's rules (ref: the rules' entry id)
   BN = { "item", "name", "n" },                -- officer: the guild bank wants n of an item (0: no longer)
