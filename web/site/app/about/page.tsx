@@ -46,7 +46,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
               <a className="btn big" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download free</a>
             </div>
             <div className="muted" style={{ display: "flex", gap: 28, marginTop: 36, fontSize: 14, flexWrap: "wrap" }}>
-              <span><b style={{ color: "var(--text)", fontSize: 20 }}>319</b> achievements</span>
+              <span><b style={{ color: "var(--text)", fontSize: 20 }}>325</b> achievements</span>
               <span><b style={{ color: "var(--text)", fontSize: 20 }}>4</b> languages</span>
               <span><b style={{ color: "var(--text)", fontSize: 20 }}>0</b> setup: install and it syncs</span>
             </div>

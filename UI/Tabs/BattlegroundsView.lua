@@ -50,19 +50,22 @@ local function Build(page)
   local bar = page.headerBar or page
   P.period = UI.Cycle(bar, 130, PERIODS, function(v) ns.db.bgPeriod = v; Refresh() end)
   P.period:SetHeight(26)
-  P.period:SetValue(ns.db.bgPeriod or "month")
+  local want = ns.db.bgPeriod or "month"
+  for i, o in ipairs(PERIODS) do
+    if o[1] == want then P.period.index, P.period.value = i, o[1]; P.period:SetText(o[2]) end
+  end
   P.period:SetPoint("RIGHT")
 
   local card = UI.Box(page, RIGHT_X, 0, RIGHT_W, 410)
   P.card = card
-  UI.TableHeads(card, { { "Player", 18 }, { "Won", 208 }, { "Games", 258 }, { "Killing blows", 308 }, { "Deaths", 398 } })
+  UI.TableHeads(card, { { "Player", 18 }, { "Won", 178 }, { "Games", 228 }, { "Killing blows", 288 }, { "Deaths", 372 } })
   P.players = UI.List(card, RIGHT_W - 16, 410 - 36, 26,
     function(row)
-      row.name = UI.Label(row, "", "Subheading"); row.name:SetPoint("LEFT", 10, 0); row.name:SetWidth(180)
-      row.won = UI.Label(row, "", "Subheading"); row.won:SetPoint("LEFT", 200, 0)
-      row.games = UI.Label(row, "", "MutedSmall"); row.games:SetPoint("LEFT", 250, 0)
-      row.kb = UI.Label(row, "", "Subheading"); row.kb:SetPoint("LEFT", 300, 0)
-      row.deaths = UI.Label(row, "", "MutedSmall"); row.deaths:SetPoint("LEFT", 390, 0)
+      row.name = UI.Label(row, "", "Subheading"); row.name:SetPoint("LEFT", 10, 0); row.name:SetWidth(150)
+      row.won = UI.Label(row, "", "Subheading"); row.won:SetPoint("LEFT", 170, 0)
+      row.games = UI.Label(row, "", "MutedSmall"); row.games:SetPoint("LEFT", 220, 0)
+      row.kb = UI.Label(row, "", "Subheading"); row.kb:SetPoint("LEFT", 280, 0)
+      row.deaths = UI.Label(row, "", "MutedSmall"); row.deaths:SetPoint("LEFT", 364, 0)
       row:SetScript("OnClick", function(self) if self.item then ns.ShowPlayerCard(self.item.name) end end)
     end,
     function(row, p)

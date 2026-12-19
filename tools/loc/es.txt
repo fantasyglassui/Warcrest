@@ -3614,3 +3614,240 @@
 3614	Haz clic en el cuadro, pulsa Ctrl+C y pégalo en tu navegador.
 3615	Obtener el código de subida
 3616	la web: las páginas de tu hermandad, guías y un formulario de contacto
+3617	Sugerencia: %d
+3618	Seguir pujando, hasta %d
+3619	Seguir pujando, hasta mi puja
+3620	Ausente del %s al %s
+3621	Nota de oficial: %s
+3622	Aceptó las normas el %s
+3623	Aún no ha aceptado las normas
+3624	Suficiente
+3625	Nada todavía. Mayús-clic en un objeto en la casilla de arriba para pedírselo a la hermandad.
+3626	Los oficiales no han indicado nada que necesite el banco.
+3627	%d x %s
+3628	%d por debajo del objetivo de resistencia
+3629	Estás apuntado.
+3630	Aún no te has apuntado.
+3631	%d compañeros de hermandad conectados
+3632	Clic: abrir Warcrest. Clic derecho: apuntarse a la próxima banda.
+3633	Elige un jefe
+3634	nada todavía
+3635	por %s
+3636	Aún no hay fichas de táctica. Los oficiales escriben una para cada jefe, y aparece cuando lo seleccionas.
+3637	%d h
+3638	%d personajes · %s en total
+3639	Tus personajes
+3640	(este)
+3641	Buscado por la hermandad
+3642	%d apuntados, %d tentativos, %d en el banquillo, %d ausentes
+3643	No hay bandas planeadas en la web.
+3644	Desde la web, %s
+3645	¡Gracias! Los oficiales ven que has aceptado las normas.
+3646	Bienvenido a %s
+3647	Normas de la hermandad
+3648	Próximas bandas
+3649	Apúntate en Warcrest (Bandas), en la web de la hermandad o con el bot de Discord de la hermandad.
+3650	Nos alegra tenerte. Warcrest muestra las bandas de la hermandad, los DKP y más: escribe /wc cuando quieras.
+3651	Mientras no estabas
+3652	Jugaste por última vez %s, %s.
+3653	hace 1 día
+3654	Una temporada tranquila: no pasó nada importante.
+3655	Banda sin tu respuesta: %s
+3656	Bandas sin tu respuesta: %s
+3657	Mayús-clic para compartirlo en el chat de hermandad.
+3658	Bandas de la web (%d)
+3659	(en Discord)
+3660	(en la web)
+3661	Materiales que piden los compañeros. También salen en la descripción del objeto en tus bolsas.
+3662	Aún no hay noches de banda. Los oficiales empiezan una con Iniciar banda en la página Bandas.
+3663	ahora
+3664	%s · %s
+3665	Ese jugador no está en la hermandad.
+3666	Miembros nuevos que no han aceptado las normas: %s
+3667	Una mazmorra para ti y %s: %s
+3668	Publicado en Hermandad > Grupos.
+3669	quedan %d min · iniciado por %s
+3670	Terminó %s
+3671	Aún no hay concursos
+3672	Los oficiales empiezan uno a la derecha: más muertes o un concurso de pesca.
+3673	%d minutos
+3674	Ganado por %s (%d)
+3675	Nadie puntuó
+3676	%d partidas, %d ganadas (%d%%)
+3677	Aún no hay campos de batalla
+3678	%d de %d ganadas (%d%%)
+3679	Cuando un compañero con Warcrest termina un campo de batalla, aparece aquí.
+3680	Salió por %d la última vez (%s), %d de media
+3681	Salió por %d la última vez (%s)
+3682	No se ha subastado esta temporada
+3683	%s también lo quiere (%d DKP)
+3684	Te han superado por encima de %d DKP.
+3685	Empezó %s
+3686	Llegaron tarde: %s
+3687	%s derrotado en %s (intento %d)
+3688	Wipe en %s tras %s (intento %d)
+3689	%s derrotado
+3690	Descanso: %d min
+3691	Terminó tras %s
+3692	Te mató %s
+3693	También a por ti: %s
+3694	El combate duró %d segundo.
+3695	El combate duró %d segundos.
+3696	Pasaste de salud completa a morir en %d segundo.
+3697	Pasaste de salud completa a morir en %d segundos.
+3698	%s ya te mató una vez.
+3699	%s ya te ha matado %d veces.
+3700	En la lista de buscados de la hermandad.
+3701	%s: %s. Tú: %d golpes de gracia, %d muertes con honor, %d muertes.
+3702	Compañeros contigo: %s.
+3703	Historial de la hermandad
+3704	[%s] %s, %s
+3705	%d apuntados
+3706	¡Apuntaos en Warcrest!
+3707	%s compartió: %s
+3708	La hermandad aún no ha puesto su invitación de Discord. Oficiales: /wc guilddiscord set y el enlace de invitación.
+3709	El Discord de la hermandad:
+3710	Tu perfil ahora dice %s (%s), según tus talentos.
+3711	%s ha empezado: %d minutos. Eventos > Concursos para la clasificación.
+3712	Concurso de hermandad
+3713	¡%s ha terminado: gana %s con %d!
+3714	%s ha terminado. Nadie puntuó.
+3715	Primero haz Mayús-clic en un objeto en la casilla.
+3716	El banco de la hermandad lo necesita: %d más (tiene %d)
+3717	%s pide %d de estos
+3718	Artesanos de la hermandad: %s
+3719	Apuntarse a la próxima banda
+3720	Pujar en la subasta de botín
+3721	Apuntado a %s como %s.
+3722	Estás apuntado a todas las próximas bandas.
+3723	No hay ninguna subasta de botín.
+3724	Puja sugerida
+3725	Lo justo para ir en cabeza, más o menos lo que suele costar (o lo justo para superar al rival más fuerte de la lista de deseos), y nunca más de lo que tienes.
+3726	Seguir pujando
+3727	Puja lo mínimo para ir en cabeza y lo sube 1 cada vez que alguien te supera, hasta el número que escribiste. Nunca lo supera.
+3728	Pujar
+3729	Terminado
+3730	Cerrar
+3731	Cómo moriste
+3732	Una nota sobre ellos (solo la ves tú)
+3733	Guardar nota
+3734	Tu nota
+3735	Solo se guarda en este ordenador. Sale en su placa de nombre y en esta ventana la próxima vez.
+3736	El banco lo necesita
+3737	Los compañeros lo ven en la descripción del objeto, con cuántos faltan.
+3738	QUERIDO
+3739	EN EL BANCO
+3740	FALTAN
+3741	Para qué (opcional)
+3742	Pedir a la hermandad
+3743	Los compañeros lo ven aquí y en la descripción del objeto en sus bolsas, y pueden ofrecer.
+3744	OFRECIDO
+3745	Ofrecer
+3746	Retirar
+3747	Nadie pide materiales. Pide alguno arriba, por ejemplo para subir una profesión.
+3748	Materiales
+3749	Necesita
+3750	Objetivo de resistencia
+3751	Los miembros por debajo salen en rojo. Solo lo ves tú.
+3752	Resistencia
+3753	Qué resistencia mostrar. Empieza por la que necesita la banda (fuego para el Núcleo de Magma, naturaleza para Ahn'Qiraj, escarcha para Naxxramas).
+3754	RESIST.
+3755	Los beneficios se leen del juego, así que salen todos. Las resistencias vienen del Warcrest de cada miembro (? si no lo tiene). No en combate.
+3756	Tácticas
+3757	Escribir una ficha (oficiales)
+3758	Mi objetivo
+3759	Una línea para el rol elegido (150 letras). Vacía borra la línea.
+3760	Fichas de táctica
+3761	Tanques
+3762	Sanadores
+3763	Cada jefe en una ficha: aparece cuando lo seleccionas
+3764	PERSONAJE
+3765	ORO
+3766	BOLSAS
+3767	GUARDADO EN
+3768	TIEMPOS DE REUTILIZACIÓN
+3769	Entra una vez con tus otros personajes y aparecerán aquí.
+3770	Cada personaje se anota al jugarlo. Bolsas: huecos libres. Solo se guarda en tu ordenador.
+3771	Bandas de la web
+3772	Bandas planeadas en la web de la hermandad, con quién se apuntó allí y en Discord. La aplicación Warcrest Companion las trae al entrar o al hacer /reload.
+3773	El Discord de la hermandad (clic, Ctrl+C, pégalo en el navegador):
+3774	Acepto las normas
+3775	Abrir bandas
+3776	DIJO SÍ
+3777	VINO
+3778	NO VINO
+3779	ÚLTIMO DÍA
+3780	SIN RESPUESTA
+3781	FIABLE
+3782	Aún no hay bandas con inscripciones en los últimos 30 días.
+3783	Quién se apunta y viene, en los últimos 30 días. Haz clic en un nombre para ver su ficha.
+3784	Compartir
+3785	Compartir en el chat de hermandad
+3786	Pone la banda, su hora y cuántos se apuntaron en tu chat: pulsa Intro para enviarlo. Los compañeros con Warcrest pueden abrirla con un clic.
+3787	Tareas de oficiales
+3788	Añadir tarea
+3789	Todos los oficiales con Warcrest lo ven, ahora o al entrar. Los miembros nunca.
+3790	Lo quita de la lista de todos.
+3791	Nada que hacer. Añade una tarea arriba.
+3792	Notas sobre miembros
+3793	Miembro
+3794	Nota (solo la ven los oficiales)
+3795	Una nota vacía la borra. Los oficiales también la ven en la ficha del jugador.
+3796	Aún no hay notas.
+3797	Tareas
+3798	Fiabilidad
+3799	Publicar en Grupos
+3800	Lo muestra durante una hora a los compañeros con Warcrest en Hermandad > Grupos. No se escribe nada en el chat.
+3801	Concursos
+3802	Nadie ha pescado todavía.
+3803	Aún no hay muertes.
+3804	Empezar un concurso
+3805	Nombre (opcional)
+3806	Empezar ya
+3807	Todos con Warcrest se enteran de que empieza y de quién gana al final. Pesca: el Warcrest de cada jugador cuenta los peces que pesca.
+3808	Concursos anteriores
+3809	Ninguno todavía.
+3810	Más muertes
+3811	Concurso de pesca
+3812	Concursos con tiempo para toda la hermandad, que se puntúan solos
+3813	Cada noche de banda tal como fue: intentos, wipes, muertes, botín y descansos
+3814	Campos de batalla
+3815	Cada campo de batalla que juegan los compañeros, y quién gana más
+3816	Esta semana
+3817	Jugador
+3818	Partidas
+3819	Golpes de gracia
+3820	Lo que te perdiste, tras 2 días fuera
+3821	De vuelta tras dos días o más: una ventana con lo que pasó en la hermandad y las bandas sin tu respuesta.
+3822	Extras
+3823	Artesanos de la hermandad en las descripciones
+3824	Pasa el ratón por un objeto: quién de la hermandad puede hacerlo, si el banco lo necesita y quién lo pide.
+3825	Rellenar mi especialización y rol según mis talentos
+3826	Especialización y rol según talentos
+3827	La especialización y el rol de tu perfil siguen el árbol con más puntos y cambian al reasignar talentos. Lo que escribiste tú se queda como está.
+3828	Mostrar la ficha de táctica al seleccionar un jefe
+3829	Los oficiales escriben una ficha por jefe (Bandas > Tácticas). Aparece una vez al día al seleccionar al jefe, fuera de combate.
+3830	Marcar las placas de enemigos buscados y anotados
+3831	Marcas en las placas de nombre
+3832	Una calavera morada sobre los jugadores buscados por la hermandad, y un icono de nota sobre los que tienen una nota tuya. No en mazmorras ni bandas.
+3833	Mostrar cómo morí tras una muerte JcJ en el mundo
+3834	Resumen de muerte
+3835	Quién te mató, quién más iba a por ti, cuánto duró el combate y cuántas veces te han matado antes.
+3836	compañeros conectados de tu nivel, y una mazmorra para los dos
+3837	tus personajes: oro, bolsas, bloqueos y tiempos de reutilización
+3838	la ficha de táctica de la hermandad para cada jefe
+3839	cada noche de banda tal como fue: intentos, wipes, muertes y botín
+3840	concursos de hermandad: más muertes o un concurso de pesca
+3841	el historial de campos de batalla de la hermandad
+3842	la ventana de bienvenida para miembros nuevos, con las normas
+3843	la invitación de Discord de la hermandad, para los nuevos (oficiales)
+3844	la lista de tareas y notas de los oficiales (oficiales)
+3845	Tareas y notas:
+3846	Oficiales > Tareas: una lista de tareas compartida y notas privadas sobre miembros, solo entre oficiales.
+3847	Fiabilidad:
+3848	Oficiales > Fiabilidad: quién viene cuando dice que sí, quién no responde y quién cancela en el último momento.
+3849	Necesidades del banco:
+3850	Hermandad > Banco > Necesita: lo que le falta al banco. Sale para todos en la descripción de esos objetos.
+3851	Tácticas y concursos:
+3852	escribe una ficha de táctica para cada jefe en Bandas > Tácticas; empieza un concurso en Eventos > Concursos.
+3853	La línea para este rol

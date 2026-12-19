@@ -51,7 +51,10 @@ local function showCard(c)
     local t = c and c.lines[role]
     P.read[role]:SetText(UI.Code("accent") .. ns.T(ROLE_LABEL[role]) .. ":|r " .. (t or (UI.Code("faint") .. ns.T("nothing yet") .. "|r")))
   end
-  if c and ns.IsAddonOfficer() then P.boss:SetText(c.boss) end
+  if c and ns.IsAddonOfficer() then
+    P.boss:SetText(c.boss)
+    P.text:SetText(c.lines[P.role.value or "all"] or "")
+  end
 end
 
 local function Refresh()
@@ -78,7 +81,7 @@ local function Build(page)
       row.sub:SetText(table.concat(roles, ", ") .. "  ·  " .. ns.TF("by %s", c.by))
     end)
   P.list:SetEmptyText(ns.T("No tactic cards yet. Officers write one for each boss, and it pops up when you target the boss."))
-  P.list.frame:SetPoint("TOPLEFT", 0, 0)
+  P.list.frame:SetPoint("TOPLEFT", 4, 0)
 
   local side = UI.Box(page, SIDE_X, 0, SIDE_W, 410)
   P.side = side
@@ -121,6 +124,9 @@ local function Build(page)
   P.text = UI.EditBox(P.form, INNER, 150)
   P.text:SetHeight(24)
   P.text:SetPoint("TOPLEFT", 14, -86)
+  P.text.hint = UI.Label(P.text, "The line for this role", "MutedSmall")
+  P.text.hint:SetPoint("LEFT", 8, 0)
+  P.text:HookScript("OnTextChanged", function(self) self.hint:SetShown((self:GetText() or "") == "") end)
   local save = UI.Button(P.form, "Save", INNER, "primary")
   save:SetHeight(26)
   save:SetPoint("TOPLEFT", 14, -116)

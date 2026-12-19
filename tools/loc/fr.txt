@@ -3614,3 +3614,240 @@
 3614	Cliquez sur la case, appuyez sur Ctrl+C, puis collez-le dans votre navigateur.
 3615	Obtenir le code d'envoi
 3616	le site web : les pages de votre guilde, des guides et un formulaire de contact
+3617	Suggestion : %d
+3618	Continuer à surenchérir, jusqu'à %d
+3619	Continuer à surenchérir, jusqu'à mon offre
+3620	Absent du %s au %s
+3621	Note d'officier : %s
+3622	A accepté les règles le %s
+3623	N'a pas encore accepté les règles
+3624	Assez
+3625	Rien pour l'instant. Maj-clic sur un objet dans la case ci-dessus pour le demander à la guilde.
+3626	Les officiers n'ont rien indiqué dont la banque a besoin.
+3627	%d x %s
+3628	%d sous l'objectif de résistance
+3629	Tu es inscrit.
+3630	Tu ne t'es pas encore inscrit.
+3631	%d membres de la guilde en ligne
+3632	Clic : ouvrir Warcrest. Clic droit : s'inscrire au prochain raid.
+3633	Choisis un boss
+3634	rien pour l'instant
+3635	par %s
+3636	Pas encore de fiche de tactique. Les officiers en écrivent une par boss, et elle s'affiche quand tu cibles le boss.
+3637	%d h
+3638	%d personnages · %s au total
+3639	Tes personnages
+3640	(celui-ci)
+3641	Recherché par la guilde
+3642	%d inscrits, %d incertains, %d en réserve, %d absents
+3643	Aucun raid prévu sur le site.
+3644	Depuis le site, %s
+3645	Merci ! Les officiers voient que tu as accepté les règles.
+3646	Bienvenue dans %s
+3647	Règles de la guilde
+3648	Raids à venir
+3649	Inscris-toi dans Warcrest (Raids), sur le site de la guilde ou avec le bot Discord de la guilde.
+3650	Content de t'avoir parmi nous. Warcrest montre les raids de la guilde, les DKP et plus : tape /wc quand tu veux.
+3651	Pendant ton absence
+3652	Ta dernière partie : %s, %s.
+3653	il y a 1 jour
+3654	Une période calme : rien d'important.
+3655	Raid sans ta réponse : %s
+3656	Raids sans ta réponse : %s
+3657	Maj-clic pour le partager dans le canal de guilde.
+3658	Raids du site (%d)
+3659	(sur Discord)
+3660	(sur le site)
+3661	Les composants que demandent les membres. Ils s'affichent aussi dans l'infobulle de l'objet dans tes sacs.
+3662	Pas encore de soirée de raid. Les officiers en lancent une avec Démarrer le raid sur la page Raids.
+3663	maintenant
+3664	%s · %s
+3665	Ce joueur n'est pas dans la guilde.
+3666	Nouveaux membres qui n'ont pas accepté les règles : %s
+3667	Un donjon pour toi et %s : %s
+3668	Publié dans Guilde > Groupes.
+3669	%d min restantes · lancé par %s
+3670	Terminé %s
+3671	Pas encore de concours
+3672	Les officiers en lancent un à droite : le plus de victimes, ou un concours de pêche.
+3673	%d minutes
+3674	Gagné par %s (%d)
+3675	Personne n'a marqué
+3676	%d parties, %d gagnées (%d%%)
+3677	Pas encore de champ de bataille
+3678	%d sur %d gagnées (%d%%)
+3679	Quand un membre avec Warcrest termine un champ de bataille, il s'affiche ici.
+3680	Parti pour %d la dernière fois (%s), %d en moyenne
+3681	Parti pour %d la dernière fois (%s)
+3682	Pas encore mis aux enchères cette saison
+3683	%s le veut aussi (%d DKP)
+3684	Tu as été surenchéri au-delà de %d DKP.
+3685	%s a commencé
+3686	Arrivés en retard : %s
+3687	%s tué en %s (essai %d)
+3688	Wipe sur %s après %s (essai %d)
+3689	%s tué
+3690	Pause : %d min
+3691	Terminé après %s
+3692	Tué par %s
+3693	Aussi sur toi : %s
+3694	Le combat a duré %d seconde.
+3695	Le combat a duré %d secondes.
+3696	Tu es passé de la pleine santé à la mort en %d seconde.
+3697	Tu es passé de la pleine santé à la mort en %d secondes.
+3698	%s t'a déjà tué une fois.
+3699	%s t'a déjà tué %d fois.
+3700	Sur la liste des recherchés de la guilde.
+3701	%s : %s. Toi : %d coups fatals, %d victoires honorables, %d morts.
+3702	Membres de la guilde avec toi : %s.
+3703	Bilan de la guilde
+3704	[%s] %s, %s
+3705	%d inscrits
+3706	Inscrivez-vous dans Warcrest !
+3707	%s a partagé : %s
+3708	La guilde n'a pas encore indiqué son invitation Discord. Officiers : /wc guilddiscord set et le lien d'invitation.
+3709	Le Discord de la guilde :
+3710	Ton profil indique maintenant %s (%s), d'après tes talents.
+3711	%s a commencé : %d minutes. Événements > Concours pour le classement.
+3712	Concours de guilde
+3713	%s est terminé : %s gagne avec %d !
+3714	%s est terminé. Personne n'a marqué.
+3715	Fais d'abord Maj-clic sur un objet dans la case.
+3716	La banque de guilde en veut : encore %d (en a %d)
+3717	%s en demande %d
+3718	Artisans de la guilde : %s
+3719	S'inscrire au prochain raid
+3720	Enchérir à la vente de butin
+3721	Inscrit à %s en tant que %s.
+3722	Tu es inscrit à tous les raids à venir.
+3723	Aucune vente de butin en cours.
+3724	Offre suggérée
+3725	Assez pour mener, à peu près son prix habituel (ou assez pour battre le rival le plus fort de la liste de souhaits), et jamais plus que ce que tu as.
+3726	Continuer à surenchérir
+3727	Offre le minimum pour mener, puis l'augmente de 1 chaque fois qu'on te dépasse, jusqu'au nombre que tu as tapé. Jamais au-delà.
+3728	Enchérir
+3729	Terminé
+3730	Fermer
+3731	Comment tu es mort
+3732	Une note sur eux (toi seul la vois)
+3733	Enregistrer la note
+3734	Ta note
+3735	Gardée sur cet ordinateur uniquement. Elle s'affiche sur leur barre de nom et dans cette fenêtre la prochaine fois.
+3736	La banque en a besoin
+3737	Les membres le voient dans l'infobulle de l'objet, avec combien il en manque.
+3738	VOULU
+3739	EN BANQUE
+3740	MANQUE
+3741	Pour quoi (facultatif)
+3742	Demander à la guilde
+3743	Les membres le voient ici et dans l'infobulle de l'objet dans leurs sacs, et peuvent en proposer.
+3744	PROPOSÉ
+3745	Proposer
+3746	Retirer
+3747	Personne ne demande de composants. Demandes-en ci-dessus, par exemple pour monter un métier.
+3748	Composants
+3749	Besoins
+3750	Objectif de résistance
+3751	Les membres en dessous s'affichent en rouge. Toi seul le vois.
+3752	Résistance
+3753	Quelle résistance afficher. Elle commence par celle dont le raid a besoin (feu pour le Cœur du Magma, nature pour Ahn'Qiraj, givre pour Naxxramas).
+3754	RÉSIST.
+3755	Les améliorations sont lues dans le jeu, donc tout le monde apparaît. Les résistances viennent du Warcrest de chaque membre (? s'il ne l'a pas). Pas en combat.
+3756	Tactiques
+3757	Écrire une fiche (officiers)
+3758	Ma cible
+3759	Une ligne pour le rôle choisi (150 caractères). Vide efface la ligne.
+3760	Fiches de tactique
+3761	Tanks
+3762	Soigneurs
+3763	Chaque boss sur une fiche : elle s'affiche quand tu le cibles
+3764	PERSONNAGE
+3765	OR
+3766	SACS
+3767	LIÉ À
+3768	TEMPS DE RECHARGE
+3769	Connecte-toi une fois avec tes autres personnages et ils s'affichent ici.
+3770	Chaque personnage est noté quand tu le joues. Sacs : emplacements libres. Gardé sur ton ordinateur uniquement.
+3771	Raids du site
+3772	Les raids prévus sur le site de la guilde, avec les inscrits là-bas et sur Discord. L'application Warcrest Companion les apporte quand tu te connectes ou fais /reload.
+3773	Le Discord de la guilde (clique, Ctrl+C, colle dans ton navigateur) :
+3774	J'accepte les règles
+3775	Ouvrir les raids
+3776	A DIT OUI
+3777	VENU
+3778	ABSENCES
+3779	DERNIER JOUR
+3780	SANS RÉPONSE
+3781	FIABLE
+3782	Pas encore de raid avec inscriptions ces 30 derniers jours.
+3783	Qui s'inscrit et vient, sur les 30 derniers jours. Clique sur un nom pour sa fiche.
+3784	Partager
+3785	Partager dans le canal de guilde
+3786	Met le raid, son heure et le nombre d'inscrits dans ta zone de discussion : Entrée pour l'envoyer. Les membres avec Warcrest peuvent cliquer pour l'ouvrir.
+3787	Tâches des officiers
+3788	Ajouter une tâche
+3789	Chaque officier avec Warcrest la voit, maintenant ou à sa prochaine connexion. Jamais les membres.
+3790	La retire de la liste de tous.
+3791	Rien à faire. Ajoute une tâche ci-dessus.
+3792	Notes sur les membres
+3793	Membre
+3794	Note (seuls les officiers la voient)
+3795	Une note vide la supprime. Les officiers la voient aussi sur la fiche du joueur.
+3796	Pas encore de note.
+3797	Tâches
+3798	Fiabilité
+3799	Publier dans Groupes
+3800	L'affiche pendant une heure aux membres avec Warcrest dans Guilde > Groupes. Rien dans le chat.
+3801	Concours
+3802	Personne n'a encore pêché de poisson.
+3803	Pas encore de victime.
+3804	Lancer un concours
+3805	Nom (facultatif)
+3806	Lancer maintenant
+3807	Tous ceux qui ont Warcrest savent qu'il a commencé, et qui a gagné à la fin. Pêche : le Warcrest de chaque joueur compte ses poissons.
+3808	Concours passés
+3809	Aucun pour l'instant.
+3810	Le plus de victimes
+3811	Concours de pêche
+3812	Concours chronométrés pour toute la guilde, comptés tout seuls
+3813	Chaque soirée de raid telle qu'elle s'est passée : essais, wipes, victoires, butin et pauses
+3814	Champs de bataille
+3815	Chaque champ de bataille joué par les membres, et qui gagne le plus
+3816	Cette semaine
+3817	Joueur
+3818	Parties
+3819	Coups fatals
+3820	Ce que tu as manqué, après 2 jours d'absence
+3821	De retour après deux jours ou plus : une fenêtre avec ce qui s'est passé dans la guilde et les raids sans ta réponse.
+3822	Extras
+3823	Artisans de la guilde dans les infobulles
+3824	Survole un objet : qui dans la guilde peut le fabriquer, si la banque en a besoin et qui le demande.
+3825	Remplir ma spécialisation et mon rôle d'après mes talents
+3826	Spécialisation et rôle d'après les talents
+3827	La spécialisation et le rôle de ton profil suivent l'arbre où tu as mis le plus de points, et changent quand tu changes de talents. Ce que tu as tapé toi-même reste tel quel.
+3828	Afficher la fiche de tactique quand je cible un boss
+3829	Les officiers écrivent une fiche par boss (Raids > Tactiques). Elle s'affiche une fois par jour quand tu cibles le boss, hors combat.
+3830	Marquer les ennemis recherchés et notés
+3831	Marques sur les barres de nom
+3832	Un crâne violet au-dessus des joueurs recherchés par la guilde, et une icône de note au-dessus de ceux sur qui tu as écrit une note. Pas en donjon ni en raid.
+3833	Montrer comment je suis mort après une mort JcJ sauvage
+3834	Récapitulatif de mort
+3835	Qui t'a tué, qui d'autre était sur toi, combien de temps a duré le combat et combien de fois ils t'ont déjà tué.
+3836	membres en ligne proches de ton niveau, et un donjon qui vous convient
+3837	tes personnages : or, sacs, verrouillages et temps de recharge
+3838	la fiche de tactique de la guilde pour chaque boss
+3839	chaque soirée de raid telle qu'elle s'est passée : essais, wipes, victoires et butin
+3840	concours de guilde : le plus de victimes, ou un concours de pêche
+3841	le bilan de la guilde en champs de bataille
+3842	la fenêtre de bienvenue des nouveaux membres, avec les règles
+3843	l'invitation Discord de la guilde, montrée aux nouveaux (officiers)
+3844	la liste de tâches et les notes des officiers (officiers)
+3845	Tâches et notes :
+3846	Officiers > Tâches : une liste de tâches commune et des notes privées sur les membres, entre officiers seulement.
+3847	Fiabilité :
+3848	Officiers > Fiabilité : qui vient quand il dit oui, qui ne répond pas et qui annule à la dernière minute.
+3849	Besoins de la banque :
+3850	Guilde > Banque > Besoins : ce qui manque à la banque. Ça s'affiche pour tous dans l'infobulle de ces objets.
+3851	Tactiques et concours :
+3852	écris une fiche de tactique pour chaque boss dans Raids > Tactiques ; lance un concours dans Événements > Concours.
+3853	La ligne pour ce rôle

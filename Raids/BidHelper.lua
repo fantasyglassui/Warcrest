@@ -29,9 +29,13 @@ end
 
 -- Whoever else wished for it with the most DKP (and is in your raid, if you're in one).
 function ns.TopRival(a)
-  local best
+  local best, here
+  if IsInRaid() then
+    here = {}
+    for _, m in ipairs(ns.CurrentRaidMembers()) do here[ns.Key(m.name)] = true end
+  end
   for _, w in ipairs(ns.WishersFor and ns.WishersFor(a.link) or {}) do
-    if not ns.IsMe(w.name) and (not IsInRaid() or UnitInRaid(Ambiguate(w.name, "short"))) then
+    if not ns.IsMe(w.name) and (not here or here[ns.Key(w.name)]) then
       local dkp = ns.Balance(w.name)
       if not best or dkp > best.dkp then best = { name = Ambiguate(w.name, "short"), dkp = dkp, need = w.prio == "need" } end
     end

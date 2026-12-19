@@ -1,6 +1,43 @@
 # Changelog
 
-## 5.6.3 (not released yet)
+## 5.7.0 (not released yet)
+### Raids
+- **Raids > Tactics:** officers write a short tactic card for each boss, with a line for everyone and one for tanks, healers and damage. When you target the boss (outside combat), the card pops up with the line for everyone and the one for your role, once a day.
+- **Raids > Raid nights:** each raid night as it happened, minute by minute: when it started, who came late, every pull (wipes and kills, with how long they took), the loot, breaks and when it ended. The raid night recap in chat links to it.
+- **Resistances in the raid check:** each member's Warcrest shares their fire, nature, frost, shadow and arcane resistance with the raid. The Raid check shows the one the raid needs (fire for Molten Core and Onyxia, nature for Ahn'Qiraj, frost for Naxxramas), and you set a target: whoever is under it shows in red.
+- **Bidding helper** in the loot auction: what the item went for before this season, who else has it on their wishlist (and their DKP), a suggested bid, and **Keep outbidding**: bid the lowest that leads, and Warcrest raises it by 1 each time you're outbid, up to your limit.
+- **Spec and role from your talents:** your profile fills in the spec and role of the tree you've put the most points in, and follows you when you respec. Anything you typed in yourself is left alone.
+- **Clickable raids in chat:** raid reminders link to the raid. **Share** on a raid (and Shift-click on a kill) puts it in your chat box to send; guildmates with Warcrest get a link that opens it.
+- **Website raids** (with the Companion): sign-ups made on the website or with the Discord bot show on the Raids page, marked "on Discord" or "on the website", and a **Website raids** button lists the raids planned on the site with who signed up.
+
+### PvP
+- **PvP > Battlegrounds:** every battleground guildmates play, won or lost, with their killing blows and deaths. The guild's record on each map, and who wins most. A line in chat after each one with your score and the guildmates who played with you. Three new achievements for battleground wins.
+- **How you died:** after a world PvP death, a window says who killed you (level, class, guild), who else was on you, how long the fight lasted, how many times they've killed you before, and your note on them. Call for help or write a note from there.
+- **Marks on name plates:** a purple skull over players on the guild's Wanted list, and a note icon over players you've written a note on. Their tooltip says why.
+- **Lighter in dungeons and raids:** the PvP scans that watch name plates stop inside dungeons and raids.
+
+### Guild
+- **Events > Contests:** officers start a timed contest for the guild: most kills, or a fishing derby (each player's Warcrest counts the fish they catch). Everyone hears when it starts and who won.
+- **Welcome window for new members:** the guild's welcome, rules (with "I accept the rules"), the raids coming up and the guild's Discord. Officers see who hasn't accepted the rules yet. Set the Discord with **/wc guilddiscord set** and the invite link.
+- **Mentor achievements:** Welcome Wagon, Mentor (title "the Mentor") and Guild Elder (title "the Elder") for being a new member's buddy.
+- **Levelling:** a dungeon that suits you and a guildmate near your level, from WoW: Forever's level ranges, with **Post it in Groups**.
+- **While you were away:** back after two days or more, a window with what happened in the guild and the raids you haven't answered.
+- **Your characters** (**/wc chars**): every character you play, with their gold, free bag slots, raid lockouts and profession cooldowns, kept on your computer.
+- **The bank needs:** officers list what the guild bank is short of (Guild > Bank > Needs). It shows on those items' tooltips for everyone.
+- **Material requests:** ask the guild for materials (Guild > Crafters > Materials). Guildmates see it on the item's tooltip in their bags and can offer some.
+- **Guild crafters on item tooltips:** hover an item to see who in the guild can make it.
+- **Officers > To-do:** a to-do list and private notes on members, shared only between officers. Notes show on the player's card for officers.
+- **Officers > Reliability:** for each raider over the last 30 days: how often they said yes, came, didn't show, didn't answer, or cancelled on the day.
+
+### Everything else
+- **New key bindings** (Key Bindings > AddOns > Warcrest): sign up for the next raid, open the raid check, and bid on the loot auction.
+- **Status bars:** Warcrest shows in LibDataBroker displays (Titan Panel, ChocolateBar and others): your next raid and your DKP, with whether you're signed up and guildmates online on hover. Click to open Warcrest, right-click to sign up for the next raid.
+- **Two-way sync with the Companion:** the Warcrest Companion app now also brings the website's news into the game: sign-ups from the website and Discord, absences (on player cards) and website raids. It writes them to Inbox.lua in the add-on's folder, and the game reads it when you log in or /reload. Warcrest itself still never goes online.
+- **Settings > General** has switches for each of these: What you missed, crafters on tooltips, spec from talents, tactic cards, name plate marks and the death recap.
+- **Fixed:** Shift-click to share an achievement in chat did nothing on the WoW: Forever client.
+- New commands: **/wc chars**, **/wc tactics**, **/wc nights**, **/wc contests**, **/wc bgs**, **/wc newmember**, **/wc todo**.
+
+### Earlier in this version
 - **"Warcrest has a website":** a window shows once, a little after you log in, about www.warcrest-addon.com and your guild's own pages: raid sign-ups, DKP, loot and the roster on your computer or phone, and the Discord bot. It waits until you're out of combat and out of dungeons. Officers get a button for the upload code. Open it again any time with **/wc website**.
 
 ## 5.6.2

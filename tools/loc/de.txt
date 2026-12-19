@@ -3614,3 +3614,240 @@
 3614	Klickt auf das Feld, drückt Strg+C und fügt es im Browser ein.
 3615	Upload-Code holen
 3616	die Website: die Seiten eurer Gilde, Anleitungen und ein Kontaktformular
+3617	Vorschlag: %d
+3618	Weiter überbieten, bis %d
+3619	Weiter überbieten, bis zu meinem Gebot
+3620	Abwesend %s bis %s
+3621	Offiziersnotiz: %s
+3622	Regeln akzeptiert am %s
+3623	Hat die Regeln noch nicht akzeptiert
+3624	Genug
+3625	Nichts eingetragen. Shift-Klick auf einen Gegenstand ins Feld oben, um die Gilde danach zu fragen.
+3626	Die Offiziere haben nichts eingetragen, was die Bank braucht.
+3627	%d x %s
+3628	%d unter dem Widerstandsziel
+3629	Du bist angemeldet.
+3630	Du hast dich noch nicht angemeldet.
+3631	%d Gildenmitglieder online
+3632	Klick: Warcrest öffnen. Rechtsklick: für den nächsten Schlachtzug anmelden.
+3633	Wähle einen Boss
+3634	noch nichts
+3635	von %s
+3636	Noch keine Taktikkarten. Offiziere schreiben eine für jeden Boss; sie erscheint, wenn du den Boss anvisierst.
+3637	%d Std.
+3638	%d Charaktere · %s insgesamt
+3639	Deine Charaktere
+3640	(dieser)
+3641	Von der Gilde gesucht
+3642	%d angemeldet, %d vorläufig, %d auf der Bank, %d abwesend
+3643	Keine Schlachtzüge auf der Website geplant.
+3644	Von der Website, %s
+3645	Danke! Die Offiziere sehen, dass du die Regeln akzeptiert hast.
+3646	Willkommen bei %s
+3647	Gildenregeln
+3648	Kommende Schlachtzüge
+3649	Melde dich in Warcrest (Schlachtzüge) an, auf der Website der Gilde oder mit dem Discord-Bot der Gilde.
+3650	Schön, dass du da bist. Warcrest zeigt die Schlachtzüge der Gilde, DKP und mehr: tippe jederzeit /wc.
+3651	Während du weg warst
+3652	Zuletzt gespielt: %s, %s.
+3653	vor 1 Tag
+3654	Eine ruhige Zeit: nichts Großes passiert.
+3655	Schlachtzug ohne deine Antwort: %s
+3656	Schlachtzüge ohne deine Antwort: %s
+3657	Shift-Klick, um es im Gildenchat zu teilen.
+3658	Website-Schlachtzüge (%d)
+3659	(auf Discord)
+3660	(auf der Website)
+3661	Materialien, nach denen Gildenmitglieder fragen. Sie stehen auch im Tooltip des Gegenstands in deinen Taschen.
+3662	Noch keine Schlachtzugabende. Offiziere starten einen mit Schlachtzug starten auf der Seite Schlachtzüge.
+3663	jetzt
+3664	%s · %s
+3665	Dieser Spieler ist nicht in der Gilde.
+3666	Neue Mitglieder, die die Regeln nicht akzeptiert haben: %s
+3667	Ein Dungeon für dich und %s: %s
+3668	In Gilde > Gruppen eingetragen.
+3669	noch %d Min. · gestartet von %s
+3670	Beendet %s
+3671	Noch kein Wettbewerb
+3672	Offiziere starten einen rechts: die meisten Kills oder ein Angelwettbewerb.
+3673	%d Minuten
+3674	Gewonnen von %s (%d)
+3675	Niemand hat gepunktet
+3676	%d Spiele, %d gewonnen (%d%%)
+3677	Noch keine Schlachtfelder
+3678	%d von %d gewonnen (%d%%)
+3679	Wenn ein Gildenmitglied mit Warcrest ein Schlachtfeld beendet, steht es hier.
+3680	Zuletzt für %d (%s), im Schnitt %d
+3681	Zuletzt für %d (%s)
+3682	Diese Saison noch nicht versteigert
+3683	%s will es auch (%d DKP)
+3684	Du wurdest über %d DKP hinaus überboten.
+3685	%s gestartet
+3686	Später dazugekommen: %s
+3687	%s getötet in %s (Versuch %d)
+3688	Wipe bei %s nach %s (Versuch %d)
+3689	%s getötet
+3690	Pause: %d Min.
+3691	Beendet nach %s
+3692	Getötet von %s
+3693	Auch auf dir: %s
+3694	Der Kampf dauerte %d Sekunde.
+3695	Der Kampf dauerte %d Sekunden.
+3696	Von voller Gesundheit zum Tod in %d Sekunde.
+3697	Von voller Gesundheit zum Tod in %d Sekunden.
+3698	%s hat dich schon einmal getötet.
+3699	%s hat dich schon %d-mal getötet.
+3700	Auf der Steckbriefliste der Gilde.
+3701	%s: %s. Du: %d Todesstöße, %d ehrenhafte Siege, %d Tode.
+3702	Gildenmitglieder mit dir: %s.
+3703	Gildenbilanz
+3704	[%s] %s, %s
+3705	%d angemeldet
+3706	Meldet euch in Warcrest an!
+3707	%s hat geteilt: %s
+3708	Die Gilde hat noch keine Discord-Einladung eingetragen. Offiziere: /wc guilddiscord set und der Einladungslink.
+3709	Der Discord der Gilde:
+3710	Dein Profil zeigt jetzt %s (%s), aus deinen Talenten.
+3711	%s hat begonnen: %d Minuten. Veranstaltungen > Wettbewerbe für den Stand.
+3712	Gildenwettbewerb
+3713	%s ist vorbei: %s gewinnt mit %d!
+3714	%s ist vorbei. Niemand hat gepunktet.
+3715	Zuerst einen Gegenstand per Shift-Klick ins Feld legen.
+3716	Die Gildenbank braucht das: noch %d (hat %d)
+3717	%s fragt nach %d davon
+3718	Handwerker der Gilde: %s
+3719	Für den nächsten Schlachtzug anmelden
+3720	Bei der Beuteauktion bieten
+3721	Für %s als %s angemeldet.
+3722	Du bist für jeden kommenden Schlachtzug angemeldet.
+3723	Keine Beuteauktion läuft.
+3724	Vorgeschlagenes Gebot
+3725	Genug, um vorn zu liegen, etwa so viel, wie es sonst kostet (oder genug, um den stärksten Rivalen auf der Wunschliste zu schlagen), und nie mehr, als du hast.
+3726	Weiter überbieten
+3727	Bietet das Niedrigste, das vorn liegt, und erhöht um 1, wenn dich jemand überbietet, bis zu der Zahl, die du eingegeben hast. Nie darüber.
+3728	Bieten
+3729	Beendet
+3730	Schließen
+3731	Wie du gestorben bist
+3732	Eine Notiz zu ihnen (nur du siehst sie)
+3733	Notiz speichern
+3734	Deine Notiz
+3735	Nur auf diesem Computer gespeichert. Sie erscheint auf ihrer Namensplakette und nächstes Mal in diesem Fenster.
+3736	Die Bank braucht das
+3737	Gildenmitglieder sehen es im Tooltip des Gegenstands, mit der noch fehlenden Anzahl.
+3738	GESUCHT
+3739	IN DER BANK
+3740	FEHLT
+3741	Wofür (optional)
+3742	Die Gilde fragen
+3743	Gildenmitglieder sehen es hier und im Tooltip des Gegenstands in ihren Taschen und können etwas anbieten.
+3744	ANGEBOTEN
+3745	Anbieten
+3746	Zurücknehmen
+3747	Niemand fragt nach Materialien. Frag oben nach welchen, etwa um einen Beruf zu leveln.
+3748	Materialien
+3749	Bedarf
+3750	Widerstandsziel
+3751	Mitglieder darunter werden rot angezeigt. Nur du siehst es.
+3752	Widerstand
+3753	Welcher Widerstand angezeigt wird. Er beginnt mit dem, den der Schlachtzug braucht (Feuer für den Geschmolzenen Kern, Natur für Ahn'Qiraj, Frost für Naxxramas).
+3754	WIDERST.
+3755	Stärkungen werden aus dem Spiel gelesen, daher erscheinen alle. Widerstände kommen vom Warcrest jedes Mitglieds (? wenn es fehlt). Nicht im Kampf.
+3756	Taktik
+3757	Karte schreiben (Offiziere)
+3758	Mein Ziel
+3759	Eine Zeile für die gewählte Rolle (150 Zeichen). Leer löscht die Zeile.
+3760	Taktikkarten
+3761	Tanks
+3762	Heiler
+3763	Jeder Boss auf einer Karte: erscheint, wenn du ihn anvisierst
+3764	CHARAKTER
+3765	GOLD
+3766	TASCHEN
+3767	GESPEICHERT
+3768	ABKLINGZEITEN
+3769	Melde dich einmal mit deinen anderen Charakteren an, dann erscheinen sie hier.
+3770	Jeder Charakter wird notiert, wenn du ihn spielst. Taschen: freie Plätze. Nur auf deinem Computer gespeichert.
+3771	Website-Schlachtzüge
+3772	Auf der Website der Gilde geplante Schlachtzüge, mit den Anmeldungen dort und auf Discord. Die App Warcrest Companion bringt sie beim Einloggen oder /reload ins Spiel.
+3773	Der Discord der Gilde (klicken, Strg+C, im Browser einfügen):
+3774	Ich akzeptiere die Regeln
+3775	Schlachtzüge öffnen
+3776	ZUGESAGT
+3777	GEKOMMEN
+3778	NICHT DA
+3779	LETZTER TAG
+3780	OHNE ANTWORT
+3781	ZUVERLÄSSIG
+3782	Noch keine Schlachtzüge mit Anmeldungen in den letzten 30 Tagen.
+3783	Wer sich anmeldet und kommt, in den letzten 30 Tagen. Klicke auf einen Namen für die Karte.
+3784	Teilen
+3785	Im Gildenchat teilen
+3786	Schreibt den Schlachtzug, die Zeit und die Anmeldungen in dein Chatfeld: Eingabe zum Senden. Gildenmitglieder mit Warcrest können ihn anklicken.
+3787	Offiziers-Aufgaben
+3788	Aufgabe hinzufügen
+3789	Jeder Offizier mit Warcrest sieht es, jetzt oder beim nächsten Einloggen. Mitglieder nie.
+3790	Entfernt es von allen Listen.
+3791	Nichts zu tun. Füge oben eine Aufgabe hinzu.
+3792	Notizen zu Mitgliedern
+3793	Mitglied
+3794	Notiz (nur Offiziere sehen sie)
+3795	Eine leere Notiz entfernt sie. Offiziere sehen sie auch auf der Spielerkarte.
+3796	Noch keine Notizen.
+3797	Aufgaben
+3798	Zuverlässigkeit
+3799	In Gruppen eintragen
+3800	Zeigt es Gildenmitgliedern mit Warcrest eine Stunde lang in Gilde > Gruppen. Nichts geht in den Chat.
+3801	Wettbewerbe
+3802	Noch niemand hat einen Fisch gefangen.
+3803	Noch keine Kills.
+3804	Wettbewerb starten
+3805	Name (optional)
+3806	Jetzt starten
+3807	Alle mit Warcrest erfahren, dass er läuft, und wer am Ende gewonnen hat. Angeln: Das Warcrest jedes Spielers zählt die gefangenen Fische.
+3808	Frühere Wettbewerbe
+3809	Noch keine.
+3810	Die meisten Kills
+3811	Angelwettbewerb
+3812	Zeitlich begrenzte Wettbewerbe für die ganze Gilde, automatisch gewertet
+3813	Jeder Schlachtzugabend, wie er war: Versuche, Wipes, Kills, Beute und Pausen
+3814	Schlachtfelder
+3815	Jedes Schlachtfeld der Gildenmitglieder, und wer am meisten gewinnt
+3816	Diese Woche
+3817	Spieler
+3818	Spiele
+3819	Todesstöße
+3820	Was du verpasst hast, nach 2 Tagen Pause
+3821	Zurück nach zwei Tagen oder mehr: ein Fenster mit dem, was in der Gilde passiert ist, und den Schlachtzügen ohne deine Antwort.
+3822	Extras
+3823	Handwerker der Gilde in Tooltips
+3824	Fahre über einen Gegenstand: wer in der Gilde ihn herstellen kann, ob die Bank ihn braucht und wer danach fragt.
+3825	Spezialisierung und Rolle aus meinen Talenten
+3826	Spezialisierung und Rolle aus Talenten
+3827	Spezialisierung und Rolle deines Profils folgen dem Talentbaum mit den meisten Punkten und ändern sich, wenn du umskillst. Was du selbst eingetragen hast, bleibt.
+3828	Taktikkarte zeigen, wenn ich einen Boss anvisiere
+3829	Offiziere schreiben eine Karte für jeden Boss (Schlachtzüge > Taktik). Sie erscheint einmal am Tag, wenn du den Boss außerhalb des Kampfes anvisierst.
+3830	Namensplaketten gesuchter und notierter Feinde markieren
+3831	Markierungen auf Namensplaketten
+3832	Ein lila Totenkopf über Spielern auf der Steckbriefliste der Gilde und ein Notizsymbol über Spielern mit deiner Notiz. Nicht in Dungeons und Schlachtzügen.
+3833	Zeigen, wie ich gestorben bin (Welt-PvP)
+3834	Todesrückblick
+3835	Wer dich getötet hat, wer noch auf dir war, wie lange der Kampf dauerte und wie oft sie dich schon getötet haben.
+3836	Gildenmitglieder online in deiner Stufe und ein passender Dungeon für euch
+3837	deine Charaktere: Gold, Taschen, IDs und Abklingzeiten
+3838	die Taktikkarte der Gilde für jeden Boss
+3839	jeder Schlachtzugabend, wie er war: Versuche, Wipes, Kills und Beute
+3840	Gildenwettbewerbe: die meisten Kills oder ein Angelwettbewerb
+3841	die Schlachtfeldbilanz der Gilde
+3842	das Willkommensfenster für neue Mitglieder, mit den Regeln
+3843	die Discord-Einladung der Gilde, für neue Mitglieder (Offiziere)
+3844	Aufgabenliste und Notizen der Offiziere (Offiziere)
+3845	Aufgaben und Notizen:
+3846	Offiziere > Aufgaben: eine gemeinsame Aufgabenliste und private Notizen zu Mitgliedern, nur unter Offizieren.
+3847	Zuverlässigkeit:
+3848	Offiziere > Zuverlässigkeit: wer kommt, wenn er zusagt, wer nicht antwortet und wer in letzter Minute absagt.
+3849	Bankbedarf:
+3850	Gilde > Bank > Bedarf: was der Bank fehlt. Es steht für alle in den Tooltips dieser Gegenstände.
+3851	Taktik und Wettbewerbe:
+3852	schreibe eine Taktikkarte für jeden Boss in Schlachtzüge > Taktik; starte einen Wettbewerb in Veranstaltungen > Wettbewerbe.
+3853	Die Zeile für diese Rolle

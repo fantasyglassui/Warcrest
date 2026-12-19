@@ -78,14 +78,14 @@ def test_officer_hears_about_gaps_an_hour_before():
     for c in guild.clients.values():
         c.said()
     guild.run(60, step=1)
-    assert guild["Alice"].said("Molten Core in") == []      # still 90 minutes away
+    assert guild["Alice"].said("signed up:") == []      # still 90 minutes away
     guild.jump(31 * 60)
     guild.run(31, step=1)
-    lines = guild["Alice"].said("Molten Core in")
+    lines = guild["Alice"].said("signed up:")
     assert len(lines) == 1 and "No tanks" in lines[0] and "No healers" in lines[0]
-    assert guild["Mage1"].said("Molten Core in") == []      # members aren't told
+    assert guild["Mage1"].said("signed up:") == []      # members aren't told
     guild.run(61, step=1)
-    assert guild["Alice"].said("Molten Core in") == []      # only once
+    assert guild["Alice"].said("signed up:") == []      # only once
 
 
 def test_raids_tab_shows_makeup():
