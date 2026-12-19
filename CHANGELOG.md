@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.7.0 (not released yet)
+## 5.7.0
 ### Raids
 - **Raids > Tactics:** officers write a short tactic card for each boss, with a line for everyone and one for tanks, healers and damage. When you target the boss (outside combat), the card pops up with the line for everyone and the one for your role, once a day.
 - **Raids > Raid nights:** each raid night as it happened, minute by minute: when it started, who came late, every pull (wipes and kills, with how long they took), the loot, breaks and when it ended. The raid night recap in chat links to it.

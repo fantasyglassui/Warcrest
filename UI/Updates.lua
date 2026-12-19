@@ -11,6 +11,14 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "5.7.0", date = "Dec 19, 2026", items = {
+    "Raids: a tactic card for each boss that pops up when you target it, Raids > Raid nights with every pull, wipe and kill, and resistances in the raid check.",
+    "Loot auctions: a bidding helper with past prices, a suggested bid, and keep outbidding up to your limit. Your spec and role now come from your talents.",
+    "PvP: PvP > Battlegrounds with the guild's record, a window showing how you died after a world PvP death, and marks on Wanted and noted enemies' name plates.",
+    "Guild: contests, a welcome window with the rules for new members, mentor achievements, dungeon suggestions while levelling, and a window with what you missed after two days away.",
+    "Your characters (/wc chars), the bank needs list, material requests, and guild crafters on item tooltips. Officers get a to-do list, private notes and Reliability.",
+    "Warcrest Companion 1.1: sign-ups from the website and Discord, absences and website raids now show in game. Also: clickable raid links, key bindings and a status-bar feed.",
+  } },
   { version = "5.6.2", date = "Dec 17, 2026", items = {
     "Fix: lines like \"3 players have joined the battle\" in battlegrounds no longer cause errors or the game's \"large number of errors\" warning.",
   } },

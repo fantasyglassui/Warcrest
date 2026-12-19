@@ -3851,3 +3851,9 @@
 3851	Tactiques et concours :
 3852	écris une fiche de tactique pour chaque boss dans Raids > Tactiques ; lance un concours dans Événements > Concours.
 3853	La ligne pour ce rôle
+3854	Raids : une fiche de tactique par boss qui s'affiche quand tu le cibles, Raids > Soirées de raid avec chaque essai, wipe et victoire, et les résistances dans la vérification du raid.
+3855	Ventes de butin : une aide aux enchères avec les prix passés, une offre suggérée et la surenchère automatique jusqu'à ta limite. Ta spécialisation et ton rôle viennent maintenant de tes talents.
+3856	JcJ : JcJ > Champs de bataille avec le bilan de la guilde, une fenêtre qui montre comment tu es mort après une mort JcJ sauvage, et des marques sur les barres de nom des ennemis recherchés et notés.
+3857	Guilde : des concours, une fenêtre de bienvenue avec les règles pour les nouveaux, des hauts faits de mentor, des donjons suggérés en montant de niveau, et une fenêtre avec ce que tu as manqué après deux jours d'absence.
+3858	Tes personnages (/wc chars), la liste des besoins de la banque, les demandes de composants et les artisans de la guilde dans les infobulles. Les officiers ont une liste de tâches, des notes privées et la Fiabilité.
+3859	Warcrest Companion 1.1 : les inscriptions du site et de Discord, les absences et les raids du site s'affichent maintenant en jeu. Aussi : des liens de raid cliquables, des raccourcis clavier et un affichage pour barres d'état.

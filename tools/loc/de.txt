@@ -3851,3 +3851,9 @@
 3851	Taktik und Wettbewerbe:
 3852	schreibe eine Taktikkarte für jeden Boss in Schlachtzüge > Taktik; starte einen Wettbewerb in Veranstaltungen > Wettbewerbe.
 3853	Die Zeile für diese Rolle
+3854	Schlachtzüge: eine Taktikkarte für jeden Boss, die beim Anvisieren erscheint, Schlachtzüge > Schlachtzugabende mit jedem Versuch, Wipe und Kill, und Widerstände im Schlachtzug-Check.
+3855	Beuteauktionen: eine Bietehilfe mit früheren Preisen, einem Gebotsvorschlag und Weiter überbieten bis zu deinem Limit. Spezialisierung und Rolle kommen jetzt aus deinen Talenten.
+3856	PvP: PvP > Schlachtfelder mit der Bilanz der Gilde, ein Fenster, das nach einem Welt-PvP-Tod zeigt, wie du gestorben bist, und Markierungen auf den Namensplaketten gesuchter und notierter Feinde.
+3857	Gilde: Wettbewerbe, ein Willkommensfenster mit den Regeln für neue Mitglieder, Mentor-Erfolge, Dungeon-Vorschläge beim Leveln und ein Fenster mit dem, was du nach zwei Tagen Pause verpasst hast.
+3858	Deine Charaktere (/wc chars), die Bedarfsliste der Bank, Materialanfragen und Handwerker der Gilde in Tooltips. Offiziere bekommen eine Aufgabenliste, private Notizen und Zuverlässigkeit.
+3859	Warcrest Companion 1.1: Anmeldungen von der Website und Discord, Abwesenheiten und Website-Schlachtzüge erscheinen jetzt im Spiel. Außerdem: anklickbare Schlachtzug-Links, Tastenbelegungen und eine Statusleisten-Anzeige.
