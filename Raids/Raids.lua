@@ -477,6 +477,60 @@ local function buildAttendance()
   return attendanceCache
 end
 
+-- Reliability (officers, Officers > Reliability): over the last ATTENDANCE_DAYS,
+-- for each member who answered a raid: how often they said yes, how often they
+-- came, the no-shows, raids they came to without signing up, and answers left
+-- to the last day. Sorted least reliable first.
+local reliabilityCache, reliabilityStamp
+ns.OnLedgerChanged(function() reliabilityCache = nil end)
+function ns.Reliability()
+  local stamp = ns.LedgerVersion()
+  if reliabilityCache and reliabilityStamp == stamp then return reliabilityCache end
+  local since = GetServerTime() - ATTENDANCE_DAYS * 86400
+  local byKey = {}
+  local function get(name)
+    local main = ns.MainOf(name)
+    local k = ns.Key(main)
+    byKey[k] = byKey[k] or { name = Ambiguate(main, "short"), yes = 0, came = 0, noShows = 0, unasked = 0, lastMinute = 0 }
+    return byKey[k]
+  end
+  for _, s in ipairs(ns.LedgerEntries("RS")) do
+    if s.t >= since and s.ref ~= "" then
+      local set, mains = attendedSet(s), {}
+      for k in pairs(set) do mains[ns.Key(ns.MainOf(k))] = true end
+      local ev = ns.RaidEvent(s.ref)
+      local answered = {}
+      for _, su in ipairs((ns.Signups(s.ref))) do
+        local r = get(su.name)
+        local k = ns.Key(ns.MainOf(su.name))
+        answered[k] = true
+        if ev and ev.start and su.t and su.t > ev.start - 86400 then r.lastMinute = r.lastMinute + 1 end
+        if su.status == "accept" then
+          r.yes = r.yes + 1
+          if set[ns.Key(su.name)] or mains[k] then r.came = r.came + 1 else r.noShows = r.noShows + 1 end
+        end
+      end
+      for k in pairs(mains) do
+        if not answered[k] and ns.RankOf(k) ~= nil then get(k).unasked = get(k).unasked + 1 end
+      end
+    end
+  end
+  local list = {}
+  for _, r in pairs(byKey) do
+    r.rate = r.yes > 0 and math.floor(r.came / r.yes * 100 + 0.5) or nil
+    list[#list + 1] = r
+  end
+  table.sort(list, function(a, b)
+    local ra, rb = a.rate or 101, b.rate or 101
+    if ra ~= rb then return ra < rb end
+    if a.noShows ~= b.noShows then return a.noShows > b.noShows end
+    return a.name < b.name
+  end)
+  reliabilityCache, reliabilityStamp = list, stamp
+  return list
+end
+ns.RELIABILITY_DAYS = ATTENDANCE_DAYS
+
 -- Every raid night each member attended, all time (as far back as the record
 -- goes): main's name key -> sorted list of session start times.
 local nightsCache

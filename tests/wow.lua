@@ -652,3 +652,11 @@ C_Spell.GetSpellName = function(id)
 end
 C_Spell.GetSpellTexture = function(id) return 135000 + (id or 0) end
 C_Spell.GetSpellDescription = function(id) return "Does something (" .. tostring(id) .. ")." end
+
+-- Gold, realm and bags (Your characters)
+playerMoney = 0
+function GetMoney() return playerMoney end
+function GetRealmName() return "Forever" end
+bagFree = { [0] = 4, 6, 6, 6, 6 }
+C_Container.GetContainerNumFreeSlots = function(bag) return bagFree[bag] or 0 end
+C_Container.GetContainerNumSlots = function(bag) return bag == 0 and 16 or 14 end

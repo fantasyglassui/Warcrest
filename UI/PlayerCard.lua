@@ -314,6 +314,9 @@ local function fill(p)
       or "No profile shared yet.") .. "|r"
   end
   local extra = {}
+  -- Officers: their own private note on this member (Officers > To-do).
+  local onote = ns.IsAddonOfficer() and ns.OfficerNote and ns.OfficerNote(p.name)
+  if onote then extra[#extra + 1] = UI.Code("warn") .. ns.TF("Officer note: %s", onote.text) .. "|r" end
   -- The days you both usually play.
   local shared = not me and ns.SharedPlayDays and ns.SharedPlayDays(UnitName("player"), p.name)
   if shared then extra[#extra + 1] = ns.TF("Plays on your days: %s", shared) end

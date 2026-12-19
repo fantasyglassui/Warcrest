@@ -736,6 +736,19 @@ function ns.InQuietHours(hour)
   return inside
 end
 
+-- Inside a dungeon, raid or scenario: no enemy players can be there, so the
+-- scans that look for them (Wanted, enemy guilds, who's attacking you) rest.
+-- Checked at most once a second.
+local pveAt, pve = -1, false
+function ns.InPvEInstance()
+  local now = GetTime()
+  if now - pveAt < 1 then return pve end
+  pveAt = now
+  local ok, inInstance, instanceType = pcall(IsInInstance)
+  pve = ok and inInstance and (instanceType == "party" or instanceType == "raid" or instanceType == "scenario") or false
+  return pve
+end
+
 function ns.IsQuiet()
   local db = ns.db
   if ns.InQuietHours() then return true end
@@ -977,7 +990,7 @@ local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "qu
   "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
   "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
   "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
-  "feed", "pull", "rules", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
+  "feed", "pull", "rules", "chars", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
 
 local function distance(a, b)
   local prev, cur = {}, {}
@@ -1119,6 +1132,8 @@ SlashCmdList.WARCREST = function(input)
     if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end
   elseif msg == "talents" or msg == "talent" then
     if ns.ShowTalents then ns.ShowTalents() end
+  elseif msg == "chars" or msg == "characters" or msg == "alts" then
+    if ns.ShowMyCharacters then ns.ShowMyCharacters() end
   elseif msg == "bank" then
     if ns.ShowBank then ns.ShowBank("items") end
   elseif msg == "export" then
@@ -1230,13 +1245,48 @@ end
 BINDING_HEADER_WARCREST = "Warcrest"
 BINDING_NAME_WARCREST_TOGGLE = "Open or close Warcrest"
 BINDING_NAME_WARCREST_HELP = "Call the guild for help"
+BINDING_NAME_WARCREST_SIGNUP = "Sign up for the next raid"
+BINDING_NAME_WARCREST_RAIDCHECK = "Raid check"
+BINDING_NAME_WARCREST_BID = "Bid on the loot auction"
 ns.OnLoad(function()
   BINDING_NAME_WARCREST_TOGGLE = ns.T("Open or close Warcrest")
   BINDING_NAME_WARCREST_HELP = ns.T("Call the guild for help")
+  BINDING_NAME_WARCREST_SIGNUP = ns.T("Sign up for the next raid")
+  BINDING_NAME_WARCREST_RAIDCHECK = ns.T("Raid check")
+  BINDING_NAME_WARCREST_BID = ns.T("Bid on the loot auction")
 end)
 
 function Warcrest_CallForHelp()
   if ns.CallForHelp then ns.CallForHelp() end
+end
+
+-- The next raid you haven't said yes to: sign up as your usual role.
+function Warcrest_SignUpNext()
+  local now = time()
+  for _, e in ipairs(ns.RaidEvents and ns.RaidEvents() or {}) do
+    local mine = ns.MySignup(e.id)
+    if e.start > now and not (mine and mine.status == "accept") then
+      local role = ns.MyRaidRole and ns.MyRaidRole(e.id) or "dps"
+      ns.SignUp(e.id, "accept", role)
+      ns.Say(ns.TF("Signed up for %s as %s.", e.title, ns.T(role == "tank" and "Tank" or role == "healer" and "Healer" or "Damage")))
+      if ns.RefreshPanel then ns.RefreshPanel() end
+      return true
+    end
+  end
+  ns.Say(ns.T("You're signed up for every raid coming up."))
+  return false
+end
+
+function Warcrest_RaidCheck()
+  if ns.ShowRaidCheck then ns.ShowRaidCheck() end
+end
+
+-- The live loot auction: open its window, with the bid box ready to type in.
+function Warcrest_Bid()
+  if not ns.auction or ns.auction.done then ns.Say(ns.T("No loot auction is running.")) return end
+  if ns.ShowAuctionWindow then ns.ShowAuctionWindow() end
+  local w = _G.WarcrestAuction
+  if w and w.bid and w.bid.SetFocus then w.bid:SetFocus() end
 end
 
 function Warcrest_OnAddonCompartmentClick()

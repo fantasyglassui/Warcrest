@@ -15,6 +15,8 @@ globals = {
   "Warcrest_OnAddonCompartmentLeave",
   "WarcrestDeathPinMixin",            -- named by UI/MapPins.xml
   "BINDING_HEADER_WARCREST", "BINDING_NAME_WARCREST_TOGGLE", "BINDING_NAME_WARCREST_HELP", "Warcrest_CallForHelp", -- Bindings.xml
+  "BINDING_NAME_WARCREST_SIGNUP", "BINDING_NAME_WARCREST_RAIDCHECK", "BINDING_NAME_WARCREST_BID",
+  "Warcrest_SignUpNext", "Warcrest_RaidCheck", "Warcrest_Bid",
 }
 
 -- The game's own functions and tables the addon uses. A name missing here

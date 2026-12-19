@@ -130,7 +130,14 @@ end
 -- Everything the recap says about one week. offset -1 = last week, 0 = this week so far.
 function ns.WeeklyRecap(offset)
   local fromT, toT, week = ns.WeekRange(offset or -1)
-  local r = { from = fromT, to = toT, week = week, raids = {}, bosses = {}, hunters = {} }
+  local r = ns.RecapBetween(fromT, toT)
+  r.week = week
+  return r
+end
+
+-- The same summary for any stretch of time (the weekly recap, or while you were away).
+function ns.RecapBetween(fromT, toT)
+  local r = { from = fromT, to = toT, raids = {}, bosses = {}, hunters = {} }
 
   -- PvP kills
   local kills = ns.QueryKills("all", fromT, toT)
@@ -430,10 +437,18 @@ end
 local awayFrom
 ns.OnLoad(function() awayFrom = tonumber(ns.db.lastPlayed) end)
 ns.OnEvent("PLAYER_LOGOUT", function() if ns.db then ns.db.lastPlayed = GetServerTime() end end)
+-- Two days or more away: a window with the whole story (raids, bosses, loot,
+-- PvP, titles, thanks) and raids you haven't answered. Shorter: one line in chat.
+local AWAY_WINDOW = 2 * 86400
+ns.AWAY_WINDOW = AWAY_WINDOW
 table.insert(ns.OnGuildReady, function()
   C_Timer.After(75, function()
-    local line = ns.AwaySummary(awayFrom)
+    local from = awayFrom
     awayFrom = nil
+    if from and GetServerTime() - from >= AWAY_WINDOW and ns.db.awayWindow ~= false and ns.ShowAwayWindow then
+      if ns.ShowAwayWindow(from) then return end
+    end
+    local line = ns.AwaySummary(from)
     if line then ns.Say(line) end
   end)
 end)

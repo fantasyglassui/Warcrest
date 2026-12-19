@@ -5,4 +5,13 @@
   <Binding name="WARCREST_HELP" category="ADDONS">
     Warcrest_CallForHelp()
   </Binding>
+  <Binding name="WARCREST_SIGNUP" category="ADDONS">
+    Warcrest_SignUpNext()
+  </Binding>
+  <Binding name="WARCREST_RAIDCHECK" category="ADDONS">
+    Warcrest_RaidCheck()
+  </Binding>
+  <Binding name="WARCREST_BID" category="ADDONS">
+    Warcrest_Bid()
+  </Binding>
 </Bindings>

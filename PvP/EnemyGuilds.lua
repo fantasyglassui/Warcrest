@@ -172,6 +172,7 @@ local seen = {}       -- guild -> { key -> GetTime() }
 local alerted = {}    -- guild -> GetTime() of the last alert
 
 local function scan()
+  if ns.InPvEInstance() then return end -- no enemy players in a dungeon or raid
   local now = GetTime()
   for _, unit in ipairs(ns.NearbyUnits(true)) do
     local name, isPlayer = ns.UnitInfo(unit)

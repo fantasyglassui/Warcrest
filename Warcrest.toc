@@ -68,6 +68,7 @@ Guild\Recruit.lua
 
 # 5. Officer log, the weekly recap, player profiles and achievements
 Guild\OfficerLog.lua
+Guild\OfficerDesk.lua
 Guild\Recap.lua
 Guild\Profile.lua
 Guild\Achievements.lua
@@ -88,7 +89,9 @@ Guild\Trivia.lua
 Guild\Promotions.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
+Guild\MyCharacters.lua
 Raids\RaidCheck.lua
+Raids\Resistances.lua
 Raids\BringList.lua
 
 # 6. Interface: the theme, shared widgets and the guild panel
@@ -125,6 +128,8 @@ UI\Tabs\Wanted.lua
 UI\Tabs\Achievements.lua
 UI\Tabs\InactiveView.lua
 UI\Tabs\OfficerLog.lua
+UI\Tabs\OfficerDesk.lua
+UI\Tabs\ReliabilityView.lua
 UI\Tabs\Recruit.lua
 UI\Tabs\Profiles.lua
 UI\Tabs\Crafters.lua
@@ -154,6 +159,9 @@ UI\TitleTooltip.lua
 UI\ItemTooltip.lua
 UI\Updates.lua
 UI\Announce.lua
+UI\Broker.lua
+UI\Away.lua
+UI\MyCharacters.lua
 UI\Welcome.lua
 UI\GettingStarted.lua
 UI\Help.lua

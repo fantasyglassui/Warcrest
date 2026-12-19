@@ -127,7 +127,8 @@ local SECTIONS = {
   { id = "achievements", title = "Achievements", icon = "trophy", items = { { tab = "achievements" } } },
   { group = "Officers" },
   { id = "officers", title = "Officers", icon = "officers", items = {
-    { tab = "officers", label = "Officer log" }, { tab = "recruit", label = "Recruit" } } },
+    { tab = "officers", label = "Officer log" }, { tab = "officerdesk", label = "To-do" },
+    { tab = "reliability", label = "Reliability" }, { tab = "recruit", label = "Recruit" } } },
 }
 local SETTINGS = { id = "settings", title = "Settings", items = { { tab = "settings" } } }
 local CREDITS = { id = "credits", title = "Credits", items = { { tab = "credits" } } }

@@ -150,6 +150,9 @@ end
 -- While you're in combat, remember which enemy is attacking you.
 -- Enemy players win over creatures when both are on you.
 local function scanAttackers()
+  -- In a dungeon or raid only falls and drowning are announced, never who
+  -- killed you, so there's nothing to watch for (and dozens of name plates).
+  if ns.InPvEInstance() then return end
   local ok, fighting = pcall(UnitAffectingCombat, "player")
   if not (ok and ns.Usable(fighting)) then return end
   local found, foundPlayer
