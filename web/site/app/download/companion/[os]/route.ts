@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // /download/companion/windows (or mac, linux): the Warcrest Companion installer,
 // from its GitHub release. Change VERSION with each Companion release
 // (web/companion/src-tauri/tauri.conf.json).
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const FILES: Record<string, string> = {
   windows: "Warcrest-Companion-Setup.exe",
   mac: "Warcrest-Companion.dmg",
