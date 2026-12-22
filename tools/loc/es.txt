@@ -3872,3 +3872,51 @@
 3872	Los cambios se guardan al momento.
 3873	Las últimas 50 alertas, para no perder la que pasó demasiado rápido.
 3874	Más
+3875	Lista de deseos: %s
+3876	%d de %d raids en 30 días
+3877	%d encargos de artesanía
+3878	1 encargo de artesanía
+3879	%d han dicho que sí hasta ahora.
+3880	1 ha dicho que sí hasta ahora.
+3881	Quedan %d minutos
+3882	Queda 1 minuto
+3883	%d bloqueos de banda
+3884	1 bloqueo de banda
+3885	%s de oro
+3886	%s en total
+3887	Los logros que tienes más cerca
+3888	Casi
+3889	Subasta, quedan %d s
+3890	Hay compañeros esperando tu respuesta.
+3891	Puja más alta %d. Tienes %d DKP.
+3892	Puja mínima %d. Tienes %d DKP.
+3893	Voy
+3894	Objetos repartidos
+3895	Último objeto para %s
+3896	Entra una vez con otro personaje y aparecerá aquí.
+3897	Te necesita
+3898	Aún no ha caído ningún jefe.
+3899	Sin bloqueos
+3900	Nada a medias todavía. Muertes, bandas y eventos cuentan.
+3901	Abrir encargos
+3902	Pujar
+3903	En banda desde hace
+3904	Ver la clasificación
+3905	Mostrar u ocultar las tarjetas de Inicio. La próxima banda siempre se queda.
+3906	Aún no has puntuado.
+3907	Aún no has votado.
+3908	Vas %s con %d.
+3909	Vas a %s.
+3910	Quizá vayas a %s.
+3911	No puedes ir a %s.
+3912	Tu especialización, rol, horario de juego y cumpleaños, para que la hermandad los vea.
+3913	bandas, últimos 30 días
+3914	logros
+3915	Personalizar
+3916	Tus DKP y reputación
+3917	Te necesita y encuestas
+3918	Oculto
+3919	Esta noche
+3920	No puedo
+3921	Artesanía
+3922	DKP

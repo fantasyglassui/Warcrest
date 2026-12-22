@@ -22,9 +22,7 @@ local function me() return UnitName("player") end
 local function Card(parent, open)
   local f = CreateFrame("Button", nil, parent)
   UI.Card(f, 0)
-  local hover = f:CreateTexture(nil, "HIGHLIGHT")
-  hover:SetAllPoints()
-  hover:SetColorTexture(1, 1, 1, 0.02)
+  UI.Round(f, 10, { 1, 1, 1 }, 0.02, nil, "HIGHLIGHT")
   f.kicker = UI.Label(f, "", "Label")
   f.kicker:SetPoint("TOPLEFT", 16, -14)
   if open then f:SetScript("OnClick", function() ns.OpenPanel(open[1], open[2]) end) end
@@ -57,9 +55,11 @@ local function BuildStrip(page)
   s.label = UI.Label(s, "Next step", "Subheading")
   s.label:SetPoint("LEFT", 14, 0)
   s.label:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
-  s.text = UI.Label(s, "", "Body")
+  s.text = UI.Label(s, "", "Small")
   s.text:SetPoint("LEFT", s.label, "RIGHT", 14, 0)
-  s.text:SetWordWrap(false)
+  -- Two lines when it's long (French, Spanish and German take more room).
+  s.text:SetWordWrap(true)
+  if s.text.SetMaxLines then s.text:SetMaxLines(2) end
   s.later = UI.Button(s, "Later", 96)
   s.later:SetHeight(26)
   s.later:SetPoint("RIGHT", -8, 0)
@@ -126,6 +126,25 @@ local function BuildRaid(page)
   c.open:SetHeight(26)
   c.open:SetPoint("TOPRIGHT", -14, -36)
   c.open:SetScript("OnClick", function() ns.OpenPanel("raids") end)
+  -- Answer the raid right here (6.0): I'm going, Maybe, Can't come. Your answer is the gold one.
+  c.answers = {}
+  local ANSWERS = { { "accept", "I'm going" }, { "tentative", "Maybe" }, { "decline", "Can't come" } }
+  for i = #ANSWERS, 1, -1 do
+    local a = ANSWERS[i]
+    local b = UI.Button(c, a[2], 92)
+    b:SetHeight(28)
+    if i == #ANSWERS then b:SetPoint("TOPRIGHT", -14, -34) else b:SetPoint("RIGHT", c.answers[i + 1], "LEFT", -6, 0) end
+    b.status = a[1]
+    b:SetScript("OnClick", function(self)
+      local e = c.event
+      if not e then return end
+      ns.SignUp(e.id, self.status, ns.MyRaidRole(e.id))
+      if ns.Toast then ns.Toast(ns.TF(self.status == "accept" and "You're going to %s." or self.status == "tentative"
+        and "You might come to %s." or "You can't come to %s.", e.title)) end
+      ns.RefreshPanel()
+    end)
+    c.answers[i] = b
+  end
   P.raid = c
 end
 
@@ -206,6 +225,33 @@ local function BuildPoll(page)
   -- Who said today's guild quote, under it.
   c.by = UI.Label(c, "", "MutedSmall")
   c.by:SetPoint("TOPLEFT", c.q, "BOTTOMLEFT", 0, -8)
+  -- Needs you (6.0): up to three things waiting for you, each with its button.
+  c.needs = {}
+  for i = 1, 3 do
+    local row = CreateFrame("Frame", nil, c)
+    row:SetHeight(44)
+    row.title = UI.Label(row, "", "Subheading")
+    row.title:SetPoint("TOPLEFT", 0, -4)
+    row.title:SetWordWrap(false)
+    row.text = UI.Label(row, "", "MutedSmall")
+    row.text:SetPoint("TOPLEFT", row.title, "BOTTOMLEFT", 0, -4)
+    row.text:SetWordWrap(false)
+    row:EnableMouse(true)
+    UI.Tooltip(row, function() return row.item and row.item.title end,
+      function() return row.item and (row.item.kicker .. "\n" .. row.item.text) end)
+    row.go = UI.Button(row, "", 84)
+    row.go:SetHeight(26)
+    row.go:SetPoint("RIGHT", 0, 0)
+    row.go:SetScript("OnClick", function(self)
+      local item = self.item
+      if not item then return end
+      item.go()
+      if item.kind == "raid" and ns.Toast then ns.Toast(ns.TF("You're going to %s.", item.answers.title)) end
+      ns.RefreshPanel()
+    end)
+    row:Hide()
+    c.needs[i] = row
+  end
   P.poll = c
 end
 
@@ -268,24 +314,34 @@ local function Layout(w, h)
     P.strip.text:SetWidth(math.max(40, w - P.strip.label:GetStringWidth() - 270))
     y = STRIP_H + GAP
   end
+  -- Cards you've hidden (Customize) leave their room to the others.
+  local hidden = ns.db.homeHidden or {}
+  local bottom = {}
+  for _, k in ipairs({ "poll", "pvp", "news" }) do
+    P[k]:SetShown(not hidden[k])
+    if not hidden[k] then bottom[#bottom + 1] = P[k] end
+  end
+  P.dkp:SetShown(not hidden.dkp)
   local cw = math.floor((w - 2 * GAP) / 3)
-  local ch = math.floor((h - y - GAP) / 2)
-  local function place(card, col, row, span)
+  local rows = #bottom > 0 and 2 or 1
+  local ch = math.floor((h - y - GAP * (rows - 1)) / rows)
+  local function place(card, x, row, width)
     card:ClearAllPoints()
-    card:SetPoint("TOPLEFT", col * (cw + GAP), -(y + row * (ch + GAP)))
-    card:SetSize(cw * span + GAP * (span - 1), ch)
+    card:SetPoint("TOPLEFT", x, -(y + row * (ch + GAP)))
+    card:SetSize(width, ch)
     fit(card, card:GetWidth())
   end
-  place(P.raid, 0, 0, 2)
-  place(P.dkp, 2, 0, 1)
-  place(P.poll, 0, 1, 1)
-  place(P.pvp, 1, 1, 1)
-  place(P.news, 2, 1, 1)
+  local raidW = hidden.dkp and w or (cw * 2 + GAP)
+  place(P.raid, 0, 0, raidW)
+  if not hidden.dkp then place(P.dkp, raidW + GAP, 0, w - raidW - GAP) end
+  local bw = #bottom > 0 and math.floor((w - GAP * (#bottom - 1)) / #bottom) or 0
+  for i, card in ipairs(bottom) do place(card, (i - 1) * (bw + GAP), 1, i == #bottom and w - (i - 1) * (bw + GAP) or bw) end
+  cw = bw > 0 and bw or cw
   local rw = P.raid:GetWidth()
-  P.raid.title:SetWidth(rw - 160)
   P.raid.info:SetWidth(rw - 32)
   P.raid.roles:SetWidth(rw - 32)
   P.raid.bring:SetWidth(rw - 32)
+  P.raid.title:SetWidth(P.raid.answers[1]:IsShown() and rw - 340 or rw - 160)
   P.raid.job:SetWidth(rw - 32)
   P.raid.jobText:SetWidth(rw - 52)
   P.poll.q:SetWidth(cw - 32)
@@ -295,11 +351,19 @@ local function Layout(w, h)
     b:SetWidth(cw - 32)
     b.text:SetWidth(cw - 90)
   end
+  for i, row in ipairs(P.poll.needs) do
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", 16, -30 - (i - 1) * 50)
+    row:SetWidth(cw - 32)
+    row.title:SetWidth(cw - 32 - 92)
+    row.text:SetWidth(cw - 32 - 92)
+  end
   P.pvp.wanted:SetWidth(cw - 32)
   P.pvp.mine:SetWidth(cw - 32)
-  P.dkp.repText:SetWidth(cw - 32)
-  P.dkp.repBar:SetWidth(cw - 32)
-  P.dkp.repFill:SetWidth(math.max(1, (cw - 32) * (P.repShare or 0)))
+  local dw = P.dkp:GetWidth()
+  P.dkp.repText:SetWidth(dw - 32)
+  P.dkp.repBar:SetWidth(dw - 32)
+  P.dkp.repFill:SetWidth(math.max(1, (dw - 32) * (P.repShare or 0)))
   for _, r in ipairs(P.pvp.rows) do r.name:SetWidth(cw - 80) end
 end
 
@@ -320,6 +384,23 @@ local function Build(page)
   share:SetScript("OnClick", function() ns.ShowShare() end)
   UI.Tooltip(share, "Share Warcrest", "A short message about Warcrest to copy and send to a friend or another guild.")
   P.share = share
+  -- Customize: hide the cards you don't use (the next raid always stays).
+  local custom = UI.Button(page.headerBar, "Customize", 100)
+  custom:SetHeight(26)
+  custom:SetPoint("RIGHT", share, "LEFT", -6, 0)
+  local CARDS = { { "dkp", "Your DKP and rep" }, { "poll", "Needs you and polls" }, { "pvp", "PvP this week" }, { "news", "Guild news" } }
+  custom:SetScript("OnClick", function(self)
+    UI.PickMenu(self, CARDS, function(c)
+      local off = ns.db.homeHidden and ns.db.homeHidden[c[1]]
+      return (off and UI.Code("faint") .. ns.T("Hidden") .. ":|r " or "") .. ns.T(c[2])
+    end, function(c)
+      ns.db.homeHidden = ns.db.homeHidden or {}
+      ns.db.homeHidden[c[1]] = not ns.db.homeHidden[c[1]] or nil
+      ns.RefreshPanel()
+    end)
+  end)
+  UI.Tooltip(custom, "Customize", "Show or hide Home's cards. The next raid always stays.")
+  P.custom = custom
   -- Laid out for the page's size, and again whenever the window is resized.
   P.w, P.h = UI.PAGE_W, UI.PAGE_H
   page.growth = page.growth or {}
@@ -496,6 +577,13 @@ local function RefreshRaid()
   c.bring:SetText("")
   c.shopping = nil
   c.job:Hide()
+  c.event = (not active) and e or nil
+  local answered = c.event and ns.MySignup(c.event.id)
+  for _, b in ipairs(c.answers) do
+    b:SetShown(c.event ~= nil)
+    b:SetStyle(answered and answered.status == b.status and "primary" or nil)
+  end
+  c.open:SetShown(c.event == nil)
   if active then
     c.kicker:SetText(ns.Upper(ns.T("Raid night in progress")))
     c.title:SetText(active.title or "")
@@ -594,9 +682,9 @@ local function RefreshDKP()
     for _, s in ipairs(list) do if s.dkp > mine then place = place + 1 end end
     local attended, total = ns.Attendance(me())
     c.lines[1]:SetText(ns.TF("Place %d of %d", place, #list))
-    c.lines[2]:SetText(total > 0 and ns.TF("%d of %d raids attended (30 days)", attended, total) or "")
+    c.lines[2]:SetText(total > 0 and ns.TF("%d of %d raids in 30 days", attended, total) or "")
     local wish = ns.Wishes(me())[1]
-    c.lines[3]:SetText(wish and ns.TF("On your wishlist: %s", wish.name or "?") or ns.T("Your wishlist is empty."))
+    c.lines[3]:SetText(wish and ns.TF("Wishlist: %s", wish.name or "?") or ns.T("Your wishlist is empty."))
   else
     c.kicker:SetText(ns.Upper(ns.T("Your achievements")))
     c:SetScript("OnClick", function() ns.OpenPanel("achievements") end)
@@ -609,12 +697,41 @@ local function RefreshDKP()
   end
 end
 
+-- Needs you: the card shows what's waiting for you, when anything is.
+local function RefreshNeeds(c)
+  -- A poll you haven't voted in shows as the poll itself (vote right on the card), not as a row here.
+  local items = {}
+  for _, it in ipairs(ns.NeedsYou and ns.NeedsYou() or {}) do
+    if it.kind ~= "poll" then items[#items + 1] = it end
+  end
+  for i, row in ipairs(c.needs) do
+    local it = items[i]
+    row:SetShown(it ~= nil)
+    if it then
+      row.title:SetText(it.title)
+      row.text:SetText(it.kicker)
+      row.item = it
+      row.go:SetText(it.button)
+      row.go.item = it
+      row.go:SetStyle(i == 1 and "primary" or nil)
+    end
+  end
+  if #items == 0 then return false end
+  c.kicker:SetText(ns.Upper(ns.T("Needs you")) .. (#items > 3 and ("  ·  " .. ns.TF("%d more", #items - 3)) or ""))
+  c:SetScript("OnClick", nil)
+  c.q:SetText("")
+  c.empty:Hide()
+  return true
+end
+
 local function RefreshPoll()
   local c = P.poll
   local poll
   for _, p in ipairs(ns.Polls()) do if p.open then poll = p break end end
   for _, b in ipairs(c.opts) do b:Hide() end
   c.by:SetText("")
+  if RefreshNeeds(c) then return end
+  c:SetScript("OnClick", function() ns.OpenPanel("events", "polls") end)
   if c.q.SetMaxLines then c.q:SetMaxLines(2) end
   if not poll then
     -- No poll open: today's guild quote, when officers have pinned some.
@@ -671,8 +788,46 @@ function ns.MyPvPWeek(fromT, toT, kills)
   return out
 end
 
+-- Raid night mode (6.0): while a raid night is on, the PvP card becomes Tonight:
+-- bosses down, loot given out, and the tactic card for the next boss.
+function ns.TonightSummary()
+  local s = ns.ActiveSession and ns.ActiveSession()
+  if not s then return end
+  local bosses = ns.BossKills and ns.BossKills(s.t) or {}
+  local loot = {}
+  for _, l in ipairs(ns.LootHistory and ns.LootHistory() or {}) do
+    if l.t >= s.t then loot[#loot + 1] = l end
+  end
+  return { title = s.title, from = s.t, bosses = bosses, loot = loot }
+end
+
+local function RefreshTonight(c)
+  local t = ns.TonightSummary()
+  if not t then return false end
+  c.goal = nil
+  c.kicker:SetText(ns.Upper(ns.T("Tonight")))
+  c:SetScript("OnClick", function() ns.OpenPanel("timeline") end)
+  local rows = {
+    { ns.T("Bosses down"), tostring(#t.bosses) },
+    { ns.T("Items given out"), tostring(#t.loot) },
+    { ns.T("Raiding for"), ns.DurationText(GetServerTime() - t.from) },
+  }
+  for i, r in ipairs(c.rows) do
+    r.name:SetText(rows[i][1])
+    r.n:SetText(rows[i][2])
+    r.n:SetTextColor(C.text[1], C.text[2], C.text[3])
+  end
+  local last = t.loot[1]
+  c.mine:SetText(last and (UI.Code("muted") .. ns.TF("Last item went to %s", Ambiguate(last.winner or "?", "short")) .. "|r") or "")
+  local lastBoss = t.bosses[#t.bosses]
+  c.wanted:SetText(lastBoss and (UI.Code("good") .. ns.TF("%s down", lastBoss.name) .. "|r") or (UI.Code("muted") .. ns.T("No bosses down yet.") .. "|r"))
+  return true
+end
+
 local function RefreshPvP()
   local c = P.pvp
+  if RefreshTonight(c) then return end
+  c:SetScript("OnClick", function() ns.OpenPanel("kills") end)
   local kicker = ns.Upper(ns.T("PvP this week"))
   c.goal = nil
   -- The guild's PvP goal (a bounty contract), if officers set one.

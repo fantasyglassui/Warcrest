@@ -3872,3 +3872,51 @@
 3872	Änderungen werden sofort gespeichert.
 3873	Die letzten 50 Meldungen, damit keine verloren geht, die zu schnell vorbei war.
 3874	Mehr
+3875	Wunschliste: %s
+3876	%d von %d Raids in 30 Tagen
+3877	%d Handwerksaufträge
+3878	1 Handwerksauftrag
+3879	%d haben bisher zugesagt.
+3880	1 hat bisher zugesagt.
+3881	Noch %d Minuten
+3882	Noch 1 Minute
+3883	%d Raid-Sperren
+3884	1 Raid-Sperre
+3885	%s Gold
+3886	%s insgesamt
+3887	Erfolge, die du fast hast
+3888	Fast geschafft
+3889	Auktion, noch %d s
+3890	Gildenmitglieder warten auf deine Antwort.
+3891	Höchstgebot %d. Du hast %d DKP.
+3892	Mindestgebot %d. Du hast %d DKP.
+3893	Ich komme
+3894	Vergebene Gegenstände
+3895	Letzter Gegenstand an %s
+3896	Melde dich einmal mit einem anderen Charakter an, dann erscheint er hier.
+3897	Wartet auf dich
+3898	Noch kein Boss besiegt.
+3899	Keine Sperren
+3900	Noch nichts angefangen. Kills, Raids und Events zählen alle.
+3901	Aufträge öffnen
+3902	Bieten
+3903	Raidet seit
+3904	Rangliste ansehen
+3905	Karten der Startseite zeigen oder ausblenden. Der nächste Raid bleibt immer.
+3906	Du hast noch nichts erzielt.
+3907	Du hast noch nicht abgestimmt.
+3908	Du bist %s mit %d.
+3909	Du kommst zu %s.
+3910	Du kommst vielleicht zu %s.
+3911	Du kannst nicht zu %s kommen.
+3912	Deine Spezialisierung, Rolle, Spielzeiten und dein Geburtstag, für die Gilde sichtbar.
+3913	Raids, letzte 30 Tage
+3914	Erfolge
+3915	Anpassen
+3916	Deine DKP und Ruf
+3917	Wartet auf dich und Umfragen
+3918	Ausgeblendet
+3919	Heute Abend
+3920	Kann nicht
+3921	Handwerk
+3922	DKP

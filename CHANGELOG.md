@@ -7,6 +7,15 @@
 - **Softer, rounded look:** rounded corners on the window, cards, buttons and boxes, a wider menu with bigger names and icons, and bigger page titles. The Imperium keeps its own name and crest.
 - Pages that don't fit along the top of a place (in a narrow window, or with longer German names) go under **More**.
 
+### Home
+- **Answer the next raid from Home:** I'm going, Maybe and Can't come on the raid card. Your answer is the gold one.
+- **Needs you:** a card with what's waiting for you right now: a loot auction you can bid in, raids in the next week you haven't answered (with I'm going right there), a contest that's running and crafting orders waiting for your answer.
+- **Raid night mode:** while a raid night is on, the PvP card becomes Tonight: bosses down, items given out and how long you've been raiding.
+- **Customize:** hide the Home cards you don't use; the others take their room.
+
+### My Character
+- **A new Overview page:** your class, spec, role and rank, your DKP, attendance and achievements, every character you play with Warcrest (level, gold, lockouts), and the achievements you're closest to finishing.
+
 ## 5.7.0
 ### Raids
 - **Raids > Tactics:** officers write a short tactic card for each boss, with a line for everyone and one for tanks, healers and damage. When you target the boss (outside combat), the card pops up with the line for everyone and the one for your role, once a day.

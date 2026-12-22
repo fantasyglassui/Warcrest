@@ -3872,3 +3872,51 @@
 3872	Les changements sont enregistrés au fur et à mesure.
 3873	Les 50 dernières alertes, pour ne pas perdre celle qui est passée trop vite.
 3874	Plus
+3875	Liste de souhaits : %s
+3876	%d raids sur %d en 30 jours
+3877	%d commandes d'artisanat
+3878	1 commande d'artisanat
+3879	%d ont dit oui pour l'instant.
+3880	1 a dit oui pour l'instant.
+3881	Encore %d minutes
+3882	Encore 1 minute
+3883	%d verrouillages de raid
+3884	1 verrouillage de raid
+3885	%s or
+3886	%s au total
+3887	Les hauts faits presque atteints
+3888	Presque
+3889	Enchère, encore %d s
+3890	Des membres attendent votre réponse.
+3891	Meilleure offre %d. Vous avez %d DKP.
+3892	Offre minimale %d. Vous avez %d DKP.
+3893	J'y vais
+3894	Objets distribués
+3895	Dernier objet pour %s
+3896	Connectez-vous une fois avec un autre personnage et il apparaîtra ici.
+3897	Vous attend
+3898	Aucun boss vaincu pour l'instant.
+3899	Aucun verrouillage
+3900	Rien d'entamé pour l'instant. Victimes, raids et événements comptent tous.
+3901	Voir les commandes
+3902	Enchérir
+3903	En raid depuis
+3904	Voir le classement
+3905	Afficher ou masquer les cartes de l'accueil. Le prochain raid reste toujours.
+3906	Vous n'avez pas encore marqué.
+3907	Vous n'avez pas encore voté.
+3908	Vous êtes %s avec %d.
+3909	Vous venez à %s.
+3910	Vous viendrez peut-être à %s.
+3911	Vous ne pouvez pas venir à %s.
+3912	Votre spécialisation, rôle, horaires de jeu et anniversaire, visibles par la guilde.
+3913	raids, 30 derniers jours
+3914	hauts faits
+3915	Personnaliser
+3916	Vos DKP et réputation
+3917	Vous attend et sondages
+3918	Masqué
+3919	Ce soir
+3920	Absent
+3921	Artisanat
+3922	DKP

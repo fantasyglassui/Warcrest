@@ -379,6 +379,8 @@ ns.ACHIEVEMENTS = LIST
 -- How many there are to earn, as shown to players (secret ones don't count until earned).
 ns.ACHIEVEMENT_TOTAL = 0
 for _, a in ipairs(LIST) do if not a.secret then ns.ACHIEVEMENT_TOTAL = ns.ACHIEVEMENT_TOTAL + 1 end end
+ns.TITLE_TOTAL = 0 -- every title there is to earn
+for _, a in ipairs(LIST) do if a.title then ns.TITLE_TOTAL = ns.TITLE_TOTAL + 1 end end
 local BY_ID = {}
 for i, a in ipairs(LIST) do a.order = i; BY_ID[a.id] = a end
 function ns.Achievement(id) return BY_ID[id] end
