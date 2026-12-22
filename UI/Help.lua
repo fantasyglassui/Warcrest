@@ -8,7 +8,7 @@ local _, ns = ...
 local UI = ns.UI
 local C = UI.C
 
-local WIDTH, HEIGHT = 640, 492
+local WIDTH, HEIGHT = 640, 560
 local LIST_W = 170
 local win
 local current = 1
@@ -40,7 +40,7 @@ local TOPICS = {
   { "Raids and sign-ups", function() return join({
     P("Signing up:", "pick a raid in Raids, choose Tank, Healer or DPS, then Accept, Tentative or Decline. You can change your answer any time."),
     P("Reminders:", "you're reminded before raids you signed up for. Officers are warned when a raid is short of tanks or healers."),
-    P("Events > Calendar:", "the month's raids (gold), raid nights held (green), bosses killed and guild events. Click a raid or an event to open it."),
+    P("Raids > Calendar:", "the month's raids (gold), raid nights held (green), bosses killed and guild events. Click a raid or an event to open it."),
     P("Progress:", "the bosses the guild has killed in each raid, with first kills. A kill counts when 5 or more guild members, at least half the raid, kill a raid boss. The first kill of each boss is announced."),
     P("Plan:", "officers put the sign-ups into groups 1 to 8 or on the bench, by clicking a name and then a group, or with Auto-fill (tanks in group 1, a healer in each group). Everyone can see the plan. At raid time, Invite sign-ups invites only the planned groups, and Arrange raid moves everyone into their group (raid leader or assistant)."),
     P("Raid night recap:", "when an officer clicks End raid, the whole guild gets a summary in chat: the bosses killed, the loot and who won it, how many attended, and the DKP you earned. /warcrest raidrecap shows the last one again."),
@@ -51,7 +51,7 @@ local TOPICS = {
   }) end },
   { "Loot council", function() return join({
     T("A way to hand out loot by vote instead of DKP, and it works whether or not the guild uses DKP."),
-    B(T("Starting a vote:")) .. " " .. TF("an officer in the raid opens %s (or the Loot council button in Loot > Wishlist), Shift-clicks the item in, and clicks Start vote.", B("/warcrest council")),
+    B(T("Starting a vote:")) .. " " .. TF("an officer in the raid opens %s (or the Loot council button in Raids > Wishlist), Shift-clicks the item in, and clicks Start vote.", B("/warcrest council")),
     P("Everyone in the raid:", "a small window asks Need, Greed or Pass. You can change your answer until time runs out."),
     P("Officers:", "see everyone who said Need or Greed, with their wishlist, raid attendance, items won lately and DKP, and click a name to vote. The officer who started it awards the item; it's recorded in the loot history, free of charge."),
   }) end },
@@ -62,12 +62,12 @@ local TOPICS = {
     return join({
       P("Earning DKP:", "for being on time, each hour of a raid night and each boss killed, as your officers set it. Alts share their main's DKP."),
       P("Auctions:", "when an officer auctions an item, a window opens for everyone in the raid. Type a bid and click Bid. If nobody bids, there's a free roll."),
-      P("Your DKP:", "Loot > Standings shows your total, and All changes every change. Click a name in the standings for their player card."),
-      P("Officers:", "award or remove DKP, run auctions, set decay, and start a new season in Loot > Standings. Any change can be undone."),
+      P("Your DKP:", "Raids > Loot shows your total, and All changes every change. Click a name in the standings for their player card."),
+      P("Officers:", "award or remove DKP, run auctions, set decay, and start a new season in Raids > Loot. Any change can be undone."),
     })
   end },
   { "Wishlists", function() return join({
-    TF("Mark the loot you're after in Loot > Wishlist: Shift-click an item into the box, pick %s (a big upgrade) or %s (nice to have), and click Add.", B(T("Need")), B(T("Want"))),
+    TF("Mark the loot you're after in Raids > Wishlist: Shift-click an item into the box, pick %s (a big upgrade) or %s (nice to have), and click Add.", B(T("Need")), B(T("Want"))),
     T("Everyone sees the guild's wishlist. In my raid shows only the people in your raid right now."),
     T("When an item on your wishlist is auctioned, you're told in chat, and the auction window shows who wants it."),
     T("Click one of your items to switch Need and Want, or the X to remove it. Items you win are marked Won."),
@@ -90,7 +90,7 @@ local TOPICS = {
     P("Guild rep:", "Standing with the guild, earned only by playing together: 10 for every 10 minutes grouped with a guildmate who has Warcrest, 100 for a raid night, 25 for a guild boss kill, 50 for a guild event, 5 for helping with a kill, 15 for a revenge kill and 25 for a crafting order you finish for a guildmate. Up to 1,000 a day. Nobody can give it out or take it away, and it never goes down. Friendly at 3,000, Honored at 9,000, Revered at 21,000 and Exalted at 42,000. It shows on Home, the Roster and player cards."),
   }) end },
   { "Polls and orders", function() return join({
-    P("Polls:", "Events > Polls. Ask the guild a question with a few answers, and everyone with Warcrest votes. Officers can always start one; they can let members start them too (Settings > Alerts)."),
+    P("Polls:", "Guild > Events > Polls. Ask the guild a question with a few answers, and everyone with Warcrest votes. Officers can always start one; they can let members start them too (Settings > Alerts)."),
     P("Buddies:", "tick I'll be a buddy in Settings > General. When someone new joins, the volunteers who play at the most similar times are asked on Home; the first to say yes looks after them for two weeks, with twice the rep for playing together."),
     P("Crafting orders:", "find a recipe in Guild > Crafters (/warcrest craft), click it, pick a crafter and place an order, saying if you're bringing the materials. The crafter accepts, declines or marks it done, and you hear when it changes. Orders shows yours."),
   }) end },
@@ -115,7 +115,7 @@ local TOPICS = {
     P("To-do and notes:", "Officers > To-do: a shared to-do list and private notes on members, only between officers."),
     P("Reliability:", "Officers > Reliability: who comes when they say yes, who doesn't answer, and who cancels at the last minute."),
     P("Bank needs:", "Guild > Bank > Needs: what the bank is short of. It shows on those items' tooltips for everyone."),
-    P("Tactics and contests:", "write a tactic card for each boss in Raids > Tactics; start a contest in Events > Contests."),
+    P("Tactics and contests:", "write a tactic card for each boss in Raids > Tactics; start a contest in Guild > Contests."),
   }) end },
   { "Commands", function() return join({
     CMD("/warcrest  /wc", "open Warcrest"),
@@ -126,7 +126,7 @@ local TOPICS = {
     CMD("/warcrest craft [search]", "who in the guild can craft what"),
     CMD("/warcrest auction [item] [min bid]", "auction an item to your raid (officers)"),
     CMD("/warcrest council  /warcrest lc", "the loot council vote"),
-    CMD("/warcrest calendar", "Events > Calendar"),
+    CMD("/warcrest calendar", "Raids > Calendar"),
     CMD("/warcrest raidrecap", "the last raid night's recap"),
     CMD("/warcrest attune", "who in the guild is attuned for each raid"),
     CMD("/warcrest assign", "raid assignments for each boss"),
@@ -240,11 +240,17 @@ local function Build()
   win.share:SetPoint("BOTTOMLEFT", 12, 102)
   win.share:SetScript("OnClick", function() ns.ShowShare() end)
   UI.Tooltip(win.share, "Share Warcrest", "Opens a short message about Warcrest to copy and send to a friend or another guild.")
-  win.tour = UI.Button(win, "See it in action", LIST_W - 24)
-  win.tour:SetHeight(22)
-  win.tour:SetPoint("BOTTOMLEFT", 12, 130)
-  win.tour:SetScript("OnClick", function() win:Hide(); ns.ShowTour() end)
-  UI.Tooltip(win.tour, "See it in action", "A short picture tour of Warcrest, as it looks once your guild has it.")
+  -- 6.0: the walk around the new window, and what's new.
+  win.around = UI.Button(win, "Show me around", LIST_W - 24, "primary")
+  win.around:SetHeight(22)
+  win.around:SetPoint("BOTTOMLEFT", 12, 158)
+  win.around:SetScript("OnClick", function() win:Hide(); ns.StartTour() end)
+  UI.Tooltip(win.around, "Show me around", "A short tour of the window: each place in the menu and what lives there.")
+  win.news = UI.Button(win, "What's new", LIST_W - 24)
+  win.news:SetHeight(22)
+  win.news:SetPoint("BOTTOMLEFT", 12, 130)
+  win.news:SetScript("OnClick", function() if ns.ShowUpdates then ns.ShowUpdates() end end)
+  UI.Tooltip(win.news, "What's new", "What changed in the latest versions of Warcrest.")
 
   win.heading = UI.Label(win, "", "Title")
   win.heading:SetPoint("TOPLEFT", LIST_W + 24, -44)

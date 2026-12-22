@@ -184,6 +184,13 @@ function UI.OpenablePages()
   return out
 end
 
+-- The help topic for each page (the "?" after its name opens it).
+local HELP_TOPIC = {
+  raids = "Raids", tactics = "Raids", timeline = "Raids", calendar = "Raids", dkp = "DKP", wishlist = "Wishlists",
+  kills = "PvP", wanted = "PvP", bgboard = "PvP", achievements = "Achievements", me = "Achievements",
+  events = "Polls", contests = "Polls", crafters = "Polls", settings = "Alerts",
+}
+
 -- The section an item's tab (and view) is in.
 local function find(tab, view)
   for _, s in ipairs({ SETTINGS, CREDITS, unpack(SECTIONS) }) do
@@ -601,6 +608,18 @@ local function CreatePanel()
   panel.pin:SetSize(26, 26)
   panel.pin.icon:SetSize(15, 15)
   panel.pin:SetPoint("LEFT", panel.heading, "RIGHT", 6, -1)
+  -- "?": what this page is for, and a click for its help.
+  panel.pageHelp = TopButton(panel, "help", "About this page", function()
+    local t = currentTab()
+    return ((t.subtitle and t.subtitle()) or ns.T(TAB_INFO[t.id] or "")) .. "\n\n" .. ns.T("Click for help on this page.")
+  end, function()
+    local t = currentTab()
+    if ns.ShowHelp then ns.ShowHelp(HELP_TOPIC[t.id] or 1) end
+  end)
+  panel.pageHelp:SetSize(26, 26)
+  panel.pageHelp.icon:SetSize(15, 15)
+  panel.pageHelp.icon:SetVertexColor(C.faint[1], C.faint[2], C.faint[3])
+  panel.pageHelp:SetPoint("LEFT", panel.pin, "RIGHT", 0, 0)
 
   -- Ctrl+K: Search. Other keys go on to the game as usual.
   panel:EnableKeyboard(true)
@@ -668,6 +687,8 @@ local function CreatePanel()
     ns.RequestRoster()
     UpdateTabVisibility()
     ns.RefreshPanel()
+    -- Coming from 5.x: a short tour of the new layout, once.
+    if ns.TourDue and ns.TourDue() then C_Timer.After(0.3, function() if ns.TourDue() then ns.StartTour() end end) end
   end)
   panel:SetScript("OnHide", function() PlaySound(SOUNDKIT.IG_CHARACTER_INFO_CLOSE) end)
 

@@ -114,7 +114,7 @@ local function check()
   local seen = ns.db.contestsSeen
   if now < c.to and not seen[c.id .. ":start"] then
     seen[c.id .. ":start"] = true
-    ns.Notify(ns.TF("%s has started: %d minutes. Events > Contests for the standings.", c.title, math.floor((c.to - c.from) / 60)),
+    ns.Notify(ns.TF("%s has started: %d minutes. Guild > Contests for the standings.", c.title, math.floor((c.to - c.from) / 60)),
       nil, nil, false, "event", ns.T("Guild contest"))
   elseif now >= c.to and not seen[c.id .. ":end"] and not announced[c.id] then
     announced[c.id] = true

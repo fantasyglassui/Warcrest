@@ -3976,3 +3976,35 @@
 3976	du bist dabei
 3977	du hast nicht geantwortet
 3978	Warcrest kann im Kampf nicht geöffnet werden.
+3979	Schlachtzüge > Kalender:
+3980	Ein Offizier im Schlachtzug öffnet %s (oder den Knopf Beuterat unter Schlachtzüge > Wunschliste), Shift-klickt den Gegenstand hinein und klickt auf Abstimmung starten.
+3981	Schlachtzüge > Beute zeigt deinen Stand, Alle Änderungen jede Änderung. Klicke auf einen Namen in der Rangliste für die Spielerkarte.
+3982	DKP vergeben oder abziehen, Auktionen leiten, Abbau einstellen und unter Schlachtzüge > Beute eine neue Saison starten. Jede Änderung lässt sich rückgängig machen.
+3983	Markiere die Beute, die du suchst, unter Schlachtzüge > Wunschliste: Shift-klicke einen Gegenstand ins Feld, wähle %s (ein großes Upgrade) oder %s (wäre schön) und klicke auf Hinzufügen.
+3984	Gilde > Veranstaltungen > Umfragen. Stelle der Gilde eine Frage mit ein paar Antworten, und alle mit Warcrest stimmen ab. Offiziere können immer eine starten; sie können es auch Mitgliedern erlauben (Einstellungen > Meldungen).
+3985	schreibe eine Taktikkarte für jeden Boss in Schlachtzüge > Taktik; starte einen Wettbewerb in Gilde > Wettbewerbe.
+3986	Schlachtzüge > Kalender
+3987	Anfrage gestellt, diesen Charakter als Twink von %s zu verknüpfen. Logge dich mit %s ein und bestätige mit Twinks unter Schlachtzüge > Beute.
+3988	%s möchte als dein Twink verknüpft werden. Bestätige mit Twinks unter Schlachtzüge > Beute.
+3989	%s fragt die Gilde: %s Stimme unter Gilde > Veranstaltungen > Umfragen ab.
+3990	%s hat begonnen: %d Minuten. Gilde > Wettbewerbe für den Stand.
+3991	Du hast noch keinen Titel gewählt. Such dir einen unter Mein Charakter > Erfolge > Titel aus.
+3992	Das Spiel hat im Kampf eine Aktion des Chatfensters blockiert, weil Warcrest Chatzeilen für Titel ändert. Schalte „Titel im Chat zeigen“ aus (Mein Charakter > Erfolge > Titel) und gib /reload ein.
+3993	Aus: Nur Offiziere können Gildenumfragen starten (Gilde > Veranstaltungen > Umfragen). An: Jedes Mitglied kann es, eine offene Umfrage pro Person. Klicke auf Für ganze Gilde speichern, um es zu senden.
+3994	Schlachtzug: die Anmeldungen des gewählten Schlachtzugs. Plan: seine Gruppen und Bank. Gruppe: alle in deiner aktuellen Schlachtzuggruppe. Fortschritt: die Bosse, die die Gilde in jedem Schlachtzug getötet hat. IDs: wer diese Woche in welchem Schlachtzug gespeichert ist. (Der Kalender ist unter Schlachtzüge > Kalender.)
+3995	Was heute auf dich wartet: der nächste Raid (direkt hier antworten), Auktionen, Wettbewerbe und Neuigkeiten der Gilde.
+3996	Anmeldungen, Taktiken, Raidabende und der Kalender, mit Beute und Wunschliste. Alles aus 5.x ist noch da.
+3997	Mitglieder, Profile, Handwerker, die Bank, Gruppen, Veranstaltungen, Umfragen und Wettbewerbe.
+3998	Kills, die Fahndungsliste, Gildenkriege, Schlachten, Schlachtfelder und Kopfgelder.
+3999	Du auf einen Blick: deine Charaktere, DKP, Anwesenheit, Erfolge und Titel.
+4000	Nur für Offiziere: die Aufgabenliste, Notizen, Zuverlässigkeit und Rekrutierung.
+4001	Suchst du etwas? Strg+K (oder dieses Feld) findet jede Seite, Einstellung, jedes Mitglied, jeden Raid oder Feind. Alte Seitennamen gehen auch.
+4002	Tour überspringen
+4003	Schritt %d von %d
+4004	Du kannst die Tour über die Hilfe wiederholen.
+4005	Über diese Seite
+4006	Klick für Hilfe zu dieser Seite.
+4007	Zeig mir alles
+4008	Eine kurze Tour durch das Fenster: jeder Bereich im Menü und was dort ist.
+4009	Was sich in den letzten Versionen von Warcrest geändert hat.
+4010	Zurechtfinden

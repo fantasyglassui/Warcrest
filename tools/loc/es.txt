@@ -3976,3 +3976,35 @@
 3976	estás dentro
 3977	no has respondido
 3978	Warcrest no se puede abrir en combate.
+3979	Bandas > Calendario:
+3980	un oficial de la banda abre %s (o el botón Consejo de botín en Bandas > Lista de deseos), pone el objeto con Mayús-clic y pulsa Iniciar votación.
+3981	Bandas > Botín muestra tu total, y Todos los cambios cada cambio. Pulsa un nombre de la clasificación para ver su tarjeta.
+3982	dar o quitar DKP, dirigir subastas, ajustar la reducción e iniciar una nueva temporada en Bandas > Botín. Cualquier cambio se puede deshacer.
+3983	Marca el botín que buscas en Bandas > Lista de deseos: haz Mayús-clic en un objeto hacia la casilla, elige %s (una gran mejora) o %s (estaría bien) y pulsa Añadir.
+3984	Hermandad > Eventos > Encuestas. Haz una pregunta a la hermandad con unas respuestas, y todos los que tienen Warcrest votan. Los oficiales siempre pueden iniciar una; pueden permitir que los miembros también (Ajustes > Avisos).
+3985	escribe una ficha de táctica para cada jefe en Bandas > Tácticas; empieza un concurso en Hermandad > Concursos.
+3986	Bandas > Calendario
+3987	Se pidió vincular este personaje como alter de %s. Entra con %s y confírmalo con Alters en Bandas > Botín.
+3988	%s quiere vincularse como tu alter. Confírmalo con Alters en Bandas > Botín.
+3989	%s pregunta a la hermandad: %s Vota en Hermandad > Eventos > Encuestas.
+3990	%s ha empezado: %d minutos. Hermandad > Concursos para la clasificación.
+3991	Aún no has elegido un título. Elige uno en Mi personaje > Logros > Títulos.
+3992	El juego bloqueó una acción de la ventana de chat en combate porque Warcrest cambia las líneas del chat para los títulos. Desactiva «Mostrar títulos en el chat» (Mi personaje > Logros > Títulos) y escribe /reload.
+3993	Desactivado: solo los oficiales pueden iniciar encuestas (Hermandad > Eventos > Encuestas). Activado: cualquier miembro puede, una encuesta abierta cada uno. Haz clic en Guardar para toda la hermandad para enviarlo.
+3994	Banda: los apuntes de la banda elegida. Plan: sus grupos y su reserva. Grupo: todos los de tu grupo de banda ahora. Progreso: los jefes que la hermandad ha matado en cada banda. Bloqueos: quién está guardado en qué banda esta semana. (El calendario está en Bandas > Calendario.)
+3995	Lo que te espera hoy: la próxima banda (responde aquí mismo), subastas, concursos y las noticias de la hermandad.
+3996	Inscripciones, tácticas, noches de banda y el calendario, con el Botín y la Lista de deseos. Todo lo de la 5.x sigue aquí.
+3997	Miembros, perfiles, artesanos, el banco, grupos, eventos, encuestas y concursos.
+3998	Muertes, la lista de buscados, guerras de hermandad, batallas, campos de batalla y recompensas.
+3999	Tú de un vistazo: tus personajes, DKP, asistencia, logros y títulos.
+4000	Solo oficiales: la lista de tareas, notas, fiabilidad y reclutamiento.
+4001	¿Buscas algo? Ctrl+K (o esta casilla) encuentra cualquier página, ajuste, miembro, banda o enemigo. Los nombres antiguos de las páginas también sirven.
+4002	Saltar el recorrido
+4003	Paso %d de %d
+4004	Puedes repetir el recorrido desde la Ayuda.
+4005	Sobre esta página
+4006	Haz clic para la ayuda de esta página.
+4007	Enséñamelo
+4008	Un breve recorrido por la ventana: cada sección del menú y lo que contiene.
+4009	Qué ha cambiado en las últimas versiones de Warcrest.
+4010	Orientarse

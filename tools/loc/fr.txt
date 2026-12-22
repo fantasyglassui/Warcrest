@@ -3976,3 +3976,35 @@
 3976	vous en êtes
 3977	vous n'avez pas répondu
 3978	Warcrest ne peut pas s'ouvrir en combat.
+3979	Raids > Calendrier :
+3980	un officier du raid ouvre %s (ou le bouton Conseil de butin dans Raids > Liste de souhaits), y met l'objet par Maj-clic, puis clique sur Lancer le vote.
+3981	Raids > Butin montre votre total, et Tous les changements chaque changement. Cliquez sur un nom du classement pour sa carte de joueur.
+3982	donner ou retirer des DKP, lancer des enchères, régler la diminution et lancer une nouvelle saison dans Raids > Butin. Chaque changement peut être annulé.
+3983	Marquez le butin que vous cherchez dans Raids > Liste de souhaits : Maj-clic sur un objet vers la case, choisissez %s (une grosse amélioration) ou %s (ce serait bien), puis cliquez sur Ajouter.
+3984	Guilde > Événements > Sondages. Pose une question à la guilde avec quelques réponses, et tous ceux qui ont Warcrest votent. Les officiers peuvent toujours en lancer un ; ils peuvent le permettre aux membres aussi (Paramètres > Alertes).
+3985	écris une fiche de tactique pour chaque boss dans Raids > Tactiques ; lance un concours dans Guilde > Concours.
+3986	Raids > Calendrier
+3987	Demande envoyée pour lier ce personnage comme reroll de %s. Connecte-toi sur %s et confirme avec Rerolls dans Raids > Butin.
+3988	%s veut être lié comme ton reroll. Confirme avec Rerolls dans Raids > Butin.
+3989	%s demande à la guilde : %s Vote dans Guilde > Événements > Sondages.
+3990	%s a commencé : %d minutes. Guilde > Concours pour le classement.
+3991	Vous n'avez pas encore choisi de titre. Choisissez-en un dans Mon personnage > Hauts faits > Titres.
+3992	Le jeu a bloqué une action de la fenêtre de chat en combat, car Warcrest modifie les lignes du chat pour les titres. Désactivez « Afficher les titres dans le chat » (Mon personnage > Hauts faits > Titres) et tapez /reload.
+3993	Désactivé : seuls les officiers peuvent lancer des sondages (Guilde > Événements > Sondages). Activé : tout membre peut, un sondage ouvert chacun. Clique sur Enregistrer pour toute la guilde pour l'envoyer.
+3994	Raid : les inscriptions du raid choisi. Plan : ses groupes et sa réserve. Groupe : tout votre groupe de raid actuel. Progression : les boss tués par la guilde dans chaque raid. Verrouillages : qui est verrouillé sur quel raid cette semaine. (Le calendrier est dans Raids > Calendrier.)
+3995	Ce qui vous attend aujourd'hui : le prochain raid (répondez ici même), les enchères, les concours et les nouvelles de la guilde.
+3996	Inscriptions, tactiques, soirées de raid et calendrier, avec le Butin et la Liste de souhaits. Tout ce qui existait en 5.x est toujours là.
+3997	Membres, profils, artisans, la banque, groupes, événements, sondages et concours.
+3998	Victimes, la liste des recherchés, guerres de guilde, batailles, champs de bataille et primes.
+3999	Vous en un coup d'œil : vos personnages, DKP, présence, hauts faits et titres.
+4000	Officiers seulement : la liste de tâches, les notes, la fiabilité et le recrutement.
+4001	Vous cherchez quelque chose ? Ctrl+K (ou cette case) trouve toute page, réglage, membre, raid ou ennemi. Les anciens noms de page marchent aussi.
+4002	Passer la visite
+4003	Étape %d sur %d
+4004	Vous pouvez refaire la visite depuis l'Aide.
+4005	À propos de cette page
+4006	Cliquez pour l'aide de cette page.
+4007	Faire la visite
+4008	Une courte visite de la fenêtre : chaque partie du menu et ce qu'on y trouve.
+4009	Ce qui a changé dans les dernières versions de Warcrest.
+4010	Se repérer

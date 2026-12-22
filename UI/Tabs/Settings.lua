@@ -237,7 +237,7 @@ local function BuildGuildCard(parent)
     .. "claims it (paid in DKP if the guild uses DKP). Off until an officer turns it on. Click Save for whole guild to send it.")
 
   P.memberPolls = UI.Check(g, "Members can start polls", 10, -122)
-  UI.Tooltip(P.memberPolls, "Members can start polls", "Off: only officers can start guild polls (Events > Polls). "
+  UI.Tooltip(P.memberPolls, "Members can start polls", "Off: only officers can start guild polls (Guild > Events > Polls). "
     .. "On: any member can, one open poll each. Click Save for whole guild to send it.")
 
   UI.FieldLabel(g, "Who can change these", 14, -146)
@@ -527,7 +527,19 @@ local function BuildEveryday(page)
     if ns.SetMinimapButtonShown then ns.SetMinimapButtonShown(self:GetChecked() and true or false) end
   end)
   UI.Tooltip(P.minimap, "Keep the minimap button", "Opens Warcrest from the minimap. The Warcrest bar and /wc do the same.")
-  P.everydayRight = { x = x2, y = 0 } -- the right column: filled in by the tour and your characters
+  -- Getting around: the tour and what's new.
+  local g = UI.Box(f, x2, 0, COL_W, 120, "Getting around")
+  local around = UI.Button(g, "Show me around", COL_W - 30, "primary")
+  around:SetHeight(28)
+  around:SetPoint("TOPLEFT", 14, -40)
+  around:SetScript("OnClick", function() ns.StartTour() end)
+  UI.Tooltip(around, "Show me around", "A short tour of the window: each place in the menu and what lives there.")
+  local news = UI.Button(g, "What's new", COL_W - 30)
+  news:SetHeight(28)
+  news:SetPoint("TOPLEFT", around, "BOTTOMLEFT", 0, -8)
+  news:SetScript("OnClick", function() ns.ShowUpdates() end)
+  UI.Tooltip(news, "What's new", "What changed in the latest versions of Warcrest.")
+  P.everydayRight = { x = x2, y = -134 } -- the rest of the right column: your other characters
   P.everyday = f
   return f
 end

@@ -24,6 +24,11 @@
 - **Pin pages:** the star after a page's name pins it; pinned pages come first in Search.
 - **/wc bar** turns the Warcrest bar on or off.
 
+### Finding your way
+- **A short tour** of the new window, the first time you open Warcrest after updating from 5.x: each place in the menu, lit up on the real window, with a line on what lives there. Skip it any time; replay it from Help (Show me around), Settings > Everyday or /wc tour.
+- **A "?" after every page's name:** what the page is for, and a click for its help.
+- **Help:** Show me around and What's new buttons. Help and tooltips name the new places (Raids > Loot, Guild > Events > Polls...).
+
 ### My Character
 - **A new Overview page:** your class, spec, role and rank, your DKP, attendance and achievements, every character you play with Warcrest (level, gold, lockouts), and the achievements you're closest to finishing.
 

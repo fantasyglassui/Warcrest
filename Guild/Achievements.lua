@@ -1212,7 +1212,7 @@ local lastFlex = 0
 function ns.FlexTitle()
   local title = ns.TitleOf(UnitName("player"))
   if not title then
-    ns.Say(ns.T("You haven't picked a title yet. Choose one in Achievements > Titles."))
+    ns.Say(ns.T("You haven't picked a title yet. Choose one in My Character > Achievements > Titles."))
     return
   end
   if GetTime() - lastFlex < 10 then return end

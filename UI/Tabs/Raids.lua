@@ -676,7 +676,7 @@ local function Build(page)
   P.siteRaids:SetScript("OnClick", function() ns.ShowSiteRaids() end)
   UI.Tooltip(P.siteRaids, "Website raids", "Raids planned on the guild's website, with who signed up there and on Discord. The Warcrest Companion app brings them in when you log in or /reload.")
   UI.Tooltip(P.view, "Switch view", "Raid: the selected raid's sign-ups. Plan: its groups and bench. Group: everyone in your raid group right now. "
-    .. "Progress: the bosses the guild has killed in each raid. Lockouts: who is saved to which raid this week. (The calendar is in Events > Calendar.)")
+    .. "Progress: the bosses the guild has killed in each raid. Lockouts: who is saved to which raid this week. (The calendar is in Raids > Calendar.)")
 
   -- Upcoming raids.
   local raids = CreateFrame("Frame", nil, page)

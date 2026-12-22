@@ -952,7 +952,7 @@ local function blocked(kind, who, func)
     toldAbout[about] = true
     if about == "chat" then
       ns.Say(ns.db.chatTitles
-        and ns.T("The game blocked a chat window action in combat because Warcrest changes chat lines for titles. Turn off Show titles in chat (Achievements > Titles) and type /reload.")
+        and ns.T("The game blocked a chat window action in combat because Warcrest changes chat lines for titles. Turn off Show titles in chat (My Character > Achievements > Titles) and type /reload.")
         or ns.T("The game blocked a chat window action in combat. If it keeps happening, type /reload, and send /warcrest report if it comes back."))
     elseif about == "guild" then
       ns.Say(ns.TF("The game blocked %s for addons. Use the regular Guild window for that action.", f))
@@ -1047,6 +1047,9 @@ SlashCmdList.WARCREST = function(input)
   elseif msg:find("^find") or msg:find("^search") then
     -- /warcrest find [words]: Search, anywhere (pages, settings, members, raids, enemies...).
     if ns.OpenSearch then ns.OpenSearch(input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "tour" then
+    -- /warcrest tour: the walk around the window again.
+    if ns.StartTour then ns.StartTour() end
   elseif msg == "bar" then
     -- /warcrest bar: the Warcrest bar on or off.
     if ns.SetBarShown then ns.SetBarShown(not ns.BarOn()) end
