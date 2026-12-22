@@ -120,6 +120,7 @@ UI\Toasts.lua
 UI\Bar.lua
 UI\Search.lua
 UI\Tour.lua
+UI\NameMenu.lua
 
 # 7. The panel's tabs
 UI\Tabs\Home.lua

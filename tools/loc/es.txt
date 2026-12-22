@@ -4008,3 +4008,19 @@
 4008	Un breve recorrido por la ventana: cada sección del menú y lo que contiene.
 4009	Qué ha cambiado en las últimas versiones de Warcrest.
 4010	Orientarse
+4011	Invitarle a Warcrest
+4012	Nota sobre %s
+4013	Quitar la muerte
+4014	%s no está conectado.
+4015	Añadir una nota
+4016	Editar tu nota
+4017	Invitar al grupo
+4018	Menú compacto cambiado. Escribe /reload para verlo.
+4019	Ocultar de la lista
+4020	Tus ajustes los comparten todos los personajes de esta cuenta. Solo el tamaño de la ventana puede ser de cada personaje.
+4021	Este personaje guarda su propio tamaño de ventana
+4022	Tamaño de ventana por personaje
+4023	Activado: este personaje recuerda su propio tamaño y posición de ventana. Desactivado: un tamaño para todos tus personajes. Igual que /wc size mine.
+4024	Menú compacto
+4025	Un menú lateral más estrecho con filas más cortas, para pantallas pequeñas. Se aplica tras /reload.
+4026	Haz clic para su ficha. Clic derecho para susurrarle o invitarle.

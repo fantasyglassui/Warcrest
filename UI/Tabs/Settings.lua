@@ -145,6 +145,8 @@ local function RefreshEveryday()
   P.barCombat:SetChecked(ns.db.barCombat ~= false)
   UI.SetEnabled(P.barCombat, ns.BarOn())
   P.minimap:SetChecked(ns.IsMinimapButtonShown and ns.IsMinimapButtonShown())
+  P.sizeMine:SetChecked(ns.db.sizePerChar)
+  P.compact:SetChecked(ns.db.compact)
   if P.RefreshEverydayExtras then P.RefreshEverydayExtras() end
 end
 
@@ -539,7 +541,21 @@ local function BuildEveryday(page)
   news:SetPoint("TOPLEFT", around, "BOTTOMLEFT", 0, -8)
   news:SetScript("OnClick", function() ns.ShowUpdates() end)
   UI.Tooltip(news, "What's new", "What changed in the latest versions of Warcrest.")
-  P.everydayRight = { x = x2, y = -134 } -- the rest of the right column: your other characters
+  -- Your characters: settings are kept for the whole account; the window's size can be per character.
+  local c = UI.Box(f, x2, -134, COL_W, 150, "Your characters")
+  local note = UI.Label(c, "Your settings are shared by every character on this account. Only the window's size can be kept per character.", "MutedSmall")
+  note:SetPoint("TOPLEFT", 14, -38)
+  note:SetWidth(COL_W - 30)
+  note:SetSpacing(2)
+  P.sizeMine = UI.Check(c, "This character keeps its own window size", 10, -76)
+  P.sizeMine:SetScript("OnClick", function(self) ns.SetSizePerCharacter(self:GetChecked() and true or false) end)
+  UI.Tooltip(P.sizeMine, "Window size per character", "On: this character remembers its own window size and position. Off: one size for all your characters. Same as /wc size mine.")
+  P.compact = UI.Check(c, "Compact menu", 10, -102)
+  P.compact:SetScript("OnClick", function(self)
+    ns.db.compact = self:GetChecked() and true or nil
+    ns.Say(ns.T("Compact menu changed. Type /reload to see it."))
+  end)
+  UI.Tooltip(P.compact, "Compact menu", "A narrower side menu with shorter rows, for small screens. Takes effect after /reload.")
   P.everyday = f
   return f
 end

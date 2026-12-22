@@ -132,8 +132,9 @@ local function Build(page)
       row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
       row:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
-          -- Someone without Warcrest: a ready-made invite to copy and send them.
-          if self.item.status == "no" then ns.ShowShare(ns.InviteText()) end
+          -- The name menu; someone without Warcrest also gets a ready-made invite to copy and send them.
+          local extras = self.item.status == "no" and { { ns.T("Invite them to Warcrest"), function() ns.ShowShare(ns.InviteText()) end } } or nil
+          ns.NameMenu(self, self.item.m.name, extras)
         else
           ns.ShowPlayerCard(self.item.m.name)
         end

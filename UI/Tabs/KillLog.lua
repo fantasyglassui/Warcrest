@@ -380,9 +380,18 @@ local function BuildTable(page)
       row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
       row:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
+          -- The killer's name menu, a note on the victim, and (officers) Remove kill.
+          local k = self.item
+          local extras = { { ns.TF("Note on %s", k.victim or "?"), function()
+            StaticPopupDialogs.WARCREST_NAME_NOTE.text = ns.TF("Your note on %s (only you see it):", k.victim or "?")
+            StaticPopup_Show("WARCREST_NAME_NOTE", nil, nil, k.victim)
+          end } }
           if ns.IsAddonOfficer() then
-            StaticPopup_Show("IMPERIUM_REMOVE_KILL", ns.DescribeKill(self.item), nil, self.item)
+            extras[#extras + 1] = { ns.T("Remove kill"), function()
+              StaticPopup_Show("IMPERIUM_REMOVE_KILL", ns.DescribeKill(k), nil, k)
+            end }
           end
+          ns.NameMenu(self, ns.KillingBlow(k), extras)
         elseif IsShiftKeyDown() then
           ns.ShareKill(self.item)
         else

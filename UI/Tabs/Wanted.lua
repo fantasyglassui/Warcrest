@@ -144,7 +144,9 @@ local function BuildTable(page)
       row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
       row:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
-          ns.HideWanted(self.item.name)
+          -- A note, or hide them from the list.
+          local name = self.item.name
+          ns.NameMenu(self, name, { { ns.T("Hide from the list"), function() ns.HideWanted(name) end } })
         else
           selectedKey = self.item.key
           ns.RefreshPanel()

@@ -440,7 +440,10 @@ local function BuildTable(page)
       line:SetPoint("BOTTOMRIGHT")
       line:SetHeight(1)
       line:SetColorTexture(C.line[1], C.line[2], C.line[3], 1)
-      row:SetScript("OnClick", function(self)
+      row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+      row:SetScript("OnClick", function(self, button)
+        -- Right-click: Whisper, Invite, Player card (6.0).
+        if button == "RightButton" then return ns.NameMenu(self, self.item.name) end
         selected = self.item
         hideRemoveConfirm()
         ns.RefreshPanel()

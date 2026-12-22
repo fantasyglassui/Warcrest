@@ -29,6 +29,12 @@
 - **A "?" after every page's name:** what the page is for, and a click for its help.
 - **Help:** Show me around and What's new buttons. Help and tooltips name the new places (Raids > Loot, Guild > Events > Polls...).
 
+### Comfort
+- **Right-click a name** in Members, Raids sign-ups, Kills, Wanted and Who has Warcrest for the same short menu: Whisper, Invite to group, Player card; for an enemy, a note just for you. Officers still find Remove kill there.
+- **Faster to open:** each page is built the first time you open it, not all at once.
+- **Compact menu** (Settings > Everyday): a narrower side menu with shorter rows for small screens.
+- **Window size per character** is now a switch in Settings > Everyday (it was /wc size mine). Everything else is already shared by all your characters.
+
 ### My Character
 - **A new Overview page:** your class, spec, role and rank, your DKP, attendance and achievements, every character you play with Warcrest (level, gold, lockouts), and the achievements you're closest to finishing.
 

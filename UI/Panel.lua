@@ -10,12 +10,12 @@ local panel
 
 local WIDTH, HEIGHT = 970, 614           -- the smallest the window can be
 local MAX_WIDTH, MAX_HEIGHT = 1700, 1100
-local SIDEBAR = 200   -- width of the side menu
+local SIDEBAR = 200   -- width of the side menu (160 with Compact menu, set when the window is built)
 local TOPBAR = 48     -- the bar along the top: back and forward, search, alerts, Settings, Help, close
 local PAGEHEAD = 62   -- the page's name and what it's for, under the top bar
 local HEADER = TOPBAR + PAGEHEAD
 local SWITCH_H = 38   -- the row of views under it, in places that have them
-local NAV_ROW = 42    -- height of a row in the side menu
+local NAV_ROW = 42    -- height of a row in the side menu (34 with Compact menu)
 local MIN_SCALE, MAX_SCALE = 0.7, 1.5
 
 -- What a tab is about, by its id (the header's second line when the tab has none of its own).
@@ -206,7 +206,9 @@ local function paintNav()
     local active = b.section == section
     b.active:SetShown(active)
     b.bar:SetShown(active)
-    b.text:SetFontObject(active and UI.Fonts.NavActive or UI.Fonts.Nav)
+    local compact = NAV_ROW < 42
+    b.text:SetFontObject(active and (compact and UI.Fonts.NavSmallActive or UI.Fonts.NavActive)
+      or (compact and UI.Fonts.NavSmall or UI.Fonts.Nav))
     local c = active and C.accent or C.navText
     b.icon:SetVertexColor(c[1], c[2], c[3])
   end
@@ -272,6 +274,22 @@ local function layoutSwitch()
   end
 end
 
+-- Build a tab's page if it hasn't been yet.
+function UI.BuildPage(t)
+  if not t or t.built or not t.page then return end
+  t.built = true
+  local page = t.page
+  t.build(page)
+  -- A bigger window: the tab's lists stretch and what's below them moves down.
+  page:SetScript("OnSizeChanged", function(self, w, h) UI.ApplyGrowth(self, w, h) end)
+  UI.ApplyGrowth(page, panel:GetWidth() - SIDEBAR - 24, panel:GetHeight() - HEADER - 16 - (page.below or 0))
+end
+
+-- Every page, built (for tests, and anything that needs them all).
+function UI.BuildAllPages()
+  for _, t in ipairs(UI.tabs) do UI.BuildPage(t) end
+end
+
 -- Show item i of section s (the first one shown, if that one isn't).
 local function ShowSection(s, i)
   if not sectionVisible(s) then s, i = SECTIONS[1], 1 end
@@ -282,6 +300,7 @@ local function ShowSection(s, i)
   section, item = s, i
   if UI.RememberPage then UI.RememberPage() end
   local t, it = currentTab()
+  UI.BuildPage(t)
   -- Looking at the loot history: everything won so far is seen.
   if (t.id == "dkp" and (it.view == "loot" or (t.view and t.view.value == "loot"))) or not ns.db.lootSeen then
     ns.db.lootSeen = GetServerTime()
@@ -347,10 +366,11 @@ local function MakeNavButton(parent, s)
   b.bar:SetSize(3, NAV_ROW - 18)
   b.bar:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 1)
   UI.Round(b, 8, { 1, 1, 1 }, 0.04, nil, "HIGHLIGHT")
-  b.icon = UI.Icon(b, s.icon or "addon", 18, C.navText)
-  b.icon:SetPoint("LEFT", 14, 0)
-  b.text = UI.Label(b, s.title, "Nav")
-  b.text:SetPoint("LEFT", b.icon, "RIGHT", 12, 0)
+  local compact = NAV_ROW < 42
+  b.icon = UI.Icon(b, s.icon or "addon", compact and 16 or 18, C.navText)
+  b.icon:SetPoint("LEFT", compact and 10 or 14, 0)
+  b.text = UI.Label(b, s.title, compact and "NavSmall" or "Nav")
+  b.text:SetPoint("LEFT", b.icon, "RIGHT", compact and 9 or 12, 0)
   b.badge = UI.Label(b, "", "MutedSmall")
   b.badge:SetPoint("RIGHT", -10, 0)
   b.dot = b:CreateTexture(nil, "OVERLAY")
@@ -452,6 +472,8 @@ function ns.PanelForward() return walk(1) end
 function ns.PanelCanGo(d) return history[historyAt + d] ~= nil end
 
 local function CreatePanel()
+  -- Compact menu: a narrower side menu with shorter rows; the window can be as much narrower.
+  if ns.db.compact then SIDEBAR, NAV_ROW, WIDTH = 160, 34, WIDTH - 40 end
   panel = CreateFrame("Frame", "WarcrestPanel", UIParent)
   panel:SetSize(WIDTH, HEIGHT)
   panel:SetPoint("CENTER")
@@ -660,10 +682,11 @@ local function CreatePanel()
     page.headerBar:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, -TOPBAR - 16)
     page.headerBar:SetSize(520, 26)
     t.page = page
-    t.build(page)
-    -- A bigger window: the tab's lists stretch and what's below them moves down.
-    page:SetScript("OnSizeChanged", function(self, w, h) UI.ApplyGrowth(self, w, h) end)
-    UI.ApplyGrowth(page, panel:GetWidth() - SIDEBAR - 24, panel:GetHeight() - HEADER - 16 - below)
+    page.below = below
+    -- 6.0: a page is built the first time it's shown (UI.BuildPage), so the
+    -- window opens quickly. Home and Settings are built straight away
+    -- (Settings' search needs its pages).
+    if t.id == "home" or t.id == "settings" then UI.BuildPage(t) end
   end
 
   -- The switch for each section with more than one view.

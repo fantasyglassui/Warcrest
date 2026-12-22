@@ -113,16 +113,14 @@ def officer_log_list_size(width=None, height=None):
             walk(k)
     for f in lists:
         walk(f)
-    sizes = sorted(((round(rd.rect(f)[2] - rd.rect(f)[0]), round(rd.rect(f)[3] - rd.rect(f)[1])) for f in page_lists),
-                   key=lambda wh: -wh[0] * wh[1])
-    return sizes[0]
+    return [(round(rd.rect(f)[2] - rd.rect(f)[0]), round(rd.rect(f)[3] - rd.rect(f)[1])) for f in page_lists]
 
 
 def test_lists_grow_with_the_window():
-    # The officer log's list fills all the extra room of a window dragged bigger
-    # than the smallest one (970 x 614).
-    w, h = officer_log_list_size()
-    bw, bh = officer_log_list_size(1300, 760)
+    # The officer log's list (the first list on its page) fills all the extra
+    # room of a window dragged bigger than the smallest one (970 x 614).
+    w, h = officer_log_list_size()[0]
+    bw, bh = officer_log_list_size(1300, 760)[0]
     assert (bw - w, bh - h) == (1300 - 970, 760 - 614)
 
 

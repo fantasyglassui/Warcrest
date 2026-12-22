@@ -98,6 +98,8 @@ makeFont("ButtonDisabled", "semibold", 11, UI.C.faint)
 makeFont("ButtonAccent", "bold", 11, UI.C.onPrimary)
 makeFont("Nav", "semibold", 14, UI.C.navText)
 makeFont("NavActive", "semibold", 14, UI.C.accent)
+makeFont("NavSmall", "semibold", 12, UI.C.navText)        -- the side menu with Compact menu on
+makeFont("NavSmallActive", "semibold", 12, UI.C.accent)
 makeFont("Number", "bold", 12, UI.C.text)
 
 -- The game's text styles, and the Warcrest style each one becomes.
