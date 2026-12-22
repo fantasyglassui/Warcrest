@@ -11,7 +11,7 @@ local _, ns = ...
 local UI = ns.UI
 local C = UI.C
 
-local CARD_W = 320
+local CARD_W = 340
 local tour, at
 
 -- { place, title, text }. Officers is only for officers.
@@ -101,6 +101,10 @@ function ns.TourGo(n)
   tour.card:SetHeight(math.max(176, 110 + tour.text:GetStringHeight()))
   tour.next:SetText(n == #list and ns.T("Done") or ns.T("Next"))
   tour.back:SetShown(n > 1)
+  -- Buttons as wide as their words (German and French run longer).
+  for _, btn in ipairs({ tour.next, tour.back, tour.skip }) do
+    btn:SetWidth(math.max(70, btn:GetFontString():GetStringWidth() + 28))
+  end
   tour:Show()
 end
 

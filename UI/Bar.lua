@@ -14,7 +14,8 @@ local _, ns = ...
 local UI = ns.UI
 local C = UI.C
 
-local W, H = 380, 36
+local W, H = 340, 36
+local MAX_W = 500 -- the bar grows to fit longer names (German, French), up to this
 local TICK = 5 -- seconds between updates
 local bar
 
@@ -167,10 +168,12 @@ function ns.RefreshBar()
   local nc = #items > 0 and C.onAccent or C.muted
   bar.needs.text:SetTextColor(nc[1], nc[2], nc[3])
   bar.needs:SetWidth(bar.needs.text:GetStringWidth() + 18)
-  -- Fit the parts: the raid gets what's left.
-  local room = W - 6 - 26 - 4 - bar.needs:GetWidth() - 12
-  local onlineW = fit(bar.online, 90)
-  fit(bar.raid, math.max(60, room - onlineW - 4))
+  -- Fit the parts: the bar grows (up to MAX_W) so the raid and its time show whole.
+  local onlineW = fit(bar.online, 110)
+  local raidW = bar.raid.text:GetStringWidth() + 16
+  local width = math.max(W, math.min(MAX_W, 6 + 26 + 4 + raidW + 2 + onlineW + bar.needs:GetWidth() + 18))
+  bar:SetWidth(width)
+  fit(bar.raid, math.max(60, width - 6 - 26 - 4 - 2 - onlineW - bar.needs:GetWidth() - 18))
 end
 
 function ns.SetBarShown(on)

@@ -645,6 +645,7 @@ local function CreatePanel()
 
   -- Ctrl+K: Search. Other keys go on to the game as usual.
   panel:EnableKeyboard(true)
+  panel:SetPropagateKeyboardInput(true) -- (the window is never built in combat)
   panel:SetScript("OnKeyDown", function(self, key)
     local ctrl = IsControlKeyDown and IsControlKeyDown()
     local mine = ctrl and key == "K" and not InCombatLockdown()
