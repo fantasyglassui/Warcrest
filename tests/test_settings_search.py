@@ -14,7 +14,7 @@ def test_search_finds_settings_and_jumps_to_them():
     titles = [found.title for found in alice.ns.SearchSettings("dyslexia").values()]
     assert "More space between lines" in titles
     # Typing shows the results; clicking one opens its view.
-    alice.ns.SettingsSearchFor("map")
+    alice.ns.SettingsSearchFor("world map")
     assert alice.ns.PanelSection()[1] == "settings"
     assert alice.lua.eval("function(ns) return ns.settingsResults:IsShown() end")(alice.ns)
     alice.lua.eval("function(ns) ns.settingsResults.rows[1]:GetScript('OnClick')(ns.settingsResults.rows[1]) end")(alice.ns)

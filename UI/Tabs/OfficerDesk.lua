@@ -51,7 +51,12 @@ local function Build(page)
       row.remove = UI.Button(row, "×", 26)
       row.remove:SetHeight(22)
       row.remove:SetPoint("RIGHT", -8, 0)
-      row.remove:SetScript("OnClick", function(self) ns.RemoveOfficerItem(self:GetParent().item.id) end)
+      row.remove:SetScript("OnClick", function(self)
+        local id = self:GetParent().item.id
+        if ns.RemoveOfficerItem(id) and ns.Toast then
+          ns.Toast(ns.T("Removed."), function() ns.RestoreOfficerItem(id) end)
+        end
+      end)
       UI.Tooltip(row.remove, "Remove", "Takes it off everyone's list.")
       UI.RowLine(row)
     end,

@@ -3920,3 +3920,40 @@
 3920	Kann nicht
 3921	Handwerk
 3922	DKP
+3923	%d online
+3924	Eine kleine Leiste mit deinem nächsten Raid, wer online ist und was auf dich wartet, ohne dieses Fenster zu öffnen. Zieh sie, wohin du willst.
+3925	Alles erledigt
+3926	Leisten-Einstellungen
+3927	Klicken öffnet Warcrest. Leiste ziehen zum Verschieben, Rechtsklick für Einstellungen.
+3928	Leiste ausblenden
+3929	Leiste im Kampf ausblenden
+3930	Sie kommt zurück, sobald der Kampf vorbei ist.
+3931	Minikarten-Knopf behalten
+3932	Minikarten-Knopf
+3933	Setzt die Warcrest-Leiste wieder oben an den Bildschirm.
+3934	Wartet auf dich: %d
+3935	Neu in 6.0
+3936	Keine Raids geplant
+3937	Sonst ist niemand online.
+3938	Jetzt online
+3939	Öffnet Warcrest über die Minikarte. Die Warcrest-Leiste und /wc gehen auch.
+3940	Leiste zurücksetzen
+3941	Warcrest-Leiste zeigen
+3942	Die Warcrest-Leiste zeigt deinen nächsten Raid, wer online ist und was auf dich wartet.
+3943	Die Leiste ist ausgeblendet.
+3944	Die Leiste ist an. Zieh sie, wohin du willst.
+3945	Was auf dich wartet: eine Auktion, unbeantwortete Raids, ein Wettbewerb, eine Umfrage. Klick für die Liste.
+3946	Einschalten
+3947	Rückgängig
+3948	Warcrest-Leiste
+3949	Du kannst die Leiste später unter Einstellungen > Alltag einschalten.
+3950	Du kannst nicht kommen.
+3951	Du hast noch nicht geantwortet.
+3952	Du kommst vielleicht.
+3953	Du kommst.
+3954	Alltag
+3955	Nein danke
+3956	Entfernt.
+3957	Änderungen werden sofort gespeichert. Nichts hiervon wird mit der Gilde geteilt.
+3958	1 wartet
+3959	%d warten

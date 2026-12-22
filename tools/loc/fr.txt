@@ -3920,3 +3920,40 @@
 3920	Absent
 3921	Artisanat
 3922	DKP
+3923	%d en ligne
+3924	Une petite barre à l'écran avec votre prochain raid, qui est en ligne et ce qui vous attend, sans ouvrir cette fenêtre. Placez-la où vous voulez.
+3925	Rien à faire
+3926	Réglages de la barre
+3927	Cliquez pour ouvrir Warcrest. Faites glisser la barre pour la déplacer ; clic droit pour ses réglages.
+3928	Masquer la barre
+3929	Masquer la barre en combat
+3930	Elle revient dès la fin du combat.
+3931	Garder le bouton de la minicarte
+3932	Bouton de la minicarte
+3933	Remet la barre Warcrest en haut de l'écran.
+3934	Vous attend : %d
+3935	Nouveau en 6.0
+3936	Aucun raid prévu
+3937	Personne d'autre n'est en ligne.
+3938	En ligne
+3939	Ouvre Warcrest depuis la minicarte. La barre Warcrest et /wc font la même chose.
+3940	Replacer la barre
+3941	Afficher la barre Warcrest
+3942	La barre Warcrest garde à l'écran votre prochain raid, qui est en ligne et ce qui vous attend.
+3943	La barre est masquée.
+3944	La barre est activée. Placez-la où vous voulez.
+3945	Ce qui vous attend : une enchère, des raids sans réponse, un concours, un sondage. Cliquez pour la liste.
+3946	L'activer
+3947	Annuler
+3948	Barre Warcrest
+3949	Vous pourrez activer la barre plus tard dans Réglages > Quotidien.
+3950	Vous ne pouvez pas venir.
+3951	Vous n'avez pas encore répondu.
+3952	Vous viendrez peut-être.
+3953	Vous venez.
+3954	Quotidien
+3955	Non merci
+3956	Supprimé.
+3957	Les changements sont enregistrés au fur et à mesure. Rien ici n'est partagé avec la guilde.
+3958	1 en attente
+3959	%d en attente

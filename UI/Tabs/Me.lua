@@ -202,6 +202,9 @@ local function Refresh()
   s.stats[1]:SetShown(ns.UsesDKP())
   s.stats[2].value:SetText(total > 0 and (math.floor(attended / total * 100 + 0.5) .. "%") or "-")
   s.stats[3].value:SetText(tostring(ns.AchievementCount(name)))
+  for _, st in ipairs(s.stats) do
+    st:SetWidth(math.max(st.label:GetStringWidth(), st.value:GetStringWidth(), 48) + 4)
+  end
 
   local chars = ns.MyCharacters and ns.MyCharacters() or {}
   P.chars.gold:SetText(#chars > 1 and ns.TF("%s in all", gold(ns.MyCharactersGold())) or "")

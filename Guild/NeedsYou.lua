@@ -65,8 +65,8 @@ end
 local function ordersItem()
   local n = ns.OrdersWaiting and ns.OrdersWaiting() or 0
   if n == 0 then return end
-  return { kind = "orders", title = ns.TP(n, "1 crafting order", "%d crafting orders", n), kicker = ns.T("Crafting"),
-    text = ns.T("Guildmates are waiting for your answer."), button = ns.T("Open orders"),
+  return { kind = "orders", title = ns.T("Crafting"), kicker = ns.TP(n, "1 waiting", "%d waiting", n),
+    text = ns.T("Guildmates are waiting for your answer."), button = ns.T("Open"),
     go = function() if ns.ShowCrafters then ns.ShowCrafters(nil, "orders") end end }
 end
 

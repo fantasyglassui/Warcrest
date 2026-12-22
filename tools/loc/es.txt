@@ -3920,3 +3920,40 @@
 3920	No puedo
 3921	Artesanía
 3922	DKP
+3923	%d conectados
+3924	Una pequeña barra en pantalla con tu próxima banda, quién está conectado y qué te espera, sin abrir esta ventana. Arrástrala donde quieras.
+3925	Todo hecho
+3926	Ajustes de la barra
+3927	Haz clic para abrir Warcrest. Arrastra la barra para moverla; clic derecho para sus ajustes.
+3928	Ocultar la barra
+3929	Ocultar la barra en combate
+3930	Vuelve en cuanto acaba el combate.
+3931	Mantener el botón del minimapa
+3932	Botón del minimapa
+3933	Devuelve la barra de Warcrest a la parte superior de la pantalla.
+3934	Te necesita: %d
+3935	Nuevo en 6.0
+3936	No hay bandas previstas
+3937	No hay nadie más conectado.
+3938	Conectados ahora
+3939	Abre Warcrest desde el minimapa. La barra de Warcrest y /wc hacen lo mismo.
+3940	Recolocar la barra
+3941	Mostrar la barra de Warcrest
+3942	La barra de Warcrest muestra tu próxima banda, quién está conectado y qué te espera.
+3943	La barra está oculta.
+3944	La barra está activada. Arrástrala donde quieras.
+3945	Lo que te espera: una subasta, bandas sin responder, un concurso, una encuesta. Haz clic para ver la lista.
+3946	Activarla
+3947	Deshacer
+3948	Barra de Warcrest
+3949	Puedes activar la barra más tarde en Ajustes > Día a día.
+3950	No puedes ir.
+3951	Aún no has respondido.
+3952	Quizá vayas.
+3953	Vas.
+3954	Día a día
+3955	No, gracias
+3956	Eliminado.
+3957	Los cambios se guardan al momento. Nada de esto se comparte con la hermandad.
+3958	1 pendiente
+3959	%d pendientes

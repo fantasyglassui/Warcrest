@@ -65,7 +65,7 @@ local function BuildStrip(page)
   s.later:SetPoint("RIGHT", -8, 0)
   s.later:SetScript("OnClick", function() P.later = true; ns.RefreshPanel() end)
   UI.Tooltip(s.later, function() return s.later.tip == "nudge" and ns.T("Hide") or ns.T("Later") end,
-    function() return s.later.tip == "nudge"
+    function() return s.later.tip == "bar" and ns.T("You can turn the bar on later in Settings > Everyday.") or s.later.tip == "nudge"
       and ns.T("Hides this reminder. It comes back only if 5 or more active members are still without Warcrest.")
       or ns.T("Hides this until you next log in. The Getting started card in the side menu stays.") end)
   s.go = UI.Button(s, "", 150, "primary")
@@ -355,8 +355,8 @@ local function Layout(w, h)
     row:ClearAllPoints()
     row:SetPoint("TOPLEFT", 16, -30 - (i - 1) * 50)
     row:SetWidth(cw - 32)
-    row.title:SetWidth(cw - 32 - 92)
-    row.text:SetWidth(cw - 32 - 92)
+    row.title:SetWidth(cw - 32 - row.go:GetWidth() - 8)
+    row.text:SetWidth(cw - 32 - row.go:GetWidth() - 8)
   end
   P.pvp.wanted:SetWidth(cw - 32)
   P.pvp.mine:SetWidth(cw - 32)
@@ -524,6 +524,19 @@ local function RefreshStrip()
   end
   local step = ns.NextStartedStep and ns.NextStartedStep()
   local show = step and not P.later and not ns.db.started.dismissed
+  -- New in 6.0: the Warcrest bar, offered once (off until you turn it on), after Getting started.
+  if not show and ns.BarOn and not ns.BarOn() and not ns.db.barOffered then
+    s:Show()
+    s.label:SetText(ns.T("New in 6.0"))
+    s.text:SetText(ns.T("The Warcrest bar keeps your next raid, who's online and what needs you on screen."))
+    s.go:SetText(ns.T("Turn it on"))
+    s.go:SetScript("OnClick", function()
+      ns.SetBarShown(true)
+      if ns.Toast then ns.Toast(ns.T("The bar is on. Drag it where you like."), function() ns.SetBarShown(false) end) end
+    end)
+    laterButton("No thanks", "bar", function() ns.db.barOffered = true; ns.RefreshPanel() end)
+    return
+  end
   if not show and ns.ProfileIsOld() and not P.profileLater then
     -- A gentle reminder: a profile from two months ago may not be true any more.
     s:Show()
@@ -712,6 +725,7 @@ local function RefreshNeeds(c)
       row.text:SetText(it.kicker)
       row.item = it
       row.go:SetText(it.button)
+      row.go:SetWidth(math.max(76, row.go:GetFontString():GetStringWidth() + 22))
       row.go.item = it
       row.go:SetStyle(i == 1 and "primary" or nil)
     end

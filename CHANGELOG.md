@@ -13,6 +13,12 @@
 - **Raid night mode:** while a raid night is on, the PvP card becomes Tonight: bosses down, items given out and how long you've been raiding.
 - **Customize:** hide the Home cards you don't use; the others take their room.
 
+### The Warcrest bar, toasts and Undo
+- **The Warcrest bar** (off until you turn it on): a small bar on screen with your next raid (a dot if you haven't answered), who's online, and a gold **Needs you** count that opens the list. Drag it anywhere; it hides in combat unless you say not to. Home offers it once; Settings > Everyday turns it on or off.
+- **Toasts:** a small note near the bottom of the screen says what you just did worked ("You're going to Molten Core.").
+- **Undo instead of "Are you sure?":** removing an officer note or to-do shows a toast with **Undo** for 10 seconds.
+- **Settings > Everyday:** a new first view for the bar, the minimap button (still on by default) and more.
+
 ### My Character
 - **A new Overview page:** your class, spec, role and rank, your DKP, attendance and achievements, every character you play with Warcrest (level, gold, lockouts), and the achievements you're closest to finishing.
 

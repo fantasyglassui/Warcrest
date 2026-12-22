@@ -140,10 +140,19 @@ local function RefreshAccess()
   P.still:SetChecked(a.reduceMotion)
 end
 
+local function RefreshEveryday()
+  P.barOn:SetChecked(ns.BarOn())
+  P.barCombat:SetChecked(ns.db.barCombat ~= false)
+  UI.SetEnabled(P.barCombat, ns.BarOn())
+  P.minimap:SetChecked(ns.IsMinimapButtonShown and ns.IsMinimapButtonShown())
+  if P.RefreshEverydayExtras then P.RefreshEverydayExtras() end
+end
+
 local function Refresh()
   local view = P.view.value
   for id, f in pairs(P.views) do f:SetShown(id == view) end
-  if view == "alerts" then RefreshAlerts()
+  if view == "everyday" then RefreshEveryday()
+  elseif view == "alerts" then RefreshAlerts()
   elseif view == "sounds" then UI.SoundsView.Refresh()
   elseif view == "access" then RefreshAccess()
   else RefreshGeneral() end
@@ -489,6 +498,41 @@ end
 
 
 ------------------------------------------------------------------------
+-- Everyday view (6.0): the Warcrest bar, the minimap button, the tour, and
+-- your other characters.
+------------------------------------------------------------------------
+local function BuildEveryday(page)
+  local f = CreateFrame("Frame", nil, page)
+  f:SetPoint("TOPLEFT")
+  f:SetSize(740, 450)
+  P.views.everyday = f
+  local x2 = COL_W + 14
+
+  local b = UI.Box(f, 0, 0, COL_W, 150, "Warcrest bar")
+  P.barOn = UI.Check(b, "Show the Warcrest bar", 10, -36)
+  P.barOn:SetScript("OnClick", function(self) ns.SetBarShown(self:GetChecked() and true or false) end)
+  UI.Tooltip(P.barOn, "Show the Warcrest bar", "A small bar on screen with your next raid, who's online and what needs you, without opening this window. Drag it where you like.")
+  P.barCombat = UI.Check(b, "Hide the bar in combat", 10, -62)
+  P.barCombat:SetScript("OnClick", function(self) ns.db.barCombat = self:GetChecked() and true or false end)
+  UI.Tooltip(P.barCombat, "Hide the bar in combat", "It comes back as soon as the fight ends.")
+  local resetBar = UI.Button(b, "Put the bar back", COL_W - 30)
+  resetBar:SetHeight(28)
+  resetBar:SetPoint("BOTTOMLEFT", 14, 14)
+  resetBar:SetScript("OnClick", function() ns.ResetBarPosition() end)
+  UI.Tooltip(resetBar, "Put the bar back", "Moves the Warcrest bar back to the top of the screen.")
+
+  local m = UI.Box(f, 0, -164, COL_W, 92, "Minimap button")
+  P.minimap = UI.Check(m, "Keep the minimap button", 10, -36)
+  P.minimap:SetScript("OnClick", function(self)
+    if ns.SetMinimapButtonShown then ns.SetMinimapButtonShown(self:GetChecked() and true or false) end
+  end)
+  UI.Tooltip(P.minimap, "Keep the minimap button", "Opens Warcrest from the minimap. The Warcrest bar and /wc do the same.")
+  P.everydayRight = { x = x2, y = 0 } -- the right column: filled in by the tour and your characters
+  P.everyday = f
+  return f
+end
+
+------------------------------------------------------------------------
 -- Accessibility view
 ------------------------------------------------------------------------
 local function BuildAccess(page)
@@ -587,7 +631,7 @@ end
 -- built, so a word finds the setting and a click opens its view.
 ------------------------------------------------------------------------
 local index = {} -- { view, title, words }
-local VIEW_NAMES = { alerts = "Alerts", sounds = "Sounds", general = "General", access = "Accessibility" }
+local VIEW_NAMES = { everyday = "Everyday", alerts = "Alerts", sounds = "Sounds", general = "General", access = "Accessibility" }
 
 local function recording(view, build, ...)
   local check, box, tip = UI.Check, UI.Box, UI.Tooltip
@@ -693,10 +737,12 @@ local function BuildSearch(bar)
 end
 
 local function Build(page)
-  P.view = UI.Segmented(page.headerBar, { { "alerts", "Alerts" }, { "sounds", "Sounds" }, { "general", "General" }, { "access", "Accessibility" } },
-    ns.RefreshPanel)
+  P.view = UI.Segmented(page.headerBar, { { "everyday", "Everyday" }, { "alerts", "Alerts" }, { "sounds", "Sounds" },
+    { "general", "General" }, { "access", "Accessibility" } }, ns.RefreshPanel)
   P.view:SetPoint("RIGHT")
   TAB.view = P.view
+  local everyday = recording("everyday", BuildEveryday, page)
+  UI.Grow(page, everyday, 1, 1)
   local alerts = recording("alerts", BuildAlerts, page)
   local general = recording("general", BuildGeneral, page)
   local access = recording("access", BuildAccess, page)
@@ -719,6 +765,7 @@ TAB = { id = "settings", title = "Settings", build = Build, refresh = Refresh,
     if P.view and P.view.value == "general" then return "Quiet mode, the map, the weekly recap and the window" end
     if P.view and P.view.value == "sounds" then return "A sound and a banner colour for each kind of alert, and your own sounds" end
     if P.view and P.view.value == "access" then return "Text, fonts, colours, and how alerts show and sound" end
+    if P.view and P.view.value == "everyday" then return "Changes save as you go. Nothing here is shared with the guild." end
     return "Alerts for the whole guild, and just for you"
   end }
 UI.AddTab(TAB)

@@ -84,6 +84,16 @@ function ns.RemoveOfficerItem(id)
   return save(copy)
 end
 
+-- Bring back something just removed (the toast's Undo).
+function ns.RestoreOfficerItem(id)
+  local it = store()[id]
+  if not (it and it.gone and ns.IsAddonOfficer()) then return end
+  local copy = {}
+  for k, v in pairs(it) do copy[k] = v end
+  copy.gone = nil
+  return save(copy)
+end
+
 -- Open tasks first (newest first), then done ones.
 function ns.OfficerTasks()
   local out = {}
