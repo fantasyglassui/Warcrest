@@ -241,7 +241,8 @@ class Renderer:
                 if lay["tint"] is not None:
                     tc = lay["tint"]
                     px = Image.new("RGBA", im.size, (int(tc[1] * 255), int(tc[2] * 255), int(tc[3] * 255), 255))
-                    px.putalpha(im.getchannel("A"))
+                    ta = tc[4] if len(tc) > 4 and tc[4] is not None else 1
+                    px.putalpha(im.getchannel("A").point(lambda v: int(v * ta)))
                     im = px
                 if a < 1:
                     im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))

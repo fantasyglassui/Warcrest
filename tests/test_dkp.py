@@ -262,9 +262,13 @@ def test_new_loot_badge_until_you_look():
     def badge():
         return a.lua.eval("""function()
           for _, b in ipairs(WarcrestPanel.navButtons) do
-            if b.section.id == "loot" then return b.badge:GetText() end
+            if b.section.id == "raids" then return b.badge:GetText() end
           end
         end""")()
+    a.ns.RefreshPanel()
+    assert badge() == "live"                      # a raid night in progress comes first
+    a.ns.EndRaidSession()
+    guild.run(3)
     a.ns.RefreshPanel()
     assert badge() == "1 new"
     a.ns.OpenPanel("dkp", "loot")

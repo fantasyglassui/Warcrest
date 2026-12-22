@@ -38,12 +38,9 @@ end
 -- Flat button look. style "primary": gold, for the main action on a screen.
 local function skinButton(b, text, width, style)
   b:SetSize(width or 100, 22)
-  b.bg = b:CreateTexture(nil, "BACKGROUND")
-  b.bg:SetAllPoints()
-  b.border = UI.Border(b, C.edge[1], C.edge[2], C.edge[3], 1)
-  local hover = b:CreateTexture(nil, "HIGHLIGHT")
-  hover:SetAllPoints()
-  hover:SetColorTexture(1, 1, 1, 0.06)
+  b.bg = UI.Round(b, 6, C.control, 1, C.edge)
+  b.border = b.bg:EdgeOnly()
+  UI.Round(b, 6, { 1, 1, 1 }, 0.06, nil, "HIGHLIGHT")
 
   local fs = b:CreateFontString(nil, "OVERLAY")
   fs:SetPoint("CENTER")
@@ -124,8 +121,7 @@ function UI.Dropdown(parent, width, options, onChange, empty)
   menu:SetFrameStrata("FULLSCREEN_DIALOG")
   menu:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 0, -2)
   menu:SetWidth(width)
-  UI.Fill(menu, C.card)
-  UI.Border(menu, C.edge[1], C.edge[2], C.edge[3], 1)
+  UI.Round(menu, 8, C.card, 1, C.edge)
   menu:EnableMouse(true)
   menu:Hide()
   menu.rows = {}
@@ -199,16 +195,13 @@ end
 function UI.Segmented(parent, options, onChange, height)
   height = height or 26
   local seg = CreateFrame("Frame", nil, parent)
-  UI.Fill(seg, C.control)
-  UI.Border(seg, C.edge[1], C.edge[2], C.edge[3], 1)
+  UI.Round(seg, 8, C.control, 1, C.edge)
   seg.buttons = {}
   local x = 3
   for i, opt in ipairs(options) do
     local b = CreateFrame("Button", nil, seg)
-    b.bg = UI.Fill(b, C.edge)
-    local hover = b:CreateTexture(nil, "HIGHLIGHT")
-    hover:SetAllPoints()
-    hover:SetColorTexture(1, 1, 1, 0.05)
+    b.bg = UI.Round(b, 6, C.edge)
+    UI.Round(b, 6, { 1, 1, 1 }, 0.05, nil, "HIGHLIGHT")
     b.text = UI.Label(b, opt[2], "Small")
     b.text:SetPoint("CENTER")
     local w = math.floor(b.text:GetStringWidth() + 22)
@@ -288,8 +281,7 @@ function UI.EditBox(parent, width, maxLetters)
   e:SetTextInsets(7, 7, 0, 0)
   e:SetAutoFocus(false)
   e:SetMaxLetters(maxLetters or 0)
-  UI.Fill(e, C.control)
-  e.border = UI.Border(e, C.edge[1], C.edge[2], C.edge[3], 1)
+  e.border = UI.Round(e, 6, C.control, 1, C.edge):EdgeOnly()
   -- Gold edge while typing.
   e:HookScript("OnEditFocusGained", function(self) self.border:SetColor(C.accent[1], C.accent[2], C.accent[3], 0.8) end)
   e:HookScript("OnEditFocusLost", function(self) self.border:SetColor(C.edge[1], C.edge[2], C.edge[3], 1) end)
@@ -641,14 +633,8 @@ function UI.Window(name, width, height, title, keepOnEscape)
   f:RegisterForDrag("LeftButton")
   f:SetScript("OnDragStart", f.StartMoving)
   f:SetScript("OnDragStop", f.StopMovingOrSizing)
-  UI.Fill(f, C.window)
-  UI.Border(f, C.edge[1], C.edge[2], C.edge[3], 1)
+  UI.Round(f, 12, C.window, 1, C.edge)
 
-  local bar = f:CreateTexture(nil, "BORDER") -- the title bar
-  bar:SetPoint("TOPLEFT")
-  bar:SetPoint("TOPRIGHT")
-  bar:SetHeight(28)
-  bar:SetColorTexture(C.sidebar[1], C.sidebar[2], C.sidebar[3], 1)
   local rule = f:CreateTexture(nil, "BORDER")
   rule:SetHeight(1)
   rule:SetPoint("TOPLEFT", 0, -28)
@@ -780,4 +766,51 @@ function UI.StatTile(parent, x, y, w, h, label)
   t.label:SetWidth(w - 28)
   t.label:SetWordWrap(false)
   return t
+end
+
+------------------------------------------------------------------------
+-- A small pop-up list under a button (More, right-click menus): one row per
+-- value, labelled by label(value); onPick(value) when one is clicked. Clicking
+-- the button again, or Escape, closes it.
+------------------------------------------------------------------------
+local pickMenu
+function UI.PickMenu(owner, values, label, onPick)
+  if not pickMenu then
+    pickMenu = CreateFrame("Frame", "WarcrestPickMenu", UIParent)
+    pickMenu:SetFrameStrata("FULLSCREEN_DIALOG")
+    pickMenu:EnableMouse(true)
+    UI.Round(pickMenu, 8, C.card, 1, C.edge)
+    pickMenu.rows = {}
+    tinsert(UISpecialFrames, "WarcrestPickMenu")
+    pickMenu:Hide()
+  end
+  local m = pickMenu
+  if m:IsShown() and m.owner == owner then m:Hide() return end
+  m.owner = owner
+  local width = 160
+  for i, v in ipairs(values) do
+    local row = m.rows[i]
+    if not row then
+      row = CreateFrame("Button", nil, m)
+      row:SetHeight(28)
+      UI.Round(row, 6, { 1, 1, 1 }, 0.06, nil, "HIGHLIGHT")
+      row.text = UI.Label(row, "", "Body")
+      row.text:SetPoint("LEFT", 10, 0)
+      m.rows[i] = row
+    end
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", 4, -4 - (i - 1) * 28)
+    row:SetPoint("RIGHT", -4, 0)
+    row.text:SetText(label(v))
+    width = math.max(width, row.text:GetStringWidth() + 32)
+    row:SetScript("OnClick", function() m:Hide(); onPick(v) end)
+    row:Show()
+  end
+  for i = #values + 1, #m.rows do m.rows[i]:Hide() end
+  m:SetSize(width, #values * 28 + 8)
+  m:ClearAllPoints()
+  m:SetPoint("TOPLEFT", owner, "BOTTOMLEFT", 0, -4)
+  m:SetScale(owner:GetEffectiveScale() / UIParent:GetEffectiveScale())
+  m:Show()
+  return m
 end

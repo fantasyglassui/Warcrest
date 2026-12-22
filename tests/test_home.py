@@ -40,16 +40,17 @@ def test_members_and_officers_see_their_sections():
     guild = ready()
     guild["Bob"].ns.OpenPanel("home")
     guild["Alice"].ns.OpenPanel("home")
-    assert nav(guild["Bob"]) == ["home", "guild", "events", "raids", "loot", "pvp", "achievements"]
+    assert nav(guild["Bob"]) == ["home", "raids", "guild", "pvp", "me"]
     assert nav(guild["Alice"])[-1] == "officers"
 
 
 def test_old_tab_names_open_the_right_section_and_view():
     guild = ready()
     a = guild["Alice"].ns
-    for tab, view, want in [("dkp", "loot", ("loot", "dkp")), ("wishlist", None, ("loot", "wishlist")),
+    for tab, view, want in [("dkp", "loot", ("raids", "dkp")), ("wishlist", None, ("raids", "wishlist")),
                             ("kills", None, ("pvp", "kills")), ("wanted", "guilds", ("pvp", "wanted")),
-                            ("calendar", None, ("events", "calendar")), ("events", "polls", ("events", "events")),
+                            ("calendar", None, ("raids", "calendar")), ("events", "polls", ("guild", "events")),
+                            ("achievements", None, ("me", "achievements")), ("tactics", None, ("raids", "tactics")),
                             ("recruit", None, ("officers", "recruit")), ("addon", None, ("guild", "addon")),
                             ("raids", "progress", ("raids", "raids")), ("settings", "access", ("settings", "settings"))]:
         a.OpenPanel(tab, view)
@@ -64,7 +65,32 @@ def test_reopens_where_you_left_off():
     guild = ready()
     a = guild["Alice"]
     a.ns.OpenPanel("dkp", "changes")
-    assert a.ns.db.lastSection == "loot" and a.ns.db.lastItem == 3
+    assert a.ns.db.lastSection == "raids" and a.ns.db.lastItem == 5
+    tab = a.lua.eval('function(UI) for _, t in ipairs(UI.tabs) do if t.id == "dkp" then return t end end end')(a.ns.UI)
+    assert tab.view.value == "changes"
+
+
+def test_a_place_from_5x_reopens_in_its_new_home():
+    # 5.x kept the section ("loot") and the tab ("dkp"); "loot" is gone, the tab finds Raids.
+    guild = ready()
+    a = guild["Alice"]
+    a.ns.db.lastSection, a.ns.db.lastTab, a.ns.db.lastItem = "loot", "dkp", 3
+    a.ns.TogglePanel()
+    assert a.ns.PanelSection() == ("raids", "dkp")
+    assert a.errors() == []
+
+
+def test_back_and_forward():
+    guild = ready()
+    a = guild["Alice"].ns
+    a.OpenPanel("home")
+    a.OpenPanel("kills")
+    a.OpenPanel("roster")
+    assert a.PanelBack() and a.PanelSection() == ("pvp", "kills")
+    assert a.PanelBack() and a.PanelSection() == ("home", "home")
+    assert a.PanelForward() and a.PanelSection() == ("pvp", "kills")
+    a.OpenPanel("dkp")                      # a new page drops the way forward
+    assert not a.PanelCanGo(1)
 
 
 def test_home_cards():

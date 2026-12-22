@@ -97,16 +97,15 @@ def test_tab_fits_in_a_bigger_window(tab, tmp_path):
     assert me.errors() == []
 
 
-def test_lists_grow_with_the_window():
+def officer_log_list_size(width=None, height=None):
     guild, me = demo_guild()
-    me.ns.db.panelWidth, me.ns.db.panelHeight = 1300, 760
+    if width:
+        me.ns.db.panelWidth, me.ns.db.panelHeight = width, height
     me.ns.OpenPanel("officers")
     rd = Renderer(me)
     lists = [k for k in rd.kids(me.lua.eval("WarcrestPanel")) if k["kind"] == "Frame"]
-    # The officer log's list fills the extra room: 390 wider and 206 taller than normal
-    # (the window is at least 554 high, 34 of it the row of views over the page; its
-    # table card is 500 x 412; the scroll area inside is 446 x 383 without the scroll bar).
     page_lists = []
+
     def walk(node):
         for k in rd.kids(node):
             if k["_template"] == "UIPanelScrollFrameTemplate" and rd.visible(k):
@@ -114,8 +113,17 @@ def test_lists_grow_with_the_window():
             walk(k)
     for f in lists:
         walk(f)
-    sizes = {(round(rd.rect(f)[2] - rd.rect(f)[0]), round(rd.rect(f)[3] - rd.rect(f)[1])) for f in page_lists}
-    assert (446 + 390, 383 + 206) in sizes, sizes
+    sizes = sorted(((round(rd.rect(f)[2] - rd.rect(f)[0]), round(rd.rect(f)[3] - rd.rect(f)[1])) for f in page_lists),
+                   key=lambda wh: -wh[0] * wh[1])
+    return sizes[0]
+
+
+def test_lists_grow_with_the_window():
+    # The officer log's list fills all the extra room of a window dragged bigger
+    # than the smallest one (970 x 614).
+    w, h = officer_log_list_size()
+    bw, bh = officer_log_list_size(1300, 760)
+    assert (bw - w, bh - h) == (1300 - 970, 760 - 614)
 
 
 def test_window_size_setting_scales_panel_and_windows():
@@ -155,13 +163,13 @@ def test_kill_columns_can_be_resized():
     me.ns.SetKillColumnWidth("killer", 10)           # can't be squeezed to nothing
     assert me.ns.db.killColumns.killer == 50
     me.ns.SetKillColumnWidth("killer", 900)          # nor push Where (90 at least) off the table
-    assert me.ns.db.killColumns.killer == 452 - 12 - 130 - 16 - 92 - 90
+    assert me.ns.db.killColumns.killer == 458 - 12 - 130 - 16 - 92 - 90
     me.ns.SetKillColumnWidth("killer", 100)
     # Rows follow: the victim starts right after the killer column.
     panel = me.lua.eval("WarcrestPanel")
     victim = [fs for fs in walk_text(rd, panel) if fs["_GetText"] == "Ganker"][0]
-    # sidebar 150 + 10 margin + 1 card edge + 12 + killer 100 + gap 8
-    assert round(rd.rect(victim)[0] - rd.rect(panel)[0]) == 150 + 10 + 1 + 12 + 100 + 8
+    # sidebar 200 + 12 margin + 1 card edge + 12 + killer 100 + gap 8
+    assert round(rd.rect(victim)[0] - rd.rect(panel)[0]) == 200 + 12 + 1 + 12 + 100 + 8
     found = []
     sticking_out(rd, panel, rd.rect(panel), found)
     assert found == [], found

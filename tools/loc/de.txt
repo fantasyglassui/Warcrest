@@ -3857,3 +3857,18 @@
 3857	Gilde: Wettbewerbe, ein Willkommensfenster mit den Regeln für neue Mitglieder, Mentor-Erfolge, Dungeon-Vorschläge beim Leveln und ein Fenster mit dem, was du nach zwei Tagen Pause verpasst hast.
 3858	Deine Charaktere (/wc chars), die Bedarfsliste der Bank, Materialanfragen und Handwerker der Gilde in Tooltips. Offiziere bekommen eine Aufgabenliste, private Notizen und Zuverlässigkeit.
 3859	Warcrest Companion 1.1: Anmeldungen von der Website und Discord, Abwesenheiten und Website-Schlachtzüge erscheinen jetzt im Spiel. Außerdem: anklickbare Schlachtzug-Links, Tastenbelegungen und eine Statusleisten-Anzeige.
+3860	Offene Umfragen: %s
+3861	Das braucht heute deine Aufmerksamkeit.
+3862	Deine Charaktere, Fortschritte und Beute an einem Ort.
+3863	Mein Charakter
+3864	Mitglieder
+3865	Übersicht
+3866	Die Seite, auf der du vorher warst. Maustaste 4 geht auch.
+3867	Vor
+3868	Maustaste 5 geht auch.
+3869	Seiten, Mitglieder, Feinde suchen
+3870	Escape geht auch.
+3871	Wie Warcrest funktioniert, Seite für Seite.
+3872	Änderungen werden sofort gespeichert.
+3873	Die letzten 50 Meldungen, damit keine verloren geht, die zu schnell vorbei war.
+3874	Mehr

@@ -1,6 +1,6 @@
 --[[
   Warcrest
-  Theme: the "Nightwatch" look. Colors, fonts and icons shared by every
+  Theme: the "Nightwatch" look (refreshed in 6.0: softer dark, rounded corners, larger text). Colors, fonts and icons shared by every
   window. Dark and flat, with one gold accent.
 
   Text styles: labels ask for the game's usual styles (GameFontNormalLarge
@@ -20,12 +20,12 @@ end
 
 -- Colors as { r, g, b }.
 UI.C = {
-  window    = { hex("0d1118") }, -- the panel
-  sidebar   = { hex("090c12") }, -- the side menu
-  card      = { hex("11161e") }, -- lists and grouped controls
-  cardEdge  = { hex("1f2632") },
-  control   = { hex("151a23") }, -- buttons and inputs
-  controlHi = { hex("1c2230") }, -- a control under the mouse
+  window    = { hex("0f131a") }, -- the panel
+  sidebar   = { hex("0b0e14") }, -- the side menu
+  card      = { hex("151a22") }, -- lists and grouped controls
+  cardEdge  = { hex("222935") },
+  control   = { hex("1a202a") }, -- buttons and inputs
+  controlHi = { hex("222935") }, -- a control under the mouse
   edge      = { hex("232a36") }, -- borders of controls and the window
   line      = { hex("1c222c") }, -- dividers
   text      = { hex("f2f4f8") }, -- headings and values
@@ -45,7 +45,7 @@ UI.C = {
   primary   = { hex("e0b94c") }, -- the main button on a screen
   primaryEdge = { hex("e0b94c") },
   onPrimary = { hex("14110a") },
-  field     = { hex("151a23") }, -- inside a checkbox
+  field     = { hex("1a202a") }, -- inside a checkbox
 }
 UI.GOLD = UI.C.accent
 
@@ -82,10 +82,11 @@ local function makeFont(key, weight, size, color)
   return f
 end
 
-makeFont("Title", "bold", 17, UI.C.heading)        -- the header of the panel
+makeFont("Title", "bold", 18, UI.C.heading)        -- the heading of a window
+makeFont("PageTitle", "bold", 22, UI.C.heading)    -- the name of the page showing in the panel
 makeFont("Display", "bold", 22, UI.C.text)      -- big figures, like this month's leader
 makeFont("Brand", "bold", 13, UI.C.text)        -- the addon's name in the side menu
-makeFont("Heading", "bold", 13, UI.C.heading)      -- section headings
+makeFont("Heading", "bold", 14, UI.C.heading)      -- section headings
 makeFont("Subheading", "semibold", 12, UI.C.text)
 makeFont("Body", "regular", 12, UI.C.textSoft)
 makeFont("Small", "regular", 11, UI.C.textSoft)
@@ -95,8 +96,8 @@ makeFont("MutedSmall", "regular", 10, UI.C.muted)
 makeFont("Button", "semibold", 11, UI.C.buttonText)
 makeFont("ButtonDisabled", "semibold", 11, UI.C.faint)
 makeFont("ButtonAccent", "bold", 11, UI.C.onPrimary)
-makeFont("Nav", "semibold", 12, UI.C.navText)
-makeFont("NavActive", "semibold", 12, UI.C.accent)
+makeFont("Nav", "semibold", 14, UI.C.navText)
+makeFont("NavActive", "semibold", 14, UI.C.accent)
 makeFont("Number", "bold", 12, UI.C.text)
 
 -- The game's text styles, and the Warcrest style each one becomes.
@@ -172,12 +173,104 @@ function UI.Border(frame, r, g, b, a, pad)
   return border
 end
 
--- A card: the dark grouped background used for lists and sections.
+-- Rounded shapes (6.0): a fill with round corners, and optionally a 1-pixel
+-- edge, drawn from small corner textures (Media\Round) and plain colour for the
+-- rest. radius: 6, 8, 10 or 12. pad grows the shape past the frame's edges.
+-- Returns a group: SetColor (the fill; SetColorTexture does the same, so it can
+-- stand in for a plain texture), SetEdgeColor, SetAlpha, Show, Hide, SetShown.
+local RADII = { 6, 8, 10, 12 }
+local function nearestRadius(r)
+  local best = RADII[1]
+  for _, x in ipairs(RADII) do if math.abs(x - r) < math.abs(best - r) then best = x end end
+  return best
+end
+
+local CORNERS = {
+  { "tl", "TOPLEFT", 1, -1 }, { "tr", "TOPRIGHT", -1, -1 },
+  { "bl", "BOTTOMLEFT", 1, 1 }, { "br", "BOTTOMRIGHT", -1, 1 },
+}
+
+local Group = {}
+Group.__index = Group
+local function tint(t, r, g, b, a)
+  if t.isCorner then t:SetVertexColor(r, g, b, a or 1) else t:SetColorTexture(r, g, b, a or 1) end
+end
+function Group:SetColor(r, g, b, a)
+  self.color = { r, g, b, a or 1 }
+  for _, t in ipairs(self.fill) do tint(t, r, g, b, a) end
+end
+Group.SetColorTexture = Group.SetColor
+function Group:SetEdgeColor(r, g, b, a)
+  for _, t in ipairs(self.edge) do tint(t, r, g, b, a) end
+end
+function Group:SetAlpha(a)
+  for _, t in ipairs(self.fill) do t:SetAlpha(a) end
+  for _, t in ipairs(self.edge) do t:SetAlpha(a) end
+end
+function Group:SetShown(on)
+  self.shown = on and true or false
+  for _, t in ipairs(self.fill) do t:SetShown(on) end
+  for _, t in ipairs(self.edge) do t:SetShown(on) end
+end
+function Group:Show() self:SetShown(true) end
+function Group:Hide() self:SetShown(false) end
+function Group:IsShown() return self.shown ~= false end
+-- The group's edge alone, as UI.Border returns it (SetColor recolours the edge).
+function Group:EdgeOnly()
+  local g = self
+  return { sides = self.edge, SetColor = function(_, r, gg, b, a) g:SetEdgeColor(r, gg, b, a) end }
+end
+
+function UI.Round(frame, radius, color, alpha, edge, layer, pad)
+  local r = nearestRadius(radius or 10)
+  pad = pad or 0
+  layer = layer or "BACKGROUND"
+  local g = setmetatable({ fill = {}, edge = {}, radius = r }, Group)
+  local function plain(lyr, p1, x1, y1, p2, x2, y2, w, h)
+    local t = frame:CreateTexture(nil, lyr)
+    t:SetPoint(p1, frame, p1, x1, y1)
+    if p2 then t:SetPoint(p2, frame, p2, x2, y2) end
+    if w then t:SetWidth(w) end
+    if h then t:SetHeight(h) end
+    return t
+  end
+  local f = g.fill
+  -- Fill: a full-height middle band, and the top and bottom bands between the corners.
+  f[#f + 1] = plain(layer, "TOPLEFT", -pad, -r + pad, "BOTTOMRIGHT", pad, r - pad)
+  f[#f + 1] = plain(layer, "TOPLEFT", r - pad, pad, "TOPRIGHT", -r + pad, pad, nil, r)
+  f[#f + 1] = plain(layer, "BOTTOMLEFT", r - pad, -pad, "BOTTOMRIGHT", -r + pad, -pad, nil, r)
+  for _, c in ipairs(CORNERS) do
+    local t = frame:CreateTexture(nil, layer)
+    t:SetTexture(MEDIA .. "Round\\fill" .. r .. "_" .. c[1])
+    t:SetSize(r, r)
+    t:SetPoint(c[2], frame, c[2], -c[3] * pad, -c[4] * pad)
+    t.isCorner = true
+    f[#f + 1] = t
+  end
+  if edge then
+    local e, el = g.edge, (layer == "BACKGROUND" and "BORDER" or layer)
+    e[#e + 1] = plain(el, "TOPLEFT", r - pad, pad, "TOPRIGHT", -r + pad, pad, nil, 1)
+    e[#e + 1] = plain(el, "BOTTOMLEFT", r - pad, -pad, "BOTTOMRIGHT", -r + pad, -pad, nil, 1)
+    e[#e + 1] = plain(el, "TOPLEFT", -pad, -r + pad, "BOTTOMLEFT", -pad, r - pad, 1)
+    e[#e + 1] = plain(el, "TOPRIGHT", pad, -r + pad, "BOTTOMRIGHT", pad, r - pad, 1)
+    for _, c in ipairs(CORNERS) do
+      local t = frame:CreateTexture(nil, el)
+      t:SetTexture(MEDIA .. "Round\\ring" .. r .. "_" .. c[1])
+      t:SetSize(r, r)
+      t:SetPoint(c[2], frame, c[2], -c[3] * pad, -c[4] * pad)
+      t.isCorner = true
+      e[#e + 1] = t
+    end
+    g:SetEdgeColor(edge[1], edge[2], edge[3], edge[4] or 1)
+  end
+  g:SetColor(color[1], color[2], color[3], alpha or 1)
+  return g
+end
+
+-- A card: the dark grouped background used for lists and sections, with
+-- rounded corners. Returns its edge (SetColor recolours it), as UI.Border does.
 function UI.Card(frame, pad)
-  local bg = frame:CreateTexture(nil, "BACKGROUND")
-  bg:SetPoint("TOPLEFT", -(pad or 0), pad or 0)
-  bg:SetPoint("BOTTOMRIGHT", pad or 0, -(pad or 0))
-  bg:SetColorTexture(UI.C.card[1], UI.C.card[2], UI.C.card[3], 1)
   local c = UI.C.cardEdge
-  return UI.Border(frame, c[1], c[2], c[3], 1, pad or 0)
+  local g = UI.Round(frame, 10, UI.C.card, 1, { c[1], c[2], c[3], 1 }, nil, pad)
+  return g:EdgeOnly()
 end

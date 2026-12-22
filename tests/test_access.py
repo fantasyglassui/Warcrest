@@ -21,7 +21,7 @@ def test_off_by_default():
 def test_text_size_changes_every_font_at_once():
     _, bob = one()
     bob.ns.SetAccess("textSize", 120)
-    assert font_size(bob, "Body") == 14 and font_size(bob, "Title") == 20
+    assert font_size(bob, "Body") == 14 and font_size(bob, "Title") == 22
     bob.ns.SetAccess("textSize", 100)
     assert font_size(bob, "Body") == 12
 

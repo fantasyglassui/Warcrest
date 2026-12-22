@@ -105,7 +105,7 @@ def test_the_player_card_button_shows_their_achievements_and_gets_out_of_the_way
     b = card.achievements
     b.GetScript(b, "OnClick")(b)
     assert not card.IsShown(card)          # it was covering the guild window
-    assert a.ns.PanelSection() == ("achievements", "achievements")
+    assert a.ns.PanelSection() == ("me", "achievements")
     tab = a.lua.eval("function(ns) for _, t in ipairs(ns.UI.tabs) do if t.id == 'achievements' then return t end end end")(a.ns)
     assert tab.subtitle().startswith("Bob:")
     assert not a.errors()

@@ -97,14 +97,14 @@ def test_guild_without_dkp():
     views = list(bob.lua.eval("""function(UI)
       local out = {}
       for _, s in ipairs(UI.SECTIONS) do
-        if s.id == "loot" then
+        if s.id == "raids" then
           for i, b in ipairs(s.switch.buttons) do if b:IsShown() then out[#out + 1] = s.items[i].tab end end
         end
       end
       return out end""")(bob.ns.UI).values())
-    assert views == ["wishlist"]                 # Loot shows only the wishlist
+    assert "dkp" not in views and "wishlist" in views   # Raids has no Loot page, but keeps the wishlist
     bob.ns.OpenPanel("dkp")
-    assert bob.ns.PanelSection() != ("loot", "dkp")
+    assert bob.ns.PanelSection() != ("raids", "dkp")
     alice.ns.StartAuction("|cffa335ee|Hitem:1:|h[Thing]|h|r", 5, 20)
     assert alice.said("DKP is turned off")
     alice.ns.StartRaidSession("", "Hyjal Summit", 10, 10, 15)

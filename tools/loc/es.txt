@@ -3857,3 +3857,18 @@
 3857	Hermandad: concursos, una ventana de bienvenida con las normas para los nuevos, logros de mentor, mazmorras sugeridas al subir de nivel y una ventana con lo que te perdiste tras dos días fuera.
 3858	Tus personajes (/wc chars), la lista de necesidades del banco, peticiones de materiales y artesanos de la hermandad en las descripciones. Los oficiales tienen lista de tareas, notas privadas y Fiabilidad.
 3859	Warcrest Companion 1.1: las inscripciones de la web y Discord, las ausencias y las bandas de la web ahora salen en el juego. Además: enlaces de banda clicables, atajos de teclado y un indicador para barras de estado.
+3860	Encuestas abiertas: %s
+3861	Esto es lo que te necesita hoy.
+3862	Tus personajes, tu progreso y tu botín en un solo lugar.
+3863	Mi personaje
+3864	Miembros
+3865	Resumen
+3866	La página en la que estabas antes. El botón 4 del ratón hace lo mismo.
+3867	Adelante
+3868	El botón 5 del ratón hace lo mismo.
+3869	Buscar páginas, miembros, enemigos
+3870	Escape hace lo mismo.
+3871	Cómo funciona Warcrest, página a página.
+3872	Los cambios se guardan al momento.
+3873	Las últimas 50 alertas, para no perder la que pasó demasiado rápido.
+3874	Más

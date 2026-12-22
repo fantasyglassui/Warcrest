@@ -3857,3 +3857,18 @@
 3857	Guilde : des concours, une fenêtre de bienvenue avec les règles pour les nouveaux, des hauts faits de mentor, des donjons suggérés en montant de niveau, et une fenêtre avec ce que tu as manqué après deux jours d'absence.
 3858	Tes personnages (/wc chars), la liste des besoins de la banque, les demandes de composants et les artisans de la guilde dans les infobulles. Les officiers ont une liste de tâches, des notes privées et la Fiabilité.
 3859	Warcrest Companion 1.1 : les inscriptions du site et de Discord, les absences et les raids du site s'affichent maintenant en jeu. Aussi : des liens de raid cliquables, des raccourcis clavier et un affichage pour barres d'état.
+3860	Sondages ouverts : %s
+3861	Voici ce qui vous attend aujourd'hui.
+3862	Vos personnages, votre progression et votre butin au même endroit.
+3863	Mon personnage
+3864	Membres
+3865	Aperçu
+3866	La page précédente. Le bouton 4 de la souris fait la même chose.
+3867	Suivant
+3868	Le bouton 5 de la souris fait la même chose.
+3869	Rechercher pages, membres, ennemis
+3870	Échap fait la même chose.
+3871	Comment fonctionne Warcrest, page par page.
+3872	Les changements sont enregistrés au fur et à mesure.
+3873	Les 50 dernières alertes, pour ne pas perdre celle qui est passée trop vite.
+3874	Plus

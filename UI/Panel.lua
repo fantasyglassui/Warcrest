@@ -8,16 +8,20 @@ local UI = ns.UI
 local C = UI.C
 local panel
 
-local WIDTH, HEIGHT = 910, 554           -- the smallest the window can be
-local MAX_WIDTH, MAX_HEIGHT = 1600, 1000
-local SIDEBAR = 150   -- width of the side menu
-local HEADER = 52     -- height of the header above each tab
-local SWITCH_H = 34   -- the row of views under it, in sections that have them
+local WIDTH, HEIGHT = 970, 614           -- the smallest the window can be
+local MAX_WIDTH, MAX_HEIGHT = 1700, 1100
+local SIDEBAR = 200   -- width of the side menu
+local TOPBAR = 48     -- the bar along the top: back and forward, search, alerts, Settings, Help, close
+local PAGEHEAD = 62   -- the page's name and what it's for, under the top bar
+local HEADER = TOPBAR + PAGEHEAD
+local SWITCH_H = 38   -- the row of views under it, in places that have them
+local NAV_ROW = 42    -- height of a row in the side menu
 local MIN_SCALE, MAX_SCALE = 0.7, 1.5
 
 -- What a tab is about, by its id (the header's second line when the tab has none of its own).
 local TAB_INFO = {
-  home = "What's happening in the guild",
+  home = "Here's what needs you today.",
+  me = "Your characters, progress and loot in one place.",
   roster = "Members, notes and ranks",
   profiles = "Specs, roles, item levels and when people play",
   raids = "Sign-ups, raid nights and invites",
@@ -102,32 +106,39 @@ local function wantedBadge()
   end
 end
 
+-- 6.0: six places instead of ten. Every page of 5.x is still here; old page
+-- names (OpenPanel("dkp"), "events", ...) find their new place by tab id.
+local function raidsBadge()
+  local text, color = raidBadge()
+  if text then return text, color end
+  return lootBadge()
+end
+
+local function guildTip()
+  local tip = onlineTip()
+  local polls = pollBadge()
+  if polls then tip = (tip and tip .. "\n" or "") .. ns.TF("Open polls: %s", polls) end
+  return tip
+end
+
 local SECTIONS = {
   { id = "home", title = "Home", icon = "home", items = { { tab = "home" } } },
-  { group = "Guild" },
-  { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, badgeTip = onlineTip, items = {
-    { tab = "roster", label = "Roster" }, { tab = "profiles", label = "Profiles" }, { tab = "talents", label = "Talents" },
+  { id = "raids", title = "Raids", icon = "raids", badge = raidsBadge, items = {
+    { tab = "raids", label = "Raids" }, { tab = "tactics", label = "Tactics" }, { tab = "timeline", label = "Raid nights" },
+    { tab = "calendar", label = "Calendar" }, { tab = "dkp", label = "Loot" }, { tab = "wishlist", label = "Wishlist" } } },
+  { id = "guild", title = "Guild", icon = "roster", badge = onlineBadge, badgeTip = guildTip, items = {
+    { tab = "roster", label = "Members" }, { tab = "profiles", label = "Profiles" }, { tab = "talents", label = "Talents" },
     { tab = "crafters", label = "Crafters" }, { tab = "bank", label = "Bank" }, { tab = "groups", label = "Groups" },
-    { tab = "partners", label = "Levelling" },
-    { tab = "addon", label = "Who has Warcrest" } } },
-  { id = "events", title = "Events", icon = "events", badge = pollBadge, items = {
-    { tab = "events", view = "events", label = "Events" }, { tab = "events", view = "polls", label = "Polls" },
-    { tab = "calendar", label = "Calendar" }, { tab = "contests", label = "Contests" },
-    { tab = "worldbuffs", label = "World buffs" } } },
-  { group = "Raids & loot" },
-  { id = "raids", title = "Raids", icon = "raids", badge = raidBadge, items = {
-    { tab = "raids", label = "Raids" }, { tab = "tactics", label = "Tactics" }, { tab = "timeline", label = "Raid nights" } } },
-  { id = "loot", title = "Loot", icon = "dkp", badge = lootBadge, items = {
-    { tab = "dkp", view = "standings", label = "Standings" }, { tab = "dkp", view = "loot", label = "Loot history" },
-    { tab = "dkp", view = "changes", label = "All changes" }, { tab = "wishlist", label = "Wishlist" } } },
-  { group = "PvP & glory" },
+    { tab = "partners", label = "Levelling" }, { tab = "events", label = "Events" }, { tab = "contests", label = "Contests" },
+    { tab = "worldbuffs", label = "World buffs" }, { tab = "addon", label = "Who has Warcrest" } } },
   { id = "pvp", title = "PvP", icon = "kills", badge = wantedBadge, items = {
     { tab = "kills", label = "Kills" }, { tab = "wanted", view = "wanted", label = "Wanted" },
     { tab = "wanted", view = "guilds", label = "Guild wars" },
     { tab = "wanted", view = "battles", label = "Battles" }, { tab = "bgboard", label = "Battlegrounds" },
     { tab = "wanted", view = "bounties", label = "Bounties", visible = function() return ns.BountiesOn() end } } },
-  { id = "achievements", title = "Achievements", icon = "trophy", items = { { tab = "achievements" } } },
-  { group = "Officers" },
+  { id = "me", title = "My Character", icon = "person", items = {
+    { tab = "me", label = "Overview" }, { tab = "achievements", label = "Achievements" } } },
+  { divider = true },
   { id = "officers", title = "Officers", icon = "officers", items = {
     { tab = "officers", label = "Officer log" }, { tab = "officerdesk", label = "To-do" },
     { tab = "reliability", label = "Reliability" }, { tab = "recruit", label = "Recruit" } } },
@@ -165,7 +176,7 @@ local function find(tab, view)
   end
 end
 
--- Highlight the current section in the menu.
+-- Highlight the current place in the menu, and Settings in the top bar when it's open.
 local function paintNav()
   for _, b in ipairs(panel.navButtons) do
     local active = b.section == section
@@ -175,12 +186,9 @@ local function paintNav()
     local c = active and C.accent or C.navText
     b.icon:SetVertexColor(c[1], c[2], c[3])
   end
-  for sb, s in pairs({ [panel.settingsButton] = SETTINGS, [panel.creditsButton] = CREDITS }) do
-    local on = section == s
-    sb.active:SetShown(on)
-    sb.text:SetFontObject(on and UI.Fonts.NavActive or UI.Fonts.Nav)
-    local c = on and C.accent or C.navText
-    sb.icon:SetVertexColor(c[1], c[2], c[3])
+  for tb, s in pairs({ [panel.settingsButton] = SETTINGS }) do
+    local c = section == s and C.accent or C.muted
+    tb.icon:SetVertexColor(c[1], c[2], c[3])
   end
 end
 
@@ -195,19 +203,37 @@ local function setHeader()
   panel.subheading:SetText((t.subtitle and t.subtitle()) or ns.T(TAB_INFO[t.id] or ""))
 end
 
--- The switch between a section's views, next to its name.
+-- The row of a place's pages, under its name. Pages that don't fit (a narrow
+-- window, longer names in German) go under "More" at the end of the row.
 local function layoutSwitch()
+  local room = (panel and panel:GetWidth() or WIDTH) - SIDEBAR - 28
   for _, s in ipairs(SECTIONS) do
     if s.switch then
-      local shown = 0
+      local shown, overflow = 0, {}
       for i, it in ipairs(s.items) do
         local on = itemVisible(it)
         s.switch:SetOptionShown(i, on)
         if on then shown = shown + 1 end
       end
+      -- Fold pages into More from the end until the row fits (the current page always stays).
+      if s == section and s.switch:GetWidth() > room then
+        for i = #s.items, 1, -1 do
+          if s.switch:GetWidth() + 90 <= room then break end
+          if i ~= item and itemVisible(s.items[i]) then
+            s.switch:SetOptionShown(i, false)
+            table.insert(overflow, 1, i)
+          end
+        end
+      end
       s.switch:SetShown(s == section and shown > 1)
       if s == section then
         s.switch:SetValue(item)
+      end
+      if s.more then
+        s.more.items = overflow
+        s.more:SetShown(s == section and #overflow > 0)
+        s.more:ClearAllPoints()
+        s.more:SetPoint("LEFT", s.switch, "RIGHT", 6, 0)
       end
     end
   end
@@ -221,9 +247,12 @@ local function ShowSection(s, i)
     for n, it in ipairs(s.items) do if itemVisible(it) then i = n break end end
   end
   section, item = s, i
+  if UI.RememberPage then UI.RememberPage() end
   local t, it = currentTab()
   -- Looking at the loot history: everything won so far is seen.
-  if (t.id == "dkp" and it.view == "loot") or not ns.db.lootSeen then ns.db.lootSeen = GetServerTime() end
+  if (t.id == "dkp" and (it.view == "loot" or (t.view and t.view.value == "loot"))) or not ns.db.lootSeen then
+    ns.db.lootSeen = GetServerTime()
+  end
   ns.db.lastTab, ns.db.lastSection, ns.db.lastItem = t.id, s.id, i -- reopen here next time
   for _, x in ipairs(UI.tabs) do x.page:SetShown(x == t) end
   if it.view and t.view then t.view:Pick(it.view) end
@@ -233,35 +262,36 @@ local function ShowSection(s, i)
 end
 UI.ShowSection = ShowSection
 
--- Officer-only sections come and go with your rank: lay out the menu again.
+-- Officer-only places come and go with your rank: lay out the menu again.
+local NAV_TOP = -76
 local function UpdateTabVisibility()
-  local y = -62
-  local pendingGroup
+  local y = NAV_TOP
+  local pendingDivider
   for _, b in ipairs(panel.navItems) do
-    if b.group then
+    if b.divider then
       b:Hide()
-      pendingGroup = b
+      pendingDivider = b
     else
       local shown = sectionVisible(b.section)
       b:SetShown(shown)
       if shown then
-        if pendingGroup then
-          pendingGroup:Show()
-          pendingGroup:ClearAllPoints()
-          pendingGroup:SetPoint("TOPLEFT", 21, y - 8)
-          y = y - 22
-          pendingGroup = nil
+        if pendingDivider then
+          pendingDivider:Show()
+          pendingDivider:ClearAllPoints()
+          pendingDivider:SetPoint("TOPLEFT", 22, y - 8)
+          y = y - 17
+          pendingDivider = nil
         end
         b:ClearAllPoints()
-        b:SetPoint("TOPLEFT", 10, y)
-        y = y - 26
+        b:SetPoint("TOPLEFT", 12, y)
+        y = y - NAV_ROW - 2
         local text, color = nil, nil
         if b.section.badge then text, color = b.section.badge() end
         b.badge:SetText(text or "")
         local c = C[color or "faint"]
         b.badge:SetTextColor(c[1], c[2], c[3])
         -- No room for the note next to a long name (in some languages): a dot instead.
-        local fits = b.text:GetStringWidth() + b.badge:GetStringWidth() + 34 + 14 <= SIDEBAR - 20
+        local fits = b.text:GetStringWidth() + b.badge:GetStringWidth() + 44 + 16 <= SIDEBAR - 24
         b.badge:SetShown(fits)
         b.dot:SetShown(text ~= nil and not fits)
         b.dot:SetColorTexture(c[1], c[2], c[3], 1)
@@ -271,65 +301,61 @@ local function UpdateTabVisibility()
   if not sectionVisible(section) or not itemVisible(section.items[item]) then ShowSection(section, item) end
 end
 
+-- A row of the side menu: an icon, the place's name, and a note on the right (6 online, live, ...).
 local function MakeNavButton(parent, s)
   local b = CreateFrame("Button", nil, parent)
   b.section = s
-  b:SetSize(SIDEBAR - 20, 26)
-  b.active = UI.Fill(b, C.accent, 0.12)
+  b:SetSize(SIDEBAR - 24, NAV_ROW)
+  b.active = UI.Round(b, 8, C.accent, 0.13)
+  b.active:Hide()
   b.bar = b:CreateTexture(nil, "BORDER")
-  b.bar:SetPoint("TOPLEFT")
-  b.bar:SetPoint("BOTTOMLEFT")
-  b.bar:SetWidth(2)
+  b.bar:SetPoint("LEFT", 0, 0)
+  b.bar:SetSize(3, NAV_ROW - 18)
   b.bar:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 1)
-  local hover = b:CreateTexture(nil, "HIGHLIGHT")
-  hover:SetAllPoints()
-  hover:SetColorTexture(1, 1, 1, 0.04)
-  b.icon = UI.Icon(b, s.icon or "addon", 14, C.navText)
-  b.icon:SetPoint("LEFT", 11, 0)
+  UI.Round(b, 8, { 1, 1, 1 }, 0.04, nil, "HIGHLIGHT")
+  b.icon = UI.Icon(b, s.icon or "addon", 18, C.navText)
+  b.icon:SetPoint("LEFT", 14, 0)
   b.text = UI.Label(b, s.title, "Nav")
-  b.text:SetPoint("LEFT", b.icon, "RIGHT", 9, 0)
+  b.text:SetPoint("LEFT", b.icon, "RIGHT", 12, 0)
   b.badge = UI.Label(b, "", "MutedSmall")
-  b.badge:SetPoint("RIGHT", -8, 0)
+  b.badge:SetPoint("RIGHT", -10, 0)
   b.dot = b:CreateTexture(nil, "OVERLAY")
-  b.dot:SetSize(6, 6)
-  b.dot:SetPoint("RIGHT", -10, 0)
+  b.dot:SetSize(7, 7)
+  b.dot:SetPoint("RIGHT", -12, 0)
   b.dot:Hide()
   b:SetScript("OnClick", function()
     PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB)
     ShowSection(s, s == section and item or 1)
   end)
-  if s.badgeTip then
-    b:SetScript("OnEnter", function(self)
-      local tip = s.badgeTip()
-      if not tip then return end
-      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-      GameTooltip:SetText(ns.T(s.title))
-      GameTooltip:AddLine(tip, 1, 1, 1, true)
-      GameTooltip:Show()
-    end)
-    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
-  end
+  b:SetScript("OnEnter", function(self)
+    local tip = s.badgeTip and s.badgeTip()
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText(ns.T(s.title))
+    local names = {}
+    for _, it in ipairs(s.items) do if it.label and itemVisible(it) then names[#names + 1] = ns.T(it.label) end end
+    if #names > 1 then GameTooltip:AddLine(table.concat(names, ", "), C.muted[1], C.muted[2], C.muted[3], true) end
+    if tip then GameTooltip:AddLine(tip, 1, 1, 1, true) end
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   return b
 end
 
--- Getting started, above Settings and Help, until it's done or hidden.
+-- Getting started, at the bottom of the menu, until it's done or hidden.
 local function MakeStartCard(side)
   local card = CreateFrame("Button", nil, side)
-  card:SetSize(SIDEBAR - 20, 44)
-  card:SetPoint("BOTTOMLEFT", 10, 116)
-  UI.Fill(card, C.accent, 0.08)
-  UI.Border(card, C.accent[1], C.accent[2], C.accent[3], 0.45)
-  local hover = card:CreateTexture(nil, "HIGHLIGHT")
-  hover:SetAllPoints()
-  hover:SetColorTexture(1, 1, 1, 0.04)
+  card:SetSize(SIDEBAR - 24, 52)
+  card:SetPoint("BOTTOMLEFT", 12, 40)
+  UI.Round(card, 10, C.accent, 0.08, { C.accent[1], C.accent[2], C.accent[3], 0.45 })
+  UI.Round(card, 10, { 1, 1, 1 }, 0.04, nil, "HIGHLIGHT")
   card.title = UI.Label(card, "Getting started", "Subheading")
-  card.title:SetPoint("TOPLEFT", 9, -8)
+  card.title:SetPoint("TOPLEFT", 12, -10)
   card.title:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
   card.count = UI.Label(card, "", "MutedSmall")
-  card.count:SetPoint("BOTTOMRIGHT", -8, 6)
+  card.count:SetPoint("BOTTOMRIGHT", -10, 9)
   card.track = card:CreateTexture(nil, "ARTWORK")
-  card.track:SetPoint("BOTTOMLEFT", 9, 10)
-  card.track:SetSize(SIDEBAR - 80, 4)
+  card.track:SetPoint("BOTTOMLEFT", 12, 13)
+  card.track:SetSize(SIDEBAR - 100, 4)
   card.track:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.18)
   card.fill = card:CreateTexture(nil, "OVERLAY")
   card.fill:SetPoint("LEFT", card.track, "LEFT")
@@ -344,33 +370,52 @@ local function MakeStartCard(side)
     if not show then return end
     self.count:SetText(ns.TF("%d of %d", n, total))
     self.fill:SetShown(n > 0)
-    self.fill:SetWidth(math.max(1, (SIDEBAR - 80) * n / total))
+    self.fill:SetWidth(math.max(1, (SIDEBAR - 100) * n / total))
   end
   return card
 end
 
--- Settings and Help: rows like the menu's, at the bottom.
-local function SideButton(side, text, icon, onClick)
-  local b = CreateFrame("Button", nil, side)
-  b:SetSize(SIDEBAR - 20, 26)
-  b.active = UI.Fill(b, C.accent, 0.12)
-  b.active:Hide()
-  local hover = b:CreateTexture(nil, "HIGHLIGHT")
-  hover:SetAllPoints()
-  hover:SetColorTexture(1, 1, 1, 0.04)
-  if icon then
-    b.icon = UI.Icon(b, icon, 14, C.navText)
-    b.icon:SetPoint("LEFT", 11, 0)
-  else
-    b.icon = UI.Label(b, "?", "Subheading")
-    b.icon:SetPoint("LEFT", 14, 0)
-    b.icon:SetTextColor(C.navText[1], C.navText[2], C.navText[3])
-  end
-  b.text = UI.Label(b, text, "Nav")
-  b.text:SetPoint("LEFT", 34, 0)
+-- A square icon button for the top bar, with a name on hover.
+local function TopButton(parent, icon, title, text, onClick)
+  local b = CreateFrame("Button", nil, parent)
+  b:SetSize(32, 32)
+  UI.Round(b, 8, { 1, 1, 1 }, 0.06, nil, "HIGHLIGHT")
+  b.icon = UI.Icon(b, icon, 18, C.muted)
+  b.icon:SetPoint("CENTER")
   b:SetScript("OnClick", onClick)
+  UI.Tooltip(b, title, text)
   return b
 end
+
+-- Back and forward through the pages you opened (like a web browser).
+local history, historyAt, walking = {}, 0, false
+local HISTORY_MAX = 20
+
+local function remember()
+  if walking then return end
+  local here = { section = section, item = item }
+  local last = history[historyAt]
+  if last and last.section == here.section and last.item == here.item then return end
+  for i = #history, historyAt + 1, -1 do history[i] = nil end
+  history[#history + 1] = here
+  while #history > HISTORY_MAX do table.remove(history, 1) end
+  historyAt = #history
+end
+UI.RememberPage = remember
+
+local function walk(d)
+  local to = history[historyAt + d]
+  if not to then return false end
+  historyAt = historyAt + d
+  walking = true
+  ShowSection(to.section, to.item)
+  walking = false
+  return true
+end
+
+function ns.PanelBack() return walk(-1) end
+function ns.PanelForward() return walk(1) end
+function ns.PanelCanGo(d) return history[historyAt + d] ~= nil end
 
 local function CreatePanel()
   panel = CreateFrame("Frame", "WarcrestPanel", UIParent)
@@ -384,6 +429,10 @@ local function CreatePanel()
   panel:RegisterForDrag("LeftButton")
   panel:SetScript("OnDragStart", panel.StartMoving)
   panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
+  -- Mouse buttons 4 and 5: back and forward.
+  panel:SetScript("OnMouseUp", function(_, button)
+    if button == "Button4" then ns.PanelBack() elseif button == "Button5" then ns.PanelForward() end
+  end)
   -- Resizable from the corner, back to the size it was left at.
   panel:SetResizable(true)
   panel:SetResizeBounds(WIDTH, HEIGHT, MAX_WIDTH, MAX_HEIGHT)
@@ -393,15 +442,20 @@ local function CreatePanel()
   panel:SetScale(st.panelScale or 1)
   panel:Hide()
   tinsert(UISpecialFrames, "WarcrestPanel") -- Escape closes it
-  UI.Fill(panel, C.window)
-  UI.Border(panel, C.edge[1], C.edge[2], C.edge[3], 1)
+  UI.Round(panel, 12, C.window, 1, C.edge)
 
-  -- Side menu
+  -- Side menu: the crest and name, the places, Getting started, and the version.
   local side = CreateFrame("Frame", nil, panel)
   side:SetPoint("TOPLEFT")
   side:SetPoint("BOTTOMLEFT")
   side:SetWidth(SIDEBAR)
-  UI.Fill(side, C.sidebar)
+  -- Rounded on the window's left corners only: a rounded fill, with its right half squared off.
+  UI.Round(side, 12, C.sidebar)
+  local square = side:CreateTexture(nil, "BACKGROUND")
+  square:SetPoint("TOPRIGHT")
+  square:SetPoint("BOTTOMRIGHT")
+  square:SetWidth(16)
+  square:SetColorTexture(C.sidebar[1], C.sidebar[2], C.sidebar[3], 1)
   local divider = side:CreateTexture(nil, "BORDER")
   divider:SetPoint("TOPRIGHT")
   divider:SetPoint("BOTTOMRIGHT")
@@ -410,15 +464,15 @@ local function CreatePanel()
 
   local emblem = side:CreateTexture(nil, "ARTWORK")
   ns.Emblem(emblem, "PORTRAIT")
-  emblem:SetSize(30, 30)
-  emblem:SetPoint("TOPLEFT", 14, -16)
+  emblem:SetSize(34, 34)
+  emblem:SetPoint("TOPLEFT", 16, -16)
   local brand = UI.Label(side, "", "Brand")
-  brand:SetPoint("TOPLEFT", emblem, "TOPRIGHT", 9, -1)
-  brand:SetWidth(100)
+  brand:SetPoint("TOPLEFT", emblem, "TOPRIGHT", 10, -2)
+  brand:SetWidth(SIDEBAR - 76)
   brand:SetWordWrap(false)
   local sub = UI.Label(side, "", "MutedSmall")
-  sub:SetPoint("TOPLEFT", brand, "BOTTOMLEFT", 0, -3)
-  sub:SetWidth(100)
+  sub:SetPoint("TOPLEFT", brand, "BOTTOMLEFT", 0, -4)
+  sub:SetWidth(SIDEBAR - 76)
   sub:SetWordWrap(false)
   panel.brand, panel.brandSub = brand, sub
   -- The Imperium: its own name, as before. Other guilds: Warcrest, with the guild's name under it.
@@ -427,15 +481,14 @@ local function CreatePanel()
     sub:SetText(ns.look == "imperium" and "Guild Tools" or (ns.GuildName() or "Guild tools"))
   end)
 
-  -- The sections, in their groups.
+  -- The places, with a line above Officers.
   panel.navButtons, panel.navItems = {}, {}
   for _, s in ipairs(SECTIONS) do
-    if s.group then
-      local g = CreateFrame("Frame", nil, side)
-      g:SetSize(SIDEBAR - 26, 14)
-      g.group = true
-      local label = UI.Label(g, ns.Upper(ns.T(s.group)), "Label")
-      label:SetPoint("LEFT")
+    if s.divider then
+      local g = side:CreateTexture(nil, "ARTWORK")
+      g:SetSize(SIDEBAR - 44, 1)
+      g:SetColorTexture(C.line[1], C.line[2], C.line[3], 1)
+      g.divider = true
       panel.navItems[#panel.navItems + 1] = g
     else
       local b = MakeNavButton(side, s)
@@ -444,30 +497,75 @@ local function CreatePanel()
     end
   end
 
-  -- At the bottom: Getting started, then Credits, Settings and Help, and the version.
+  -- At the bottom: Getting started, then the version (click for the credits).
   panel.startCard = MakeStartCard(side)
-  panel.creditsButton = SideButton(side, "Credits", "trophy", function() ShowSection(CREDITS, 1) end)
-  panel.creditsButton:SetPoint("BOTTOMLEFT", 10, 82)
-  panel.settingsButton = SideButton(side, "Settings", "settings", function() ShowSection(SETTINGS, 1) end)
-  panel.settingsButton:SetPoint("BOTTOMLEFT", 10, 56)
-  local help = SideButton(side, "Help", nil, function() if ns.ShowHelp then ns.ShowHelp() end end)
-  help:SetPoint("BOTTOMLEFT", 10, 30)
-  local version = UI.Label(side, "v" .. (ns.version or "?"), "MutedSmall")
-  version:SetPoint("BOTTOMLEFT", 14, 11)
+  local version = CreateFrame("Button", nil, side)
+  version:SetSize(SIDEBAR - 24, 20)
+  version:SetPoint("BOTTOMLEFT", 16, 12)
+  version.text = UI.Label(version, "", "MutedSmall")
+  version.text:SetPoint("LEFT")
+  version.text:SetText("v" .. (ns.version or "?") .. "  ·  " .. ns.T("Credits"))
+  version:SetScript("OnClick", function() ShowSection(CREDITS, 1) end)
+  version:SetScript("OnEnter", function() version.text:SetTextColor(C.accent[1], C.accent[2], C.accent[3]) end)
+  version:SetScript("OnLeave", function() version.text:SetTextColor(C.muted[1], C.muted[2], C.muted[3]) end)
+  panel.creditsButton = version
 
-  -- Header
-  panel.heading = UI.Label(panel, "", "Title")
-  panel.heading:SetPoint("TOPLEFT", SIDEBAR + 20, -12)
-  panel.subheading = UI.Label(panel, "", "MutedSmall")
-  panel.subheading:SetPoint("TOPLEFT", panel.heading, "BOTTOMLEFT", 0, -4)
-  local rule = panel:CreateTexture(nil, "BORDER")
-  rule:SetPoint("TOPLEFT", SIDEBAR, -HEADER)
-  rule:SetPoint("TOPRIGHT", 0, -HEADER)
-  rule:SetHeight(1)
-  rule:SetColorTexture(C.line[1], C.line[2], C.line[3], 1)
-  local close = UI.CloseButton(panel)
-  close:SetSize(26, 26)
-  close:SetPoint("TOPRIGHT", -12, -13)
+  -- The top bar: back, forward, search; on the right, alerts, Settings, Help and close.
+  local top = CreateFrame("Frame", nil, panel)
+  top:SetPoint("TOPLEFT", SIDEBAR, 0)
+  top:SetPoint("TOPRIGHT")
+  top:SetHeight(TOPBAR)
+  panel.topBar = top
+  local topRule = top:CreateTexture(nil, "BORDER")
+  topRule:SetPoint("BOTTOMLEFT")
+  topRule:SetPoint("BOTTOMRIGHT")
+  topRule:SetHeight(1)
+  topRule:SetColorTexture(C.line[1], C.line[2], C.line[3], 1)
+  panel.back = TopButton(top, "back", "Back", "The page you were on before. Mouse button 4 does the same.", function() ns.PanelBack() end)
+  panel.back:SetPoint("LEFT", 14, 0)
+  panel.forward = TopButton(top, "forward", "Forward", "Mouse button 5 does the same.", function() ns.PanelForward() end)
+  panel.forward:SetPoint("LEFT", panel.back, "RIGHT", 2, 0)
+
+  -- The search box: opens Search (Ctrl+K while the window is open, or /wc find).
+  local search = CreateFrame("Button", nil, top)
+  search:SetSize(300, 32)
+  search:SetPoint("LEFT", panel.forward, "RIGHT", 10, 0)
+  UI.Round(search, 8, C.control, 1, C.edge)
+  UI.Round(search, 8, { 1, 1, 1 }, 0.04, nil, "HIGHLIGHT")
+  local glass = UI.Icon(search, "search", 14, C.muted)
+  glass:SetPoint("LEFT", 12, 0)
+  search.hint = UI.Label(search, "Search pages, members, enemies", "Muted")
+  search.hint:SetPoint("LEFT", glass, "RIGHT", 9, 0)
+  search.hint:SetPoint("RIGHT", -64, 0)
+  search.hint:SetWordWrap(false)
+  local keys = UI.Label(search, "Ctrl K", "MutedSmall")
+  keys:SetPoint("RIGHT", -12, 0)
+  search:SetScript("OnClick", function() if ns.OpenSearch then ns.OpenSearch() end end)
+  panel.searchButton = search
+
+  local close = TopButton(top, "close", "Close", "Escape does the same.", function() panel:Hide() end)
+  close:SetPoint("RIGHT", -10, 0)
+  panel.helpButton = TopButton(top, "help", "Help", "How Warcrest works, page by page.", function() if ns.ShowHelp then ns.ShowHelp() end end)
+  panel.helpButton:SetPoint("RIGHT", close, "LEFT", -4, 0)
+  panel.settingsButton = TopButton(top, "settings", "Settings", "Changes save as you go.", function() ShowSection(SETTINGS, 1) end)
+  panel.settingsButton:SetPoint("RIGHT", panel.helpButton, "LEFT", -4, 0)
+  panel.bell = TopButton(top, "bell", "Recent alerts", "The last 50 alerts, so one that went by too fast isn't lost.", function()
+    ns.db.alertsSeen = GetServerTime()
+    if ns.ShowAlertLog then ns.ShowAlertLog() end
+    ns.RefreshPanel()
+  end)
+  panel.bell:SetPoint("RIGHT", panel.settingsButton, "LEFT", -4, 0)
+  panel.bell.dot = panel.bell:CreateTexture(nil, "OVERLAY")
+  panel.bell.dot:SetSize(7, 7)
+  panel.bell.dot:SetPoint("TOPRIGHT", -6, -6)
+  panel.bell.dot:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 1)
+  panel.bell.dot:Hide()
+
+  -- The page's name and what it's for.
+  panel.heading = UI.Label(panel, "", "PageTitle")
+  panel.heading:SetPoint("TOPLEFT", SIDEBAR + 22, -TOPBAR - 12)
+  panel.subheading = UI.Label(panel, "", "Muted")
+  panel.subheading:SetPoint("TOPLEFT", panel.heading, "BOTTOMLEFT", 0, -5)
 
   -- The corner handle for resizing.
   local grip = CreateFrame("Button", nil, panel)
@@ -490,19 +588,19 @@ local function CreatePanel()
     local sec = find(t.id)
     local below = (sec and #sec.items > 1) and SWITCH_H or 0
     local page = CreateFrame("Frame", nil, panel)
-    page:SetPoint("TOPLEFT", SIDEBAR + 10, -HEADER - 8 - below)
-    page:SetPoint("BOTTOMRIGHT", -10, 10)
+    page:SetPoint("TOPLEFT", SIDEBAR + 12, -HEADER - 4 - below)
+    page:SetPoint("BOTTOMRIGHT", -12, 12)
     page:Hide()
     -- Room in the header, left of the close button, for the tab's own controls
     -- (shown and hidden with the tab). Anchor them to its right edge.
     page.headerBar = CreateFrame("Frame", nil, page)
-    page.headerBar:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -46, -13)
+    page.headerBar:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, -TOPBAR - 16)
     page.headerBar:SetSize(520, 26)
     t.page = page
     t.build(page)
     -- A bigger window: the tab's lists stretch and what's below them moves down.
     page:SetScript("OnSizeChanged", function(self, w, h) UI.ApplyGrowth(self, w, h) end)
-    UI.ApplyGrowth(page, panel:GetWidth() - SIDEBAR - 20, panel:GetHeight() - HEADER - 18 - below)
+    UI.ApplyGrowth(page, panel:GetWidth() - SIDEBAR - 24, panel:GetHeight() - HEADER - 16 - below)
   end
 
   -- The switch for each section with more than one view.
@@ -511,8 +609,13 @@ local function CreatePanel()
       local options = {}
       for i, it in ipairs(s.items) do options[i] = { i, it.label } end
       s.switch = UI.Segmented(panel, options, function(i) ShowSection(s, i) end)
-      s.switch:SetPoint("TOPLEFT", SIDEBAR + 11, -HEADER - 9)
+      s.switch:SetPoint("TOPLEFT", SIDEBAR + 14, -HEADER - 2)
       s.switch:Hide()
+      s.more = UI.Button(panel, "More", 80)
+      s.more:SetHeight(26)
+      s.more:Hide()
+      s.more:SetScript("OnClick", function(self) UI.PickMenu(self, self.items, function(i) return s.items[i].label end,
+        function(i) ShowSection(s, i) end) end)
     end
   end
 
@@ -609,6 +712,9 @@ function refreshNow()
   lastRefresh = GetTime()
   if ns.RefreshPlayerCard then ns.Guarded("player card", ns.RefreshPlayerCard) end
   if not (panel and panel:IsShown()) then return end
+  local seen = currentTab()
+  -- Looking at the loot history (from Raids > Loot's own switch, too): everything won so far is seen.
+  if seen and seen.id == "dkp" and seen.view and seen.view.value == "loot" then ns.db.lootSeen = GetServerTime() end
   UpdateTabVisibility()
   local t, it = currentTab()
   if t and t.refresh then ns.Guarded("page " .. tostring(t.id), t.refresh, t.page) end
@@ -617,6 +723,11 @@ function refreshNow()
   setHeader()
   layoutSwitch()
   panel.startCard:Update()
+  panel.back:SetAlpha(ns.PanelCanGo(-1) and 1 or 0.35)
+  panel.forward:SetAlpha(ns.PanelCanGo(1) and 1 or 0.35)
+  local log = ns.AlertLog and ns.AlertLog() or {}
+  local newest = log[#log]
+  panel.bell.dot:SetShown(newest ~= nil and (newest.t or 0) > (tonumber(ns.db.alertsSeen) or 0))
 end
 
 -- The window holds secure buttons, so it can't be opened, moved or closed

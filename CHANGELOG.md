@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.0 (not released yet)
+### A new look
+- **Six places instead of ten:** Home, Raids, Guild, PvP, My Character and Officers. Every page of 5.7 is still there: Raids now holds Loot, the Wishlist and the Calendar; Guild holds Events, Polls, Contests and World buffs; My Character holds Achievements. Old page names and slash commands open the right place.
+- **A top bar** on the window: back and forward (mouse buttons 4 and 5 too), the search box, recent alerts (with a dot when there's something new), Settings, Help and close. Credits open from the version under the menu.
+- **Softer, rounded look:** rounded corners on the window, cards, buttons and boxes, a wider menu with bigger names and icons, and bigger page titles. The Imperium keeps its own name and crest.
+- Pages that don't fit along the top of a place (in a narrow window, or with longer German names) go under **More**.
+
 ## 5.7.0
 ### Raids
 - **Raids > Tactics:** officers write a short tactic card for each boss, with a line for everyone and one for tanks, healers and damage. When you target the boss (outside combat), the card pops up with the line for everyone and the one for your role, once a day.
