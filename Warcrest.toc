@@ -104,6 +104,7 @@ Guild\MyCharacters.lua
 Guild\ItemAsks.lua
 Guild\NewMembers.lua
 Guild\NeedsYou.lua
+Guild\Achievements60.lua
 Raids\RaidCheck.lua
 Raids\Resistances.lua
 Raids\Tactics.lua

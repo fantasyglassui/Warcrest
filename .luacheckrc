@@ -7,7 +7,7 @@ exclude_files = { "tests/**", ".luarocks/**", ".lua/**" }
 
 -- Globals the addon creates on purpose.
 globals = {
-  "WarcrestDB", "WarcrestState", "TheImperiumDB", -- saved variables (TheImperiumDB: the old name, handed over once)
+  "WarcrestDB", "WarcrestState", "TheImperiumDB", "WarcrestInbox", -- saved variables (TheImperiumDB: the old name, handed over once)
   "SlashCmdList", "SLASH_WARCREST1", "SLASH_WARCREST2", "SLASH_WARCREST3", "SLASH_WARCREST4",
   "StaticPopupDialogs",
   "ColorPickerFrame",                 -- the game's colour picker (its callbacks are set on it)
@@ -22,6 +22,9 @@ globals = {
 -- The game's own functions and tables the addon uses. A name missing here
 -- is flagged, which catches typos; add new game functions as they're used.
 read_globals = {
+  -- 6.0.0
+  "ERR_GUILD_JOIN_S", "LOOT_ROLL_PASSED_SELF", "UnitHealth", "UnitHealthMax", "IsControlKeyDown",
+  "IsFishingLoot", "GetLootSlotInfo", "GetMoney", "EventRegistry", "GetBattlefieldScore", "GetBattlefieldWinner", "GetNumBattlefieldScores",
   -- 5.5.0
   "UnitResistance", "UnitIsAFK",
   "WARCREST_STRICT", -- set by the tests: guarded code still raises its errors there

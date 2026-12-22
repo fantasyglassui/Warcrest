@@ -108,7 +108,7 @@ local LIST = {
   { id = "zones20", cat = "pvp", name = "World Warrior", desc = "Killing blows in 25 different zones.", stat = "zones", goal = 25 },
   { id = "zones30", cat = "pvp", name = "No Safe Place", desc = "Killing blows in 35 different zones.", stat = "zones", goal = 35, title = "the Roamer" },
   { id = "zones40", cat = "pvp", name = "Far and Wide", desc = "Killing blows in 40 different zones.", stat = "zones", goal = 40 },
-  { id = "zones45", cat = "pvp", name = "Nowhere to Hide", desc = "Killing blows in 45 different zones.", stat = "zones", goal = 45 },
+  { id = "zones45", cat = "pvp", name = "Nowhere to Hide", desc = "Killing blows in 45 different zones.", stat = "zones", goal = 45, title = "Seen It All" },
   -- PvP: who
   { id = "victims5", cat = "pvp", name = "Familiar Faces", desc = "Killing blows on 5 different enemy players.", stat = "victims", goal = 5 },
   { id = "victims10", cat = "pvp", name = "Making Enemies", desc = "Killing blows on 15 different enemy players.", stat = "victims", goal = 15 },
@@ -126,7 +126,7 @@ local LIST = {
   { id = "skull10", cat = "pvp", name = "Kingslayer", desc = "15 killing blows on enemies whose level shows as ??.", stat = "skull", goal = 15, title = "the Kingslayer" },
   { id = "skull25", cat = "pvp", name = "David and Goliath", desc = "25 killing blows on enemies whose level shows as ??.", stat = "skull", goal = 25 },
   { id = "skull50", cat = "pvp", name = "Topple the Mighty", desc = "50 killing blows on enemies whose level shows as ??.", stat = "skull", goal = 50 },
-  { id = "skull100", cat = "pvp", name = "Fear No Level", desc = "100 killing blows on enemies whose level shows as ??.", stat = "skull", goal = 100 },
+  { id = "skull100", cat = "pvp", name = "Fear No Level", desc = "100 killing blows on enemies whose level shows as ??.", stat = "skull", goal = 100, title = "the Giant-Slayer" },
   { id = "rivals1", cat = "pvp", name = "Rivalry Begins", desc = "A killing blow on a player of a rival guild.", stat = "rivalKills", goal = 1 },
   { id = "rivals5", cat = "pvp", name = "Score to Settle", desc = "5 killing blows on players of rival guilds.", stat = "rivalKills", goal = 5 },
   { id = "rival10", cat = "pvp", name = "Bad Blood", desc = "15 killing blows on players of rival guilds.", stat = "rivalKills", goal = 15 },
@@ -141,7 +141,7 @@ local LIST = {
   { id = "guilds15", cat = "pvp", name = "Guild Breaker", desc = "Killing blows on players of 25 different enemy guilds.", stat = "guilds", goal = 25 },
   { id = "guilds40", cat = "pvp", name = "Banner Collector", desc = "Killing blows on players of 40 different enemy guilds.", stat = "guilds", goal = 40 },
   { id = "guilds60", cat = "pvp", name = "Enemy of Many", desc = "Killing blows on players of 60 different enemy guilds.", stat = "guilds", goal = 60 },
-  { id = "guilds100", cat = "pvp", name = "Every Banner Falls", desc = "Killing blows on players of 100 different enemy guilds.", stat = "guilds", goal = 100 },
+  { id = "guilds100", cat = "pvp", name = "Every Banner Falls", desc = "Killing blows on players of 100 different enemy guilds.", stat = "guilds", goal = 100, title = "the Bannerbreaker" },
   -- Hunts: revenge, bounties, grudges and the monthly crown
   { id = "revenge1", cat = "hunt", name = "Payback", desc = "Kill an enemy who killed a guildmate in the last 30 minutes.", stat = "revenge", goal = 1 },
   { id = "revenge3", cat = "hunt", name = "Vengeful", desc = "5 revenge kills.", stat = "revenge", goal = 5 },
@@ -159,7 +159,7 @@ local LIST = {
   { id = "avenged15", cat = "hunt", name = "Watchful Eye", desc = "Avenge 15 different guildmates.", stat = "avenged", goal = 15 },
   { id = "avenge20", cat = "hunt", name = "Protector of the Guild", desc = "Avenge 30 different guildmates.", stat = "avenged", goal = 30, title = "the Guardian" },
   { id = "avenged50", cat = "hunt", name = "Shield of the Guild", desc = "Avenge 50 different guildmates.", stat = "avenged", goal = 50 },
-  { id = "avenged75", cat = "hunt", name = "No One Left Behind", desc = "Avenge 75 different guildmates.", stat = "avenged", goal = 75 },
+  { id = "avenged75", cat = "hunt", name = "No One Left Behind", desc = "Avenge 75 different guildmates.", stat = "avenged", goal = 75, title = "the Shield of the Fallen" },
   { id = "bounty", cat = "hunt", name = "Bounty Hunter", desc = "Kill an enemy who killed guild members 3 times in 30 days.", stat = "bounty", goal = 1, title = "the Bounty Hunter" },
   { id = "bounty3", cat = "hunt", name = "On the Trail", desc = "3 kills of wanted enemies.", stat = "bounty", goal = 3 },
   { id = "bounty5", cat = "hunt", name = "Manhunter", desc = "8 kills of wanted enemies.", stat = "bounty", goal = 8, title = "the Tracker" },
@@ -167,26 +167,26 @@ local LIST = {
   { id = "bounty25x", cat = "hunt", name = "Hunter's Mark", desc = "25 kills of wanted enemies.", stat = "bounty", goal = 25 },
   { id = "bounty25", cat = "hunt", name = "Apex Predator", desc = "40 kills of wanted enemies.", stat = "bounty", goal = 40, title = "the Apex Predator" },
   { id = "bounty60", cat = "hunt", name = "Nowhere to Run", desc = "60 kills of wanted enemies.", stat = "bounty", goal = 60 },
-  { id = "bounty100", cat = "hunt", name = "Wanted: Dead", desc = "100 kills of wanted enemies.", stat = "bounty", goal = 100 },
+  { id = "bounty100", cat = "hunt", name = "Wanted: Dead", desc = "100 kills of wanted enemies.", stat = "bounty", goal = 100, title = "the Warden" },
   { id = "claim1", cat = "hunt", name = "Collector", desc = "Claim a bounty an officer placed.", stat = "claims", goal = 1, title = "the Collector" },
   { id = "claim3", cat = "hunt", name = "Paid in Full", desc = "Claim 5 bounties.", stat = "claims", goal = 5 },
   { id = "claim10", cat = "hunt", name = "Mercenary", desc = "Claim 15 bounties.", stat = "claims", goal = 15, title = "the Mercenary" },
   { id = "claims25", cat = "hunt", name = "Cash on Delivery", desc = "Claim 25 bounties.", stat = "claims", goal = 25 },
   { id = "claims40", cat = "hunt", name = "Professional", desc = "Claim 40 bounties.", stat = "claims", goal = 40 },
-  { id = "claims60", cat = "hunt", name = "Bounty Baron", desc = "Claim 60 bounties.", stat = "claims", goal = 60 },
+  { id = "claims60", cat = "hunt", name = "Bounty Baron", desc = "Claim 60 bounties.", stat = "claims", goal = 60, title = "the Bounty Baron" },
   { id = "nemesis", cat = "hunt", name = "Nemesis Slayer", desc = "Kill an enemy who has killed you 3 times.", stat = "nemesis", goal = 1, title = "the Nemesis Bane" },
   { id = "nemesis3", cat = "hunt", name = "Turning the Tables", desc = "Kill enemies who had killed you 3 times, 5 times over.", stat = "nemesis", goal = 5 },
   { id = "nemesis10", cat = "hunt", name = "Tables Turned", desc = "Kill enemies who had killed you 3 times, 10 times over.", stat = "nemesis", goal = 10 },
   { id = "nemesis25", cat = "hunt", name = "Nemesis Hunter", desc = "Kill enemies who had killed you 3 times, 25 times over.", stat = "nemesis", goal = 25 },
   { id = "nemesis50", cat = "hunt", name = "No More Nemeses", desc = "Kill enemies who had killed you 3 times, 50 times over.", stat = "nemesis", goal = 50 },
   { id = "grudge", cat = "hunt", name = "Grudge Match", desc = "Kill the same enemy player 5 times.", stat = "grudge", goal = 1, title = "the Relentless" },
-  { id = "grudge10", cat = "hunt", name = "Obsessed", desc = "Kill the same enemy player 10 times.", stat = "grudge10", goal = 1 },
+  { id = "grudge10", cat = "hunt", name = "Obsessed", desc = "Kill the same enemy player 10 times.", stat = "grudge10", goal = 1, title = "Can't Let It Go" },
   { id = "champion", cat = "hunt", name = "Champion", desc = "Finish a month top of Top Head Hunters.", stat = "champion", goal = 1, title = "the Crowned" },
   { id = "champion2", cat = "hunt", name = "Back to Back", desc = "Finish 2 months top of Top Head Hunters.", stat = "champion", goal = 2 },
   { id = "champion3", cat = "hunt", name = "Dynasty", desc = "Finish 4 months top of Top Head Hunters.", stat = "champion", goal = 4, title = "the Undisputed" },
   { id = "champion6", cat = "hunt", name = "Reign", desc = "Finish 8 months top of Top Head Hunters.", stat = "champion", goal = 8, title = "the Sovereign" },
   { id = "champion12", cat = "hunt", name = "Eternal", desc = "Finish 15 months top of Top Head Hunters.", stat = "champion", goal = 15, title = "the Eternal" },
-  { id = "champion24", cat = "hunt", name = "Age of Champions", desc = "Finish 24 months top of Top Head Hunters.", stat = "champion", goal = 24 },
+  { id = "champion24", cat = "hunt", name = "Age of Champions", desc = "Finish 24 months top of Top Head Hunters.", stat = "champion", goal = 24, title = "the Ageless" },
   -- Hunts: the other side of it
   { id = "death1", cat = "hunt", name = "Welcome to the War", desc = "Die to an enemy player.", stat = "pvpDeaths", goal = 1 },
   { id = "deaths10", cat = "hunt", name = "Getting Back Up", desc = "Die to enemy players 10 times.", stat = "pvpDeaths", goal = 10 },
@@ -220,7 +220,7 @@ local LIST = {
   { id = "perfect6", cat = "raid", name = "Rock Solid", desc = "Perfect attendance for 8 months.", stat = "perfect", goal = 8, title = "the Unfailing" },
   { id = "perfect12", cat = "raid", name = "A Year Without Fail", desc = "Perfect attendance for 12 months.", stat = "perfect", goal = 12 },
   { id = "perfect18", cat = "raid", name = "Clockwork", desc = "Perfect attendance for 18 months.", stat = "perfect", goal = 18 },
-  { id = "perfect24", cat = "raid", name = "Two Perfect Years", desc = "Perfect attendance for 24 months.", stat = "perfect", goal = 24 },
+  { id = "perfect24", cat = "raid", name = "Two Perfect Years", desc = "Perfect attendance for 24 months.", stat = "perfect", goal = 24, title = "the Unmissable" },
   { id = "signups1", cat = "raid", name = "Count Me In", desc = "Accept a raid sign-up.", stat = "signups", goal = 1, title = "Says Yes to Everything" },
   { id = "signups5", cat = "raid", name = "Signed and Sealed", desc = "Accept 5 raid sign-ups.", stat = "signups", goal = 5 },
   { id = "signup10", cat = "raid", name = "Ready and Willing", desc = "Accept 15 raid sign-ups.", stat = "signups", goal = 15 },
@@ -228,20 +228,20 @@ local LIST = {
   { id = "signup50", cat = "raid", name = "Raid Regular", desc = "Accept 75 raid sign-ups.", stat = "signups", goal = 75 },
   { id = "signups100", cat = "raid", name = "Always Signed Up", desc = "Accept 100 raid sign-ups.", stat = "signups", goal = 100 },
   { id = "signups150", cat = "raid", name = "First on the List", desc = "Accept 150 raid sign-ups.", stat = "signups", goal = 150 },
-  { id = "signups250", cat = "raid", name = "Never Says No", desc = "Accept 250 raid sign-ups.", stat = "signups", goal = 250 },
+  { id = "signups250", cat = "raid", name = "Never Says No", desc = "Accept 250 raid sign-ups.", stat = "signups", goal = 250, title = "the Dependable" },
   { id = "standby1", cat = "raid", name = "On the Bench", desc = "Be on standby for a raid night.", stat = "standby", goal = 1, title = "Warms the Bench" },
   { id = "standby3", cat = "raid", name = "Warm Bench", desc = "Be on standby for 3 raid nights.", stat = "standby", goal = 3 },
   { id = "standby5", cat = "raid", name = "Team Player", desc = "Be on standby for 8 raid nights.", stat = "standby", goal = 8, title = "the Selfless" },
   { id = "standby15", cat = "raid", name = "Patient One", desc = "Be on standby for 15 raid nights.", stat = "standby", goal = 15 },
   { id = "standby25", cat = "raid", name = "Always Ready", desc = "Be on standby for 25 raid nights.", stat = "standby", goal = 25 },
-  { id = "standby50", cat = "raid", name = "Unsung Hero", desc = "Be on standby for 50 raid nights.", stat = "standby", goal = 50 },
+  { id = "standby50", cat = "raid", name = "Unsung Hero", desc = "Be on standby for 50 raid nights.", stat = "standby", goal = 50, title = "the Patient" },
   { id = "lead1", cat = "raid", name = "Raid Leader", desc = "Start a raid night.", stat = "raidsLed", goal = 1 },
   { id = "led5", cat = "raid", name = "Calling the Shots", desc = "Start 5 raid nights.", stat = "raidsLed", goal = 5 },
   { id = "lead10", cat = "raid", name = "Commander", desc = "Start 15 raid nights.", stat = "raidsLed", goal = 15, title = "the Shotcaller" },
   { id = "led30", cat = "raid", name = "Raid Captain", desc = "Start 30 raid nights.", stat = "raidsLed", goal = 30 },
   { id = "led50", cat = "raid", name = "Warchief of Raids", desc = "Start 50 raid nights.", stat = "raidsLed", goal = 50 },
   { id = "led100", cat = "raid", name = "Hundred Pulls", desc = "Start 100 raid nights.", stat = "raidsLed", goal = 100 },
-  { id = "led200", cat = "raid", name = "The General", desc = "Start 200 raid nights.", stat = "raidsLed", goal = 200 },
+  { id = "led200", cat = "raid", name = "The General", desc = "Start 200 raid nights.", stat = "raidsLed", goal = 200, title = "the General" },
   -- Raids: bosses
   { id = "boss1", cat = "raid", name = "Boss Down", desc = "Be there when the guild kills a raid boss.", stat = "bosses", goal = 1 },
   { id = "bosses5", cat = "raid", name = "Boss Basher", desc = "Be there for 5 guild boss kills.", stat = "bosses", goal = 5 },
@@ -258,7 +258,7 @@ local LIST = {
   { id = "bosses1000", cat = "raid", name = "Thousand Bosses", desc = "Be there for 1,000 guild boss kills.", stat = "bosses", goal = 1000 },
   { id = "bosses1500", cat = "raid", name = "Raid Immortal", desc = "Be there for 1,500 guild boss kills.", stat = "bosses", goal = 1500, title = "the Titan" },
   { id = "bigNight", cat = "raid", name = "Big Night", desc = "Be there for 5 boss kills in one day.", stat = "bigNight", goal = 1 },
-  { id = "bigNight10", cat = "raid", name = "Clean Sweep", desc = "Be there for 10 boss kills in one day.", stat = "bigNight10", goal = 1 },
+  { id = "bigNight10", cat = "raid", name = "Clean Sweep", desc = "Be there for 10 boss kills in one day.", stat = "bigNight10", goal = 1, title = "the Sweeper" },
   { id = "pioneer", cat = "raid", name = "Pioneer", desc = "Be there for the guild's first kill of a boss.", stat = "bossFirsts", goal = 1, title = "the Pioneer" },
   { id = "firsts3", cat = "raid", name = "Breaking Ground", desc = "Be there for the guild's first kill of 3 bosses.", stat = "bossFirsts", goal = 3 },
   { id = "pioneer5", cat = "raid", name = "Trailblazer", desc = "Be there for the guild's first kill of 8 bosses.", stat = "bossFirsts", goal = 8, title = "the Trailblazer" },
@@ -266,12 +266,12 @@ local LIST = {
   { id = "firsts20", cat = "raid", name = "Path Maker", desc = "Be there for the guild's first kill of 20 bosses.", stat = "bossFirsts", goal = 20 },
   { id = "pioneer20", cat = "raid", name = "Vanguard", desc = "Be there for the guild's first kill of 30 bosses.", stat = "bossFirsts", goal = 30, title = "the Vanguard" },
   { id = "firsts40", cat = "raid", name = "Frontier", desc = "Be there for the guild's first kill of 40 bosses.", stat = "bossFirsts", goal = 40 },
-  { id = "firsts50", cat = "raid", name = "First Everywhere", desc = "Be there for the guild's first kill of 50 bosses.", stat = "bossFirsts", goal = 50 },
+  { id = "firsts50", cat = "raid", name = "First Everywhere", desc = "Be there for the guild's first kill of 50 bosses.", stat = "bossFirsts", goal = 50, title = "the First In" },
   { id = "clear", cat = "raid", name = "Full Clear", desc = "Kill every boss of a raid within one week.", stat = "fullClear", goal = 1, title = "the Unyielding" },
   { id = "clears2", cat = "raid", name = "Double Clear", desc = "Full clears of 2 different raids.", stat = "fullClear", goal = 2 },
   { id = "clear3", cat = "raid", name = "Raid Conqueror", desc = "Full clears of 4 different raids.", stat = "fullClear", goal = 4 },
   { id = "clear5", cat = "raid", name = "World Conqueror", desc = "Full clears of 6 different raids.", stat = "fullClear", goal = 6, title = "the Worldbreaker" },
-  { id = "clears8", cat = "raid", name = "Master of Every Raid", desc = "Full clears of 8 different raids.", stat = "fullClear", goal = 8 },
+  { id = "clears8", cat = "raid", name = "Master of Every Raid", desc = "Full clears of 8 different raids.", stat = "fullClear", goal = 8, title = "the Raidmaster" },
   -- Loot
   { id = "loot1", cat = "loot", name = "Lucky", desc = "Win an item at a loot auction or roll.", stat = "loot", goal = 1 },
   { id = "loot5", cat = "loot", name = "Shiny Things", desc = "Win 5 items.", stat = "loot", goal = 5 },
@@ -286,7 +286,7 @@ local LIST = {
   { id = "loot300", cat = "loot", name = "Treasure Room", desc = "Win 300 items.", stat = "loot", goal = 300 },
   { id = "loot400", cat = "loot", name = "Vault of Wonders", desc = "Win 400 items.", stat = "loot", goal = 400 },
   { id = "loot500", cat = "loot", name = "All That Glitters", desc = "Win 500 items.", stat = "loot", goal = 500, title = "the Gilded" },
-  { id = "lootNight", cat = "loot", name = "Jackpot", desc = "Win 5 items in one day of raiding.", stat = "lootNight", goal = 1 },
+  { id = "lootNight", cat = "loot", name = "Jackpot", desc = "Win 5 items in one day of raiding.", stat = "lootNight", goal = 1, title = "the Jackpot" },
   { id = "roll", cat = "loot", name = "Lucky Roll", desc = "Win an item in a free roll.", stat = "rolls", goal = 1, title = "Rolled Better Than You" },
   { id = "rolls3", cat = "loot", name = "Rolling Along", desc = "Win 3 items in free rolls.", stat = "rolls", goal = 3 },
   { id = "roll5", cat = "loot", name = "Dice Roller", desc = "Win 8 items in free rolls.", stat = "rolls", goal = 8 },
@@ -294,14 +294,14 @@ local LIST = {
   { id = "rolls25", cat = "loot", name = "Hot Hand", desc = "Win 25 items in free rolls.", stat = "rolls", goal = 25 },
   { id = "rolls40", cat = "loot", name = "Loaded Dice", desc = "Win 40 items in free rolls.", stat = "rolls", goal = 40 },
   { id = "rolls60", cat = "loot", name = "Natural Hundred", desc = "Win 60 items in free rolls.", stat = "rolls", goal = 60 },
-  { id = "rolls100", cat = "loot", name = "Fortune Favors", desc = "Win 100 items in free rolls.", stat = "rolls", goal = 100 },
+  { id = "rolls100", cat = "loot", name = "Fortune Favors", desc = "Win 100 items in free rolls.", stat = "rolls", goal = 100, title = "Fortune's Favorite" },
   { id = "council1", cat = "loot", name = "Council's Choice", desc = "Win an item from the loot council.", stat = "council", goal = 1 },
   { id = "council5", cat = "loot", name = "Council Approved", desc = "Win 5 items from the loot council.", stat = "council", goal = 5 },
   { id = "council10", cat = "loot", name = "Council Favorite", desc = "Win 15 items from the loot council.", stat = "council", goal = 15 },
   { id = "council25", cat = "loot", name = "Council Darling", desc = "Win 25 items from the loot council.", stat = "council", goal = 25 },
   { id = "council50", cat = "loot", name = "Seat at the Table", desc = "Win 50 items from the loot council.", stat = "council", goal = 50 },
   { id = "spender", cat = "loot", name = "Big Spender", desc = "Spend 100 DKP or more on one item.", stat = "bigBuy", goal = 1, title = "the Big Spender" },
-  { id = "spend200", cat = "loot", name = "High Roller", desc = "Spend 200 DKP or more on one item.", stat = "bigBuy200", goal = 1 },
+  { id = "spend200", cat = "loot", name = "High Roller", desc = "Spend 200 DKP or more on one item.", stat = "bigBuy200", goal = 1, title = "the High Roller" },
   { id = "spend500", cat = "loot", name = "All In", desc = "Spend 500 DKP or more on one item.", stat = "bigBuy500", goal = 1, title = "the Extravagant" },
   { id = "spent1000", cat = "loot", name = "Investor", desc = "Spend 1,000 DKP on items in all.", stat = "spent1000", goal = 1, title = "Broke Again" },
   { id = "dkp500", cat = "loot", name = "Saver", desc = "Have 500 DKP.", stat = "dkp500", goal = 1 },
@@ -311,11 +311,11 @@ local LIST = {
   { id = "wish5", cat = "loot", name = "Fortunate", desc = "Win 8 items that were on your wishlist.", stat = "wish", goal = 8, title = "the Blessed" },
   { id = "wish10", cat = "loot", name = "Dreams Come True", desc = "Win 15 items that were on your wishlist.", stat = "wish", goal = 15 },
   { id = "wish25", cat = "loot", name = "Wish Upon a Star", desc = "Win 25 items that were on your wishlist.", stat = "wish", goal = 25 },
-  { id = "wish40", cat = "loot", name = "Everything I Wanted", desc = "Win 40 items that were on your wishlist.", stat = "wish", goal = 40 },
+  { id = "wish40", cat = "loot", name = "Everything I Wanted", desc = "Win 40 items that were on your wishlist.", stat = "wish", goal = 40, title = "Wish Granted" },
   -- Social: events, profiles, crafting and the guild
   { id = "help10", cat = "social", name = "Help Arrived", desc = "Answer 10 calls for help and get there.", stat = "helpAnswered", goal = 10 },
-  { id = "helpweek", cat = "social", name = "Peacekeeper", desc = "Answer 5 calls for help in one week.", stat = "helpWeek", goal = 1 },
-  { id = "thanked10", cat = "social", name = "Thanked", desc = "Be thanked by guildmates 10 times.", stat = "thanked", goal = 10 },
+  { id = "helpweek", cat = "social", name = "Peacekeeper", desc = "Answer 5 calls for help in one week.", stat = "helpWeek", goal = 1, title = "the Peacekeeper" },
+  { id = "thanked10", cat = "social", name = "Thanked", desc = "Be thanked by guildmates 10 times.", stat = "thanked", goal = 10, title = "Everyone's Favorite" },
   { id = "mentor1", cat = "social", name = "Welcome Wagon", desc = "Be a new member's buddy for their first two weeks.", stat = "mentored", goal = 1 },
   { id = "mentor3", cat = "social", name = "Mentor", desc = "Be the buddy of 3 new members.", stat = "mentored", goal = 3, title = "the Mentor" },
   { id = "mentor8", cat = "social", name = "Guild Elder", desc = "Be the buddy of 8 new members.", stat = "mentored", goal = 8, title = "the Elder" },
@@ -338,11 +338,11 @@ local LIST = {
   { id = "plan10", cat = "social", name = "Event Master", desc = "Plan 15 guild events.", stat = "planned", goal = 15, title = "the Host" },
   { id = "planned25", cat = "social", name = "Master of Ceremonies", desc = "Plan 25 guild events.", stat = "planned", goal = 25 },
   { id = "planned50", cat = "social", name = "Calendar Keeper", desc = "Plan 50 guild events.", stat = "planned", goal = 50 },
-  { id = "planned100", cat = "social", name = "Hundred Gatherings", desc = "Plan 100 guild events.", stat = "planned", goal = 100 },
+  { id = "planned100", cat = "social", name = "Hundred Gatherings", desc = "Plan 100 guild events.", stat = "planned", goal = 100, title = "the Banquet Lord" },
   { id = "profile", cat = "social", name = "Open Book", desc = "Share your profile.", stat = "profile", goal = 1 },
   { id = "titled", cat = "social", name = "Show Off", desc = "Show a title by your name.", stat = "titled", goal = 1 },
   { id = "alt1", cat = "social", name = "Second Character", desc = "Link an alt to your main.", stat = "alt1", goal = 1 },
-  { id = "alts", cat = "social", name = "Altoholic", desc = "Link 3 alts to your main.", stat = "alts", goal = 1 },
+  { id = "alts", cat = "social", name = "Altoholic", desc = "Link 3 alts to your main.", stat = "alts", goal = 1, title = "the Altoholic" },
   { id = "level10", cat = "social", name = "Getting Started", desc = "Reach level 10.", stat = "level10", goal = 1 },
   { id = "level20", cat = "social", name = "Adventurer", desc = "Reach level 20.", stat = "level20", goal = 1 },
   { id = "level30", cat = "social", name = "Seasoned", desc = "Reach level 30.", stat = "level30", goal = 1 },
@@ -358,12 +358,12 @@ local LIST = {
   { id = "recipes200x", cat = "social", name = "Library of Crafts", desc = "Know 200 recipes between your professions.", stat = "recipes", goal = 200 },
   { id = "recipes250", cat = "social", name = "Walking Encyclopedia", desc = "Know 250 recipes between your professions.", stat = "recipes", goal = 250 },
   { id = "recipes200", cat = "social", name = "Grand Master Crafter", desc = "Know 300 recipes between your professions.", stat = "recipes", goal = 300, title = "the Grandmaster" },
-  { id = "recipes350", cat = "social", name = "Master of All Crafts", desc = "Know 350 recipes between your professions.", stat = "recipes", goal = 350 },
+  { id = "recipes350", cat = "social", name = "Master of All Crafts", desc = "Know 350 recipes between your professions.", stat = "recipes", goal = 350, title = "the Polymath" },
   { id = "recruit1", cat = "social", name = "Recruiter", desc = "Add a recruit who goes on to join the guild.", stat = "recruits", goal = 1 },
   { id = "recruits3", cat = "social", name = "Word of Mouth", desc = "Add 3 recruits who go on to join the guild.", stat = "recruits", goal = 3 },
   { id = "recruit5", cat = "social", name = "Talent Scout", desc = "Add 8 recruits who go on to join the guild.", stat = "recruits", goal = 8, title = "the Recruiter" },
   { id = "recruits15", cat = "social", name = "Growing the Ranks", desc = "Add 15 recruits who go on to join the guild.", stat = "recruits", goal = 15 },
-  { id = "recruits25", cat = "social", name = "Guild Builder", desc = "Add 25 recruits who go on to join the guild.", stat = "recruits", goal = 25 },
+  { id = "recruits25", cat = "social", name = "Guild Builder", desc = "Add 25 recruits who go on to join the guild.", stat = "recruits", goal = 25, title = "the Builder" },
   -- Secret: hidden from everyone until it's earned.
   { id = "blades", cat = "social", name = "The Blades", desc = "A secret achievement, earned by logging in as Sathryus Wraithblade.", stat = "blades", goal = 1, secret = true, title = "the Blades" },
   { id = "decorated", cat = "social", name = "Decorated", desc = "Earn 15 other achievements.", stat = "others", goal = 15, title = "the Decorated" },
@@ -374,6 +374,65 @@ local LIST = {
   { id = "meta200", cat = "social", name = "Living Myth", desc = "Earn 200 other achievements.", stat = "others", goal = 200 },
   { id = "meta250", cat = "social", name = "Hall of Fame", desc = "Earn 250 other achievements.", stat = "others", goal = 250 },
   { id = "meta300", cat = "social", name = "Beyond Legend", desc = "Earn 300 other achievements.", stat = "others", goal = 300, title = "the Exalted" },
+  -- 6.0: contests
+  { id = "derby1", cat = "social", name = "Reel Talent", desc = "Win a fishing derby.", stat = "derbyWin", goal = 1 },
+  { id = "derby5", cat = "social", name = "Angler", desc = "Win 5 fishing derbies.", stat = "derbyWin", goal = 5, title = "the Angler" },
+  { id = "derby50fish", cat = "social", name = "Catch of the Day", desc = "Catch 50 fish in one fishing derby.", stat = "derby50", goal = 1 },
+  { id = "killcontest1", cat = "pvp", name = "Contest Crusher", desc = "Win a most-kills contest.", stat = "killContestWin", goal = 1 },
+  { id = "killcontest5", cat = "pvp", name = "Tournament Victor", desc = "Win 5 most-kills contests.", stat = "killContestWin", goal = 5, title = "the Tournament Victor" },
+  { id = "contests10", cat = "social", name = "Gamesmaster", desc = "Start 10 guild contests.", stat = "contestsStarted", goal = 10, title = "the Gamesmaster" },
+  -- 6.0: battlegrounds
+  { id = "bg100", cat = "pvp", name = "Seasoned Soldier", desc = "Play 100 battlegrounds.", stat = "bgGames", goal = 100 },
+  { id = "bgmaps", cat = "pvp", name = "Map Master", desc = "Win on 3 different battleground maps.", stat = "bgMaps", goal = 3, title = "the Strategist" },
+  { id = "bgkb10", cat = "pvp", name = "One-Man Army", desc = "10 killing blows in one battleground.", stat = "bgKb10", goal = 1 },
+  { id = "bgclean25", cat = "pvp", name = "Untouched", desc = "Win 25 battlegrounds without dying.", stat = "bgClean", goal = 25, title = "the Untouched" },
+  { id = "bgheal", cat = "pvp", name = "Field Medic", desc = "Heal 100,000 in one battleground.", stat = "bgHeal", goal = 1, title = "the Field Medic" },
+  -- 6.0: world PvP
+  { id = "laststand", cat = "pvp", name = "Last Stand", desc = "A killing blow with less than 10% health left.", stat = "lastStand", goal = 1, title = "the Last Stand" },
+  { id = "payback60", cat = "hunt", name = "Quick Payback", desc = "Kill the enemy who killed you, within a minute.", stat = "payback60", goal = 1, title = "Quick to Anger" },
+  { id = "killdays7", cat = "pvp", name = "Overtime", desc = "Killing blows on 7 days in a row.", stat = "killDays7", goal = 1, title = "the Relentless Blade" },
+  { id = "assistday25", cat = "pvp", name = "Cleaner", desc = "Help guildmates with 25 kills in one day.", stat = "assistDay25", goal = 1, title = "the Cleaner" },
+  { id = "zone100", cat = "pvp", name = "Home Turf", desc = "100 killing blows in one zone.", stat = "zone100", goal = 1, title = "the Local Legend" },
+  { id = "underdog50", cat = "pvp", name = "Underdog", desc = "50 killing blows on enemies 5 or more levels above you.", stat = "underdog", goal = 50, title = "the Underdog" },
+  { id = "cleanhands", cat = "pvp", name = "Clean Hands", desc = "50 killing blows on days you didn't die to an enemy player.", stat = "cleanKills", goal = 50 },
+  { id = "wrongturn", cat = "hunt", name = "Wrong Turn", desc = "Die to the same enemy player 5 times in one day.", stat = "sameKiller5", goal = 1, title = "the Lost" },
+  -- 6.0: raids
+  { id = "firstpull25", cat = "raid", name = "First Pull", desc = "Be there for 25 bosses killed on the night's first try.", stat = "firstPull", goal = 25, title = "the Prepared" },
+  { id = "nevergaveup", cat = "raid", name = "Never Gave Up", desc = "Be there when a boss dies after 10 wipes on it that night.", stat = "neverGaveUp", goal = 1, title = "the Persistent" },
+  { id = "ironstomach", cat = "raid", name = "Iron Stomach", desc = "Be there on a raid night with 25 wipes.", stat = "ironStomach", goal = 1, title = "the Stubborn" },
+  { id = "marathon", cat = "raid", name = "Marathon", desc = "Be there on a raid night of 4 hours or more.", stat = "marathon", goal = 1, title = "the Enduring" },
+  { id = "nightshift25", cat = "raid", name = "Night Shift", desc = "Be there for 25 raid nights that end after midnight.", stat = "nightShift", goal = 25, title = "the Night Shift" },
+  { id = "ontime50", cat = "raid", name = "Always Early", desc = "On time for 50 raid nights.", stat = "onTime", goal = 50, title = "the Punctual" },
+  { id = "late10", cat = "raid", name = "Fashionably Late", desc = "Join 10 raid nights late.", stat = "late", goal = 10, title = "Fashionably Late" },
+  { id = "laterun5", cat = "raid", name = "Five More Minutes", desc = "Late to 5 raid nights in a row.", stat = "lateRun5", goal = 1, title = "Five More Minutes" },
+  { id = "keptword", cat = "raid", name = "Your Word Is Good", desc = "Come to 8 raids in a row that you said yes to.", stat = "keptWord", goal = 1, title = "the Reliable" },
+  { id = "quickanswer50", cat = "raid", name = "Quick Answer", desc = "Answer 50 raids within an hour of them being posted.", stat = "quickAnswer", goal = 50 },
+  { id = "openingnight", cat = "raid", name = "Opening Night", desc = "Be there the first time the guild raids somewhere new.", stat = "openingNight", goal = 1, title = "the Opener" },
+  { id = "threeyears", cat = "raid", name = "Three Winters", desc = "Raid with the guild in 3 different years.", stat = "raidYears", goal = 3, title = "the Old Guard" },
+  { id = "benchtoboss", cat = "raid", name = "Bench to Boss", desc = "Come off standby and be there for a boss kill the same night.", stat = "benchToBoss", goal = 1, title = "the Substitute" },
+  { id = "tworoles", cat = "raid", name = "Two Roles", desc = "Sign up as two different roles, 10 times each.", stat = "twoRoles", goal = 1, title = "the Flexible" },
+  { id = "tactics10", cat = "raid", name = "Tactician", desc = "Write tactic cards for 10 bosses.", stat = "tactics", goal = 10, title = "the Tactician" },
+  -- 6.0: loot
+  { id = "bargain10", cat = "loot", name = "Bargain Hunter", desc = "Win 10 auctions for less than the item usually goes for.", stat = "bargain", goal = 10, title = "the Bargain Hunter" },
+  { id = "patience", cat = "loot", name = "Patience Pays", desc = "Win an item that was on your wishlist for 60 days or more.", stat = "patience", goal = 1, title = "the Patient Collector" },
+  { id = "passed25", cat = "loot", name = "Pass It On", desc = "Pass on 25 items in free rolls.", stat = "passed", goal = 25, title = "the Gracious" },
+  { id = "dkp10k", cat = "loot", name = "Ten Thousand", desc = "Earn 10,000 DKP over all time.", stat = "dkp10k", goal = 1, title = "the Ten Thousand" },
+  { id = "allin", cat = "loot", name = "Clean Slate", desc = "Spend all your DKP on one item.", stat = "allIn", goal = 1, title = "All or Nothing" },
+  -- 6.0: the guild
+  { id = "generous10", cat = "social", name = "Generous", desc = "Offer materials to 10 guildmates' requests.", stat = "generous", goal = 10, title = "the Generous" },
+  { id = "delver10", cat = "social", name = "Delver", desc = "Post 10 dungeon groups.", stat = "groupsPosted", goal = 10, title = "the Delver" },
+  { id = "rules", cat = "social", name = "Rule Keeper", desc = "Accept the guild rules.", stat = "rules", goal = 1 },
+  { id = "welcomehome", cat = "social", name = "Welcome Home", desc = "Your buddy's new member accepts the rules in their first week.", stat = "welcomeHome", goal = 1 },
+  { id = "year1", cat = "social", name = "Anniversary", desc = "A year in the guild (since Warcrest first saw you there).", stat = "year1", goal = 1, title = "the Loyal" },
+  { id = "year5", cat = "social", name = "Five Years", desc = "Five years in the guild (since Warcrest first saw you there).", stat = "year5", goal = 1, title = "the Founder's Friend" },
+  { id = "greeted25", cat = "social", name = "First to Say Hi", desc = "Be the first to say hi in guild chat to 25 new members.", stat = "greeted", goal = 25, title = "the Greeter" },
+  { id = "fullhouse", cat = "social", name = "Full House", desc = "Be online with 40 or more guildmates at once.", stat = "fullHouse", goal = 1 },
+  { id = "holidays5", cat = "social", name = "Holiday Spirit", desc = "Go to guild events on 5 different holidays.", stat = "holidays", goal = 5, title = "the Festive" },
+  { id = "words10", cat = "social", name = "Wordsmith", desc = "Write 10 tactic cards, guild quotes or polls.", stat = "words", goal = 10, title = "the Scribe" },
+  { id = "login100", cat = "social", name = "Still Here", desc = "Log in on 100 different days.", stat = "loginDays", goal = 100, title = "the Regular" },
+  -- 6.0: titles
+  { id = "titles10", cat = "social", name = "Many Names", desc = "Earn 10 titles.", stat = "titles", goal = 10, title = "the Many-Named" },
+  { id = "titles25", cat = "social", name = "Title Hoarder", desc = "Earn 25 titles.", stat = "titles", goal = 25, title = "the Legendary" },
 }
 ns.ACHIEVEMENTS = LIST
 -- How many there are to earn, as shown to players (secret ones don't count until earned).
@@ -807,7 +866,8 @@ local function statTimes(name, stat)
     if m and m.level >= MAX_LEVEL then return { 0 } end -- 0: earned, when unknown
     return {}
   end
-  return {}
+  -- The 6.0 achievements are counted in Guild/Achievements60.lua.
+  return ns.ExtraStatTimes and ns.ExtraStatTimes(name, stat) or {}
 end
 
 -- One member's stat as a sorted list of times (Guild/Rep.lua counts from these).
@@ -932,7 +992,7 @@ local function compute(name)
   local count = 0
   local byStat = {} -- each stat once: many achievements are tiers of the same one
   for _, a in ipairs(LIST) do
-    if a.stat ~= "others" then
+    if a.stat ~= "others" and a.stat ~= "titles" then
       local times = byStat[a.stat]
       if not times then times = statTimes(name, a.stat); byStat[a.stat] = times end
       local got = times[a.goal] or saved(a.id)
@@ -945,12 +1005,16 @@ local function compute(name)
     end
   end
   -- Decorated and Guild Hero: earned once enough of the others are.
-  local times = {}
+  local times, titleTimes = {}, {}
   for _, a in ipairs(LIST) do
-    local e = a.stat ~= "others" and rawget(out, a.id)
-    if e and e.t then times[#times + 1] = e.t end
+    local e = a.stat ~= "others" and a.stat ~= "titles" and rawget(out, a.id)
+    if e and e.t then
+      times[#times + 1] = e.t
+      if a.title then titleTimes[#titleTimes + 1] = e.t end
+    end
   end
   table.sort(times)
+  table.sort(titleTimes)
   for _, a in ipairs(LIST) do
     if a.stat == "others" then
       if count >= a.goal then
@@ -958,6 +1022,10 @@ local function compute(name)
       else
         set(a.id, nil, count)
       end
+    elseif a.stat == "titles" then
+      -- Many Names and Title Hoarder: earned once enough titles are.
+      local got = titleTimes[a.goal] or saved(a.id)
+      if got then set(a.id, got, a.goal) else set(a.id, nil, #titleTimes) end
     end
   end
   -- Remember what's earned, so it stays even if history goes.

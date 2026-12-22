@@ -1,6 +1,6 @@
 # Achievements and Titles
 
-The **Achievements** tab shows what you've earned and what you're working towards. Achievements are worked out from the guild's shared history (kills, deaths, raid nights and loot), so every guildmate sees the same ones, and nothing extra needs setting up.
+**My Character > Achievements** shows what you've earned and what you're working towards. Achievements are worked out from the guild's shared history (kills, deaths, raid nights and loot), so every guildmate sees the same ones, and nothing extra needs setting up.
 
 ## Seeing them
 
@@ -11,9 +11,9 @@ The **Achievements** tab shows what you've earned and what you're working toward
 
 ## The list
 
-There are 315 achievements in all, and 78 come with a title.
+There are 376 achievements in all, and 163 come with a title.
 
-### PvP (100)
+### PvP (116)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ There are 315 achievements in all, and 78 come with a title.
 | Quad Kill | Four killing blows within 30 seconds | the Whirlwind |
 | Busy Day | 10 killing blows in one day |  |
 | Day of Reckoning | 20 killing blows in one day | the Reckoner |
-| Night Owl | A killing blow between midnight and 5 in the morning |  |
+| Night Owl | A killing blow between midnight and 5 in the morning | Should Be Asleep |
 | Moonlit Hunt | 5 killing blows between midnight and 5 in the morning |  |
 | Creature of the Night | 15 killing blows between midnight and 5 in the morning |  |
 | Insomniac | 30 killing blows between midnight and 5 in the morning |  |
@@ -71,20 +71,20 @@ There are 315 achievements in all, and 78 come with a title.
 | Dark Hours | 150 killing blows between midnight and 5 in the morning |  |
 | Night's Children | 250 killing blows between midnight and 5 in the morning |  |
 | Eternal Night | 500 killing blows between midnight and 5 in the morning | the Midnight Blade |
-| Early Bird | A killing blow between 5 and 8 in the morning |  |
+| Early Bird | A killing blow between 5 and 8 in the morning | Up Before the Roosters |
 | Saturday Skirmish | 10 killing blows on Saturdays and Sundays |  |
 | Weekend Warrior | 40 killing blows on Saturdays and Sundays |  |
 | Weekend Raider | 100 killing blows on Saturdays and Sundays |  |
 | No Days Off | 250 killing blows on Saturdays and Sundays |  |
 | Sunday Slaughter | 500 killing blows on Saturdays and Sundays |  |
-| Weekend Legend | 1,000 killing blows on Saturdays and Sundays |  |
+| Weekend Legend | 1,000 killing blows on Saturdays and Sundays | Touches No Grass |
 | Day Tripper | Killing blows in 3 different zones |  |
 | Wanderer | Killing blows in 8 different zones |  |
 | Globetrotter | Killing blows in 15 different zones |  |
 | World Warrior | Killing blows in 25 different zones |  |
 | No Safe Place | Killing blows in 35 different zones | the Roamer |
 | Far and Wide | Killing blows in 40 different zones |  |
-| Nowhere to Hide | Killing blows in 45 different zones |  |
+| Nowhere to Hide | Killing blows in 45 different zones | Seen It All |
 | Familiar Faces | Killing blows on 5 different enemy players |  |
 | Making Enemies | Killing blows on 15 different enemy players |  |
 | Hit List | Killing blows on 30 different enemy players |  |
@@ -101,7 +101,7 @@ There are 315 achievements in all, and 78 come with a title.
 | Kingslayer | 15 killing blows on enemies whose level shows as ?? | the Kingslayer |
 | David and Goliath | 25 killing blows on enemies whose level shows as ?? |  |
 | Topple the Mighty | 50 killing blows on enemies whose level shows as ?? |  |
-| Fear No Level | 100 killing blows on enemies whose level shows as ?? |  |
+| Fear No Level | 100 killing blows on enemies whose level shows as ?? | the Giant-Slayer |
 | Rivalry Begins | A killing blow on a player of a rival guild |  |
 | Score to Settle | 5 killing blows on players of rival guilds |  |
 | Bad Blood | 15 killing blows on players of rival guilds |  |
@@ -116,9 +116,25 @@ There are 315 achievements in all, and 78 come with a title.
 | Guild Breaker | Killing blows on players of 25 different enemy guilds |  |
 | Banner Collector | Killing blows on players of 40 different enemy guilds |  |
 | Enemy of Many | Killing blows on players of 60 different enemy guilds |  |
-| Every Banner Falls | Killing blows on players of 100 different enemy guilds |  |
+| Every Banner Falls | Killing blows on players of 100 different enemy guilds | the Bannerbreaker |
+| Victory! | Win a battleground |  |
+| Flag Runner | Win 10 battlegrounds |  |
+| Battle-Hardened | Win 50 battlegrounds | the Battle-Hardened |
+| Contest Crusher | Win a most-kills contest |  |
+| Tournament Victor | Win 5 most-kills contests | the Tournament Victor |
+| Seasoned Soldier | Play 100 battlegrounds |  |
+| Map Master | Win on 3 different battleground maps | the Strategist |
+| One-Man Army | 10 killing blows in one battleground |  |
+| Untouched | Win 25 battlegrounds without dying | the Untouched |
+| Field Medic | Heal 100,000 in one battleground | the Field Medic |
+| Last Stand | A killing blow with less than 10% health left | the Last Stand |
+| Overtime | Killing blows on 7 days in a row | the Relentless Blade |
+| Cleaner | Help guildmates with 25 kills in one day | the Cleaner |
+| Home Turf | 100 killing blows in one zone | the Local Legend |
+| Underdog | 50 killing blows on enemies 5 or more levels above you | the Underdog |
+| Clean Hands | 50 killing blows on days you didn't die to an enemy player |  |
 
-### Hunts (56)
+### Hunts (58)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
@@ -132,13 +148,13 @@ There are 315 achievements in all, and 78 come with a title.
 | Vengeance Is Ours | 150 revenge kills |  |
 | Hand of Justice | 250 revenge kills |  |
 | Nothing Forgotten | 500 revenge kills | the Retributor |
-| Personal Vendetta | Kill an enemy within 30 minutes of them killing you |  |
+| Personal Vendetta | Kill an enemy within 30 minutes of them killing you | Holds a Grudge |
 | Got Your Back | Avenge 3 different guildmates |  |
 | Guardian | Avenge 8 different guildmates |  |
 | Watchful Eye | Avenge 15 different guildmates |  |
 | Protector of the Guild | Avenge 30 different guildmates | the Guardian |
 | Shield of the Guild | Avenge 50 different guildmates |  |
-| No One Left Behind | Avenge 75 different guildmates |  |
+| No One Left Behind | Avenge 75 different guildmates | the Shield of the Fallen |
 | Bounty Hunter | Kill an enemy who killed guild members 3 times in 30 days | the Bounty Hunter |
 | On the Trail | 3 kills of wanted enemies |  |
 | Manhunter | 8 kills of wanted enemies | the Tracker |
@@ -146,40 +162,42 @@ There are 315 achievements in all, and 78 come with a title.
 | Hunter's Mark | 25 kills of wanted enemies |  |
 | Apex Predator | 40 kills of wanted enemies | the Apex Predator |
 | Nowhere to Run | 60 kills of wanted enemies |  |
-| Wanted: Dead | 100 kills of wanted enemies |  |
+| Wanted: Dead | 100 kills of wanted enemies | the Warden |
 | Collector | Claim a bounty an officer placed | the Collector |
 | Paid in Full | Claim 5 bounties |  |
 | Mercenary | Claim 15 bounties | the Mercenary |
 | Cash on Delivery | Claim 25 bounties |  |
 | Professional | Claim 40 bounties |  |
-| Bounty Baron | Claim 60 bounties |  |
+| Bounty Baron | Claim 60 bounties | the Bounty Baron |
 | Nemesis Slayer | Kill an enemy who has killed you 3 times | the Nemesis Bane |
 | Turning the Tables | Kill enemies who had killed you 3 times, 5 times over |  |
 | Tables Turned | Kill enemies who had killed you 3 times, 10 times over |  |
 | Nemesis Hunter | Kill enemies who had killed you 3 times, 25 times over |  |
 | No More Nemeses | Kill enemies who had killed you 3 times, 50 times over |  |
 | Grudge Match | Kill the same enemy player 5 times | the Relentless |
-| Obsessed | Kill the same enemy player 10 times |  |
+| Obsessed | Kill the same enemy player 10 times | Can't Let It Go |
 | Champion | Finish a month top of Top Head Hunters | the Crowned |
 | Back to Back | Finish 2 months top of Top Head Hunters |  |
 | Dynasty | Finish 4 months top of Top Head Hunters | the Undisputed |
 | Reign | Finish 8 months top of Top Head Hunters | the Sovereign |
 | Eternal | Finish 15 months top of Top Head Hunters | the Eternal |
-| Age of Champions | Finish 24 months top of Top Head Hunters |  |
+| Age of Champions | Finish 24 months top of Top Head Hunters | the Ageless |
 | Welcome to the War | Die to an enemy player |  |
 | Getting Back Up | Die to enemy players 10 times |  |
 | Thick Skin | Die to enemy players 25 times |  |
 | Battle Scarred | Die to enemy players 75 times |  |
 | Punching Bag | Die to enemy players 150 times | the Undaunted |
-| Frequent Flyer | Die to enemy players 250 times |  |
-| Spirit Healer's Pal | Die to enemy players 500 times |  |
+| Frequent Flyer | Die to enemy players 250 times | Spirit Healer's Regular |
+| Spirit Healer's Pal | Die to enemy players 500 times | Knows the Corpse Run by Heart |
 | Never Stays Down | Die to enemy players 1,000 times | the Undying |
-| Marked | Be killed by the same enemy player 5 times |  |
-| Gravity Wins | Die from falling |  |
-| Sleeps with the Fishes | Drown |  |
-| Too Far Out | Die of fatigue in deep water |  |
+| Marked | Be killed by the same enemy player 5 times | the Chew Toy |
+| Gravity Wins | Die from falling | the Aerodynamic |
+| Sleeps with the Fishes | Drown | Forgot to Breathe |
+| Too Far Out | Die of fatigue in deep water | the Lost at Sea |
+| Quick Payback | Kill the enemy who killed you, within a minute | Quick to Anger |
+| Wrong Turn | Die to the same enemy player 5 times in one day | the Lost |
 
-### Raids (70)
+### Raids (85)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
@@ -202,28 +220,28 @@ There are 315 achievements in all, and 78 come with a title.
 | Rock Solid | Perfect attendance for 8 months | the Unfailing |
 | A Year Without Fail | Perfect attendance for 12 months |  |
 | Clockwork | Perfect attendance for 18 months |  |
-| Two Perfect Years | Perfect attendance for 24 months |  |
-| Count Me In | Accept a raid sign-up |  |
+| Two Perfect Years | Perfect attendance for 24 months | the Unmissable |
+| Count Me In | Accept a raid sign-up | Says Yes to Everything |
 | Signed and Sealed | Accept 5 raid sign-ups |  |
 | Ready and Willing | Accept 15 raid sign-ups |  |
 | Always There | Accept 40 raid sign-ups |  |
 | Raid Regular | Accept 75 raid sign-ups |  |
 | Always Signed Up | Accept 100 raid sign-ups |  |
 | First on the List | Accept 150 raid sign-ups |  |
-| Never Says No | Accept 250 raid sign-ups |  |
-| On the Bench | Be on standby for a raid night |  |
+| Never Says No | Accept 250 raid sign-ups | the Dependable |
+| On the Bench | Be on standby for a raid night | Warms the Bench |
 | Warm Bench | Be on standby for 3 raid nights |  |
 | Team Player | Be on standby for 8 raid nights | the Selfless |
 | Patient One | Be on standby for 15 raid nights |  |
 | Always Ready | Be on standby for 25 raid nights |  |
-| Unsung Hero | Be on standby for 50 raid nights |  |
+| Unsung Hero | Be on standby for 50 raid nights | the Patient |
 | Raid Leader | Start a raid night |  |
 | Calling the Shots | Start 5 raid nights |  |
 | Commander | Start 15 raid nights | the Shotcaller |
 | Raid Captain | Start 30 raid nights |  |
 | Warchief of Raids | Start 50 raid nights |  |
 | Hundred Pulls | Start 100 raid nights |  |
-| The General | Start 200 raid nights |  |
+| The General | Start 200 raid nights | the General |
 | Boss Down | Be there when the guild kills a raid boss |  |
 | Boss Basher | Be there for 5 guild boss kills |  |
 | Boss Hunter | Be there for 15 guild boss kills |  |
@@ -239,7 +257,7 @@ There are 315 achievements in all, and 78 come with a title.
 | Thousand Bosses | Be there for 1,000 guild boss kills |  |
 | Raid Immortal | Be there for 1,500 guild boss kills | the Titan |
 | Big Night | Be there for 5 boss kills in one day |  |
-| Clean Sweep | Be there for 10 boss kills in one day |  |
+| Clean Sweep | Be there for 10 boss kills in one day | the Sweeper |
 | Pioneer | Be there for the guild's first kill of a boss | the Pioneer |
 | Breaking Ground | Be there for the guild's first kill of 3 bosses |  |
 | Trailblazer | Be there for the guild's first kill of 8 bosses | the Trailblazer |
@@ -247,14 +265,29 @@ There are 315 achievements in all, and 78 come with a title.
 | Path Maker | Be there for the guild's first kill of 20 bosses |  |
 | Vanguard | Be there for the guild's first kill of 30 bosses | the Vanguard |
 | Frontier | Be there for the guild's first kill of 40 bosses |  |
-| First Everywhere | Be there for the guild's first kill of 50 bosses |  |
+| First Everywhere | Be there for the guild's first kill of 50 bosses | the First In |
 | Full Clear | Kill every boss of a raid within one week | the Unyielding |
 | Double Clear | Full clears of 2 different raids |  |
 | Raid Conqueror | Full clears of 4 different raids |  |
 | World Conqueror | Full clears of 6 different raids | the Worldbreaker |
-| Master of Every Raid | Full clears of 8 different raids |  |
+| Master of Every Raid | Full clears of 8 different raids | the Raidmaster |
+| First Pull | Be there for 25 bosses killed on the night's first try | the Prepared |
+| Never Gave Up | Be there when a boss dies after 10 wipes on it that night | the Persistent |
+| Iron Stomach | Be there on a raid night with 25 wipes | the Stubborn |
+| Marathon | Be there on a raid night of 4 hours or more | the Enduring |
+| Night Shift | Be there for 25 raid nights that end after midnight | the Night Shift |
+| Always Early | On time for 50 raid nights | the Punctual |
+| Fashionably Late | Join 10 raid nights late | Fashionably Late |
+| Five More Minutes | Late to 5 raid nights in a row | Five More Minutes |
+| Your Word Is Good | Come to 8 raids in a row that you said yes to | the Reliable |
+| Quick Answer | Answer 50 raids within an hour of them being posted |  |
+| Opening Night | Be there the first time the guild raids somewhere new | the Opener |
+| Three Winters | Raid with the guild in 3 different years | the Old Guard |
+| Bench to Boss | Come off standby and be there for a boss kill the same night | the Substitute |
+| Two Roles | Sign up as two different roles, 10 times each | the Flexible |
+| Tactician | Write tactic cards for 10 bosses | the Tactician |
 
-### Loot (39)
+### Loot (44)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
@@ -271,24 +304,24 @@ There are 315 achievements in all, and 78 come with a title.
 | Treasure Room | Win 300 items |  |
 | Vault of Wonders | Win 400 items |  |
 | All That Glitters | Win 500 items | the Gilded |
-| Jackpot | Win 5 items in one day of raiding |  |
-| Lucky Roll | Win an item in a free roll |  |
+| Jackpot | Win 5 items in one day of raiding | the Jackpot |
+| Lucky Roll | Win an item in a free roll | Rolled Better Than You |
 | Rolling Along | Win 3 items in free rolls |  |
 | Dice Roller | Win 8 items in free rolls |  |
 | Lady Luck | Win 15 items in free rolls | the Lucky |
 | Hot Hand | Win 25 items in free rolls |  |
 | Loaded Dice | Win 40 items in free rolls |  |
 | Natural Hundred | Win 60 items in free rolls |  |
-| Fortune Favors | Win 100 items in free rolls |  |
+| Fortune Favors | Win 100 items in free rolls | Fortune's Favorite |
 | Council's Choice | Win an item from the loot council |  |
 | Council Approved | Win 5 items from the loot council |  |
 | Council Favorite | Win 15 items from the loot council |  |
 | Council Darling | Win 25 items from the loot council |  |
 | Seat at the Table | Win 50 items from the loot council |  |
 | Big Spender | Spend 100 DKP or more on one item | the Big Spender |
-| High Roller | Spend 200 DKP or more on one item |  |
+| High Roller | Spend 200 DKP or more on one item | the High Roller |
 | All In | Spend 500 DKP or more on one item | the Extravagant |
-| Investor | Spend 1,000 DKP on items in all |  |
+| Investor | Spend 1,000 DKP on items in all | Broke Again |
 | Saver | Have 500 DKP |  |
 | Bank of the Guild | Have 1,000 DKP | the Wealthy |
 | Wish Granted | Win an item that was on your wishlist |  |
@@ -296,12 +329,23 @@ There are 315 achievements in all, and 78 come with a title.
 | Fortunate | Win 8 items that were on your wishlist | the Blessed |
 | Dreams Come True | Win 15 items that were on your wishlist |  |
 | Wish Upon a Star | Win 25 items that were on your wishlist |  |
-| Everything I Wanted | Win 40 items that were on your wishlist |  |
+| Everything I Wanted | Win 40 items that were on your wishlist | Wish Granted |
+| Bargain Hunter | Win 10 auctions for less than the item usually goes for | the Bargain Hunter |
+| Patience Pays | Win an item that was on your wishlist for 60 days or more | the Patient Collector |
+| Pass It On | Pass on 25 items in free rolls | the Gracious |
+| Ten Thousand | Earn 10,000 DKP over all time | the Ten Thousand |
+| Clean Slate | Spend all your DKP on one item | All or Nothing |
 
-### Social (50)
+### Social (73)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
+| Help Arrived | Answer 10 calls for help and get there |  |
+| Peacekeeper | Answer 5 calls for help in one week | the Peacekeeper |
+| Thanked | Be thanked by guildmates 10 times | Everyone's Favorite |
+| Welcome Wagon | Be a new member's buddy for their first two weeks |  |
+| Mentor | Be the buddy of 3 new members | the Mentor |
+| Guild Elder | Be the buddy of 8 new members | the Elder |
 | Joining In | Attend a guild event |  |
 | Showing Up | Attend 5 guild events |  |
 | Regular | Attend 15 guild events |  |
@@ -318,17 +362,17 @@ There are 315 achievements in all, and 78 come with a title.
 | Event Master | Plan 15 guild events | the Host |
 | Master of Ceremonies | Plan 25 guild events |  |
 | Calendar Keeper | Plan 50 guild events |  |
-| Hundred Gatherings | Plan 100 guild events |  |
+| Hundred Gatherings | Plan 100 guild events | the Banquet Lord |
 | Open Book | Share your profile |  |
 | Show Off | Show a title by your name |  |
 | Second Character | Link an alt to your main |  |
-| Altoholic | Link 3 alts to your main |  |
+| Altoholic | Link 3 alts to your main | the Altoholic |
 | Getting Started | Reach level 10 |  |
 | Adventurer | Reach level 20 |  |
 | Seasoned | Reach level 30 |  |
 | Mounted Up | Reach level 40 |  |
 | Almost There | Reach level 50 |  |
-| Max Level | Reach level 60 |  |
+| Max Level | Reach level  | Really Did |
 | Apprentice Crafter | Share a profession's recipes with the guild |  |
 | Two Trades | Share two professions with the guild |  |
 | Master Crafter | Reach 300 in a profession | the Artisan |
@@ -338,12 +382,12 @@ There are 315 achievements in all, and 78 come with a title.
 | Library of Crafts | Know 200 recipes between your professions |  |
 | Walking Encyclopedia | Know 250 recipes between your professions |  |
 | Grand Master Crafter | Know 300 recipes between your professions | the Grandmaster |
-| Master of All Crafts | Know 350 recipes between your professions |  |
+| Master of All Crafts | Know 350 recipes between your professions | the Polymath |
 | Recruiter | Add a recruit who goes on to join the guild |  |
 | Word of Mouth | Add 3 recruits who go on to join the guild |  |
 | Talent Scout | Add 8 recruits who go on to join the guild | the Recruiter |
 | Growing the Ranks | Add 15 recruits who go on to join the guild |  |
-| Guild Builder | Add 25 recruits who go on to join the guild |  |
+| Guild Builder | Add 25 recruits who go on to join the guild | the Builder |
 | Decorated | Earn 15 other achievements | the Decorated |
 | Guild Hero | Earn 40 other achievements | the Hero |
 | Overachiever | Earn 75 other achievements | the Overachiever |
@@ -352,8 +396,25 @@ There are 315 achievements in all, and 78 come with a title.
 | Living Myth | Earn 200 other achievements |  |
 | Hall of Fame | Earn 250 other achievements |  |
 | Beyond Legend | Earn 300 other achievements | the Exalted |
+| Reel Talent | Win a fishing derby |  |
+| Angler | Win 5 fishing derbies | the Angler |
+| Catch of the Day | Catch 50 fish in one fishing derby |  |
+| Gamesmaster | Start 10 guild contests | the Gamesmaster |
+| Generous | Offer materials to 10 guildmates' requests | the Generous |
+| Delver | Post 10 dungeon groups | the Delver |
+| Rule Keeper | Accept the guild rules |  |
+| Welcome Home | Your buddy's new member accepts the rules in their first week |  |
+| Anniversary | A year in the guild (since Warcrest first saw you there) | the Loyal |
+| Five Years | Five years in the guild (since Warcrest first saw you there) | the Founder's Friend |
+| First to Say Hi | Be the first to say hi in guild chat to 25 new members | the Greeter |
+| Full House | Be online with 40 or more guildmates at once |  |
+| Holiday Spirit | Go to guild events on 5 different holidays | the Festive |
+| Wordsmith | Write 10 tactic cards, guild quotes or polls | the Scribe |
+| Still Here | Log in on 100 different days | the Regular |
+| Many Names | Earn 10 titles | the Many-Named |
+| Title Hoarder | Earn 25 titles | the Legendary |
 
-Streaks are killing blows in a row without dying to an enemy player, each within an hour of the last. Grey kills never count. Night Owl, Early Bird, Weekend Warrior and the one-day achievements go by your own computer's clock. Rival guild achievements count kills of guilds your officers have marked as rivals (Wanted tab, Guilds view). Crafting achievements come from the recipes you've shared by opening your profession windows. Levels, DKP and alts count as they are now, so they have no date. Perfect Attendance counts finished months. Full Clear needs a raid whose boss count Warcrest knows (Barrow Deeps, Hyjal Summit and Onyxia's Lair, among others).
+Streaks are killing blows in a row without dying to an enemy player, each within an hour of the last. Grey kills never count. Night Owl, Early Bird, Weekend Warrior and the one-day achievements go by your own computer's clock. Rival guild achievements count kills of guilds your officers have marked as rivals (PvP > Guild wars). Crafting achievements come from the recipes you've shared by opening your profession windows. Levels, DKP and alts count as they are now, so they have no date. Perfect Attendance counts finished months. Full Clear needs a raid whose boss count Warcrest knows (Barrow Deeps, Hyjal Summit and Onyxia's Lair, among others). A few 6.0 achievements are counted by your own game, because only it can see them: Last Stand, Underdog, First to Say Hi, Pass It On, Delver, Full House and Still Here. Once one is earned it's recorded with the guild like any other. Anniversary and Five Years count from the first time Warcrest saw you in the guild.
 
 ## Titles
 

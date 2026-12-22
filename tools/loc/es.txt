@@ -4024,3 +4024,171 @@
 4024	Menú compacto
 4025	Un menú lateral más estrecho con filas más cortas, para pantallas pequeñas. Se aplica tras /reload.
 4026	Haz clic para su ficha. Clic derecho para susurrarle o invitarle.
+4027	Talento con la caña
+4028	Gana un concurso de pesca.
+4029	Pescador
+4030	Gana 5 concursos de pesca.
+4031	el Pescador
+4032	Captura del día
+4033	Pesca 50 peces en un concurso de pesca.
+4034	Arrasa concursos
+4035	Gana un concurso de más muertes.
+4036	Vencedor del torneo
+4037	Gana 5 concursos de más muertes.
+4038	el Vencedor del torneo
+4039	Maestro de juegos
+4040	Inicia 10 concursos de hermandad.
+4041	el Maestro de juegos
+4042	Soldado curtido
+4043	Juega 100 campos de batalla.
+4044	Maestro de mapas
+4045	Gana en 3 campos de batalla distintos.
+4046	el Estratega
+4047	Ejército de uno
+4048	10 golpes de gracia en un campo de batalla.
+4049	Intocable
+4050	Gana 25 campos de batalla sin morir.
+4051	el Intocable
+4052	Médico de campaña
+4053	Cura 100.000 en un campo de batalla.
+4054	el Médico de campaña
+4055	Última resistencia
+4056	Un golpe de gracia con menos del 10 % de salud.
+4057	la Última resistencia
+4058	Revancha rápida
+4059	Mata a quien te mató en menos de un minuto.
+4060	De Mecha Corta
+4061	Horas extra
+4062	Golpes de gracia 7 días seguidos.
+4063	la Hoja Implacable
+4064	Limpiador
+4065	Ayuda a compañeros con 25 muertes en un día.
+4066	el Limpiador
+4067	Terreno propio
+4068	100 golpes de gracia en una zona.
+4069	la Leyenda Local
+4070	Desvalido
+4071	50 golpes de gracia a enemigos 5 o más niveles por encima.
+4072	el Desvalido
+4073	Manos limpias
+4074	50 golpes de gracia en días en que ningún enemigo te mató.
+4075	Giro equivocado
+4076	Muere 5 veces en un día ante el mismo enemigo.
+4077	el Perdido
+4078	Primer intento
+4079	Estate presente en 25 jefes muertos al primer intento de la noche.
+4080	el Preparado
+4081	Nunca se rindió
+4082	Estate presente cuando cae un jefe tras 10 wipes esa noche.
+4083	el Perseverante
+4084	Estómago de hierro
+4085	Estate presente en una noche de banda con 25 wipes.
+4086	el Testarudo
+4087	Maratón
+4088	Estate presente en una noche de banda de 4 horas o más.
+4089	el Incansable
+4090	Turno de noche
+4091	Estate presente en 25 noches de banda que acaban tras la medianoche.
+4092	el Turno de noche
+4093	Siempre temprano
+4094	Puntual en 50 noches de banda.
+4095	el Puntual
+4096	Elegantemente tarde
+4097	Llega tarde a 10 noches de banda.
+4098	Cinco Minutos Más
+4099	Tarde a 5 noches de banda seguidas.
+4100	Palabra cumplida
+4101	Ve a 8 bandas seguidas a las que dijiste que sí.
+4102	el Fiable
+4103	Respuesta rápida
+4104	Responde a 50 bandas en menos de una hora tras publicarse.
+4105	Noche de estreno
+4106	Estate presente la primera vez que la hermandad asalta un lugar nuevo.
+4107	el Pionero
+4108	Tres inviernos
+4109	Asalta con la hermandad en 3 años distintos.
+4110	la Vieja Guardia
+4111	Del banquillo al jefe
+4112	Sal del banquillo y estate en la muerte de un jefe esa misma noche.
+4113	el Suplente
+4114	Dos roles
+4115	Apúntate con dos roles distintos, 10 veces cada uno.
+4116	el Versátil
+4117	Táctico
+4118	Escribe fichas tácticas para 10 jefes.
+4119	el Táctico
+4120	Cazagangas
+4121	Gana 10 subastas por menos de lo que suele costar el objeto.
+4122	el Cazagangas
+4123	La paciencia paga
+4124	Gana un objeto que llevaba 60 días o más en tu lista de deseos.
+4125	el Coleccionista Paciente
+4126	Pásalo
+4127	Pasa de 25 objetos en tiradas libres.
+4128	el Generoso
+4129	Diez mil
+4130	Gana 10.000 DKP en total.
+4131	el Diez Mil
+4132	Borrón y cuenta nueva
+4133	Gasta todos tus DKP en un objeto.
+4134	Todo o Nada
+4135	Desprendido
+4136	Ofrece materiales a 10 peticiones de compañeros.
+4137	el Desprendido
+4138	Explorador
+4139	Publica 10 grupos de mazmorra.
+4140	el Explorador
+4141	Cumplidor
+4142	Acepta las normas de la hermandad.
+4143	Bienvenido a casa
+4144	Tu nuevo miembro apadrinado acepta las normas en su primera semana.
+4145	Aniversario
+4146	Un año en la hermandad (desde que Warcrest te vio allí por primera vez).
+4147	el Leal
+4148	Cinco años
+4149	Cinco años en la hermandad (desde que Warcrest te vio allí por primera vez).
+4150	el Amigo del Fundador
+4151	El primero en saludar
+4152	Sé el primero en saludar a 25 nuevos miembros en el chat de hermandad.
+4153	el Anfitrión
+4154	Casa llena
+4155	Conéctate a la vez con 40 compañeros o más.
+4156	Espíritu festivo
+4157	Ve a eventos de hermandad en 5 festivos distintos.
+4158	el Festivo
+4159	Pluma de oro
+4160	Escribe 10 fichas tácticas, citas de hermandad o encuestas.
+4161	el Escriba
+4162	Sigo aquí
+4163	Conéctate 100 días distintos.
+4164	el Habitual
+4165	Muchos nombres
+4166	Consigue 10 títulos.
+4167	el de Muchos Nombres
+4168	Coleccionista de títulos
+4169	Consigue 25 títulos.
+4170	el Legendario
+4171	el Matagigantes
+4172	el Rompeestandartes
+4173	Lo Ha Visto Todo
+4174	el Escudo de los Caídos
+4175	el Celador
+4176	el Barón de las Recompensas
+4177	No Lo Suelta
+4178	el Imperecedero
+4179	el Imprescindible
+4180	el Formal
+4181	el Paciente
+4182	el General
+4183	el Barredor
+4184	el Primero en Llegar
+4185	el Maestro de Bandas
+4186	el Premio Gordo
+4187	Favorito de la Fortuna
+4188	el Gran Apostador
+4189	el Pacificador
+4190	el Señor de los Banquetes
+4191	El Favorito de Todos
+4192	el Adicto a los Alters
+4193	el Erudito
+4194	el Constructor

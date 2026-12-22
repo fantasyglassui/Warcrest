@@ -4024,3 +4024,171 @@
 4024	Menu compact
 4025	Un menu latéral plus étroit aux lignes plus courtes, pour les petits écrans. Prend effet après /reload.
 4026	Cliquez pour sa fiche de joueur. Clic droit pour lui chuchoter ou l'inviter.
+4027	Talent de pêcheur
+4028	Remportez un concours de pêche.
+4029	Pêcheur
+4030	Remportez 5 concours de pêche.
+4031	le Pêcheur
+4032	Prise du jour
+4033	Attrapez 50 poissons dans un concours de pêche.
+4034	Écraseur de concours
+4035	Remportez un concours du plus de victimes.
+4036	Vainqueur du tournoi
+4037	Remportez 5 concours du plus de victimes.
+4038	le Vainqueur du tournoi
+4039	Maître du jeu
+4040	Lancez 10 concours de guilde.
+4041	le Maître du jeu
+4042	Soldat aguerri
+4043	Jouez 100 champs de bataille.
+4044	Maître des cartes
+4045	Gagnez sur 3 champs de bataille différents.
+4046	le Stratège
+4047	Armée à lui seul
+4048	10 coups fatals dans un champ de bataille.
+4049	Intouchable
+4050	Gagnez 25 champs de bataille sans mourir.
+4051	l'Intouchable
+4052	Médecin de terrain
+4053	Soignez 100 000 dans un champ de bataille.
+4054	le Médecin de terrain
+4055	Dernier rempart
+4056	Un coup fatal avec moins de 10 % de vie.
+4057	le Dernier rempart
+4058	Revanche éclair
+4059	Tuez votre assassin dans la minute.
+4060	Prompt à la Colère
+4061	Heures sup
+4062	Des coups fatals 7 jours d'affilée.
+4063	la Lame Implacable
+4064	Nettoyeur
+4065	Aidez des membres à 25 victimes en un jour.
+4066	le Nettoyeur
+4067	Terrain conquis
+4068	100 coups fatals dans une même zone.
+4069	la Légende Locale
+4070	Outsider
+4071	50 coups fatals sur des ennemis d'au moins 5 niveaux de plus que vous.
+4072	l'Outsider
+4073	Mains propres
+4074	50 coups fatals les jours où aucun ennemi ne vous a tué.
+4075	Mauvais virage
+4076	Mourez 5 fois en un jour face au même ennemi.
+4077	l'Égaré
+4078	Premier essai
+4079	Soyez là pour 25 boss tués au premier essai de la soirée.
+4080	le Préparé
+4081	Jamais abandonné
+4082	Soyez là quand un boss tombe après 10 wipes le même soir.
+4083	le Persévérant
+4084	Estomac de fer
+4085	Soyez là lors d'une soirée de raid à 25 wipes.
+4086	le Têtu
+4087	Marathon
+4088	Soyez là lors d'une soirée de raid de 4 heures ou plus.
+4089	l'Endurant
+4090	Équipe de nuit
+4091	Soyez là pour 25 soirées de raid finies après minuit.
+4092	l'Équipe de nuit
+4093	Toujours en avance
+4094	À l'heure pour 50 soirées de raid.
+4095	le Ponctuel
+4096	En retard avec style
+4097	Arrivez en retard à 10 soirées de raid.
+4098	Encore Cinq Minutes
+4099	En retard à 5 soirées de raid d'affilée.
+4100	Parole tenue
+4101	Venez à 8 raids d'affilée auxquels vous avez dit oui.
+4102	le Fiable
+4103	Réponse rapide
+4104	Répondez à 50 raids dans l'heure qui suit leur publication.
+4105	Première soirée
+4106	Soyez là la première fois que la guilde raide un nouvel endroit.
+4107	l'Ouvreur
+4108	Trois hivers
+4109	Raidez avec la guilde sur 3 années différentes.
+4110	la Vieille Garde
+4111	Du banc au boss
+4112	Sortez de la réserve et soyez là pour un boss le même soir.
+4113	le Remplaçant
+4114	Deux rôles
+4115	Inscrivez-vous dans deux rôles différents, 10 fois chacun.
+4116	le Polyvalent
+4117	Tacticien
+4118	Écrivez des fiches tactiques pour 10 boss.
+4119	le Tacticien
+4120	Chasseur de bonnes affaires
+4121	Remportez 10 enchères sous le prix habituel de l'objet.
+4122	le Chasseur de bonnes affaires
+4123	La patience paie
+4124	Gagnez un objet présent sur votre liste de souhaits depuis 60 jours ou plus.
+4125	le Collectionneur Patient
+4126	Faire passer
+4127	Passez sur 25 objets lors de jets libres.
+4128	le Gracieux
+4129	Dix mille
+4130	Gagnez 10 000 DKP au total.
+4131	le Dix-Millième
+4132	Table rase
+4133	Dépensez tous vos DKP pour un seul objet.
+4134	Tout ou Rien
+4135	Généreux
+4136	Proposez des composants à 10 demandes de membres.
+4137	le Généreux
+4138	Explorateur
+4139	Publiez 10 groupes de donjon.
+4140	l'Explorateur
+4141	Gardien des règles
+4142	Acceptez les règles de la guilde.
+4143	Bienvenue à la maison
+4144	Le nouveau membre que vous parrainez accepte les règles dans sa première semaine.
+4145	Anniversaire
+4146	Un an dans la guilde (depuis que Warcrest vous y a vu la première fois).
+4147	le Loyal
+4148	Cinq ans
+4149	Cinq ans dans la guilde (depuis que Warcrest vous y a vu la première fois).
+4150	l'Ami du Fondateur
+4151	Premier à saluer
+4152	Soyez le premier à saluer 25 nouveaux membres dans le canal de guilde.
+4153	l'Hôte d'Accueil
+4154	Salle comble
+4155	Soyez en ligne avec 40 membres ou plus en même temps.
+4156	Esprit des fêtes
+4157	Participez à des événements de guilde lors de 5 fêtes différentes.
+4158	le Festif
+4159	Plume d'or
+4160	Écrivez 10 fiches tactiques, citations de guilde ou sondages.
+4161	le Scribe
+4162	Toujours là
+4163	Connectez-vous 100 jours différents.
+4164	l'Habitué
+4165	Mille noms
+4166	Obtenez 10 titres.
+4167	l'Aux Mille Noms
+4168	Collectionneur de titres
+4169	Obtenez 25 titres.
+4170	le Légendaire
+4171	le Tueur de Géants
+4172	le Briseur de Bannières
+4173	A Tout Vu
+4174	le Bouclier des Tombés
+4175	le Gardien
+4176	le Baron des Primes
+4177	Ne Lâche Rien
+4178	l'Éternel Champion
+4179	l'Incontournable
+4180	le Digne de Confiance
+4181	le Patient
+4182	le Général
+4183	le Balayeur
+4184	le Premier Arrivé
+4185	le Maître des Raids
+4186	le Jackpot
+4187	Favori de la Fortune
+4188	le Flambeur
+4189	le Gardien de la Paix
+4190	le Seigneur des Banquets
+4191	Le Chouchou de Tous
+4192	l'Accro aux Rerolls
+4193	l'Érudit
+4194	le Bâtisseur

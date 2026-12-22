@@ -4024,3 +4024,171 @@
 4024	Kompaktes Menü
 4025	Ein schmaleres Seitenmenü mit kürzeren Zeilen, für kleine Bildschirme. Wirkt nach /reload.
 4026	Klick für die Spielerkarte. Rechtsklick zum Flüstern oder Einladen.
+4027	Angeltalent
+4028	Gewinne ein Angelturnier.
+4029	Angler
+4030	Gewinne 5 Angelturniere.
+4031	der Angler
+4032	Fang des Tages
+4033	Fange 50 Fische in einem Angelturnier.
+4034	Wettbewerbsbrecher
+4035	Gewinne einen Wettbewerb um die meisten Kills.
+4036	Turniersieger
+4037	Gewinne 5 Wettbewerbe um die meisten Kills.
+4038	der Turniersieger
+4039	Spielleiter
+4040	Starte 10 Gildenwettbewerbe.
+4041	der Spielleiter
+4042	Erfahrener Soldat
+4043	Spiele 100 Schlachtfelder.
+4044	Kartenmeister
+4045	Gewinne auf 3 verschiedenen Schlachtfeldern.
+4046	der Stratege
+4047	Einmannarmee
+4048	10 Todesstöße in einem Schlachtfeld.
+4049	Unberührt
+4050	Gewinne 25 Schlachtfelder, ohne zu sterben.
+4051	der Unberührte
+4052	Feldsanitäter
+4053	Heile 100.000 in einem Schlachtfeld.
+4054	der Feldsanitäter
+4055	Letztes Gefecht
+4056	Ein Todesstoß mit weniger als 10 % Gesundheit.
+4057	das Letzte Gefecht
+4058	Schnelle Rache
+4059	Töte deinen Mörder innerhalb einer Minute.
+4060	Schnell Erzürnt
+4061	Überstunden
+4062	Todesstöße an 7 Tagen in Folge.
+4063	die Unerbittliche Klinge
+4064	Aufräumer
+4065	Hilf Gildenmitgliedern an einem Tag bei 25 Kills.
+4066	der Aufräumer
+4067	Heimrevier
+4068	100 Todesstöße in einem Gebiet.
+4069	die Lokale Legende
+4070	Außenseiter
+4071	50 Todesstöße gegen Feinde, die 5 oder mehr Stufen über dir sind.
+4072	der Außenseiter
+4073	Saubere Hände
+4074	50 Todesstöße an Tagen, an denen dich kein Feind getötet hat.
+4075	Falsch Abgebogen
+4076	Stirb an einem Tag 5 Mal durch denselben Feind.
+4077	der Verirrte
+4078	Erster Versuch
+4079	Sei bei 25 Bossen dabei, die im ersten Versuch des Abends fallen.
+4080	der Vorbereitete
+4081	Nie Aufgegeben
+4082	Sei dabei, wenn ein Boss nach 10 Wipes am selben Abend fällt.
+4083	der Beharrliche
+4084	Eiserner Magen
+4085	Sei bei einem Schlachtzugabend mit 25 Wipes dabei.
+4086	der Sture
+4087	Marathon
+4088	Sei bei einem Schlachtzugabend von 4 Stunden oder mehr dabei.
+4089	der Ausdauernde
+4090	Nachtschicht
+4091	Sei bei 25 Schlachtzugabenden dabei, die nach Mitternacht enden.
+4092	die Nachtschicht
+4093	Immer Früh
+4094	Pünktlich zu 50 Schlachtzugabenden.
+4095	der Pünktliche
+4096	Stilvoll Verspätet
+4097	Komm zu 10 Schlachtzugabenden zu spät.
+4098	Noch Fünf Minuten
+4099	Zu 5 Schlachtzugabenden in Folge zu spät.
+4100	Ein Mann, ein Wort
+4101	Komm zu 8 zugesagten Schlachtzügen in Folge.
+4102	der Zuverlässige
+4103	Schnelle Antwort
+4104	Beantworte 50 Schlachtzüge innerhalb einer Stunde nach dem Einstellen.
+4105	Premiere
+4106	Sei dabei, wenn die Gilde zum ersten Mal einen neuen Schlachtzug betritt.
+4107	der Eröffner
+4108	Drei Winter
+4109	Raide mit der Gilde in 3 verschiedenen Jahren.
+4110	die Alte Garde
+4111	Von der Bank zum Boss
+4112	Komm von der Reservebank und sei am selben Abend bei einem Bosskill dabei.
+4113	der Ersatzmann
+4114	Zwei Rollen
+4115	Melde dich in zwei verschiedenen Rollen an, je 10 Mal.
+4116	der Vielseitige
+4117	Taktiker
+4118	Schreibe Taktikkarten für 10 Bosse.
+4119	der Taktiker
+4120	Schnäppchenjäger
+4121	Gewinne 10 Auktionen für weniger, als der Gegenstand sonst kostet.
+4122	der Schnäppchenjäger
+4123	Geduld Zahlt Sich Aus
+4124	Gewinne einen Gegenstand, der 60 Tage oder länger auf deiner Wunschliste stand.
+4125	der Geduldige Sammler
+4126	Weitergeben
+4127	Passe bei 25 Gegenständen in freien Würfen.
+4128	der Großzügige
+4129	Zehntausend
+4130	Verdiene insgesamt 10.000 DKP.
+4131	der Zehntausender
+4132	Reiner Tisch
+4133	Gib all deine DKP für einen Gegenstand aus.
+4134	Alles oder Nichts
+4135	Freigebig
+4136	Biete Materialien für 10 Anfragen von Gildenmitgliedern an.
+4137	der Freigebige
+4138	Erkunder
+4139	Stelle 10 Dungeongruppen ein.
+4140	der Erkunder
+4141	Regeltreu
+4142	Akzeptiere die Gildenregeln.
+4143	Willkommen Zuhause
+4144	Dein neues Mitglied als Pate akzeptiert die Regeln in seiner ersten Woche.
+4145	Jahrestag
+4146	Ein Jahr in der Gilde (seit Warcrest dich dort zum ersten Mal sah).
+4147	der Treue
+4148	Fünf Jahre
+4149	Fünf Jahre in der Gilde (seit Warcrest dich dort zum ersten Mal sah).
+4150	der Freund des Gründers
+4151	Erster Gruß
+4152	Grüße 25 neue Mitglieder als Erster im Gildenchat.
+4153	der Begrüßer
+4154	Volles Haus
+4155	Sei mit 40 oder mehr Gildenmitgliedern gleichzeitig online.
+4156	Feiertagsstimmung
+4157	Besuche Gildenveranstaltungen an 5 verschiedenen Feiertagen.
+4158	der Festliche
+4159	Wortschmied
+4160	Schreibe 10 Taktikkarten, Gildenzitate oder Umfragen.
+4161	der Schreiber
+4162	Immer Noch Da
+4163	Melde dich an 100 verschiedenen Tagen an.
+4164	der Stammgast
+4165	Viele Namen
+4166	Verdiene 10 Titel.
+4167	der Vielnamige
+4168	Titelsammler
+4169	Verdiene 25 Titel.
+4170	der Legendäre
+4171	der Riesentöter
+4172	der Bannerbrecher
+4173	Hat Alles Gesehen
+4174	der Schild der Gefallenen
+4175	der Wächter
+4176	der Kopfgeldbaron
+4177	Kann Nicht Loslassen
+4178	der Zeitlose
+4179	der Unverzichtbare
+4180	der Verlässliche
+4181	der Geduldige
+4182	der General
+4183	der Kehraus
+4184	der Erste am Ort
+4185	der Raidmeister
+4186	der Glückstreffer
+4187	Liebling des Glücks
+4188	der Großspieler
+4189	der Friedenswahrer
+4190	der Bankettfürst
+4191	Jedermanns Liebling
+4192	der Twinksüchtige
+4193	der Universalgelehrte
+4194	der Baumeister

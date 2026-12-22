@@ -35,6 +35,11 @@
 - **Compact menu** (Settings > Everyday): a narrower side menu with shorter rows for small screens.
 - **Window size per character** is now a switch in Settings > Everyday (it was /wc size mine). Everything else is already shared by all your characters.
 
+### Achievements and titles
+- **52 new achievements** (376 in all), 42 of them with a title: contests (Reel Talent, Angler, Tournament Victor, Gamesmaster), battlegrounds (Seasoned Soldier, Map Master, One-Man Army, Untouched, Field Medic), world PvP (Last Stand, Quick Payback, Overtime, Home Turf, Underdog, Wrong Turn...), raid nights (First Pull, Never Gave Up, Iron Stomach, Marathon, Night Shift, Always Early, Fashionably Late, Your Word Is Good, Opening Night, Three Winters, Bench to Boss...), loot (Bargain Hunter, Patience Pays, Ten Thousand, Clean Slate...), the guild (Rule Keeper, Anniversary, First to Say Hi, Holiday Spirit, Wordsmith, Still Here...) and two for collecting titles (Many Names, Title Hoarder).
+- **25 new titles** for hard achievements that had none, like the Giant-Slayer (Fear No Level), the Raidmaster (Master of Every Raid), Wish Granted (Everything I Wanted) and the Builder (Guild Builder). 164 titles in all.
+- A few are counted by your own game, since only it can see them (your health at a killing blow, greeting new members, passing on rolls, the days you log in); once earned they're recorded with the guild like the rest.
+
 ### My Character
 - **A new Overview page:** your class, spec, role and rank, your DKP, attendance and achievements, every character you play with Warcrest (level, gold, lockouts), and the achievements you're closest to finishing.
 

@@ -130,6 +130,10 @@ local function report(e)
   local zone = GetRealZoneText() or GetZoneText() or "Unknown"
   local diedAt, stamp = GetTime(), GetServerTime()
   local gap = math.max(0, diedAt - e.time) -- how long before the death you last hit them
+  -- Your health right now, for Last Stand (6.0). It can't be read in some places: then it doesn't count.
+  local okH, hp = pcall(UnitHealth, "player")
+  local okM, hpMax = pcall(UnitHealthMax, "player")
+  hp, hpMax = okH and tonumber(ns.Usable(hp)), okM and tonumber(ns.Usable(hpMax))
   -- Wait a moment for the game's honor message, then report.
   C_Timer.After(REPORT_DELAY, function()
     local honor
@@ -149,6 +153,11 @@ local function report(e)
       return
     end
     if ns.db.debug then ns.Say(("Kill check: you killed %s. Sent to the guild."):format(e.name)) end
+    -- 6.0 achievements only your game can see: Last Stand and Underdog.
+    if ns.NoteMyStat then
+      if hp and hpMax and hpMax > 0 and hp > 0 and hp / hpMax < 0.1 then ns.NoteMyStat("lastStand", stamp) end
+      if (e.level and e.level < 0) or (e.level and mine and e.level >= mine + 5) then ns.NoteMyStat("underdog", stamp) end
+    end
     ns.Send("K", kind, e.name, zone, stamp, ("%.1f"):format(gap), e.level or "", "1",
       ns.EnemyGuild and ns.EnemyGuild(e.name) or "", ns.Surname(e.name) or "")
   end)
