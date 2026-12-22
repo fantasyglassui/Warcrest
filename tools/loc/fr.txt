@@ -3957,3 +3957,22 @@
 3957	Les changements sont enregistrés au fur et à mesure. Rien ici n'est partagé avec la guilde.
 3958	1 en attente
 3959	%d en attente
+3960	Page
+3961	Réglage
+3962	Ennemi
+3963	Épinglé
+3964	sur la liste des recherchés
+3965	Fiche tactique : %s
+3966	Raids > Tactiques
+3967	Tapez pour chercher. Mettez une étoile sur une page (près de son nom) pour la garder ici.
+3968	Rien trouvé pour « %s ».
+3969	Échap pour fermer
+3970	Entrée
+3971	Haut et bas pour choisir, Entrée pour ouvrir
+3972	Épingler cette page
+3973	Les pages épinglées viennent en premier dans la recherche (Ctrl+K), à deux touches.
+3974	Épinglée. En tête de la recherche (Ctrl+K).
+3975	Désépinglée.
+3976	vous en êtes
+3977	vous n'avez pas répondu
+3978	Warcrest ne peut pas s'ouvrir en combat.

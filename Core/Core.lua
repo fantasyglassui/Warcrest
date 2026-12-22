@@ -990,7 +990,7 @@ local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "qu
   "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
   "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
   "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
-  "feed", "pull", "rules", "chars", "guilddiscord", "newmember", "tactics", "nights", "contests", "bgs", "todo", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size" }
+  "feed", "pull", "rules", "chars", "guilddiscord", "newmember", "tactics", "nights", "contests", "bgs", "todo", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size", "find", "search", "bar", "tour" }
 
 local function distance(a, b)
   local prev, cur = {}, {}
@@ -1044,6 +1044,12 @@ SlashCmdList.WARCREST = function(input)
     local link = raw:match("(|c.-|r)") or raw:match("(|H.-|h.-|h)")
     local min = tonumber(raw:match("(%d+)%s*$"))
     if ns.StartAuction then ns.StartAuction(link or "", min or 10, 30) end
+  elseif msg:find("^find") or msg:find("^search") then
+    -- /warcrest find [words]: Search, anywhere (pages, settings, members, raids, enemies...).
+    if ns.OpenSearch then ns.OpenSearch(input:match("^%s*%S+%s+(.-)%s*$")) end
+  elseif msg == "bar" then
+    -- /warcrest bar: the Warcrest bar on or off.
+    if ns.SetBarShown then ns.SetBarShown(not ns.BarOn()) end
   elseif msg == "kills" then
     if ns.OpenPanel then ns.OpenPanel("kills") end
   elseif msg == "wanted" then

@@ -118,6 +118,7 @@ UI\Banner.lua
 UI\Panel.lua
 UI\Toasts.lua
 UI\Bar.lua
+UI\Search.lua
 
 # 7. The panel's tabs
 UI\Tabs\Home.lua

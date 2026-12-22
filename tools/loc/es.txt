@@ -3957,3 +3957,22 @@
 3957	Los cambios se guardan al momento. Nada de esto se comparte con la hermandad.
 3958	1 pendiente
 3959	%d pendientes
+3960	Página
+3961	Ajuste
+3962	Enemigo
+3963	Fijado
+3964	en la lista de buscados
+3965	Ficha táctica: %s
+3966	Bandas > Tácticas
+3967	Escribe para buscar. Marca una página con la estrella (junto a su nombre) para tenerla aquí.
+3968	Nada encontrado para «%s».
+3969	Esc para cerrar
+3970	Intro
+3971	Arriba y abajo para elegir, Intro para abrir
+3972	Fijar esta página
+3973	Las páginas fijadas salen primero en la búsqueda (Ctrl+K), a dos teclas.
+3974	Fijada. La primera en la búsqueda (Ctrl+K).
+3975	Ya no está fijada.
+3976	estás dentro
+3977	no has respondido
+3978	Warcrest no se puede abrir en combate.

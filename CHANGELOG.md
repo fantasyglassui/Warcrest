@@ -19,6 +19,11 @@
 - **Undo instead of "Are you sure?":** removing an officer note or to-do shows a toast with **Undo** for 10 seconds.
 - **Settings > Everyday:** a new first view for the bar, the minimap button (still on by default) and more.
 
+### Search
+- **Search everything** from the box at the top of the window, with **Ctrl+K** while it's open, or **/wc find** anywhere: pages (by their new names and their 5.x names, so "DKP" still finds Raids > Loot), settings, guild members, raids, Wanted enemies, tactic cards and achievements. Up and down to choose, Enter to open.
+- **Pin pages:** the star after a page's name pins it; pinned pages come first in Search.
+- **/wc bar** turns the Warcrest bar on or off.
+
 ### My Character
 - **A new Overview page:** your class, spec, role and rank, your DKP, attendance and achievements, every character you play with Warcrest (level, gold, lockouts), and the achievements you're closest to finishing.
 

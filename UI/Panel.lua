@@ -167,6 +167,23 @@ local function sectionVisible(s)
   return false
 end
 
+-- For Search: every page you can open now, { section, index, item, title, path }.
+function UI.OpenablePages()
+  local out = {}
+  for _, s in ipairs({ unpack(SECTIONS) }) do
+    if s.items then
+      for i, it in ipairs(s.items) do
+        if itemVisible(it) then
+          local title = ns.T(it.label or s.title)
+          out[#out + 1] = { section = s, index = i, item = it, title = title,
+            path = (it.label and it.label ~= s.title) and (ns.T(s.title) .. " > " .. title) or title }
+        end
+      end
+    end
+  end
+  return out
+end
+
 -- The section an item's tab (and view) is in.
 local function find(tab, view)
   for _, s in ipairs({ SETTINGS, CREDITS, unpack(SECTIONS) }) do
@@ -201,6 +218,15 @@ local function setHeader()
   local t = currentTab()
   panel.heading:SetText(t.heading and t.heading() or ns.T(section.title))
   panel.subheading:SetText((t.subtitle and t.subtitle()) or ns.T(TAB_INFO[t.id] or ""))
+  -- The star after the name: pin this page (Search lists pinned pages first).
+  local pinnable = section ~= SETTINGS and section ~= CREDITS and ns.IsPinned ~= nil
+  panel.pin:SetShown(pinnable)
+  if pinnable then
+    local on = ns.IsPinned(section.id, item)
+    panel.pin.icon:SetTexture(UI.IconPath(on and "star-full" or "star"))
+    local c = on and C.accent or C.faint
+    panel.pin.icon:SetVertexColor(c[1], c[2], c[3])
+  end
 end
 
 -- The row of a place's pages, under its name. Pages that don't fit (a narrow
@@ -261,6 +287,7 @@ local function ShowSection(s, i)
   ns.RefreshPanel()
 end
 UI.ShowSection = ShowSection
+UI.SettingsSection, UI.CreditsSection = SETTINGS, CREDITS
 
 -- Officer-only places come and go with your rank: lay out the menu again.
 local NAV_TOP = -76
@@ -566,6 +593,23 @@ local function CreatePanel()
   panel.heading:SetPoint("TOPLEFT", SIDEBAR + 22, -TOPBAR - 12)
   panel.subheading = UI.Label(panel, "", "Muted")
   panel.subheading:SetPoint("TOPLEFT", panel.heading, "BOTTOMLEFT", 0, -5)
+  panel.pin = TopButton(panel, "star", "Pin this page", "Pinned pages come first in Search (Ctrl+K), so they're two keys away.", function()
+    local on = ns.TogglePin(section.id, item)
+    if ns.Toast then ns.Toast(on and ns.T("Pinned. Find it first in Search (Ctrl+K).") or ns.T("Unpinned.")) end
+    ns.RefreshPanel()
+  end)
+  panel.pin:SetSize(26, 26)
+  panel.pin.icon:SetSize(15, 15)
+  panel.pin:SetPoint("LEFT", panel.heading, "RIGHT", 6, -1)
+
+  -- Ctrl+K: Search. Other keys go on to the game as usual.
+  panel:EnableKeyboard(true)
+  panel:SetScript("OnKeyDown", function(self, key)
+    local ctrl = IsControlKeyDown and IsControlKeyDown()
+    local mine = ctrl and key == "K" and not InCombatLockdown()
+    if not InCombatLockdown() then self:SetPropagateKeyboardInput(not mine) end
+    if mine and ns.OpenSearch then ns.OpenSearch() end
+  end)
 
   -- The corner handle for resizing.
   local grip = CreateFrame("Button", nil, panel)
@@ -739,6 +783,11 @@ local function blockedByCombat()
     ns.Say("Warcrest can't be opened during combat.")
     return true
   end
+end
+
+-- Build the window without showing it (Search needs its pages and settings).
+function UI.EnsurePanel()
+  if not panel and not InCombatLockdown() then CreatePanel() end
 end
 
 function ns.TogglePanel()

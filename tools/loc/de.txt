@@ -3957,3 +3957,22 @@
 3957	Änderungen werden sofort gespeichert. Nichts hiervon wird mit der Gilde geteilt.
 3958	1 wartet
 3959	%d warten
+3960	Seite
+3961	Einstellung
+3962	Feind
+3963	Angeheftet
+3964	auf der Fahndungsliste
+3965	Taktikkarte: %s
+3966	Raids > Taktik
+3967	Tippe zum Suchen. Markiere eine Seite mit dem Stern (neben ihrem Namen), damit sie hier bleibt.
+3968	Nichts gefunden für „%s“.
+3969	Esc zum Schließen
+3970	Enter
+3971	Hoch und runter zum Wählen, Enter zum Öffnen
+3972	Seite anheften
+3973	Angeheftete Seiten stehen in der Suche (Strg+K) ganz oben, nur zwei Tasten entfernt.
+3974	Angeheftet. Ganz oben in der Suche (Strg+K).
+3975	Nicht mehr angeheftet.
+3976	du bist dabei
+3977	du hast nicht geantwortet
+3978	Warcrest kann im Kampf nicht geöffnet werden.
