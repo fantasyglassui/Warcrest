@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.0.0 (not released yet)
+## 6.0.0
 ### A new look
 - **Six places instead of ten:** Home, Raids, Guild, PvP, My Character and Officers. Every page of 5.7 is still there: Raids now holds Loot, the Wishlist and the Calendar; Guild holds Events, Polls, Contests and World buffs; My Character holds Achievements. Old page names and slash commands open the right place.
 - **A top bar** on the window: back and forward (mouse buttons 4 and 5 too), the search box, recent alerts (with a dot when there's something new), Settings, Help and close. Credits open from the version under the menu.

@@ -4201,4 +4201,10 @@ ns.LOCALES.deDE = {
   ["the Altoholic"] = "der Twinksüchtige",
   ["the Polymath"] = "der Universalgelehrte",
   ["the Builder"] = "der Baumeister",
+  ["A new look: six places instead of ten (Home, Raids, Guild, PvP, My Character, Officers), a top bar with back, forward, search and alerts, and rounded corners. Every page of 5.7 is still here."] = "Ein neuer Look: sechs Bereiche statt zehn (Start, Schlachtzüge, Gilde, PvP, Mein Charakter, Offiziere), eine obere Leiste mit Zurück, Vor, Suche und Meldungen, und runde Ecken. Jede Seite aus 5.7 ist noch da.",
+  ["Home: answer the next raid right on its card, a Needs you card with what's waiting for you, a Tonight card during raid nights, and Customize to hide cards."] = "Start: antworte auf den nächsten Raid direkt auf seiner Karte, eine Karte „Wartet auf dich“, eine Karte „Heute Abend“ an Raidabenden, und Anpassen, um Karten auszublenden.",
+  ["Search everything with Ctrl+K or /wc find, and pin pages with the star by their name. Right-click a name for Whisper, Invite and Player card."] = "Durchsuche alles mit Strg+K oder /wc find und hefte Seiten mit dem Stern neben ihrem Namen an. Rechtsklick auf einen Namen für Flüstern, Einladen und Spielerkarte.",
+  ["The Warcrest bar (turn it on in Settings > Everyday): your next raid, who's online and what needs you, on screen. Toasts say what worked, with Undo."] = "Die Warcrest-Leiste (unter Einstellungen > Alltag einschalten): dein nächster Raid, wer online ist und was auf dich wartet, auf dem Bildschirm. Kurze Meldungen bestätigen, was geklappt hat, mit Rückgängig.",
+  ["My Character > Overview, a short tour of the new window (Help > Show me around), and a \"?\" by every page's name."] = "Mein Charakter > Übersicht, eine kurze Tour durch das neue Fenster (Hilfe > Zeig mir alles) und ein „?“ neben dem Namen jeder Seite.",
+  ["52 new achievements and 25 new titles: contests, battlegrounds, raid nights, loot and guild life. 376 achievements and 164 titles in all."] = "52 neue Erfolge und 25 neue Titel: Wettbewerbe, Schlachtfelder, Raidabende, Beute und Gildenleben. Insgesamt 376 Erfolge und 164 Titel.",
 }

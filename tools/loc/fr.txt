@@ -4192,3 +4192,9 @@
 4192	l'Accro aux Rerolls
 4193	l'Érudit
 4194	le Bâtisseur
+4195	Un nouveau look : six parties au lieu de dix (Accueil, Raids, Guilde, JcJ, Mon personnage, Officiers), une barre en haut avec retour, suivant, recherche et alertes, et des coins arrondis. Toutes les pages de la 5.7 sont toujours là.
+4196	Accueil : répondez au prochain raid directement sur sa carte, une carte « Vous attend », une carte « Ce soir » pendant les soirées de raid, et Personnaliser pour masquer des cartes.
+4197	Cherchez tout avec Ctrl+K ou /wc find, et épinglez des pages avec l'étoile près de leur nom. Clic droit sur un nom pour Chuchoter, Inviter et Fiche de joueur.
+4198	La barre Warcrest (à activer dans Réglages > Quotidien) : votre prochain raid, qui est en ligne et ce qui vous attend, à l'écran. De petites notes confirment ce qui a marché, avec Annuler.
+4199	Mon personnage > Aperçu, une courte visite de la nouvelle fenêtre (Aide > Faire la visite) et un « ? » près du nom de chaque page.
+4200	52 nouveaux hauts faits et 25 nouveaux titres : concours, champs de bataille, soirées de raid, butin et vie de guilde. 376 hauts faits et 164 titres au total.

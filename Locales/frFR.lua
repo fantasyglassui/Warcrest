@@ -4201,4 +4201,10 @@ ns.LOCALES.frFR = {
   ["the Altoholic"] = "l'Accro aux Rerolls",
   ["the Polymath"] = "l'Érudit",
   ["the Builder"] = "le Bâtisseur",
+  ["A new look: six places instead of ten (Home, Raids, Guild, PvP, My Character, Officers), a top bar with back, forward, search and alerts, and rounded corners. Every page of 5.7 is still here."] = "Un nouveau look : six parties au lieu de dix (Accueil, Raids, Guilde, JcJ, Mon personnage, Officiers), une barre en haut avec retour, suivant, recherche et alertes, et des coins arrondis. Toutes les pages de la 5.7 sont toujours là.",
+  ["Home: answer the next raid right on its card, a Needs you card with what's waiting for you, a Tonight card during raid nights, and Customize to hide cards."] = "Accueil : répondez au prochain raid directement sur sa carte, une carte « Vous attend », une carte « Ce soir » pendant les soirées de raid, et Personnaliser pour masquer des cartes.",
+  ["Search everything with Ctrl+K or /wc find, and pin pages with the star by their name. Right-click a name for Whisper, Invite and Player card."] = "Cherchez tout avec Ctrl+K ou /wc find, et épinglez des pages avec l'étoile près de leur nom. Clic droit sur un nom pour Chuchoter, Inviter et Fiche de joueur.",
+  ["The Warcrest bar (turn it on in Settings > Everyday): your next raid, who's online and what needs you, on screen. Toasts say what worked, with Undo."] = "La barre Warcrest (à activer dans Réglages > Quotidien) : votre prochain raid, qui est en ligne et ce qui vous attend, à l'écran. De petites notes confirment ce qui a marché, avec Annuler.",
+  ["My Character > Overview, a short tour of the new window (Help > Show me around), and a \"?\" by every page's name."] = "Mon personnage > Aperçu, une courte visite de la nouvelle fenêtre (Aide > Faire la visite) et un « ? » près du nom de chaque page.",
+  ["52 new achievements and 25 new titles: contests, battlegrounds, raid nights, loot and guild life. 376 achievements and 164 titles in all."] = "52 nouveaux hauts faits et 25 nouveaux titres : concours, champs de bataille, soirées de raid, butin et vie de guilde. 376 hauts faits et 164 titres au total.",
 }

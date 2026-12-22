@@ -11,6 +11,14 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.0.0", date = "Dec 22, 2026", items = {
+    "A new look: six places instead of ten (Home, Raids, Guild, PvP, My Character, Officers), a top bar with back, forward, search and alerts, and rounded corners. Every page of 5.7 is still here.",
+    "Home: answer the next raid right on its card, a Needs you card with what's waiting for you, a Tonight card during raid nights, and Customize to hide cards.",
+    "Search everything with Ctrl+K or /wc find, and pin pages with the star by their name. Right-click a name for Whisper, Invite and Player card.",
+    "The Warcrest bar (turn it on in Settings > Everyday): your next raid, who's online and what needs you, on screen. Toasts say what worked, with Undo.",
+    "My Character > Overview, a short tour of the new window (Help > Show me around), and a \"?\" by every page's name.",
+    "52 new achievements and 25 new titles: contests, battlegrounds, raid nights, loot and guild life. 376 achievements and 164 titles in all.",
+  } },
   { version = "5.7.0", date = "Dec 19, 2026", items = {
     "Raids: a tactic card for each boss that pops up when you target it, Raids > Raid nights with every pull, wipe and kill, and resistances in the raid check.",
     "Loot auctions: a bidding helper with past prices, a suggested bid, and keep outbidding up to your limit. Your spec and role now come from your talents.",

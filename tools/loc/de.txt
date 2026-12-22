@@ -4192,3 +4192,9 @@
 4192	der Twinksüchtige
 4193	der Universalgelehrte
 4194	der Baumeister
+4195	Ein neuer Look: sechs Bereiche statt zehn (Start, Schlachtzüge, Gilde, PvP, Mein Charakter, Offiziere), eine obere Leiste mit Zurück, Vor, Suche und Meldungen, und runde Ecken. Jede Seite aus 5.7 ist noch da.
+4196	Start: antworte auf den nächsten Raid direkt auf seiner Karte, eine Karte „Wartet auf dich“, eine Karte „Heute Abend“ an Raidabenden, und Anpassen, um Karten auszublenden.
+4197	Durchsuche alles mit Strg+K oder /wc find und hefte Seiten mit dem Stern neben ihrem Namen an. Rechtsklick auf einen Namen für Flüstern, Einladen und Spielerkarte.
+4198	Die Warcrest-Leiste (unter Einstellungen > Alltag einschalten): dein nächster Raid, wer online ist und was auf dich wartet, auf dem Bildschirm. Kurze Meldungen bestätigen, was geklappt hat, mit Rückgängig.
+4199	Mein Charakter > Übersicht, eine kurze Tour durch das neue Fenster (Hilfe > Zeig mir alles) und ein „?“ neben dem Namen jeder Seite.
+4200	52 neue Erfolge und 25 neue Titel: Wettbewerbe, Schlachtfelder, Raidabende, Beute und Gildenleben. Insgesamt 376 Erfolge und 164 Titel.

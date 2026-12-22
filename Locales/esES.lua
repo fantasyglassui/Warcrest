@@ -4201,4 +4201,10 @@ ns.LOCALES.esES = {
   ["the Altoholic"] = "el Adicto a los Alters",
   ["the Polymath"] = "el Erudito",
   ["the Builder"] = "el Constructor",
+  ["A new look: six places instead of ten (Home, Raids, Guild, PvP, My Character, Officers), a top bar with back, forward, search and alerts, and rounded corners. Every page of 5.7 is still here."] = "Un nuevo aspecto: seis secciones en lugar de diez (Inicio, Bandas, Hermandad, JcJ, Mi personaje, Oficiales), una barra superior con atrás, adelante, búsqueda y alertas, y esquinas redondeadas. Todas las páginas de la 5.7 siguen aquí.",
+  ["Home: answer the next raid right on its card, a Needs you card with what's waiting for you, a Tonight card during raid nights, and Customize to hide cards."] = "Inicio: responde a la próxima banda en su propia tarjeta, una tarjeta «Te necesita», una tarjeta «Esta noche» durante las noches de banda, y Personalizar para ocultar tarjetas.",
+  ["Search everything with Ctrl+K or /wc find, and pin pages with the star by their name. Right-click a name for Whisper, Invite and Player card."] = "Busca de todo con Ctrl+K o /wc find, y fija páginas con la estrella junto a su nombre. Clic derecho en un nombre para Susurrar, Invitar y Ficha.",
+  ["The Warcrest bar (turn it on in Settings > Everyday): your next raid, who's online and what needs you, on screen. Toasts say what worked, with Undo."] = "La barra de Warcrest (actívala en Ajustes > Día a día): tu próxima banda, quién está conectado y qué te espera, en pantalla. Avisos breves confirman lo que ha funcionado, con Deshacer.",
+  ["My Character > Overview, a short tour of the new window (Help > Show me around), and a \"?\" by every page's name."] = "Mi personaje > Resumen, un breve recorrido por la nueva ventana (Ayuda > Enséñamelo) y un «?» junto al nombre de cada página.",
+  ["52 new achievements and 25 new titles: contests, battlegrounds, raid nights, loot and guild life. 376 achievements and 164 titles in all."] = "52 logros nuevos y 25 títulos nuevos: concursos, campos de batalla, noches de banda, botín y vida de hermandad. 376 logros y 164 títulos en total.",
 }
