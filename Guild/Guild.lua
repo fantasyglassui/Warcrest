@@ -87,7 +87,10 @@ local function loadRoster()
 end
 
 -- Forget the cached roster (the game says it changed).
-function ns.RosterChanged() rosterCache, rosterAt = nil, nil end
+function ns.RosterChanged()
+  rosterCache, rosterAt = nil, nil
+  if ns.RosterRefreshed then ns.RosterRefreshed() end
+end
 
 -- Every guild member: { index, name, rankName, rankIndex, level, classFile, ... }.
 -- A new list each time (callers may sort it); the members themselves are shared.

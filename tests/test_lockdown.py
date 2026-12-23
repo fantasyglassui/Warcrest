@@ -123,3 +123,38 @@ def test_secret_system_lines_in_battlegrounds():
     bob.run('getmetatable("").__index = string')
     assert bob.errors() == []
     assert shown == "SECRET battle line"   # shown once, as the game sent it
+
+
+def test_after_a_battleground_whispers_wait_for_a_fresh_roster():
+    # Bob logs off during the match. The game's "has gone offline" line can't be
+    # read in there, so Alice's roster still shows him online. Leaving, Warcrest
+    # asks for a fresh roster before whispering anyone, and drops what was for him:
+    # no "No player named 'Bob' is currently playing" lines.
+    guild = raid_night()
+    alice = guild["Alice"]
+    lock(guild, True, ["Alice"])
+    alice.ns.SendTo("Bob", "PING", "1")
+    alice.ns.SendTo("Cara", "PING", "2")
+    guild.clients["Bob"].online = False          # gone, but Alice hasn't seen it
+    guild.run(30)
+    asked = []
+    alice.lua.globals().C_GuildInfo.GuildRoster = lambda *a: (asked.append(1), alice.set_roster())
+    before = len([s for s in guild.sent if s[0] == "Alice" and s[2] == "WHISPER"])
+    lock(guild, False)
+    guild.run(8)
+    whispers = [s for s in guild.sent if s[0] == "Alice" and s[2] == "WHISPER"][before:]
+    assert asked                                  # it asked the game for the roster
+    assert len(whispers) == 1                     # Cara's went; Bob's was dropped
+    assert alice.ns.QueueSize() == 0
+
+
+def test_a_short_lockdown_does_not_wait_for_the_roster():
+    guild = raid_night()
+    alice = guild["Alice"]
+    lock(guild, True, ["Alice"])
+    alice.ns.SendTo("Cara", "PING", "1")
+    guild.run(3)
+    before = len([s for s in guild.sent if s[0] == "Alice" and s[2] == "WHISPER"])
+    lock(guild, False)
+    guild.run(1)
+    assert len([s for s in guild.sent if s[0] == "Alice" and s[2] == "WHISPER"]) == before + 1

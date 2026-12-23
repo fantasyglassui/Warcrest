@@ -468,6 +468,14 @@ end
 
 local locked    -- addon chat was locked last tick
 local unlocking -- it just ended: once a message goes out, send the rest
+-- After a long lockdown (a battleground, a boss fight), guildmates may have
+-- logged off without Warcrest seeing it: the game's "has gone offline" lines
+-- can't be read in there, nor its "No player named" answers just after. So
+-- whispers wait for a fresh guild roster (at most a few seconds) and only go
+-- to those still online.
+local LONG_LOCK, ROSTER_WAIT = 10, 5
+local lockedSince, rosterWait
+function ns.RosterRefreshed() rosterWait = nil end
 local function unlocked()
   unlocking, toldLocked = nil, nil
   sendHeldChat()
@@ -480,13 +488,20 @@ local function pump()
       locked = true
       if ns.QueueSize() > 0 or #heldChat > 0 then noteHeld() end
     end
+    lockedSince = lockedSince or GetTime()
     return
   end
   if locked then
     locked, unlocking = nil, true
+    if lockedSince and GetTime() - lockedSince >= LONG_LOCK and ns.RequestRoster then
+      rosterWait = GetTime() + ROSTER_WAIT
+      ns.RequestRoster()
+    end
     if ns.QueueSize() == 0 then unlocked() end
   end
+  lockedSince = nil
   local now = GetTime()
+  if rosterWait and now >= rosterWait then rosterWait = nil end
   local elapsed = lastRefill and (now - lastRefill) or 0
   lastRefill = now
   tokens[ns.PREFIX] = math.min(BURST, (tokens[ns.PREFIX] or BURST) + elapsed * REFILL)
@@ -501,31 +516,36 @@ local function pump()
       -- (Only bulk data, level 3, ever uses the second prefix.)
       if tokens[ns.PREFIX] < 1 and (level < 3 or tokens[ns.PREFIX_BULK] < 1) then break end
       local m = q[i]
-      -- Bulk data on the main prefix always leaves room for alerts and bids.
-      local need = (level == 3 and m.prefix == ns.PREFIX) and 4 or 1
-      if tokens[m.prefix] >= need then
-        tokens[m.prefix] = tokens[m.prefix] - 1
-        local sent = deliver(m)
-        if sent == "held" then
-          -- Addon chat is locked (a boss fight, say): keep it all for later.
-          tokens[m.prefix] = tokens[m.prefix] + 1
-          locked = true
-          noteHeld()
-          return
-        elseif sent then
-          table.remove(q, i)
-          if unlocking then unlocked() end
-        else
-          -- The game held it back: wait a moment, then try again (a few times).
-          tokens[m.prefix] = 0
-          m.tries = m.tries + 1
-          if m.tries > 5 then
-            if ns.RecordIssue then ns.RecordIssue("transport retries exhausted") end
-            table.remove(q, i)
-          else i = i + 1 end
-        end
-      else
+      if rosterWait and m.channel == "WHISPER" then
+        -- (Waiting for the roster after a long lockdown: see LONG_LOCK.)
         i = i + 1
+      else
+        -- Bulk data on the main prefix always leaves room for alerts and bids.
+        local need = (level == 3 and m.prefix == ns.PREFIX) and 4 or 1
+        if tokens[m.prefix] >= need then
+          tokens[m.prefix] = tokens[m.prefix] - 1
+          local sent = deliver(m)
+          if sent == "held" then
+            -- Addon chat is locked (a boss fight, say): keep it all for later.
+            tokens[m.prefix] = tokens[m.prefix] + 1
+            locked = true
+            noteHeld()
+            return
+          elseif sent then
+            table.remove(q, i)
+            if unlocking then unlocked() end
+          else
+            -- The game held it back: wait a moment, then try again (a few times).
+            tokens[m.prefix] = 0
+            m.tries = m.tries + 1
+            if m.tries > 5 then
+              if ns.RecordIssue then ns.RecordIssue("transport retries exhausted") end
+              table.remove(q, i)
+            else i = i + 1 end
+          end
+        else
+          i = i + 1
+        end
       end
     end
   end

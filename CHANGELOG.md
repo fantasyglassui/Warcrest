@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.0.1 (not released yet)
+- Fix: leaving a battleground (or a long boss fight) no longer prints "No player named ... is currently playing" for guildmates who logged off while you were in it. Warcrest now gets a fresh guild roster before sending what it held back, and drops messages for anyone who's gone.
+
 ## 6.0.0
 ### A new look
 - **Six places instead of ten:** Home, Raids, Guild, PvP, My Character and Officers. Every page of 5.7 is still there: Raids now holds Loot, the Wishlist and the Calendar; Guild holds Events, Polls, Contests and World buffs; My Character holds Achievements. Old page names and slash commands open the right place.
