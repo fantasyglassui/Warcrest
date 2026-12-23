@@ -4198,3 +4198,4 @@
 4198	La barra de Warcrest (actívala en Ajustes > Día a día): tu próxima banda, quién está conectado y qué te espera, en pantalla. Avisos breves confirman lo que ha funcionado, con Deshacer.
 4199	Mi personaje > Resumen, un breve recorrido por la nueva ventana (Ayuda > Enséñamelo) y un «?» junto al nombre de cada página.
 4200	52 logros nuevos y 25 títulos nuevos: concursos, campos de batalla, noches de banda, botín y vida de hermandad. 376 logros y 164 títulos en total.
+4201	Corregido: al salir de un campo de batalla ya no aparece «No hay ningún jugador llamado ... conectado» por compañeros que se desconectaron mientras estabas dentro.

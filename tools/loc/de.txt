@@ -4198,3 +4198,4 @@
 4198	Die Warcrest-Leiste (unter Einstellungen > Alltag einschalten): dein nächster Raid, wer online ist und was auf dich wartet, auf dem Bildschirm. Kurze Meldungen bestätigen, was geklappt hat, mit Rückgängig.
 4199	Mein Charakter > Übersicht, eine kurze Tour durch das neue Fenster (Hilfe > Zeig mir alles) und ein „?“ neben dem Namen jeder Seite.
 4200	52 neue Erfolge und 25 neue Titel: Wettbewerbe, Schlachtfelder, Raidabende, Beute und Gildenleben. Insgesamt 376 Erfolge und 164 Titel.
+4201	Behoben: Beim Verlassen eines Schlachtfelds erscheint nicht mehr „Kein Spieler namens ... spielt gerade“ für Gildenmitglieder, die sich währenddessen abgemeldet haben.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.0.1 (not released yet)
+## 6.0.1
 - Fix: leaving a battleground (or a long boss fight) no longer prints "No player named ... is currently playing" for guildmates who logged off while you were in it. Warcrest now gets a fresh guild roster before sending what it held back, and drops messages for anyone who's gone.
 
 ## 6.0.0

@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.0.1", date = "Dec 23, 2026", items = {
+    "Fix: leaving a battleground no longer prints \"No player named ... is currently playing\" for guildmates who logged off while you were in it.",
+  } },
   { version = "6.0.0", date = "Dec 22, 2026", items = {
     "A new look: six places instead of ten (Home, Raids, Guild, PvP, My Character, Officers), a top bar with back, forward, search and alerts, and rounded corners. Every page of 5.7 is still here.",
     "Home: answer the next raid right on its card, a Needs you card with what's waiting for you, a Tonight card during raid nights, and Customize to hide cards.",
