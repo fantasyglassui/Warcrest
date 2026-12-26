@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.0.2", date = "Dec 25, 2026", items = {
+    "Fix: no more rows of \"No player named ... is currently playing\" when a guildmate logs off while Warcrest has messages for them. Messages to one person now go a moment apart, and Warcrest checks the guild roster before sending more.",
+  } },
   { version = "6.0.1", date = "Dec 23, 2026", items = {
     "Fix: leaving a battleground no longer prints \"No player named ... is currently playing\" for guildmates who logged off while you were in it.",
   } },

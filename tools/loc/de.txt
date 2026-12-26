@@ -4199,3 +4199,4 @@
 4199	Mein Charakter > Übersicht, eine kurze Tour durch das neue Fenster (Hilfe > Zeig mir alles) und ein „?“ neben dem Namen jeder Seite.
 4200	52 neue Erfolge und 25 neue Titel: Wettbewerbe, Schlachtfelder, Raidabende, Beute und Gildenleben. Insgesamt 376 Erfolge und 164 Titel.
 4201	Behoben: Beim Verlassen eines Schlachtfelds erscheint nicht mehr „Kein Spieler namens ... spielt gerade“ für Gildenmitglieder, die sich währenddessen abgemeldet haben.
+4202	Behoben: keine Reihen von „Kein Spieler namens ... spielt gerade“ mehr, wenn sich ein Gildenmitglied abmeldet, während Warcrest Nachrichten für es hat. Nachrichten an eine Person gehen jetzt mit kurzem Abstand, und Warcrest prüft die Gildenliste, bevor es weitere sendet.

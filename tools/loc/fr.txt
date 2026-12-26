@@ -4199,3 +4199,4 @@
 4199	Mon personnage > Aperçu, une courte visite de la nouvelle fenêtre (Aide > Faire la visite) et un « ? » près du nom de chaque page.
 4200	52 nouveaux hauts faits et 25 nouveaux titres : concours, champs de bataille, soirées de raid, butin et vie de guilde. 376 hauts faits et 164 titres au total.
 4201	Corrigé : en quittant un champ de bataille, plus de « Aucun joueur nommé ... ne joue actuellement » pour les membres déconnectés pendant la partie.
+4202	Corrigé : plus de séries de « Aucun joueur nommé ... ne joue actuellement » quand un membre se déconnecte alors que Warcrest a des messages pour lui. Les messages à une même personne partent maintenant espacés, et Warcrest vérifie la liste de guilde avant d'en envoyer d'autres.
