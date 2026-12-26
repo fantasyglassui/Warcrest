@@ -3,7 +3,8 @@ from harness import Guild
 
 
 def test_burst_is_throttled_not_refused():
-    guild = Guild([("Alice", 1), ("Bob", 3)], throttle=True)
+    # ("Old" plays a guildmate on a version before 2.6.0.)
+    guild = Guild([("Alice", 1), ("Bob", 3), ("Old", 3)], throttle=True)
     alice = guild["Alice"]
     alice.ns.db.addonUsers.bob = alice.lua.eval('{ name = "Bob", version = "2.6.0" }')
     for i in range(120):

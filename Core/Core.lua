@@ -339,6 +339,7 @@ function ns.HandleAddonMessage(prefix, text, channel, sender)
       ns.busy = ns.busy - 1
     end
     if ns.NoteAddonUser and channel ~= "RAID" then ns.NoteAddonUser(sender) end
+    if ns.HeardFrom then ns.HeardFrom(sender) end
   end
 end
 
@@ -418,6 +419,60 @@ function ns.NoteWhispered(target)
   whisperedAt[plain(target)] = GetTime()
 end
 
+------------------------------------------------------------------------
+-- Whispering someone who may have just logged off
+--
+-- The game's "No player named X" answer can't always be read (Warcrest can't
+-- hide it or learn from it then), and the guild roster only refreshes when
+-- asked, at most every 10 seconds. So whispers never rely on the answer:
+--   * one at a time per person, a moment apart (never a burst of 8);
+--   * after 2 to someone who hasn't said anything back, wait for a fresh
+--     roster before the rest, and drop them if it shows they've gone;
+--   * addon whispers only go to guild members.
+------------------------------------------------------------------------
+local PACE, UNANSWERED, CHECK_WAIT, TRUST = 0.4, 2, 12, 60
+local lastTo, sentSinceHeard, checkSince, trustedUntil = {}, {}, {}, {}
+local whisperLog, LOG_MAX = {}, 8
+local rosterSeenAt -- when the guild roster last came in (see ns.RosterRefreshed)
+
+function ns.HeardFrom(sender)
+  sentSinceHeard[plain(sender)] = 0
+end
+
+-- The last whispers sent (for bug reports): { t, target, kind }.
+function ns.WhisperLog() return whisperLog end
+
+local function noteSent(m, now)
+  local k = plain(m.target)
+  lastTo[k] = now
+  sentSinceHeard[k] = (sentSinceHeard[k] or 0) + 1
+  table.insert(whisperLog, { t = now, target = m.target, kind = (m.text or ""):match("^[^" .. ns.SEP .. "]*") })
+  while #whisperLog > LOG_MAX do table.remove(whisperLog, 1) end
+end
+
+-- May this whisper go now? true, "wait" (try again in a moment) or "drop".
+local function whisperReady(m, now)
+  local target = ns.WhisperName(m.target)
+  if not target then return true end -- (deliver drops it: offline)
+  local roster = ns.GetRoster and ns.GetRoster() or {}
+  if #roster > 0 and ns.Member and not ns.Member(target) then return "drop" end
+  local k = plain(target)
+  if lastTo[k] and now - lastTo[k] < PACE then return "wait" end
+  if (sentSinceHeard[k] or 0) >= UNANSWERED and not (trustedUntil[k] and now < trustedUntil[k]) then
+    if not checkSince[k] then
+      checkSince[k] = now
+      if ns.RequestRoster then ns.RequestRoster() end
+      return "wait"
+    end
+    local fresh = rosterSeenAt and rosterSeenAt > checkSince[k]
+    if not fresh and now - checkSince[k] < CHECK_WAIT then return "wait" end
+    checkSince[k] = nil
+    trustedUntil[k] = now + TRUST
+    sentSinceHeard[k] = 0
+  end
+  return true
+end
+
 -- A game message format ("%s has gone offline.") as a pattern that captures the name.
 local function formatPattern(fmt, fallback)
   fmt = type(fmt) == "string" and fmt or fallback
@@ -475,7 +530,7 @@ local unlocking -- it just ended: once a message goes out, send the rest
 -- to those still online.
 local LONG_LOCK, ROSTER_WAIT = 10, 5
 local lockedSince, rosterWait
-function ns.RosterRefreshed() rosterWait = nil end
+function ns.RosterRefreshed() rosterWait, rosterSeenAt = nil, GetTime() end
 local function unlocked()
   unlocking, toldLocked = nil, nil
   sendHeldChat()
@@ -516,8 +571,13 @@ local function pump()
       -- (Only bulk data, level 3, ever uses the second prefix.)
       if tokens[ns.PREFIX] < 1 and (level < 3 or tokens[ns.PREFIX_BULK] < 1) then break end
       local m = q[i]
-      if rosterWait and m.channel == "WHISPER" then
-        -- (Waiting for the roster after a long lockdown: see LONG_LOCK.)
+      local ready = true
+      if m.channel == "WHISPER" then ready = rosterWait and "wait" or whisperReady(m, now) end
+      if ready == "drop" then
+        if ns.RecordIssue then ns.RecordIssue("whisper to someone outside the guild") end
+        table.remove(q, i)
+      elseif ready == "wait" then
+        -- (See LONG_LOCK and whisperReady.)
         i = i + 1
       else
         -- Bulk data on the main prefix always leaves room for alerts and bids.
@@ -533,6 +593,7 @@ local function pump()
             return
           elseif sent then
             table.remove(q, i)
+            if m.channel == "WHISPER" and m.target then noteSent(m, now) end
             if unlocking then unlocked() end
           else
             -- The game held it back: wait a moment, then try again (a few times).

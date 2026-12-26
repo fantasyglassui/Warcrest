@@ -329,7 +329,10 @@ end
 function GuildControlGetNumRanks() return 10 end
 function GuildControlGetRankName(i) return "Rank " .. (i - 1) end
 function GetGuildRosterMOTD() return "" end
-C_GuildInfo = {}
+C_GuildInfo = {
+  -- Like the game: asking for the roster brings a GUILD_ROSTER_UPDATE a moment later.
+  GuildRoster = function() C_Timer.After(0.3, function() fire("GUILD_ROSTER_UPDATE") end) end,
+}
 
 partyOnly = false -- true while the group is a party rather than a raid
 function IsInRaid() return #raidMembers > 0 and not partyOnly end

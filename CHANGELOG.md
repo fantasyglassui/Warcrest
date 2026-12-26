@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.0.2 (not released yet)
+- Fix, for real this time: no more rows of "No player named ... is currently playing" when a guildmate logs off while Warcrest has messages for them (after a battleground, or any time). Warcrest used to send up to 8 at once; the game's answers can't always be read, so the old fixes never saw them. Now messages to one person go one at a time, a moment apart, and after 2 with no reply Warcrest checks a fresh guild roster and drops the rest if they've gone. Add-on whispers only go to guild members.
+- Bug reports list the last whispers Warcrest sent.
+
 ## 6.0.1
 - Fix: leaving a battleground (or a long boss fight) no longer prints "No player named ... is currently playing" for guildmates who logged off while you were in it. Warcrest now gets a fresh guild roster before sending what it held back, and drops messages for anyone who's gone.
 

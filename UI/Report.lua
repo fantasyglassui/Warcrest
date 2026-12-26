@@ -73,6 +73,16 @@ function ns.BugReport()
   add(("History: %d shared records, %d kills, %d deaths, %d enemy guilds known, %d crafters"):format(
     count(ns.db.ledger), #(ns.db.killLog or {}), #(ns.db.deathLog or {}), count(ns.db.enemyGuilds), count(ns.db.crafters)))
   add(("Messages waiting to send: %d"):format(ns.QueueSize and ns.QueueSize() or 0))
+  -- Who Warcrest whispered last (for "No player named ..." reports).
+  local log = ns.WhisperLog and ns.WhisperLog() or {}
+  if #log > 0 then
+    local parts = {}
+    for i = #log, 1, -1 do
+      local w = log[i]
+      parts[#parts + 1] = ("%s (%s, %ds ago)"):format(tostring(w.target), tostring(w.kind), math.floor(GetTime() - w.t))
+    end
+    add("Last whispers sent: " .. table.concat(parts, ", "))
+  end
   if ns.LedgerSyncStats then
     local days, last = ns.LedgerSyncStats()
     if last then

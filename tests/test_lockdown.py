@@ -158,3 +158,46 @@ def test_a_short_lockdown_does_not_wait_for_the_roster():
     lock(guild, False)
     guild.run(1)
     assert len([s for s in guild.sent if s[0] == "Alice" and s[2] == "WHISPER"]) == before + 1
+
+
+def test_never_a_burst_of_whispers_to_someone_who_just_logged_off():
+    # Bob logs off; the roster hasn't caught up and the game's "No player named"
+    # answers can't be read. Eight queued messages for him must not go out in
+    # one burst (eight lines in chat): two at most, then a fresh roster shows he's
+    # gone and the rest are dropped.
+    guild = raid_night()
+    alice = guild["Alice"]
+    guild.run(5)
+    for i in range(8):
+        alice.ns.SendTo("Bob", "PING", str(i))
+    guild.clients["Bob"].online = False          # gone, but Alice's roster still says online
+    asked = []
+    alice.lua.globals().C_GuildInfo.GuildRoster = lambda *a: (asked.append(1), alice.set_roster())
+    start = len(guild.whispered)
+    guild.run(20)
+    to_bob = [w for w in guild.whispered[start:] if w[0] == "Alice" and w[1].split("-")[0] == "Bob"]
+    assert len(to_bob) <= 2 and asked
+    assert alice.ns.QueueSize() == 0
+
+
+def test_whispers_to_one_person_are_spaced_out():
+    guild = raid_night()
+    alice = guild["Alice"]
+    guild.run(5)
+    start = len(guild.whispered)
+    for i in range(6):
+        alice.ns.SendTo("Cara", "PING", str(i))
+    guild.run(20)
+    times = [w[2] for w in guild.whispered[start:] if w[0] == "Alice"]
+    assert len(times) == 6                       # Cara is online: all of them arrive
+    assert all(b - a >= 0.39 for a, b in zip(times, times[1:]))
+
+
+def test_addon_whispers_only_go_to_guild_members():
+    guild = raid_night()
+    alice = guild["Alice"]
+    start = len(guild.whispered)
+    alice.ns.SendTo("Stranger", "PING", "1")
+    guild.run(3)
+    assert not [w for w in guild.whispered[start:] if w[1].startswith("Stranger")]
+    assert alice.ns.QueueSize() == 0

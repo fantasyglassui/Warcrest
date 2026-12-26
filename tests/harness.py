@@ -132,7 +132,8 @@ class Guild:
         self.raid = list(raid)
         self.throttle = throttle
         self.outbox = []
-        self.sent = []          # every message delivered: (sender, prefix, channel, text)
+        self.sent = []
+        self.whispered = []     # every addon whisper sent: (sender, target, when)
         self.refused = 0        # messages the simulated game refused for being too fast
         self._allowance = {}
         self.clients = {}
@@ -171,6 +172,8 @@ class Guild:
                 return 3  # Enum.SendAddonMessageResult.AddonMessageThrottle
             self._allowance[key] = (have - 1, self.clock)
         self.outbox.append((client.name, prefix, text, channel, target))
+        if channel == "WHISPER":
+            self.whispered.append((client.name, target, self.clock))
         return 0
 
     def _deliver(self):
