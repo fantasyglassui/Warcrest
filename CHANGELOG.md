@@ -1,5 +1,23 @@
 # Changelog
 
+## 6.5.0 (not released yet)
+### The guild's story
+- **Legacy**, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a small summary of every month (kills, raid nights, bosses, first kills, rep, achievements and who did what). It only goes up, so it lasts after the kill and death logs age out, and nothing new is sent to anyone.
+- **The Guild Chronicle:** a chapter for every month, written for you, as a book. The title comes from the month's biggest moment ("The Month Ragnaros Fell", "The War with <Bloodfang>"), then the raids, the fighting, the wars, the guild and the month's heroes.
+- **Guild Wrapped:** the guild's year in review and your own, as big cards you click (or arrow-key) through. On Home from December 15 to January 31, any time with **/wc wrapped**.
+- **Seasons:** three months each, starting with Season 1 on January 1, 2027. Four boards start fresh each season: Head Hunter, Raider, Loyal and Achiever. A new season tells you last season's champions, and Legacy > Seasons has the recap.
+- **Guild Renown:** one level for the whole guild (up to 30), from rep, raid nights, boss kills, PvP, achievements, new members, battles and events. Levels unlock a crest frame (bronze, silver, gold, glowing), an epithet under the guild's name ("the Steadfast", "the Renowned", "the Storied"), Banner and Gilded skins for the Warcrest bar and a victory banner. Everyone hears when the guild levels up.
+
+### Guild wars as campaigns
+- Officers declare war on an enemy guild for a week, two weeks or a month (**PvP > War campaigns**). Every kill on them is a point for us, every guildmate they kill a point for them; they don't need Warcrest. A report each week, our top fighters and their top killers, and a result when it ends. Results are kept after the logs age out.
+
+### Achievements and titles
+- 9 new achievements and 8 new titles (385 and 171 in all): the Victorious, the Conqueror, the Warbringer and the War-Worn for guild wars; Season Champion, the Thrice-Crowned and of Four Seasons for seasons; the Chronicled for being a hero of the month.
+
+### The website
+- New pages: **Chronicle**, **Wrapped** (for the guild or any member) and **Seasons** under Legacy, and **Guild wars** under PvP. The guild's renown shows on its home page. They need an upload from Warcrest 6.5.
+- New commands: /wc wrapped, /wc chronicle, /wc season, /wc renown, /wc wars.
+
 ## 6.0.2
 - Fix, for real this time: no more rows of "No player named ... is currently playing" when a guildmate logs off while Warcrest has messages for them (after a battleground, or any time). Warcrest used to send up to 8 at once; the game's answers can't always be read, so the old fixes never saw them. Now messages to one person go one at a time, a moment apart, and after 2 with no reply Warcrest checks a fresh guild roster and drops the rest if they've gone. Add-on whispers only go to guild members.
 - Bug reports list the last whispers Warcrest sent.

@@ -11,9 +11,9 @@
 
 ## The list
 
-There are 376 achievements in all, and 163 come with a title.
+There are 385 achievements in all, and 171 come with a title.
 
-### PvP (116)
+### PvP (120)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
@@ -133,6 +133,10 @@ There are 376 achievements in all, and 163 come with a title.
 | Home Turf | 100 killing blows in one zone | the Local Legend |
 | Underdog | 50 killing blows on enemies 5 or more levels above you | the Underdog |
 | Clean Hands | 50 killing blows on days you didn't die to an enemy player |  |
+| On the Winning Side | Score a kill in a guild war the guild won | the Victorious |
+| Conqueror | Score kills in 5 guild wars the guild won | the Conqueror |
+| Top of the War | Be the top fighter in a guild war the guild won | the Warbringer |
+| Veteran of Wars | Score a kill in 3 guild wars | the War-Worn |
 
 ### Hunts (58)
 
@@ -336,7 +340,7 @@ There are 376 achievements in all, and 163 come with a title.
 | Ten Thousand | Earn 10,000 DKP over all time | the Ten Thousand |
 | Clean Slate | Spend all your DKP on one item | All or Nothing |
 
-### Social (73)
+### Social (78)
 
 | Achievement | How to earn it | Title |
 | --- | --- | --- |
@@ -413,8 +417,13 @@ There are 376 achievements in all, and 163 come with a title.
 | Still Here | Log in on 100 different days | the Regular |
 | Many Names | Earn 10 titles | the Many-Named |
 | Title Hoarder | Earn 25 titles | the Legendary |
+| Season Champion | Top one of a season's boards | Season Champion |
+| Three Crowns | Top 3 season boards | the Thrice-Crowned |
+| On the Podium | Finish in the top 3 of a season board |  |
+| Four Seasons | Play in 4 different seasons | of Four Seasons |
+| In the Chronicle | Be named a hero of the month in the Guild Chronicle | the Chronicled |
 
-Streaks are killing blows in a row without dying to an enemy player, each within an hour of the last. Grey kills never count. Night Owl, Early Bird, Weekend Warrior and the one-day achievements go by your own computer's clock. Rival guild achievements count kills of guilds your officers have marked as rivals (PvP > Guild wars). Crafting achievements come from the recipes you've shared by opening your profession windows. Levels, DKP and alts count as they are now, so they have no date. Perfect Attendance counts finished months. Full Clear needs a raid whose boss count Warcrest knows (Barrow Deeps, Hyjal Summit and Onyxia's Lair, among others). A few 6.0 achievements are counted by your own game, because only it can see them: Last Stand, Underdog, First to Say Hi, Pass It On, Delver, Full House and Still Here. Once one is earned it's recorded with the guild like any other. Anniversary and Five Years count from the first time Warcrest saw you in the guild.
+Streaks are killing blows in a row without dying to an enemy player, each within an hour of the last. Grey kills never count. Night Owl, Early Bird, Weekend Warrior and the one-day achievements go by your own computer's clock. Rival guild achievements count kills of guilds your officers have marked as rivals (PvP > Guild wars). Crafting achievements come from the recipes you've shared by opening your profession windows. Levels, DKP and alts count as they are now, so they have no date. Perfect Attendance counts finished months. Full Clear needs a raid whose boss count Warcrest knows (Barrow Deeps, Hyjal Summit and Onyxia's Lair, among others). A few 6.0 achievements are counted by your own game, because only it can see them: Last Stand, Underdog, First to Say Hi, Pass It On, Delver, Full House and Still Here. Once one is earned it's recorded with the guild like any other. Anniversary and Five Years count from the first time Warcrest saw you in the guild. Guild war achievements count wars officers declared (PvP > War campaigns). Season achievements count seasons that are over (three months each, from January 1, 2027), and In the Chronicle counts months that are over.
 
 ## Titles
 

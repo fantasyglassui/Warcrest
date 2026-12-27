@@ -84,7 +84,7 @@ local TOPICS = {
     P("Battles:", "kills and deaths close together in one zone make one battle. Everyone in it gets a short report, and PvP > Battles keeps them, with Copy for Discord and a timeline."),
     P("War campaigns:", "officers declare war on an enemy guild for a week, two weeks or a month (PvP > War campaigns). Every kill on them is a point for us, every guildmate they kill a point for them; they don't need Warcrest. There's a report each week, the top fighters, and a result. Fighting on the winning side earns the Victorious, and the top fighter of a won war earns the Warbringer."),
   }) end },
-  { "Legacy: the guild's story", function() return join({
+  { "Legacy", function() return join({
     T("Warcrest keeps a small summary of every month: kills, raid nights, bosses, first kills, rep, achievements and who did what. It only goes up, so it lasts after the kill and death logs have aged out. Nothing new is sent to anyone."),
     P("Chronicle:", "a chapter for every month, written from that summary, with a title from the month's biggest moment and its heroes. Being named a hero earns the Chronicled."),
     P("Wrapped:", "the guild's year in review, and yours, as big cards. It's on Home from December 15 to January 31; any time with /warcrest wrapped."),

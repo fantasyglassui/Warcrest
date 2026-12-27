@@ -22,6 +22,8 @@ Warcrest started life as **The Imperium**, the guild addon of <The Imperium>, an
 - **Raid progress and calendar.** Boss kills are recorded for the guild, with progress per raid, wipes, best kill times and guild-first announcements. Events > Calendar shows the month's raids, raid nights, boss kills and guild events.
 - **Alert sounds.** A sound for every kind of alert, from 101 sounds made for Warcrest and its guild, the game's, SharedMedia's or your own files.
 - **Alert banners.** Guild alerts drop in at the top of the screen with a colour, icon and sound for each kind. Click one to open what it's about.
+- **The guild's story (6.5).** The **Chronicle** writes a chapter for every month, with its heroes. **Wrapped** plays the guild's year, and yours, as big cards. **Seasons** run three months each from January 1, 2027, with fresh boards and titles for the winners. **Guild Renown** is one level for the whole guild that unlocks crest frames, epithets, bar skins and a victory banner. All of it is on the website too.
+- **Guild wars as campaigns.** Officers declare war on an enemy guild for a week, two weeks or a month: a score per side, weekly reports, top fighters and titles for the winning side. The other guild doesn't need Warcrest.
 - **Loot council.** Vote on who gets an item, with each candidate's wishlist, attendance and recent loot in front of the officers. Works with or without DKP.
 - **Raid night recap.** When the raid night ends, the guild gets a summary of the bosses, loot, attendance and the DKP each person earned.
 - **Raid groups planner.** Put sign-ups into groups and on the bench before the raid; Arrange raid moves everyone into place.
@@ -36,7 +38,7 @@ Warcrest started life as **The Imperium**, the guild addon of <The Imperium>, an
 - **Raid check.** Every raid member's flask, elixirs, food and world buffs before the pull (Raids > Raid check).
 - **Crafting orders.** Order from a guild crafter in Guild > Crafters; they accept, decline or mark it done.
 - **German, French and Spanish.** Follows your game's language, or pick one in Settings.
-- **Achievements and titles.** 376 achievements for kills, streaks, revenge, bounties, battlegrounds, contests, raids, bosses, loot and guild life, with 163 titles to show after your name, in chat and in alerts.
+- **Achievements and titles.** 385 achievements for kills, streaks, revenge, bounties, battlegrounds, contests, guild wars, seasons, raids, bosses, loot and guild life, with 171 titles to show after your name, in chat and in alerts.
 - **Kill streaks and revenge.** The guild hears when someone is on a kill streak (from Killing Spree at 3 to Godlike at 20 and Beyond Godlike at 30), when a big streak is ended, and when a guildmate's killer gets paid back.
 - **Kill log and Top Head Hunters.** Every PvP kill by guild members, with killing blows and assists, and a monthly board of the guild's top PvP killers.
 - **Wanted list.** Enemy players who keep killing guild members. When a guildmate sees one, the whole guild is alerted and the sighting goes on the map.

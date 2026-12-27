@@ -10,10 +10,10 @@ local UI = ns.UI
 
 local P = {}
 local GAP = 10
-local TILE_W = math.floor((740 - GAP * 5) / 6)
+local TILE_W = math.floor((740 - GAP * 2) / 3)
 local TOP_H = 64
-local TILE_H = 78
-local LOWER_Y = -(TOP_H + GAP + TILE_H + GAP)
+local TILE_H = 70
+local LOWER_Y = -(TOP_H + GAP + (TILE_H + GAP) * 2)
 local LOWER_H = 450 + LOWER_Y
 local HALF = math.floor((740 - GAP) / 2)
 local year
@@ -81,7 +81,7 @@ local function Build(page)
   local top = UI.Box(page, 0, 0, 740, TOP_H)
   P.top = top
   P.year = UI.Label(top, "", "Title"); P.year:SetPoint("TOPLEFT", 16, -12)
-  P.sub = UI.Label(top, "", "MutedSmall"); P.sub:SetPoint("TOPLEFT", 16, -38); P.sub:SetWidth(380); P.sub:SetWordWrap(false)
+  P.sub = UI.Label(top, "", "MutedSmall"); P.sub:SetPoint("TOPLEFT", 16, -36); P.sub:SetWidth(320)
   P.playMine = UI.Button(top, "Play your year", 130); P.playMine:SetHeight(28); P.playMine:SetPoint("TOPRIGHT", -14, -18)
   P.playMine:SetScript("OnClick", function()
     local cards = ns.WrappedPlayerCards(year, UnitName("player"))
@@ -97,7 +97,8 @@ local function Build(page)
 
   P.tiles = {}
   for i, t in ipairs(TILES) do
-    P.tiles[i] = UI.StatTile(page, (i - 1) * (TILE_W + GAP), -(TOP_H + GAP), TILE_W, TILE_H, t[2])
+    local col, line = (i - 1) % 3, math.floor((i - 1) / 3)
+    P.tiles[i] = UI.StatTile(page, col * (TILE_W + GAP), -(TOP_H + GAP + line * (TILE_H + GAP)), TILE_W, TILE_H, t[2])
   end
 
   local bestBox = UI.Box(page, 0, LOWER_Y, HALF, LOWER_H, "The year's best")
@@ -108,8 +109,8 @@ local function Build(page)
   P.monthsBox = monthsBox
   P.months = UI.List(monthsBox, HALF - 16, LOWER_H - 52, 28,
     function(row)
-      row.month = UI.Label(row, "", "Subheading"); row.month:SetPoint("LEFT", 10, 0); row.month:SetWidth(90)
-      row.title = UI.Label(row, "", "Small"); row.title:SetPoint("LEFT", 104, 0); row.title:SetWidth(HALF - 140)
+      row.month = UI.Label(row, "", "Subheading"); row.month:SetPoint("LEFT", 10, 0); row.month:SetWidth(82)
+      row.title = UI.Label(row, "", "Small"); row.title:SetPoint("LEFT", 96, 0); row.title:SetWidth(HALF - 116)
       row.title:SetWordWrap(false)
       UI.RowLine(row)
       row:SetScript("OnClick", function(self) ns.OpenChronicle(self.item.key) end)
