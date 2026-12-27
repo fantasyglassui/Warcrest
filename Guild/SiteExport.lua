@@ -331,7 +331,7 @@ end
 -- Everything the site shows, as a table.
 function ns.SiteExportData()
   local now = GetServerTime()
-  if ns.RefreshAnnals then pcall(ns.RefreshAnnals) end -- this month as it is now
+  if ns.RefreshAnnals and not ns.AnnalsFresh() then pcall(ns.RefreshAnnals) end -- this month as it is now
   return {
     v = 1, addon = ns.version or "", t = now,
     guild = ns.GuildName and ns.GuildName() or (GetGuildInfo("player")) or "",

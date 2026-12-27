@@ -199,7 +199,8 @@ local function check()
   ns.db.warsHeard = ns.db.warsHeard or {}
   local heard, now = ns.db.warsHeard, GetServerTime()
   for _, c in ipairs(ns.Campaigns()) do
-    if now - c.to > 7 * 86400 then break end
+    -- (Newest declared first, but a long war can outlast a newer short one: check each.)
+    if now - c.to <= 7 * 86400 then
     local sc = ns.CampaignScore(c)
     if now < c.to and not heard[c.id] then
       heard[c.id] = true
@@ -226,6 +227,7 @@ local function check()
       local top = sc.top[1]
       say(verdict .. (top and (" " .. ns.TF("Top fighter: %s (%d).", top.name, top.n)) or ""))
       if ns.OnHistoryChanged then ns.OnHistoryChanged() end
+    end
     end
   end
 end

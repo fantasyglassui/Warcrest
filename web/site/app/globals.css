@@ -380,7 +380,7 @@ button.busy::after, .btn.busy::after { content: ""; display: inline-block; width
 
 /* 6.5: the guild's story */
 td.accent { color: var(--accent); font-weight: 700; }
-.renown { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 13px; color: var(--soft); }
+.renown { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: 13px; color: var(--soft); }
 .renown b { color: #e8c15a; }
 .renown .bar { width: 140px; height: 6px; border-radius: 3px; background: var(--control-hi); overflow: hidden; }
 .renown .bar i { display: block; height: 100%; background: #e8c15a; }

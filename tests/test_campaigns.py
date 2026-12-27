@@ -84,3 +84,18 @@ def test_the_page_draws_for_officers_and_members():
         c.ns.OpenPanel("campaigns")
         c.ns.RefreshPanel()
         assert c.errors() == []
+
+
+def test_a_long_war_is_still_reported_after_a_newer_short_one_ends():
+    guild = Guild(M)
+    alice, cara = guild["Alice"], guild["Cara"]
+    alice.ns.DeclareWar("Bloodfang", 30)
+    guild.run(3)
+    alice.ns.DeclareWar("Shadow Pact", 7)
+    guild.run(3)
+    guild.jump(15 * 86400)      # the short war ended 8 days ago
+    guild.run(65)
+    cara.said()
+    guild.jump(7 * 86400)       # week 3 of the long war
+    guild.run(65)
+    assert any("War on <Bloodfang>, week 3" in l for l in cara.said())

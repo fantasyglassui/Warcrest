@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.5.1 (not released yet)
+- Fix: a long guild war's weekly reports and result could go unannounced once a newer, shorter war had been over for a week.
+- The monthly summary behind the Chronicle, Wrapped, Seasons and Renown is now worked out in the background a month at a time, and never in combat, so big guilds don't get a hitch every 10 minutes. At logout it's worked out once instead of twice.
+- Website: the renown line on a guild's home page wraps neatly on phones.
+
 ## 6.5.0
 ### The guild's story
 - **Legacy**, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a small summary of every month (kills, raid nights, bosses, first kills, rep, achievements and who did what). It only goes up, so it lasts after the kill and death logs age out, and nothing new is sent to anyone.

@@ -54,3 +54,14 @@ def test_months_add_up_and_rank():
     top = bob.ns.AnnalRanking(players, "k")
     assert [top[1].name, top[2].name] == ["Bob", "Cara"] or [top[1].name, top[2].name] == ["Cara", "Bob"]
     assert bob.ns.MonthName("2027-01") == "January 2027"
+
+
+def test_the_background_refresh_runs_a_month_at_a_time():
+    guild = Guild(M)
+    bob = guild["Bob"]
+    kill(bob, "Grim", "Bloodfang")
+    bob.login()
+    guild.run(45)          # 8 + 20 s after login, then a few seconds a month
+    m = bob.ns.Annal(this_key(bob))
+    assert m and m.guild.kills == 1
+    assert bob.errors() == []

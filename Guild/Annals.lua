@@ -183,19 +183,27 @@ function ns.AnnalsChanged()
   if ns.OnAnnalsChanged then ns.OnAnnalsChanged() end
 end
 
--- Work out the recent months again and keep what's higher.
-function ns.RefreshAnnals()
-  if not (ns.db and IsInGuild()) then return end
+local function refreshMonth(offset)
   ns.db.annals = ns.db.annals or {}
   local store = ns.db.annals
-  for offset = 0, -(RECENT - 1), -1 do
-    local fromT, toT, _, key = ns.MonthRange(offset)
-    local m = ns.ComputeMonth(fromT, toT)
-    if store[key] or not empty(m) then
-      store[key] = merge(store[key], m)
-      store[key].from, store[key].to = fromT, toT
-    end
+  local fromT, toT, _, key = ns.MonthRange(offset)
+  local m = ns.ComputeMonth(fromT, toT)
+  if store[key] or not empty(m) then
+    store[key] = merge(store[key], m)
+    store[key].from, store[key].to = fromT, toT
   end
+end
+
+-- Work out the recent months again and keep what's higher.
+local refreshedAt
+-- Worked out in the last minute? (The website code doesn't need it again.)
+function ns.AnnalsFresh() return refreshedAt ~= nil and GetTime() - refreshedAt < 60 end
+
+function ns.RefreshAnnals()
+  if not (ns.db and IsInGuild()) then return end
+  refreshedAt = GetTime()
+  for offset = 0, -(RECENT - 1), -1 do refreshMonth(offset) end
+  local store = ns.db.annals
   -- Forget months older than five years.
   local keys = {}
   for k in pairs(store) do keys[#keys + 1] = k end
@@ -285,8 +293,32 @@ function ns.AnnalRanking(players, field, max)
   return out
 end
 
+-- In the background: one month at a time, a few seconds apart, never in combat
+-- (a big guild's month takes a moment to work out).
+local busy = false
+function ns.RefreshAnnalsSlowly()
+  if busy or not (ns.db and IsInGuild()) then return end
+  if InCombatLockdown() then C_Timer.After(30, ns.RefreshAnnalsSlowly) return end
+  busy = true
+  local offset = 0
+  local function step()
+    if InCombatLockdown() then C_Timer.After(10, step) return end
+    refreshMonth(offset)
+    offset = offset - 1
+    if offset > -RECENT then C_Timer.After(3, step) return end
+    busy = false
+    local store = ns.db.annals
+    local keys = {}
+    for k in pairs(store) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for i = 1, #keys - KEEP_MONTHS do store[keys[i]] = nil end
+    ns.AnnalsChanged()
+  end
+  step()
+end
+
 table.insert(ns.OnGuildReady, function()
-  C_Timer.After(20, ns.RefreshAnnals)
-  if not ns.annalsTicker then ns.annalsTicker = C_Timer.NewTicker(REFRESH, ns.RefreshAnnals) end
+  C_Timer.After(20, ns.RefreshAnnalsSlowly)
+  if not ns.annalsTicker then ns.annalsTicker = C_Timer.NewTicker(REFRESH, ns.RefreshAnnalsSlowly) end
 end)
 ns.OnEvent("PLAYER_LOGOUT", function() pcall(ns.RefreshAnnals) end)
