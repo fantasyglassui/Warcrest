@@ -192,7 +192,7 @@ end
 ------------------------------------------------------------------------
 -- Hearing about wars: declared, each week's report, the result
 ------------------------------------------------------------------------
-local function say(text) ns.Notify("|cffff8c3a" .. text .. "|r", nil, nil, false, "rival", ns.T("Guild war")) end
+local function say(text) ns.Notify("|cffff8c3a" .. text .. "|r", nil, nil, false, "war") end
 
 local function check()
   if not ns.db then return end

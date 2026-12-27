@@ -45,6 +45,8 @@ ns.BANNER_KINDS = {
   rep         = { title = "Guild rep",          color = rgb("98b050"), icon = "trophy",   tab = "home", hold = 7 },
   battle      = { title = "Battle report",      color = rgb("c9a0ff"), icon = "wanted",   tab = "wanted", hold = 9 },
   help        = { title = "Call for help",      color = rgb("ff3b30"), icon = "warning",  tab = "kills", hold = 15 },
+  war         = { title = "Guild war",          color = rgb("ff8c3a"), icon = "wanted",   tab = "campaigns", hold = 9 },
+  renown      = { title = "Guild renown",       color = rgb("e8c15a"), icon = "trophy",   tab = "renown", hold = 9 },
 }
 local DEFAULT_KIND = { title = "Guild alert", color = rgb("9aa3b2"), icon = "warning", tab = "roster" }
 
@@ -265,6 +267,10 @@ function ns.ShowBanner(kind, text, title, who)
   b.text:SetText(text)
   b.text:SetTextColor(C.text[1], C.text[2], C.text[3])
   local edge = who and ns.RepBorder and ns.RepBorder(who)
+  -- Renown level 15: the victory banner, a gold edge on boss kills, wars and renown news.
+  if not edge and (kind == "boss" or kind == "war" or kind == "renown") and ns.RenownHas and ns.RenownHas("banner") then
+    edge = { 0.91, 0.76, 0.35 }
+  end
   b.border:SetColor(edge and edge[1] or C.edge[1], edge and edge[2] or C.edge[2], edge and edge[3] or C.edge[3])
   local px = edge and 2 or 1
   for i, side in ipairs(b.border.sides) do if i <= 2 then side:SetHeight(px) else side:SetWidth(px) end end

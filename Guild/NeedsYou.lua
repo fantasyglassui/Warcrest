@@ -81,5 +81,7 @@ function ns.NeedsYou()
   if p then out[#out + 1] = p end
   local o = ordersItem()
   if o then out[#out + 1] = o end
+  local w = ns.WrappedNeedsYou and ns.WrappedNeedsYou()
+  if w then out[#out + 1] = w end
   return out
 end

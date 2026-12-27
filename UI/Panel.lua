@@ -136,6 +136,9 @@ local SECTIONS = {
     { tab = "wanted", view = "guilds", label = "Guild wars" }, { tab = "campaigns", label = "War campaigns" },
     { tab = "wanted", view = "battles", label = "Battles" }, { tab = "bgboard", label = "Battlegrounds" },
     { tab = "wanted", view = "bounties", label = "Bounties", visible = function() return ns.BountiesOn() end } } },
+  { id = "legacy", title = "Legacy", icon = "trophy", items = {
+    { tab = "chronicle", label = "Chronicle" }, { tab = "wrapped", label = "Wrapped" }, { tab = "seasons", label = "Seasons" },
+    { tab = "renown", label = "Renown" } } },
   { id = "me", title = "My Character", icon = "person", items = {
     { tab = "me", label = "Overview" }, { tab = "achievements", label = "Achievements" } } },
   { divider = true },
@@ -189,6 +192,7 @@ local HELP_TOPIC = {
   raids = "Raids", tactics = "Raids", timeline = "Raids", calendar = "Raids", dkp = "DKP", wishlist = "Wishlists",
   kills = "PvP", wanted = "PvP", bgboard = "PvP", campaigns = "PvP", achievements = "Achievements", me = "Achievements",
   events = "Polls", contests = "Polls", crafters = "Polls", settings = "Alerts",
+  chronicle = "Legacy", wrapped = "Legacy", seasons = "Legacy", renown = "Legacy",
 }
 
 -- The section an item's tab (and view) is in.
@@ -522,6 +526,17 @@ local function CreatePanel()
   ns.Emblem(emblem, "PORTRAIT")
   emblem:SetSize(34, 34)
   emblem:SetPoint("TOPLEFT", 16, -16)
+  -- Guild Renown's crest frame (UI/RenownLooks.lua), hidden until unlocked.
+  local ring = CreateFrame("Frame", nil, side)
+  ring:SetPoint("TOPLEFT", emblem, "TOPLEFT", -3, 3)
+  ring:SetPoint("BOTTOMRIGHT", emblem, "BOTTOMRIGHT", 3, -3)
+  panel.crestRing = UI.Round(ring, 8, C.accent, 0, C.accent)
+  panel.crestRing:Hide()
+  panel.crestGlow = ring:CreateTexture(nil, "BACKGROUND")
+  panel.crestGlow:SetPoint("TOPLEFT", -6, 6)
+  panel.crestGlow:SetPoint("BOTTOMRIGHT", 6, -6)
+  panel.crestGlow:SetColorTexture(1, 0.86, 0.45, 0.10)
+  panel.crestGlow:Hide()
   local brand = UI.Label(side, "", "Brand")
   brand:SetPoint("TOPLEFT", emblem, "TOPRIGHT", 10, -2)
   brand:SetWidth(SIDEBAR - 76)
@@ -535,6 +550,7 @@ local function CreatePanel()
   ns.OnLook(function()
     brand:SetText(ns.BRAND)
     sub:SetText(ns.look == "imperium" and "Guild Tools" or (ns.GuildName() or "Guild tools"))
+    if ns.ApplyRenownLooks then ns.ApplyRenownLooks() end
   end)
 
   -- The places, with a line above Officers.

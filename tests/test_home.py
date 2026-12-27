@@ -40,7 +40,7 @@ def test_members_and_officers_see_their_sections():
     guild = ready()
     guild["Bob"].ns.OpenPanel("home")
     guild["Alice"].ns.OpenPanel("home")
-    assert nav(guild["Bob"]) == ["home", "raids", "guild", "pvp", "me"]
+    assert nav(guild["Bob"]) == ["home", "raids", "guild", "pvp", "legacy", "me"]
     assert nav(guild["Alice"])[-1] == "officers"
 
 

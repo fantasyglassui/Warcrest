@@ -125,3 +125,15 @@ function ns.Number(n)
   return (n < 0 and "-" or "") .. s
 end
 
+-- A big number kept short for a tile: 1,500 / 15.2k / 202k / 1.3M.
+function ns.ShortNumber(n)
+  n = math.floor(tonumber(n) or 0)
+  local a = math.abs(n)
+  if a < 10000 then return ns.Number(n) end
+  local dec = (THOUSANDS[ns.LocaleCode and ns.LocaleCode() or GetLocale()] == ".") and "," or "."
+  local function one(x) return (("%.1f"):format(x):gsub("%.0$", ""):gsub("%.", dec)) end
+  if a < 100000 then return (n < 0 and "-" or "") .. one(a / 1000) .. "k" end
+  if a < 1000000 then return (n < 0 and "-" or "") .. math.floor(a / 1000 + 0.5) .. "k" end
+  return (n < 0 and "-" or "") .. one(a / 1000000) .. "M"
+end
+

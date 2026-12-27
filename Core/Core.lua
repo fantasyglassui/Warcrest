@@ -1071,7 +1071,8 @@ local COMMANDS = { "raids", "calendar", "dkp", "auction", "kills", "wanted", "qu
   "check", "debug", "addon", "versions", "help", "website", "discord", "attune", "assign", "thanks", "unmute", "last",
   "stats", "levelling", "polls", "orders", "export", "sos", "coming", "flex", "inactive", "report", "access", "start",
   "setup", "updates", "recap", "achievements", "wishlist", "card", "version", "escort", "bring", "quote", "unquote",
-  "feed", "pull", "rules", "chars", "guilddiscord", "newmember", "tactics", "nights", "contests", "bgs", "todo", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size", "find", "search", "bar", "tour" }
+  "feed", "pull", "rules", "chars", "guilddiscord", "newmember", "tactics", "nights", "contests", "bgs", "todo", "welcome", "wishtips", "afk", "clock", "monday", "achfriends", "wantedgap", "ach", "size", "find", "search", "bar", "tour",
+  "wrapped", "chronicle", "season", "seasons", "renown", "wars" }
 
 local function distance(a, b)
   local prev, cur = {}, {}
@@ -1222,6 +1223,16 @@ SlashCmdList.WARCREST = function(input)
     if ns.OpenPanel then ns.OpenPanel("timeline") end
   elseif msg == "contests" or msg == "contest" then
     if ns.OpenPanel then ns.OpenPanel("contests") end
+  elseif msg == "wrapped" then
+    if ns.ShowWrapped then ns.ShowWrapped() end
+  elseif msg == "chronicle" then
+    if ns.OpenPanel then ns.OpenPanel("chronicle") end
+  elseif msg == "season" or msg == "seasons" then
+    if ns.OpenPanel then ns.OpenPanel("seasons") end
+  elseif msg == "renown" then
+    if ns.OpenPanel then ns.OpenPanel("renown") end
+  elseif msg == "wars" then
+    if ns.OpenPanel then ns.OpenPanel("campaigns") end
   elseif msg == "bgs" or msg == "battlegrounds" then
     if ns.OpenPanel then ns.OpenPanel("bgboard") end
   elseif msg == "todo" then

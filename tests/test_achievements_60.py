@@ -28,9 +28,9 @@ def test_titles_and_names_are_unique_and_counted():
     all_defs = list(a.ns.ACHIEVEMENTS.values())
     titles = [x.title for x in all_defs if x.title]
     names = [x.name for x in all_defs]
-    assert len(titles) == len(set(titles)) == 164
+    assert len(titles) == len(set(titles)) == 172
     assert len(names) == len(set(names))
-    assert a.ns.TITLE_TOTAL == 164
+    assert a.ns.TITLE_TOTAL == 172
     d = defs(a)
     assert any(x.name == "Fear No Level" and x.title == "the Giant-Slayer" for x in all_defs)
     assert any(x.name == "Guild Builder" and x.title == "the Builder" for x in all_defs)
@@ -101,7 +101,8 @@ def test_every_new_stat_is_counted_somewhere():
     import os
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     src = open(os.path.join(root, "Guild", "Achievements.lua"), encoding="utf-8").read()
-    extra = open(os.path.join(root, "Guild", "Achievements60.lua"), encoding="utf-8").read()
+    extra = "".join(open(os.path.join(root, *f), encoding="utf-8").read() for f in (
+        ("Guild", "Achievements60.lua"), ("PvP", "Campaigns.lua"), ("Guild", "Seasons.lua"), ("Guild", "Chronicle.lua")))
     block = src[src.index("-- 6.0: contests"):src.index("ns.ACHIEVEMENTS = LIST")]
     stats = set(re.findall(r'stat = "([^"]+)"', block)) - {"titles"}
     for s in stats:

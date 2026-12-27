@@ -537,6 +537,30 @@ def demo_guild(guild_name=None, locale=None):
     for i, (who, killer) in enumerate((("Lyra", "Ganker"), ("Seren", "Bloodtusk"), ("Mira", "Ganker"))):
         me.ns.MergeDeath(me.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "Tarren Mill", killer = "%s", kg = "Bloodfang" }'
                                      % (w0 + 10 + i, who, killer)))
+    # A year of monthly summaries (the Annals), for the Chronicle, Wrapped, Seasons and Renown.
+    me.lua.eval("""function(ns)
+      local people = { "Thorne", "Lyra", "Mira", "Brakk", "Aldric", "Seren" }
+      local firsts = { ["2026-02"] = { "Lucifron", "Magmadar" }, ["2026-04"] = { "Garr" }, ["2026-06"] = { "Majordomo Executus" },
+        ["2026-08"] = { "Ragnaros" }, ["2026-10"] = { "Onyxia" }, ["2026-12"] = { "Razorgore the Untamed" } }
+      ns.db.annals = {}
+      for i = 0, 12 do
+        local y, m = 2026 + math.floor(i / 12), i % 12 + 1
+        local key = ("%d-%02d"):format(y, m)
+        local p = {}
+        local g = { kills = 0, deaths = 0, nights = 3 + i % 3, bosses = 12 + i, firsts = firsts[key] or {}, events = 1 + i % 3,
+          ach = 4 + i % 5, loot = 9 + i, joined = i % 4, bwon = i % 3, blost = (i + 1) % 2, rep = 0, active = 0,
+          rivals = (i % 4 == 1) and { Bloodfang = { k = 14 + i, d = 9 } } or {} }
+        for j, n in ipairs(people) do
+          local k = ((i * 7 + j * 5) % 23) + (n == "Thorne" and 6 or 0)
+          local r = { k = k, d = (i + j) % 6, n = math.max(0, g.nights - (j % 3)), b = g.bosses - j, r = 1800 + ((i * 3 + j * 11) % 9) * 250,
+            a = (i + j) % 4, l = (i + j) % 3, w = (i * j) % 3 }
+          p[n] = r
+          g.kills, g.deaths, g.rep, g.active = g.kills + k, g.deaths + r.d, g.rep + r.r, g.active + 1
+        end
+        ns.db.annals[key] = { guild = g, p = p }
+      end
+      ns.AnnalsChanged()
+    end""")(me.ns)
     # Crafters.
     names = {14155: "Mooncloth Bag", 13858: "Runecloth Robe", 14156: "Felcloth Bag", 13442: "Mighty Rage Potion",
              13445: "Elixir of Superior Defense", 12360: "Arcanite Bar", 13444: "Major Mana Potion", 16904: "Bloodfang Hood"}

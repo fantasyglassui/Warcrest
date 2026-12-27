@@ -176,6 +176,13 @@ local function empty(m)
   return #g.firsts == 0
 end
 
+-- Something changed the Annals: caches start over, Renown checks its level.
+function ns.AnnalsChanged()
+  version = version + 1
+  if ns.OnHistoryChanged then ns.OnHistoryChanged() end
+  if ns.OnAnnalsChanged then ns.OnAnnalsChanged() end
+end
+
 -- Work out the recent months again and keep what's higher.
 function ns.RefreshAnnals()
   if not (ns.db and IsInGuild()) then return end
@@ -194,8 +201,7 @@ function ns.RefreshAnnals()
   for k in pairs(store) do keys[#keys + 1] = k end
   table.sort(keys)
   for i = 1, #keys - KEEP_MONTHS do store[keys[i]] = nil end
-  version = version + 1
-  if ns.OnAnnalsChanged then ns.OnAnnalsChanged() end
+  ns.AnnalsChanged()
 end
 
 -- One month's record ("2027-01"), or nil.
@@ -231,6 +237,10 @@ function ns.AnnalsBetween(fromKey, toKey)
       end
     end
   end
+  -- Players who took part, each once (not once a month).
+  local n = 0
+  for _ in pairs(players) do n = n + 1 end
+  guild.active = n
   return players, guild
 end
 

@@ -70,7 +70,7 @@ local function create()
   bar:RegisterForDrag("LeftButton")
   bar:SetScript("OnDragStart", bar.StartMoving)
   bar:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); savePosition() end)
-  UI.Round(bar, 10, C.window, 0.94, C.edge)
+  bar.bg = UI.Round(bar, 10, C.window, 0.94, C.edge)
 
   bar.crest = CreateFrame("Button", nil, bar)
   bar.crest:SetSize(26, 26)
@@ -126,6 +126,7 @@ local function create()
     if elapsed >= TICK then elapsed = 0; ns.RefreshBar() end
   end)
   place()
+  if ns.ApplyRenownLooks then ns.ApplyRenownLooks() end
 end
 
 function ns.RefreshBar()

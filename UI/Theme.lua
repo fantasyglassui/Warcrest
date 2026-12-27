@@ -62,6 +62,7 @@ local FONT = {
   regular = MEDIA .. "Fonts\\Inter-Regular.ttf",
   semibold = MEDIA .. "Fonts\\Inter-SemiBold.ttf",
   bold = MEDIA .. "Fonts\\Inter-Bold.ttf",
+  book = "Fonts\\MORPHEUS.TTF", -- the game's own book font, for the Chronicle's titles
 }
 
 function UI.FontFile(weight) return FONT[weight] end
@@ -101,6 +102,10 @@ makeFont("NavActive", "semibold", 14, UI.C.accent)
 makeFont("NavSmall", "semibold", 12, UI.C.navText)        -- the side menu with Compact menu on
 makeFont("NavSmallActive", "semibold", 12, UI.C.accent)
 makeFont("Number", "bold", 12, UI.C.text)
+makeFont("Hero", "bold", 40, UI.C.text)                       -- the big number on a Wrapped card (6.5)
+makeFont("BookTitle", "book", 22, { 0.32, 0.20, 0.09 })        -- a Chronicle chapter's title, on parchment
+makeFont("BookBody", "regular", 12, { 0.24, 0.17, 0.10 })      -- a Chronicle chapter's text
+makeFont("BookSmall", "semibold", 10, { 0.45, 0.33, 0.18 })
 
 -- The game's text styles, and the Warcrest style each one becomes.
 UI.FONT_FOR = {

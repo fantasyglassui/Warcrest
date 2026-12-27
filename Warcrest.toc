@@ -100,6 +100,10 @@ Guild\Quotes.lua
 Guild\Trivia.lua
 Guild\Promotions.lua
 Guild\Annals.lua
+Guild\Renown.lua
+Guild\Seasons.lua
+Guild\Chronicle.lua
+Guild\Wrapped.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
 Guild\MyCharacters.lua
@@ -121,6 +125,8 @@ UI\Banner.lua
 UI\Panel.lua
 UI\Toasts.lua
 UI\Bar.lua
+UI\RenownLooks.lua
+UI\Cards.lua
 UI\Search.lua
 UI\Tour.lua
 UI\NameMenu.lua
@@ -163,6 +169,10 @@ UI\Tabs\Bank.lua
 UI\Tabs\Talents.lua
 UI\Tabs\AddonUsers.lua
 UI\Tabs\Contests.lua
+UI\Tabs\Chronicle.lua
+UI\Tabs\Wrapped.lua
+UI\Tabs\Seasons.lua
+UI\Tabs\Renown.lua
 UI\Tactics.lua
 UI\Tabs\Timeline.lua
 UI\Tabs\BattlegroundsView.lua
