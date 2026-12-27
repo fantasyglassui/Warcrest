@@ -75,6 +75,13 @@ export default async function GuildHome({ params }: { params: Promise<{ slug: st
           <div className="faint small">
             {[memberCount ? `${memberCount} members` : null, online != null ? `${online} online at the last upload` : null, `weekly reset ${WEEKDAYS[guild.reset_weekday ?? 2]}`, ex ? null : "no add-on upload yet"].filter(Boolean).join(" · ")}
           </div>
+          {ex?.data.renown && (
+            <Link href={`/g/${slug}/seasons`} className="renown" title="Guild renown: one level for the whole guild, earned in game by everything you do together">
+              <b>Renown {ex.data.renown.level}</b>{ex.data.renown.epithet ? <span>{guild.name} {ex.data.renown.epithet}</span> : null}
+              {ex.data.renown.need > 0 && <span className="bar"><i style={{ width: `${Math.min(100, (ex.data.renown.into / ex.data.renown.need) * 100)}%` }} /></span>}
+              {ex.data.renown.need > 0 && <span className="faint small">{ex.data.renown.into.toLocaleString("en-US")} / {ex.data.renown.need.toLocaleString("en-US")}</span>}
+            </Link>
+          )}
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {role && <Link className="btn" href={`/g/${slug}/upload`}>Upload</Link>}

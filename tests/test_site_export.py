@@ -91,3 +91,18 @@ def test_export_has_loot_won_and_the_guild_bank():
     assert b["money"] == 5000000
     assert b["tabs"][0]["name"] == "Mats" and b["tabs"][0]["items"] == [{"id": 14047, "n": 20, "name": "Runecloth"}]
     assert b["requests"][0]["by"] == "Bob" and b["requests"][0]["n"] == 5
+
+
+def test_export_has_the_annals_wars_renown_and_season():
+    from test_war import kill
+    guild = Guild(M)
+    alice, bob = guild["Alice"], guild["Bob"]
+    alice.ns.DeclareWar("Bloodfang", 7)
+    guild.run(3)
+    kill(bob, "Grim", "Bloodfang")
+    data = decode(bob.ns.SiteExportCode())
+    month = data["annals"][-1]
+    assert month["guild"]["kills"] == 1 and month["p"]["Bob"]["k"] == 1
+    war = data["wars"][0]
+    assert war["guild"] == "Bloodfang" and war["us"] == 1 and war["top"][0]["name"] == "Bob"
+    assert data["renown"]["level"] == 1 and data["season"]["n"] == 1

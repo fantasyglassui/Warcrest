@@ -377,3 +377,30 @@ button.busy::after, .btn.busy::after { content: ""; display: inline-block; width
 .seg a { padding: 5px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .seg a.on { background: var(--control-hi); color: var(--text); } .seg a:hover { text-decoration: none; color: var(--text); }
 @media (max-width: 700px) { .roles4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 6.5: the guild's story */
+td.accent { color: var(--accent); font-weight: 700; }
+.renown { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 13px; color: var(--soft); }
+.renown b { color: #e8c15a; }
+.renown .bar { width: 140px; height: 6px; border-radius: 3px; background: var(--control-hi); overflow: hidden; }
+.renown .bar i { display: block; height: 100%; background: #e8c15a; }
+.chronicle { display: grid; grid-template-columns: 1fr 1fr; background: #ede0bd; color: #3d2b17; border: 1px solid #8c6b3d;
+  border-radius: 14px; padding: 34px 40px 20px; gap: 0 64px; position: relative; font-size: 15px; line-height: 1.65; }
+.chronicle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(102, 72, 31, .35);
+  box-shadow: 0 0 18px 6px rgba(102, 72, 31, .12); }
+.chronicle .k { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7a5a2e; }
+.chronicle h2 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 600; color: #52331a; margin: 6px 0 16px; }
+.chronicle p { margin: 0 0 14px; }
+.chronicle ul { margin: 8px 0 0; padding-left: 18px; }
+.chronicle a { color: #6b4515; font-weight: 600; }
+.chronicle .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; color: #7a5a2e; }
+@media (max-width: 760px) { .chronicle { grid-template-columns: 1fr; padding: 24px; } .chronicle::before { display: none; } }
+.wcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.wcard { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 26px; min-height: 190px;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--tone) 16%, transparent), transparent 60%); }
+.wcard::before { content: ""; display: block; width: 28px; height: 3px; background: var(--tone); margin-bottom: 12px; }
+.wcard .k { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--tone); }
+.wcard .big { font-size: 40px; font-weight: 800; line-height: 1.15; margin: 10px 0 10px; color: var(--text); overflow-wrap: anywhere; }
+.wcard .t { color: var(--soft); font-size: 14px; line-height: 1.55; }
+.war .score { font-size: 38px; font-weight: 800; line-height: 1.1; margin: 4px 0; }
+.war .score .good { color: var(--good); } .war .score .bad { color: var(--bad); }

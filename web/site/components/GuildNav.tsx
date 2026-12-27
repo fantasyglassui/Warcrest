@@ -16,7 +16,9 @@ export const SECTIONS: Section[] = [
   { key: "guild", label: "Guild", match: ["roster", "c", "talents", "events", "bank", "achievements", "upload"], items: [
     { href: "roster", label: "Roster" }, { href: "talents", label: "Talents" }, { href: "events", label: "Events" }, { href: "achievements", label: "Rep and titles" },
     { href: "bank", label: "Guild bank" }, { href: "upload", label: "Upload" }] },
-  { key: "pvp", label: "PvP", match: ["pvp"], items: [] },
+  { key: "pvp", label: "PvP", match: ["pvp", "wars"], items: [{ href: "pvp", label: "Overview" }, { href: "wars", label: "Guild wars" }] },
+  { key: "legacy", label: "Legacy", match: ["chronicle", "wrapped", "seasons"], items: [
+    { href: "chronicle", label: "Chronicle" }, { href: "wrapped", label: "Wrapped" }, { href: "seasons", label: "Seasons" }] },
   { key: "officers", label: "Officers", officer: true, match: ["settings", "recruit"], items: [
     { href: "settings", label: "Settings" }, { href: "recruit", label: "Recruiting" }] },
 ];
@@ -34,7 +36,7 @@ export function GuildTabs({ base, officer }: { base: string; officer: boolean })
     <nav className="topnav" aria-label="Guild sections">
       {SECTIONS.filter((s) => !s.officer || officer).map((s) => {
         const first = s.items.find((i) => !i.officer || officer)?.href;
-        const href = s.key === "home" ? base : s.key === "pvp" ? `${base}/pvp` : `${base}/${first}`;
+        const href = s.key === "home" ? base : `${base}/${first}`;
         return <Link key={s.key} href={href} className={s.key === section.key ? "on" : undefined}>{s.label}</Link>;
       })}
     </nav>
@@ -59,7 +61,7 @@ export function GuildSidebar({ base, officer }: { base: string; officer: boolean
   const path = usePathname();
   const rest = path.slice(base.length).replace(/^\//, "");
   const links = SECTIONS.filter((s) => !s.officer || officer).map((s) => {
-    const items = s.key === "home" ? [{ href: "", label: "Home" }] : s.key === "pvp" ? [{ href: "pvp", label: "PvP" }] : s.items.filter((i) => !i.officer || officer);
+    const items = s.key === "home" ? [{ href: "", label: "Home" }] : s.items.filter((i) => !i.officer || officer);
     return { s, items };
   });
   const all = links.flatMap((l) => l.items);

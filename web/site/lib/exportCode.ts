@@ -24,6 +24,16 @@ export type TalentLayout = { class: string; build: string; t: number; trees: { i
 export type TalentBuild = { name: string; class: string; trees: string[]; split: number[]; ranks: Record<string, number>; import?: string; t: number };
 export type GuildTalentBuild = TalentBuild & { role: string; note: string; by: string };
 export type Talents = { layout?: TalentLayout; builds: TalentBuild[]; guild: GuildTalentBuild[] };
+// 6.5: a month of the Annals, guild wars, renown and the season.
+export const PLAYER_FIELDS = ["k", "d", "n", "b", "r", "a", "l", "w"] as const;
+export type PlayerMonth = Partial<Record<(typeof PLAYER_FIELDS)[number], number>>;
+export const GUILD_FIELDS = ["kills", "deaths", "nights", "bosses", "events", "ach", "loot", "joined", "bwon", "blost", "rep", "active"] as const;
+export type GuildMonth = Partial<Record<(typeof GUILD_FIELDS)[number], number>> & { firsts?: string[]; rivals?: { guild: string; k: number; d: number }[] };
+export type Annal = { key: string; guild: GuildMonth; p: Record<string, PlayerMonth> };
+export type WarTop = { name: string; n: number };
+export type War = { guild: string; from: number; to: number; days: number; by: string; us: number; them: number; result?: "won" | "lost" | "even"; top: WarTop[]; theirTop: WarTop[] };
+export type Renown = { points: number; level: number; into: number; need: number; epithet?: string };
+export type Season = { n: number; label: string; from: number; to: number };
 export type Bank = { money?: number; moneyT?: number; tabs: BankTab[]; requests: BankRequest[] };
 export type Export = {
   v: number; addon: string; t: number; guild: string; realm: string; by: string;
@@ -31,6 +41,7 @@ export type Export = {
   achievements: Achievement[];
   nights30?: number; lockouts?: Lockout[]; // add-on 5.5.2+
   loot?: LootWon[]; bank?: Bank; talents?: Talents; // add-on 5.6.0+
+  annals?: Annal[]; wars?: War[]; renown?: Renown; season?: Season; // add-on 6.5.0+
 };
 
 export const PREFIX = "WCX1:";
@@ -153,7 +164,42 @@ export function decodeExport(code: string): Export {
         by: s(r.by, 40), item: n(r.item), name: s(r.name, 120), n: n(r.n) || 1, t: n(r.t),
       })).filter((r: BankRequest) => r.by && r.item > 0),
     } : undefined,
+    annals: annalsOf(raw.annals),
+    wars: warsOf(raw.wars),
+    renown: raw.renown && typeof raw.renown === "object" ? {
+      points: n(raw.renown.points), level: Math.max(1, Math.min(30, n(raw.renown.level) || 1)), into: n(raw.renown.into), need: n(raw.renown.need),
+      epithet: raw.renown.epithet ? s(raw.renown.epithet, 40) : undefined,
+    } : undefined,
+    season: raw.season && typeof raw.season === "object" ? { n: n(raw.season.n), label: s(raw.season.label, 40), from: n(raw.season.from), to: n(raw.season.to) } : undefined,
   };
+}
+
+function annalsOf(v: unknown): Annal[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  return v.slice(-24).map((m: any) => {
+    const g: GuildMonth = {};
+    const rg = m && typeof m.guild === "object" && m.guild ? m.guild : {};
+    for (const f of GUILD_FIELDS) if (typeof rg[f] === "number" && rg[f] > 0) g[f] = n(rg[f]);
+    if (Array.isArray(rg.firsts)) g.firsts = arr(rg.firsts).slice(0, 40).map((x: any) => s(x, 80)).filter(Boolean);
+    if (Array.isArray(rg.rivals)) g.rivals = arr(rg.rivals).slice(0, 20).map((r: any) => ({ guild: s(r.guild, 60), k: n(r.k), d: n(r.d) })).filter((r) => r.guild);
+    const p: Record<string, PlayerMonth> = {};
+    const rp = m && typeof m.p === "object" && m.p && !Array.isArray(m.p) ? m.p : {};
+    for (const [name, row] of Object.entries(rp as Record<string, any>).slice(0, 1000)) {
+      const out: PlayerMonth = {};
+      for (const f of PLAYER_FIELDS) if (row && typeof row[f] === "number" && row[f] > 0) out[f] = n(row[f]);
+      if (name && Object.keys(out).length) p[s(name, 40)] = out;
+    }
+    return { key: s(m?.key, 7), guild: g, p };
+  }).filter((m) => /^\d{4}-\d{2}$/.test(m.key));
+}
+
+function warsOf(v: unknown): War[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const top = (x: unknown) => arr(x).slice(0, 10).map((t: any) => ({ name: s(t.name, 40), n: n(t.n) })).filter((t) => t.name);
+  return v.slice(0, 20).map((w: any) => ({
+    guild: s(w.guild, 60), from: n(w.from), to: n(w.to), days: n(w.days), by: s(w.by, 40), us: n(w.us), them: n(w.them),
+    result: ["won", "lost", "even"].includes(w.result) ? w.result : undefined, top: top(w.top), theirTop: top(w.theirTop),
+  })).filter((w) => w.guild);
 }
 
 // Whether an export's guild is this site guild (names compared without case or spaces).

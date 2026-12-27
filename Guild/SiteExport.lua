@@ -3,7 +3,7 @@
   The Warcrest website: an export code with the guild's roster, DKP, rep,
   titles, raid attendance, raids with their sign-ups and soft reserves, who is
   saved to which raid, loot won, the guild bank, events, PvP kills and deaths, battles and recent
-  achievements, for the site. /wc export shows it to copy and paste
+  achievements, and (6.5) the monthly Annals, guild wars, renown and the season, for the site. /wc export shows it to copy and paste
   on the site's Upload page.
 
   The same code is kept in Warcrest's saved data when you log out
@@ -275,9 +275,63 @@ local function bank()
   return b
 end
 
+-- 6.5: the last 13 months of the Annals (numbers of 0 left out), for Wrapped,
+-- the Chronicle, Seasons and Renown on the site.
+local MAX_MONTHS = 13
+local function annals()
+  local keys = ns.AnnalKeys and ns.AnnalKeys() or {}
+  local out = {}
+  for i = math.max(1, #keys - MAX_MONTHS + 1), #keys do
+    local m = ns.Annal(keys[i])
+    local g = {}
+    for k, v in pairs(m.guild) do
+      if type(v) == "number" and v > 0 then g[k] = v end
+    end
+    if #(m.guild.firsts or {}) > 0 then g.firsts = m.guild.firsts end
+    local rivals = {}
+    for guild, r in pairs(m.guild.rivals or {}) do rivals[#rivals + 1] = { guild = guild, k = r.k or 0, d = r.d or 0 } end
+    if #rivals > 0 then g.rivals = rivals end
+    local p = {}
+    for name, r in pairs(m.p or {}) do
+      local row = {}
+      for _, f in ipairs(ns.ANNAL_PLAYER_FIELDS) do if (r[f] or 0) > 0 then row[f] = r[f] end end
+      if next(row) then p[name] = row end
+    end
+    out[#out + 1] = { key = keys[i], guild = g, p = next(p) and p or nil }
+  end
+  return out
+end
+
+local function wars()
+  local out = {}
+  for _, w in ipairs(ns.CampaignSummaries and ns.CampaignSummaries(10) or {}) do
+    local function top(list)
+      local t = {}
+      for i = 1, math.min(5, #list) do t[i] = { name = list[i].name, n = list[i].n } end
+      return t
+    end
+    out[#out + 1] = { guild = w.guild, from = w.from, to = w.to, days = w.days, by = w.by, us = w.us, them = w.them,
+      result = w.result, top = top(w.top), theirTop = top(w.theirTop) }
+  end
+  return out
+end
+
+local function renown()
+  if not ns.Renown then return nil end
+  local r = ns.Renown()
+  return { points = r.points, level = r.level, into = r.into, need = r.need, epithet = ns.RenownEpithet() }
+end
+
+local function season()
+  if not ns.SeasonInfo then return nil end
+  local s = ns.SeasonInfo(0)
+  return { n = s.n, label = s.label, from = s.from, to = s.to }
+end
+
 -- Everything the site shows, as a table.
 function ns.SiteExportData()
   local now = GetServerTime()
+  if ns.RefreshAnnals then pcall(ns.RefreshAnnals) end -- this month as it is now
   return {
     v = 1, addon = ns.version or "", t = now,
     guild = ns.GuildName and ns.GuildName() or (GetGuildInfo("player")) or "",
@@ -295,6 +349,7 @@ function ns.SiteExportData()
     loot = loot(),
     bank = bank(),
     talents = ns.TalentsForExport and ns.TalentsForExport() or nil,
+    annals = annals(), wars = wars(), renown = renown(), season = season(), -- 6.5
   }
 end
 

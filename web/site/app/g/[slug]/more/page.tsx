@@ -13,7 +13,7 @@ export default async function More({ params }: { params: Promise<{ slug: string 
       <h1>All pages</h1>
       <div className="list" style={{ gap: 18 }}>
         {SECTIONS.filter((s) => s.key !== "home" && (!s.officer || officer)).map((s) => {
-          const items = s.key === "pvp" ? [{ href: "pvp", label: "PvP" }] : s.items.filter((i) => !i.officer || officer);
+          const items = s.items.filter((i) => !i.officer || officer);
           return (
             <section key={s.key} className="card" style={{ padding: "8px 16px" }}>
               <div className="label" style={{ padding: "8px 0 4px" }}>{s.label}</div>
