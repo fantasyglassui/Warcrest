@@ -24,9 +24,9 @@ export default async function Seasons({ params, searchParams }: { params: Promis
   return (
     <>
       <div className="head">
-        <div><div className="label">Legacy · {s.label}{live ? " · running" : ""}</div><h1>{s.name}</h1></div>
+        <div><div className="label">Legacy · {s.label}{live ? " · running" : ""}</div><h1>{s.n >= 1 ? s.name : live ? "Preseason" : `Before Season 1: ${s.label}`}</h1></div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {kept.map((k) => <Link key={k.first} href={`?s=${k.first}`} className={`btn small${k.first === s.first ? " on" : ""}`}>{k.name}</Link>)}
+          {kept.map((k) => <Link key={k.first} href={`?s=${k.first}`} className={`btn small${k.first === s.first ? " on" : ""}`}>{k.n >= 1 ? k.name : k.label}</Link>)}
         </div>
       </div>
       {current.n < 1 && <p className="notice" style={{ marginBottom: 14 }}>Season 1 starts on January 1, 2027. Until then the boards count the preseason.</p>}

@@ -4289,7 +4289,7 @@
 4289	Die Saison ist vorbei. So lief sie.
 4290	Deine Saison
 4291	Für %d ist noch nichts gespeichert. Warcrest hält jeden Monat fest, sobald es läuft.
-4292	Gilden-Rückblick %d
+4292	Rückblick %d
 4293	Dein Jahr im Rückblick
 4294	Das Jahr der Gilde und deins, Karte für Karte.
 4295	Nur Offiziere können Krieg erklären.

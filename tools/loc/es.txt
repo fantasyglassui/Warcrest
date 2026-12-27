@@ -4289,7 +4289,7 @@
 4289	La temporada ha terminado. Así fue.
 4290	Tu temporada
 4291	Aún no hay nada guardado de %d. Warcrest guarda cada mes en cuanto está activo.
-4292	Resumen de la hermandad %d
+4292	Resumen %d
 4293	Tu año en resumen
 4294	El año de la hermandad y el tuyo, tarjeta a tarjeta.
 4295	Solo los oficiales pueden declarar la guerra.

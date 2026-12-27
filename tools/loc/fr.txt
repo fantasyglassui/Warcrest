@@ -4289,7 +4289,7 @@
 4289	La saison est terminée. Voici comment elle s'est passée.
 4290	Votre saison
 4291	Rien de conservé pour %d pour l'instant. Warcrest garde chaque mois dès qu'il est actif.
-4292	Bilan de guilde %d
+4292	Bilan %d
 4293	Votre année en revue
 4294	L'année de la guilde et la vôtre, carte par carte.
 4295	Seuls les officiers peuvent déclarer la guerre.
