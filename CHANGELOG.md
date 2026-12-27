@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.5.0 (not released yet)
+## 6.5.0
 ### The guild's story
 - **Legacy**, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a small summary of every month (kills, raid nights, bosses, first kills, rep, achievements and who did what). It only goes up, so it lasts after the kill and death logs age out, and nothing new is sent to anyone.
 - **The Guild Chronicle:** a chapter for every month, written for you, as a book. The title comes from the month's biggest moment ("The Month Ragnaros Fell", "The War with <Bloodfang>"), then the raids, the fighting, the wars, the guild and the month's heroes.

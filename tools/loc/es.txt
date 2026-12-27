@@ -4388,3 +4388,10 @@
 4388	%s: %s
 4389	N.º %d %s (%s)
 4390	%s %s.
+4391	Legado, una nueva sección del menú: Crónica, Resumen, Temporadas y Renombre. Warcrest guarda ahora un breve resumen de cada mes que dura aunque caduquen los registros.
+4392	La crónica de la hermandad: un capítulo por mes, escrito para vosotros como un libro, con el gran momento del mes y sus héroes.
+4393	Resumen de la hermandad: el año de la hermandad y el tuyo, en tarjetas grandes. En Inicio hasta el 31 de enero, en cualquier momento con /wc wrapped.
+4394	Temporadas: tres meses cada una, la temporada 1 empieza el 1 de enero de 2027. Cuatro clasificaciones nuevas por temporada y títulos para los ganadores.
+4395	Renombre de hermandad: un nivel para toda la hermandad. Los niveles desbloquean marcos de emblema, un epíteto bajo el nombre de la hermandad, aspectos de barra y un estandarte de victoria.
+4396	Campañas de guerra (JcJ): los oficiales declaran la guerra a una hermandad enemiga durante una semana, dos semanas o un mes. Puntuación por bando, informes semanales, mejores luchadores y títulos para el bando ganador.
+4397	9 logros nuevos y 8 títulos nuevos. La web tiene nuevas páginas de Crónica, Resumen, Temporadas y Guerras de hermandad.

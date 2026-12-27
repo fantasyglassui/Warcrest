@@ -4397,4 +4397,11 @@ ns.LOCALES.frFR = {
   ["%s: %s"] = "%s : %s",
   ["#%d %s (%s)"] = "%de %s (%s)",
   ["%s %s."] = "%s %s.",
+  ["Legacy, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a short summary of every month that lasts after the logs age out."] = "Héritage, une nouvelle section du menu : Chronique, Bilan, Saisons et Renom. Warcrest garde maintenant un court résumé de chaque mois, qui reste après l'expiration des journaux.",
+  ["The Guild Chronicle: a chapter for every month, written for you as a book, with the month's biggest moment and its heroes."] = "La chronique de guilde : un chapitre pour chaque mois, écrit pour vous comme un livre, avec le grand moment du mois et ses héros.",
+  ["Guild Wrapped: the guild's year and yours, as big cards. On Home until January 31, any time with /wc wrapped."] = "Bilan de guilde : l'année de la guilde et la vôtre, en grandes cartes. Sur l'Accueil jusqu'au 31 janvier, à tout moment avec /wc wrapped.",
+  ["Seasons: three months each, Season 1 starts January 1, 2027. Four fresh boards each season, and titles for the winners."] = "Saisons : trois mois chacune, la saison 1 commence le 1er janvier 2027. Quatre nouveaux classements par saison, et des titres pour les gagnants.",
+  ["Guild Renown: one level for the whole guild. Levels unlock crest frames, an epithet under the guild's name, bar skins and a victory banner."] = "Renom de guilde : un niveau pour toute la guilde. Les niveaux débloquent des cadres d'emblème, une épithète sous le nom de la guilde, des apparences de barre et une bannière de victoire.",
+  ["War campaigns (PvP): officers declare war on an enemy guild for a week, two weeks or a month. A score per side, weekly reports, top fighters and titles for the winning side."] = "Campagnes de guerre (JcJ) : les officiers déclarent la guerre à une guilde ennemie pour une semaine, deux semaines ou un mois. Un score par camp, des rapports hebdomadaires, les meilleurs combattants et des titres pour les vainqueurs.",
+  ["9 new achievements and 8 new titles. The website has new Chronicle, Wrapped, Seasons and Guild wars pages."] = "9 nouveaux hauts faits et 8 nouveaux titres. Le site a de nouvelles pages Chronique, Bilan, Saisons et Guerres de guilde.",
 }

@@ -11,6 +11,15 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.5.0", date = "Dec 27, 2026", items = {
+    "Legacy, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a short summary of every month that lasts after the logs age out.",
+    "The Guild Chronicle: a chapter for every month, written for you as a book, with the month's biggest moment and its heroes.",
+    "Guild Wrapped: the guild's year and yours, as big cards. On Home until January 31, any time with /wc wrapped.",
+    "Seasons: three months each, Season 1 starts January 1, 2027. Four fresh boards each season, and titles for the winners.",
+    "Guild Renown: one level for the whole guild. Levels unlock crest frames, an epithet under the guild's name, bar skins and a victory banner.",
+    "War campaigns (PvP): officers declare war on an enemy guild for a week, two weeks or a month. A score per side, weekly reports, top fighters and titles for the winning side.",
+    "9 new achievements and 8 new titles. The website has new Chronicle, Wrapped, Seasons and Guild wars pages.",
+  } },
   { version = "6.0.2", date = "Dec 25, 2026", items = {
     "Fix: no more rows of \"No player named ... is currently playing\" when a guildmate logs off while Warcrest has messages for them. Messages to one person now go a moment apart, and Warcrest checks the guild roster before sending more.",
   } },

@@ -4388,3 +4388,10 @@
 4388	%s: %s
 4389	Platz %d %s (%s)
 4390	%s %s.
+4391	Vermächtnis, ein neuer Bereich im Menü: Chronik, Rückblick, Saisons und Ansehen. Warcrest hält jetzt jeden Monat kurz fest, auch wenn die Protokolle veralten.
+4392	Die Gildenchronik: ein Kapitel für jeden Monat, als Buch für euch geschrieben, mit dem größten Moment des Monats und seinen Helden.
+4393	Gilden-Rückblick: das Jahr der Gilde und deins, als große Karten. Auf der Startseite bis 31. Januar, jederzeit mit /wc wrapped.
+4394	Saisons: je drei Monate, Saison 1 beginnt am 1. Januar 2027. Vier neue Bestenlisten pro Saison und Titel für die Sieger.
+4395	Gildenansehen: eine Stufe für die ganze Gilde. Stufen schalten Wappenrahmen, einen Beinamen unter dem Gildennamen, Leisten-Designs und ein Siegesbanner frei.
+4396	Kriegszüge (PvP): Offiziere erklären einer feindlichen Gilde für eine Woche, zwei Wochen oder einen Monat den Krieg. Punktestand pro Seite, Wochenberichte, beste Kämpfer und Titel für die Siegerseite.
+4397	9 neue Erfolge und 8 neue Titel. Die Website hat neue Seiten für Chronik, Rückblick, Saisons und Gildenkriege.

@@ -4397,4 +4397,11 @@ ns.LOCALES.deDE = {
   ["%s: %s"] = "%s: %s",
   ["#%d %s (%s)"] = "Platz %d %s (%s)",
   ["%s %s."] = "%s %s.",
+  ["Legacy, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a short summary of every month that lasts after the logs age out."] = "Vermächtnis, ein neuer Bereich im Menü: Chronik, Rückblick, Saisons und Ansehen. Warcrest hält jetzt jeden Monat kurz fest, auch wenn die Protokolle veralten.",
+  ["The Guild Chronicle: a chapter for every month, written for you as a book, with the month's biggest moment and its heroes."] = "Die Gildenchronik: ein Kapitel für jeden Monat, als Buch für euch geschrieben, mit dem größten Moment des Monats und seinen Helden.",
+  ["Guild Wrapped: the guild's year and yours, as big cards. On Home until January 31, any time with /wc wrapped."] = "Gilden-Rückblick: das Jahr der Gilde und deins, als große Karten. Auf der Startseite bis 31. Januar, jederzeit mit /wc wrapped.",
+  ["Seasons: three months each, Season 1 starts January 1, 2027. Four fresh boards each season, and titles for the winners."] = "Saisons: je drei Monate, Saison 1 beginnt am 1. Januar 2027. Vier neue Bestenlisten pro Saison und Titel für die Sieger.",
+  ["Guild Renown: one level for the whole guild. Levels unlock crest frames, an epithet under the guild's name, bar skins and a victory banner."] = "Gildenansehen: eine Stufe für die ganze Gilde. Stufen schalten Wappenrahmen, einen Beinamen unter dem Gildennamen, Leisten-Designs und ein Siegesbanner frei.",
+  ["War campaigns (PvP): officers declare war on an enemy guild for a week, two weeks or a month. A score per side, weekly reports, top fighters and titles for the winning side."] = "Kriegszüge (PvP): Offiziere erklären einer feindlichen Gilde für eine Woche, zwei Wochen oder einen Monat den Krieg. Punktestand pro Seite, Wochenberichte, beste Kämpfer und Titel für die Siegerseite.",
+  ["9 new achievements and 8 new titles. The website has new Chronicle, Wrapped, Seasons and Guild wars pages."] = "9 neue Erfolge und 8 neue Titel. Die Website hat neue Seiten für Chronik, Rückblick, Saisons und Gildenkriege.",
 }
