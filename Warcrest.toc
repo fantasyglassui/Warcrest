@@ -42,6 +42,7 @@ PvP\Battles.lua
 PvP\Scoreboard.lua
 PvP\DeathRecap.lua
 PvP\EnemyGuilds.lua
+PvP\Campaigns.lua
 Guild\Celebrations.lua
 
 # 3. Shared history: syncing logs, clearing logs, the shared ledger
@@ -98,6 +99,7 @@ Guild\Thanks.lua
 Guild\Quotes.lua
 Guild\Trivia.lua
 Guild\Promotions.lua
+Guild\Annals.lua
 Guild\SiteExport.lua
 Guild\Cooldowns.lua
 Guild\MyCharacters.lua
@@ -145,6 +147,7 @@ UI\Tabs\Wishlist.lua
 UI\Tabs\KillLog.lua
 UI\Tabs\BountyView.lua
 UI\Tabs\WarView.lua
+UI\Tabs\Campaigns.lua
 UI\Tabs\BattleView.lua
 UI\Tabs\Wanted.lua
 UI\Tabs\Achievements.lua

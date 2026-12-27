@@ -433,6 +433,17 @@ local LIST = {
   -- 6.0: titles
   { id = "titles10", cat = "social", name = "Many Names", desc = "Earn 10 titles.", stat = "titles", goal = 10, title = "the Many-Named" },
   { id = "titles25", cat = "social", name = "Title Hoarder", desc = "Earn 25 titles.", stat = "titles", goal = 25, title = "the Legendary" },
+  -- 6.5: guild wars
+  { id = "warwin1", cat = "pvp", name = "On the Winning Side", desc = "Score a kill in a guild war the guild won.", stat = "warWins", goal = 1, title = "the Victorious" },
+  { id = "warwin5", cat = "pvp", name = "Conqueror", desc = "Score kills in 5 guild wars the guild won.", stat = "warWins", goal = 5, title = "the Conqueror" },
+  { id = "wartop", cat = "pvp", name = "Top of the War", desc = "Be the top fighter in a guild war the guild won.", stat = "warTop", goal = 1, title = "the Warbringer" },
+  { id = "wars3", cat = "pvp", name = "Veteran of Wars", desc = "Score a kill in 3 guild wars.", stat = "wars", goal = 3, title = "the War-Worn" },
+  -- 6.5: seasons and the Chronicle
+  { id = "seasontop", cat = "social", name = "Season Champion", desc = "Top one of a season's boards.", stat = "seasonWins", goal = 1, title = "Season Champion" },
+  { id = "seasontop3", cat = "social", name = "Three Crowns", desc = "Top 3 season boards.", stat = "seasonWins", goal = 3, title = "the Thrice-Crowned" },
+  { id = "seasonpodium", cat = "social", name = "On the Podium", desc = "Finish in the top 3 of a season board.", stat = "seasonPodium", goal = 1 },
+  { id = "seasons4", cat = "social", name = "Four Seasons", desc = "Play in 4 different seasons.", stat = "seasonsPlayed", goal = 4, title = "of Four Seasons" },
+  { id = "chronicled", cat = "social", name = "In the Chronicle", desc = "Be named a hero of the month in the Guild Chronicle.", stat = "chronicleHero", goal = 1, title = "the Chronicled" },
 }
 ns.ACHIEVEMENTS = LIST
 -- How many there are to earn, as shown to players (secret ones don't count until earned).

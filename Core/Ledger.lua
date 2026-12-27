@@ -21,7 +21,8 @@ local _, ns = ...
 local OFFICER_KINDS = { EV = true, EX = true, DK = true, RS = true, RE = true, KD = true,
   AT = true, SB = true, DS = true, UN = true, SN = true, SS = true, BO = true, BX = true, BC = true,
   RG = true, AG = true, RC = true, RM = true, WR = true,
-  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true, TG = true, BN = true, CT = true, BT = true }
+  GG = true, GQ = true, RA = true, QT = true, SX = true, GL = true, GH = true, TG = true, BN = true, CT = true, BT = true,
+  WC = true, WQ = true }
 -- Member entries that must come straight from the player who made them (or
 -- be passed along by an officer), so nobody can make one in someone else's name.
 local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE = true, AW = true, AB = true,
@@ -31,6 +32,8 @@ local DIRECT_ONLY = { SU = true, AL = true, WL = true, TI = true, BK = true, AE 
 -- Fields of each kind, in message order.
 local FIELDS = {
   EV = { "title", "start", "notes" },          -- a scheduled raid
+  WC = { "guild", "days" },                    -- a guild war declared on an enemy guild (6.5)
+  WQ = { "ref" },                              -- a guild war ended early
   EX = { "ref" },                              -- a raid cancelled
   SU = { "ref", "status", "role" },            -- a sign-up
   DK = { "amount", "names", "reason" },        -- DKP added (or removed, if negative)

@@ -526,6 +526,17 @@ def demo_guild(guild_name=None, locale=None):
             c.ns.NoteEnemyGuild(victim, g)
     me.ns.SetRival("Bloodfang", True)
     guild.run(1)
+    # A guild war on them, a few days in.
+    me.ns.DeclareWar("Bloodfang", 14)
+    guild.run(2)
+    w0 = int(guild.clock)
+    for i, (victim, killers) in enumerate((("Ganker", ["Thorne"]), ("Shadowstep", ["Lyra"]), ("Bloodtusk", ["Thorne", "Brakk"]),
+                                           ("Ganker", ["Brakk"]), ("Razorjaw", ["Thorne"]), ("Shadowstep", ["Mira", "Lyra"]))):
+        me.ns.MergeKill(me.lua.eval('{ t = %d, kind = "kill_world", victim = "%s", vg = "Bloodfang", zone = "Tarren Mill", killers = { %s } }'
+                                    % (w0 + 1 + i, victim, ",".join('"%s"' % k for k in killers))))
+    for i, (who, killer) in enumerate((("Lyra", "Ganker"), ("Seren", "Bloodtusk"), ("Mira", "Ganker"))):
+        me.ns.MergeDeath(me.lua.eval('{ t = %d, who = "%s", kind = "pvp", sub = "world", zone = "Tarren Mill", killer = "%s", kg = "Bloodfang" }'
+                                     % (w0 + 10 + i, who, killer)))
     # Crafters.
     names = {14155: "Mooncloth Bag", 13858: "Runecloth Robe", 14156: "Felcloth Bag", 13442: "Mighty Rage Potion",
              13445: "Elixir of Superior Defense", 12360: "Arcanite Bar", 13444: "Major Mana Potion", 16904: "Bloodfang Hood"}

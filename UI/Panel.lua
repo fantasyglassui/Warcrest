@@ -133,7 +133,7 @@ local SECTIONS = {
     { tab = "worldbuffs", label = "World buffs" }, { tab = "addon", label = "Who has Warcrest" } } },
   { id = "pvp", title = "PvP", icon = "kills", badge = wantedBadge, items = {
     { tab = "kills", label = "Kills" }, { tab = "wanted", view = "wanted", label = "Wanted" },
-    { tab = "wanted", view = "guilds", label = "Guild wars" },
+    { tab = "wanted", view = "guilds", label = "Guild wars" }, { tab = "campaigns", label = "War campaigns" },
     { tab = "wanted", view = "battles", label = "Battles" }, { tab = "bgboard", label = "Battlegrounds" },
     { tab = "wanted", view = "bounties", label = "Bounties", visible = function() return ns.BountiesOn() end } } },
   { id = "me", title = "My Character", icon = "person", items = {
@@ -187,7 +187,7 @@ end
 -- The help topic for each page (the "?" after its name opens it).
 local HELP_TOPIC = {
   raids = "Raids", tactics = "Raids", timeline = "Raids", calendar = "Raids", dkp = "DKP", wishlist = "Wishlists",
-  kills = "PvP", wanted = "PvP", bgboard = "PvP", achievements = "Achievements", me = "Achievements",
+  kills = "PvP", wanted = "PvP", bgboard = "PvP", campaigns = "PvP", achievements = "Achievements", me = "Achievements",
   events = "Polls", contests = "Polls", crafters = "Polls", settings = "Alerts",
 }
 

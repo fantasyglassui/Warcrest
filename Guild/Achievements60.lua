@@ -485,7 +485,12 @@ local function build()
 end
 
 -- A stat this file counts: the member's sorted times, or nil if it's not one of these.
+-- Stats counted by other files (6.5: wars, seasons): stat -> function(name) -> sorted times.
+ns.STAT_PROVIDERS = ns.STAT_PROVIDERS or {}
+
 function ns.ExtraStatTimes(name, stat)
+  local provider = ns.STAT_PROVIDERS[stat]
+  if provider then return provider(name) or {} end
   if LOCAL[stat] then
     if not ns.IsMe(name) then return {} end
     local list = mine()[stat] or {}
