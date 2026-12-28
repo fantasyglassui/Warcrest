@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.5.1 (not released yet)
+## 6.5.1
 - Fix: lines of "No player named ... is currently playing" could still appear for a guildmate the guild roster showed online when the game couldn't reach them. Before whispering a guildmate who hasn't said anything in the last 20 seconds, Warcrest now asks "are you there?" and their Warcrest answers at once. With no answer, nothing more is sent to them for 5 minutes, or until they say something. A catch-up sync takes just as long as before. This works once both of you have 6.5.1; whispers to older versions still wait for the roster, as in 6.0.2.
 - Fix: **Giant Slayer** (and Fear No Level) weren't being earned in group kills. When a higher-level guildmate in the same fight also reported the kill, their real view of the enemy's level replaced your "??". Warcrest now remembers who saw "??", and that survives the kill-log sync. Kills from before this update that already lost the "??" can't be recovered.
 - Fix: a long guild war's weekly reports and result could go unannounced once a newer, shorter war had been over for a week.

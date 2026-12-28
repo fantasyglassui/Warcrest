@@ -4395,3 +4395,7 @@
 4395	Gildenansehen: eine Stufe für die ganze Gilde. Stufen schalten Wappenrahmen, einen Beinamen unter dem Gildennamen, Leisten-Designs und ein Siegesbanner frei.
 4396	Kriegszüge (PvP): Offiziere erklären einer feindlichen Gilde für eine Woche, zwei Wochen oder einen Monat den Krieg. Punktestand pro Seite, Wochenberichte, beste Kämpfer und Titel für die Siegerseite.
 4397	9 neue Erfolge und 8 neue Titel. Die Website hat neue Seiten für Chronik, Rückblick, Saisons und Gildenkriege.
+4398	Behoben: Riesentöter und Stufen egal wurden bei Gruppenkills nicht verdient, wenn ein höherstufiges Gildenmitglied den Kill ebenfalls meldete.
+4399	Behoben: keine Zeilen mehr mit „Kein Spieler namens ... spielt gerade“ für ein Gildenmitglied, das laut Liste online ist, aber nicht erreichbar (sobald ihr beide 6.5.1 habt).
+4400	Behoben: Wochenberichte und Ergebnis eines langen Gildenkriegs konnten ausbleiben, nachdem ein neuerer, kürzerer Krieg endete.
+4401	Flüssiger in großen Gilden: die Monatsgeschichte hinter Chronik, Rückblick, Saisons und Ansehen wird im Hintergrund berechnet, nie im Kampf.

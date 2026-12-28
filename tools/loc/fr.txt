@@ -4395,3 +4395,7 @@
 4395	Renom de guilde : un niveau pour toute la guilde. Les niveaux débloquent des cadres d'emblème, une épithète sous le nom de la guilde, des apparences de barre et une bannière de victoire.
 4396	Campagnes de guerre (JcJ) : les officiers déclarent la guerre à une guilde ennemie pour une semaine, deux semaines ou un mois. Un score par camp, des rapports hebdomadaires, les meilleurs combattants et des titres pour les vainqueurs.
 4397	9 nouveaux hauts faits et 8 nouveaux titres. Le site a de nouvelles pages Chronique, Bilan, Saisons et Guerres de guilde.
+4398	Corrigé : Tueur de géants et Sans peur du niveau n'étaient pas obtenus lors des victimes en groupe quand un membre de plus haut niveau signalait aussi la victime.
+4399	Corrigé : plus de lignes « Aucun joueur nommé ... ne joue actuellement » pour un membre que la liste montre en ligne mais que le jeu ne peut pas joindre (dès que vous avez tous deux la 6.5.1).
+4400	Corrigé : les rapports hebdomadaires et le résultat d'une longue guerre de guilde pouvaient ne pas être annoncés après la fin d'une guerre plus récente et plus courte.
+4401	Plus fluide dans les grandes guildes : l'historique mensuel derrière la Chronique, le Bilan, les Saisons et le Renom est calculé en arrière-plan, jamais en combat.

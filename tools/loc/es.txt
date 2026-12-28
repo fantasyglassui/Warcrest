@@ -4395,3 +4395,7 @@
 4395	Renombre de hermandad: un nivel para toda la hermandad. Los niveles desbloquean marcos de emblema, un epíteto bajo el nombre de la hermandad, aspectos de barra y un estandarte de victoria.
 4396	Campañas de guerra (JcJ): los oficiales declaran la guerra a una hermandad enemiga durante una semana, dos semanas o un mes. Puntuación por bando, informes semanales, mejores luchadores y títulos para el bando ganador.
 4397	9 logros nuevos y 8 títulos nuevos. La web tiene nuevas páginas de Crónica, Resumen, Temporadas y Guerras de hermandad.
+4398	Corregido: Matagigantes y Ningún nivel asusta no se conseguían en muertes en grupo si un miembro de mayor nivel también informaba de la muerte.
+4399	Corregido: ya no salen líneas de «Ningún jugador llamado ... está jugando» para un miembro que la lista muestra conectado pero el juego no alcanza (cuando ambos tengáis la 6.5.1).
+4400	Corregido: los informes semanales y el resultado de una guerra de hermandad larga podían no anunciarse tras terminar una guerra más reciente y corta.
+4401	Más fluido en hermandades grandes: el historial mensual de la Crónica, el Resumen, las Temporadas y el Renombre se calcula en segundo plano, nunca en combate.

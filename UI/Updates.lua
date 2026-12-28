@@ -11,6 +11,12 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.5.1", date = "Dec 28, 2026", items = {
+    "Fixed: Giant Slayer and Fear No Level weren't earned in group kills when a higher-level guildmate also reported the kill.",
+    "Fixed: no more lines of \"No player named ... is currently playing\" for a guildmate the roster shows online but the game can't reach (once you both have 6.5.1).",
+    "Fixed: a long guild war's weekly reports and result could go unannounced after a newer, shorter war ended.",
+    "Smoother in big guilds: the monthly history behind the Chronicle, Wrapped, Seasons and Renown is worked out in the background, never in combat.",
+  } },
   { version = "6.5.0", date = "Dec 27, 2026", items = {
     "Legacy, a new place in the menu: Chronicle, Wrapped, Seasons and Renown. Warcrest now keeps a short summary of every month that lasts after the logs age out.",
     "The Guild Chronicle: a chapter for every month, written for you as a book, with the month's biggest moment and its heroes.",
