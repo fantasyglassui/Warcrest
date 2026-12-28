@@ -281,7 +281,7 @@ ns.PREFIX_BULK = "TheImperiumB"
 local BURST, REFILL = 8, 0.9            -- messages, and messages per second, per prefix
 local MAX_BULK = 600                    -- bounded bulk queue; producers apply backpressure
 local URGENT = { B1 = true, B2 = true, B3 = true, B4 = true, B5 = true, K = true, D2 = true,
-  S = true, L = true, W = true, L1 = true, L2 = true, L3 = true, L4 = true }
+  S = true, L = true, W = true, L1 = true, L2 = true, L3 = true, L4 = true, WA = true }
 local queues = { {}, {}, {} }           -- 1 urgent, 2 normal, 3 bulk
 local tokens = {}
 local lastRefill
@@ -424,19 +424,38 @@ end
 --
 -- The game's "No player named X" answer can't always be read (Warcrest can't
 -- hide it or learn from it then), and the guild roster only refreshes when
--- asked, at most every 10 seconds. So whispers never rely on the answer:
+-- asked, at most every 10 seconds. And the roster can say someone is online
+-- when the server says they aren't (6.5.1: ten lines for one guildmate). So
+-- whispers never rely on either:
 --   * one at a time per person, a moment apart (never a burst of 8);
---   * after 2 to someone who hasn't said anything back, wait for a fresh
---     roster before the rest, and drop them if it shows they've gone;
---   * addon whispers only go to guild members.
+--   * addon whispers only go to guild members;
+--   * guildmates on 6.5.1 or later: unless they've said something in the last
+--     20 seconds (and had at most 4 whispers since), ask "are you there?"
+--     first (WP); their Warcrest answers at once (WA). No answer in 10
+--     seconds: drop everything queued for them and leave them alone for 5
+--     minutes, or until they say something;
+--   * older versions can't answer, and never answer bulk data even when it
+--     arrives: after 2 unanswered, wait for a fresh roster and drop the rest if
+--     it shows they've gone (as in 6.0.2).
 ------------------------------------------------------------------------
 local PACE, UNANSWERED, CHECK_WAIT, TRUST = 0.4, 2, 12, 60
+local FRESH, BATCH, PROBE_WAIT, MUTE = 20, 4, 10, 300
+local PROBE_SINCE = "6.5.1"
 local lastTo, sentSinceHeard, checkSince, trustedUntil = {}, {}, {}, {}
+local heardAt, probeAt, mutedUntil = {}, {}, {}
 local whisperLog, LOG_MAX = {}, 8
 local rosterSeenAt -- when the guild roster last came in (see ns.RosterRefreshed)
 
 function ns.HeardFrom(sender)
-  sentSinceHeard[plain(sender)] = 0
+  local k = plain(sender)
+  sentSinceHeard[k], heardAt[k], probeAt[k], mutedUntil[k] = 0, GetTime(), nil, nil
+end
+
+-- Does this guildmate's Warcrest answer "are you there?" (6.5.1 and later)?
+local function answersProbes(target)
+  local v = (ns.versions and ns.versions[ns.fullName(target)])
+    or (ns.db and ns.db.addonUsers and ns.db.addonUsers[ns.Key(target)] and ns.db.addonUsers[ns.Key(target)].version)
+  return v ~= nil and ns.CompareVersions and ns.CompareVersions(v, PROBE_SINCE) >= 0
 end
 
 -- The last whispers sent (for bug reports): { t, target, kind }.
@@ -450,6 +469,8 @@ local function noteSent(m, now)
   while #whisperLog > LOG_MAX do table.remove(whisperLog, 1) end
 end
 
+local dropQueuedTo, sendProbe -- (below)
+
 -- May this whisper go now? true, "wait" (try again in a moment) or "drop".
 local function whisperReady(m, now)
   local target = ns.WhisperName(m.target)
@@ -457,7 +478,27 @@ local function whisperReady(m, now)
   local roster = ns.GetRoster and ns.GetRoster() or {}
   if #roster > 0 and ns.Member and not ns.Member(target) then return "drop" end
   local k = plain(target)
+  if mutedUntil[k] then
+    if now < mutedUntil[k] then return "drop", "not answering" end
+    mutedUntil[k] = nil
+  end
   if lastTo[k] and now - lastTo[k] < PACE then return "wait" end
+  if m.probe then return true end
+  if answersProbes(target) then
+    if heardAt[k] and now - heardAt[k] <= FRESH and (sentSinceHeard[k] or 0) < BATCH then return true end
+    if not probeAt[k] then
+      probeAt[k] = now
+      sendProbe(target)
+      return "wait"
+    end
+    if now - probeAt[k] < PROBE_WAIT then return "wait" end
+    -- No answer: they can't be reached, whatever the roster says.
+    probeAt[k], mutedUntil[k] = nil, now + MUTE
+    dropQueuedTo(k)
+    return "drop", "not answering"
+  end
+  -- (Older versions: they never answer bulk data even when it arrives, so
+  -- silence can't mean "gone". The roster decides, as in 6.0.2.)
   if (sentSinceHeard[k] or 0) >= UNANSWERED and not (trustedUntil[k] and now < trustedUntil[k]) then
     if not checkSince[k] then
       checkSince[k] = now
@@ -485,16 +526,25 @@ local OFFLINE = formatPattern(_G.ERR_FRIEND_OFFLINE_S, "%s has gone offline.")
 local NOT_FOUND = formatPattern(_G.ERR_CHAT_PLAYER_NOT_FOUND_S, "No player named '%s' is currently playing.")
 
 -- Someone just logged off (or the server says they aren't on): stop messaging them.
-function ns.MarkOffline(name)
-  local m = ns.Member and ns.Member((name:gsub(" ", "-")))
-  if not m and ns.Member then m = ns.Member(name) end
-  if m then m.online = false end
-  local key = plain(name)
+dropQueuedTo = function(key)
   for _, q in ipairs(queues) do
     for i = #q, 1, -1 do
       if q[i].channel == "WHISPER" and plain(q[i].target) == key then table.remove(q, i) end
     end
   end
+end
+
+-- "Are you there?": jumps the queue, and waits only for the pace.
+sendProbe = function(target)
+  table.insert(queues[1], 1, { prefix = ns.PREFIX, channel = "WHISPER", target = target, text = encode("WP"), tries = 0,
+    guild = GetGuildInfo("player"), probe = true })
+end
+
+function ns.MarkOffline(name)
+  local m = ns.Member and ns.Member((name:gsub(" ", "-")))
+  if not m and ns.Member then m = ns.Member(name) end
+  if m then m.online = false end
+  dropQueuedTo(plain(name))
 end
 
 -- (Registered with the other events below, once ns.OnEvent exists.)
@@ -571,11 +621,15 @@ local function pump()
       -- (Only bulk data, level 3, ever uses the second prefix.)
       if tokens[ns.PREFIX] < 1 and (level < 3 or tokens[ns.PREFIX_BULK] < 1) then break end
       local m = q[i]
-      local ready = true
-      if m.channel == "WHISPER" then ready = rosterWait and "wait" or whisperReady(m, now) end
+      local ready, why = true, nil
+      if m.channel == "WHISPER" then
+        if rosterWait then ready = "wait" else ready, why = whisperReady(m, now) end
+      end
       if ready == "drop" then
-        if ns.RecordIssue then ns.RecordIssue("whisper to someone outside the guild") end
-        table.remove(q, i)
+        if ns.RecordIssue then
+          ns.RecordIssue(why == "not answering" and "whisper to someone not answering" or "whisper to someone outside the guild")
+        end
+        if q[i] == m then table.remove(q, i) end
       elseif ready == "wait" then
         -- (See LONG_LOCK and whisperReady.)
         i = i + 1
@@ -744,6 +798,10 @@ function ns.OnEvent(event, fn)
 end
 
 function ns.OnMessage(kind, fn) handlers[kind] = fn end
+
+-- "Are you there?" from a guildmate about to whisper you: answer at once (see whisperReady).
+ns.OnMessage("WP", function(_, sender) ns.SendTo(sender, "WA") end)
+ns.OnMessage("WA", function() end) -- (hearing it is the answer: ns.HeardFrom)
 
 ns.OnEvent("CHAT_MSG_SYSTEM", onSystemMessage)
 ns.OnLoad(addEchoFilter)

@@ -29,3 +29,18 @@ def test_burst_is_throttled_not_refused():
     kills = [i for i, m in enumerate(mine) if m[3].startswith("K^")]
     old = [i for i, m in enumerate(mine) if m[3].startswith("HK^")]
     assert len(kills) == 5 and max(kills) < max(old)
+
+
+def test_a_big_catch_up_to_a_new_version_arrives_in_full():
+    # 6.5.1+: "are you there?" every few whispers; the answers keep it flowing.
+    guild = Guild([("Alice", 1), ("Bob", 3)], throttle=True)
+    alice = guild["Alice"]
+    alice.ns.versions[alice.ns.fullName("Bob")] = "6.5.1"
+    guild.run(30)                       # Bob hasn't said anything lately
+    for i in range(120):
+        alice.ns.QueueTo("Bob", "KX", i)
+    guild.run(300, step=0.5)
+    mine = [m for m in guild.sent if m[0] == "Alice"]
+    assert guild.refused == 0
+    assert len([m for m in mine if m[3].startswith("KX^")]) == 120
+    assert alice.ns.QueueSize() == 0

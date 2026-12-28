@@ -201,3 +201,54 @@ def test_addon_whispers_only_go_to_guild_members():
     guild.run(3)
     assert not [w for w in guild.whispered[start:] if w[1].startswith("Stranger")]
     assert alice.ns.QueueSize() == 0
+
+
+def _unreachable(guild, who, version=None):
+    """`who` can't be whispered ("No player named"), but every roster says online."""
+    alice = guild["Alice"]
+    if version:
+        for c in guild.clients.values():
+            c.ns.versions[c.ns.fullName(who)] = version
+    guild.clients[who].online = False
+    def stale_roster(*a):                         # the roster still says they're on
+        rows = ",".join('{"%s", %d, %s, "%s", %d}' % (n, r, "true" if (on or n == who) else "false", cls, lvl)
+                        for n, r, on, cls, lvl in guild.roster())
+        alice.lua.execute("guildRoster = { %s }" % rows)
+        alice.ns.RosterChanged()
+    alice.lua.globals().C_GuildInfo.GuildRoster = stale_roster
+    return alice
+
+
+def test_someone_the_roster_wrongly_shows_online_gets_a_handful_at_most():
+    # The screenshot: ten "No player named 'Thorendil Ironbeard'" lines. A
+    # guildmate on 6.5.1+ is asked "are you there?" first; no answer, so nothing
+    # else goes, and they're left alone for a while.
+    guild = raid_night()
+    guild.run(5)
+    alice = _unreachable(guild, "Bob", "6.5.1")
+    guild.run(30)                                 # Bob last spoke a while ago
+    start = len(guild.whispered)
+    for i in range(12):
+        alice.ns.QueueTo("Bob", "PING", str(i))
+    guild.run(30)
+    for i in range(12):                           # more for him a minute later
+        alice.ns.QueueTo("Bob", "PING", str(i))
+    guild.run(60)
+    to_bob = [w for w in guild.whispered[start:] if w[0] == "Alice" and w[1].split("-")[0] == "Bob"]
+    assert len(to_bob) <= 1                       # just the "are you there?"
+    assert alice.ns.QueueSize() == 0
+
+
+def test_a_guildmate_who_answers_gets_everything():
+    guild = raid_night()
+    guild.run(35)
+    alice = guild["Alice"]
+    for c in guild.clients.values():
+        c.ns.versions[c.ns.fullName("Cara")] = "6.5.1"
+    got = []
+    guild["Cara"].ns.OnMessage("PING", lambda parts, sender, *a: got.append(parts[2]))
+    for i in range(12):
+        alice.ns.QueueTo("Cara", "PING", str(i))
+    guild.run(60)
+    assert sorted(got, key=int) == [str(i) for i in range(12)]
+
