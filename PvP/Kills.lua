@@ -533,8 +533,8 @@ ns.OnLoad(function()
 end)
 
 -- Combine another report of the same kill into an entry: every killer,
--- the closest hit timing for each, the highest level seen, and honor if any
--- report had it.
+-- the closest hit timing for each, the highest real level seen, who saw ??,
+-- and honor if any report had it.
 local function combine(into, k)
   local changed = false
   into.gaps = into.gaps or {}
@@ -547,11 +547,36 @@ local function combine(into, k)
     local g = k.gaps and k.gaps[theirs]
     if g and (not into.gaps[name] or g < into.gaps[name]) then into.gaps[name] = g end
   end
-  if k.level and (not into.level or k.level > into.level) then into.level = k.level end
+  -- Who saw the victim's level as ?? (Giant Slayer): kept per killer, since a
+  -- higher-level guildmate in the same fight sees the real level.
+  local saw = k.skulls or ((tonumber(k.level) or 0) < 0 and k.killers) or nil
+  for _, theirs in ipairs(saw or {}) do
+    into.skulls = into.skulls or {}
+    local have = false
+    for _, n in ipairs(into.skulls) do if ns.Key(n) == ns.Key(theirs) then have = true end end
+    if not have then into.skulls[#into.skulls + 1] = Ambiguate(theirs, "short"); changed = true end
+  end
+  if (tonumber(into.level) or 0) < 0 and not into.skulls then
+    into.skulls = {}
+    for _, n in ipairs(into.killers) do into.skulls[#into.skulls + 1] = n end
+  end
+  -- The level: the highest real one seen (it decides grey kills), else ??.
+  local lv = tonumber(k.level)
+  if lv and (not into.level or (lv >= 0 and (into.level < 0 or lv > into.level))) then into.level = lv end
   if k.vg and not into.vg then into.vg = k.vg end
   if k.honor == true and into.honor ~= true then into.honor = true; changed = true end
   if into.honor == nil and k.honor == false then into.honor = false end
   return changed
+end
+
+-- Did this killer see the victim's level as ?? (Giant Slayer)? Kills logged
+-- before 6.5.1 only kept one level: ?? there counts for whoever landed it.
+function ns.SawSkull(k, name)
+  if k.skulls then
+    for _, n in ipairs(k.skulls) do if ns.Key(n) == ns.Key(name) then return true end end
+    return false
+  end
+  return (tonumber(k.level) or 0) < 0
 end
 
 -- Adds a kill to the log, or adds killers to the same kill already there.
@@ -728,13 +753,14 @@ ns.OnMessage("K", function(parts, sender)
   if ns.LearnSurnameFrom then ns.LearnSurnameFrom(victim, parts[10]) end -- the victim's surname, from 5.6.1
   if vg and ns.NoteEnemyGuild then ns.NoteEnemyGuild(victim, vg, stamp) end
   if ns.IsMe(sender) then ns.lastOwnKillHeard = { victim = victim, at = GetServerTime() } end
-  local thisReport = { killers = { who }, gaps = { [who] = gap }, level = level, honor = honor }
+  local saw = level and level < 0 and { who } or nil -- they saw ?? (Giant Slayer)
+  local thisReport = { killers = { who }, gaps = { [who] = gap }, level = level, honor = honor, skulls = saw }
   local p = pending[k]
   if p then
     combine(p, thisReport)
     return
   end
-  pending[k] = { killers = { who }, gaps = { [who] = gap }, level = level, honor = honor, vg = vg,
+  pending[k] = { killers = { who }, gaps = { [who] = gap }, level = level, honor = honor, vg = vg, skulls = saw,
     victim = Ambiguate(victim, "short"), kind = kind, zone = zone or "Unknown", t = stamp or time() }
   C_Timer.After(MERGE_DELAY, function()
     local done = pending[k]
@@ -861,7 +887,8 @@ local function sendDay(target, day)
       end
       local honor = (k.honor == true and "1") or (k.honor == false and "0") or ""
       ns.QueueTo(target, "KX", k.t, k.kind, k.victim, k.zone, table.concat(k.killers, ","),
-        table.concat(gaps, ","), k.level or "", honor, k.vg or (ns.EnemyGuild and ns.EnemyGuild(k.victim)) or "")
+        table.concat(gaps, ","), k.level or "", honor, k.vg or (ns.EnemyGuild and ns.EnemyGuild(k.victim)) or "",
+        table.concat(k.skulls or {}, ","))
     end
   end
 end
@@ -961,6 +988,8 @@ ns.OnMessage("KX", function(p)
   if p[9] == "1" then honor = true elseif p[9] == "0" then honor = false end
   local vg = p[10] ~= "" and p[10] or nil
   if vg and ns.NoteEnemyGuild then ns.NoteEnemyGuild(victim, vg, t) end
+  local skulls -- who saw ?? (6.5.1); from older versions, everyone if the level was ??
+  for name in (p[11] or ""):gmatch("[^,]+") do skulls = skulls or {}; skulls[#skulls + 1] = name end
   mergeSynced(tidyKillers({ t = t, kind = kind, victim = victim, zone = p[5] or "Unknown", killers = killers,
-    gaps = gaps, level = tonumber(p[8]), honor = honor, vg = vg }))
+    gaps = gaps, level = tonumber(p[8]), honor = honor, vg = vg, skulls = skulls }))
 end)

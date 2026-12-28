@@ -1,6 +1,7 @@
 # Changelog
 
 ## 6.5.1 (not released yet)
+- Fix: **Giant Slayer** (and Fear No Level) weren't being earned in group kills. When a higher-level guildmate in the same fight also reported the kill, their real view of the enemy's level replaced your "??". Warcrest now remembers who saw "??", and that survives the kill-log sync. Kills from before this update that already lost the "??" can't be recovered.
 - Fix: a long guild war's weekly reports and result could go unannounced once a newer, shorter war had been over for a week.
 - The monthly summary behind the Chronicle, Wrapped, Seasons and Renown is now worked out in the background a month at a time, and never in combat, so big guilds don't get a hitch every 10 minutes. At logout it's worked out once instead of twice.
 - Website: the renown line on a guild's home page wraps neatly on phones.

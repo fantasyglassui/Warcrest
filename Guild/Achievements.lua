@@ -574,7 +574,7 @@ local function buildPvP()
         local wday = tonumber(date("%w", k.t))
         if wday == 0 or wday == 6 then push(weekend, me, k.t) end
         -- Who and where.
-        if tonumber(k.level) and tonumber(k.level) < 0 then push(skull, me, k.t) end
+        if ns.SawSkull(k, kb) then push(skull, me, k.t) end
         local g = k.vg or ns.EnemyGuild(k.victim)
         if g then
           if ns.IsRival(g) then push(rivalKills, me, k.t) end
