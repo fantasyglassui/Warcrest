@@ -185,7 +185,7 @@ end
 function ns.PostSoftReserves(eventId)
   local lines = ns.SoftReserveLines(eventId)
   if #lines == 0 then ns.Say("Nobody has reserved anything yet."); return end
-  local channel = IsInRaid() and "RAID" or (IsInGroup() and "PARTY") or nil
+  local channel = ns.InHomeRaid() and "RAID" or (ns.InHomeGroup() and "PARTY") or nil
   if not channel then
     for _, l in ipairs(lines) do ns.Say(l) end
     return
@@ -196,7 +196,7 @@ end
 
 -- The loot window: say who reserved each item in it (in your chat only).
 ns.OnEvent("LOOT_OPENED", function()
-  if not IsInRaid() or not GetNumLootItems or not GetLootSlotLink then return end
+  if not ns.InHomeRaid() or not GetNumLootItems or not GetLootSlotLink then return end
   if not ns.SoftReserveRaidNow() then return end
   for slot = 1, GetNumLootItems() or 0 do
     local link = GetLootSlotLink(slot)

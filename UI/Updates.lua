@@ -11,6 +11,11 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.5.2", date = "Dec 30, 2026", items = {
+    "Fixed: titles can be changed again. \"Pick a title\" on My Character opens the title picker, and the Titles view has its own Title button.",
+    "Battlegrounds and arenas: nothing from the Wanted list there any more. Wanted players aren't reported from inside one, and sightings aren't shown while you're in one.",
+    "Fixed: \"You are not in a raid group\" in battlegrounds. Raid tools now only use your own raid.",
+  } },
   { version = "6.5.1", date = "Dec 28, 2026", items = {
     "Fixed: Giant Slayer and Fear No Level weren't earned in group kills when a higher-level guildmate also reported the kill.",
     "Fixed: no more lines of \"No player named ... is currently playing\" for a guildmate the roster shows online but the game can't reach (once you both have 6.5.1).",

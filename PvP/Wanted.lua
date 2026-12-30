@@ -246,7 +246,9 @@ end
 
 local function scan()
   if not (ns.db and ns.UnitInfo) then return end
-  if #ns.WantedList() == 0 or ns.InPvEInstance() then return end
+  -- Not in dungeons and raids, and not in battlegrounds or arenas: the Wanted
+  -- list is about world PvP.
+  if #ns.WantedList() == 0 or ns.InPvEInstance() or ns.InBattleground() then return end
   for _, unit in ipairs(ns.NearbyUnits(true)) do
     local name, isPlayer = ns.UnitInfo(unit)
     if name and isPlayer and ns.WantedInfo(name) then report(name) end
@@ -376,6 +378,17 @@ ns.OnMessage("S", function(p, sender)
   -- Two guildmates can spot the same enemy at the same moment: say it once.
   -- The same enemy again: after a minute, or the gap you picked (/wc wantedgap).
   -- A ganker warning (you're low level, in their zone) keeps the one minute.
+  -- Spotted in a battleground (by an older version): not a sighting at all.
+  if ns.IsBattlegroundKill({ zone = s.zone }) then
+    table.remove(ns.db.spotted, 1)
+    return
+  end
+  -- While you're in a battleground or arena, it's kept for the Wanted list
+  -- but not shown: nothing from the Wanted list interrupts a battleground.
+  if ns.InBattleground() then
+    if ns.RefreshMapPins then ns.RefreshMapPins() end
+    return
+  end
   local ganker = ns.IsGankerWarning(s)
   local gap = ganker and SAME_SIGHTING or ns.WantedGap()
   if not shownAt[k] or GetTime() - shownAt[k] > gap then

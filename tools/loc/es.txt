@@ -4399,3 +4399,6 @@
 4399	Corregido: ya no salen líneas de «Ningún jugador llamado ... está jugando» para un miembro que la lista muestra conectado pero el juego no alcanza (cuando ambos tengáis la 6.5.1).
 4400	Corregido: los informes semanales y el resultado de una guerra de hermandad larga podían no anunciarse tras terminar una guerra más reciente y corta.
 4401	Más fluido en hermandades grandes: el historial mensual de la Crónica, el Resumen, las Temporadas y el Renombre se calcula en segundo plano, nunca en combate.
+4402	Corregido: los títulos se pueden volver a cambiar. «Elige un título» en Mi personaje abre el selector de títulos, y la vista Títulos tiene su propio botón Título.
+4403	Campos de batalla y arenas: ya nada de la lista de buscados. No se informa de buscados desde dentro, y los avistamientos no se muestran mientras estás en uno.
+4404	Corregido: «No estás en un grupo de banda» en campos de batalla. Las herramientas de banda ahora solo usan tu propia banda.

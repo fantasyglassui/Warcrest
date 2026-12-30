@@ -359,6 +359,8 @@ function RefreshTitles()
   P.titlesCount:SetText(ns.TF("%d of %d titles held in the guild", held, #rows))
   P.titles:SetEmptyText("No titles yet.")
   P.titles:SetItems(rows)
+  refreshTitleButton(P.titlesPicker)
+  refreshChooser()
 end
 
 local function Refresh()
@@ -677,8 +679,12 @@ local function BuildTitles(page)
   f:Hide()
   local card = UI.Box(f, 0, 0, 740, 440, "Titles in the guild")
   P.titlesCard = card
+  -- Your own title can be changed from here too (My Character's "Pick a title" and /wc flex point here).
+  P.titlesPicker = makeTitleButton(card, 220)
+  P.titlesPicker:SetPoint("TOPRIGHT", -10, -8)
+  ns.TitlesViewButton = P.titlesPicker -- (for tests)
   P.titlesCount = UI.Label(card, "", "MutedSmall")
-  P.titlesCount:SetPoint("TOPRIGHT", -14, -14)
+  P.titlesCount:SetPoint("RIGHT", P.titlesPicker, "LEFT", -12, 0)
   P.titles = UI.List(card, 740 - 24, 440 - 48, 44,
     function(row)
       row.title = UI.Label(row, "", "Subheading")

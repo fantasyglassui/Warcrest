@@ -66,7 +66,7 @@ end
 
 -- /wc pull [seconds]: start (10 by default) or cancel (0) the pull timer.
 function ns.StartPullTimer(seconds)
-  if not IsInRaid() then ns.Say(ns.T("The pull timer is for raids.")) return false end
+  if not ns.InHomeRaid() then ns.Say(ns.T("The pull timer is for raids.")) return false end
   if not canStart() then ns.Say(ns.T("Only the raid leader, an assistant or an officer can start the pull timer.")) return false end
   seconds = math.floor(tonumber(seconds) or 10)
   if seconds < 0 or seconds > MAX then ns.Say(ns.TF("Pick a pull timer between 1 and %d seconds.", MAX)) return false end

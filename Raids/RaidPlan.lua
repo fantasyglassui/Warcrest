@@ -200,7 +200,7 @@ end
 -- Moves raid members into their planned groups (you need to lead or assist
 -- the raid). A few moves a second; swaps when the target group is full.
 function ns.ArrangeRaid(eventId)
-  if not IsInRaid() then ns.Say("You need to be in a raid group.") return end
+  if not ns.InHomeRaid() then ns.Say("You need to be in a raid group.") return end
   if not (UnitIsGroupLeader("player") or UnitIsGroupAssistant("player")) then
     ns.Say("You need to be raid leader or assistant to move people between groups.")
     return

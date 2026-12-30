@@ -234,7 +234,7 @@ local function bossDied(source, encounterID, encounterName)
   if lastSeen[name] and GetTime() - lastSeen[name] < 60 then return end -- already handled
   lastSeen[name] = GetTime()
   if kind ~= "raid" then note(what .. " Not counted: not a raid instance.") return end
-  if not IsInRaid() then note(what .. " Not counted: you're not in a raid group.") return end
+  if not ns.InHomeRaid() then note(what .. " Not counted: you're not in a raid group.") return end
   if #names < MIN_GUILD then note(what .. (" Not counted: fewer than %d guild members."):format(MIN_GUILD)) return end
   if #names < total * MIN_SHARE then note(what .. " Not counted: guild members aren't half the raid.") return end
   id = id or idFromName(name)

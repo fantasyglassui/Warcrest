@@ -319,3 +319,34 @@ def test_joke_titles_in_alerts():
         assert describe() == want, (id_, describe())
     for id_ in ["morning", "weekend1000", "deaths500", "fatigue", "signups1", "standby1", "roll", "spent1000"]:
         assert title(bob.ns, id_), id_
+
+
+
+def test_titles_can_be_changed_from_every_place_that_offers_it():
+    # "People cannot change titles": My Character's "Pick a title" opened the
+    # guild's title wall, which had no way to change yours.
+    guild = setup()
+    a = guild["Alice"]
+    boss_kill(guild)
+    guild.run(8)
+    chooser = lambda: a.lua.eval("WarcrestTitles")
+    a.ns.OpenPanel("me")
+    a.ns.RefreshPanel()
+    b = a.ns.MeTitleButton
+    assert b.IsVisible(b)
+    b.GetScript(b, "OnClick")(b)
+    assert chooser().IsShown(chooser())
+    chooser().Hide(chooser())
+    # The Titles view (the guild's title wall) has its own "Title: ..." button.
+    a.ns.OpenPanel("achievements", "titles")
+    a.ns.RefreshPanel()
+    b = a.ns.TitlesViewButton
+    assert b.IsVisible(b) and b.GetText(b).startswith("Title: ")
+    b.GetScript(b, "OnClick")(b)
+    assert chooser().IsShown(chooser())
+    a.ns.SetTitle("pioneer")
+    guild.run(2)
+    a.ns.SetTitle("level")
+    guild.run(2)
+    assert a.ns.TitleOf("Alice")[1] == "level"
+    assert a.errors() == []

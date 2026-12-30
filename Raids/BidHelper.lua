@@ -30,7 +30,7 @@ end
 -- Whoever else wished for it with the most DKP (and is in your raid, if you're in one).
 function ns.TopRival(a)
   local best, here
-  if IsInRaid() then
+  if ns.InHomeRaid() then
     here = {}
     for _, m in ipairs(ns.CurrentRaidMembers()) do here[ns.Key(m.name)] = true end
   end

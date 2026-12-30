@@ -14,7 +14,7 @@ local check -- { by, answers = { name -> "ready" | "notready" }, members = { nam
 local function short(n) return Ambiguate(n or "", "short") end
 
 ns.OnEvent("READY_CHECK", function(initiator)
-  if not IsInRaid() then check = nil return end
+  if not ns.InHomeRaid() then check = nil return end
   check = { by = short(ns.Usable(initiator) or ""), answers = {}, members = {} }
   for i = 1, GetNumGroupMembers() or 0 do
     local ok, name, _, _, _, _, _, _, online = pcall(GetRaidRosterInfo, i)

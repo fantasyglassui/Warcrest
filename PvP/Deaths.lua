@@ -248,8 +248,8 @@ local function diedFromFall()
 end
 
 local function classify()
+  if ns.InBattleground() then return end
   local _, instanceType = IsInInstance()
-  if instanceType == "pvp" or instanceType == "arena" then return end
 
   if timerRanOut("BREATH") then return "environment", "drowning" end
   if timerRanOut("EXHAUSTION") then return "environment", "fatigue" end

@@ -166,9 +166,9 @@ local function remind(boss)
 end
 ns.RemindAssignment = remind
 
-ns.OnEvent("ENCOUNTER_START", function(_, name) if IsInRaid() then remind(name) end end)
+ns.OnEvent("ENCOUNTER_START", function(_, name) if ns.InHomeRaid() then remind(name) end end)
 ns.OnEvent("PLAYER_TARGET_CHANGED", function()
-  if not IsInRaid() or not UnitExists("target") or UnitIsPlayer("target") then return end
+  if not ns.InHomeRaid() or not UnitExists("target") or UnitIsPlayer("target") then return end
   local class = UnitClassification and UnitClassification("target")
   if class ~= "worldboss" and class ~= "elite" and class ~= "rareelite" then return end
   remind(UnitName("target"))
@@ -180,7 +180,7 @@ end)
 function ns.PostAssignment(raid, boss)
   local plan = ns.Assignment(raid, boss)
   if not plan or not ns.IsAddonOfficer() then return end
-  local channel = IsInRaid() and "RAID" or (IsInGroup() and "PARTY") or nil
+  local channel = ns.InHomeRaid() and "RAID" or (ns.InHomeGroup() and "PARTY") or nil
   if not channel then ns.Say("Join a raid or group to post assignments.") return end
   local lines = { "[" .. boss .. "]" }
   for line in plan.text:gmatch("[^\n]+") do

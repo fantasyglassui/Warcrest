@@ -474,7 +474,7 @@ local function guildmatesInGroup()
   local out = {}
   local n = GetNumGroupMembers() or 0
   if n == 0 or not IsInGuild() then return out end
-  local raid = IsInRaid()
+  local raid = ns.InHomeRaid()
   for i = 1, raid and n or (n - 1) do
     local name
     if raid then name = GetRaidRosterInfo(i) else name = UnitName("party" .. i) end

@@ -335,8 +335,10 @@ C_GuildInfo = {
 }
 
 partyOnly = false -- true while the group is a party rather than a raid
-function IsInRaid() return #raidMembers > 0 and not partyOnly end
-function IsInGroup() return #raidMembers > 0 end
+instanceGroup = false -- true when the group is a battleground's (not your own)
+LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
+function IsInRaid(cat) if cat == LE_PARTY_CATEGORY_HOME and instanceGroup then return false end return #raidMembers > 0 and not partyOnly end
+function IsInGroup(cat) if cat == LE_PARTY_CATEGORY_HOME and instanceGroup then return false end return #raidMembers > 0 end
 function GetNumGroupMembers() return #raidMembers end
 raidSubgroups = {} -- name -> group, once moved (otherwise five to a group in order)
 local function subgroupOf(i)

@@ -50,7 +50,7 @@ function ns.RaidCheck()
   if InCombatLockdown() or (UnitAffectingCombat and UnitAffectingCombat("player")) then return nil, "combat" end
   local n = GetNumGroupMembers and GetNumGroupMembers() or 0
   local units = {}
-  if IsInRaid() then
+  if ns.InHomeRaid() then
     for i = 1, n do units[#units + 1] = "raid" .. i end
   elseif n > 0 then
     units[1] = "player"
@@ -61,7 +61,7 @@ function ns.RaidCheck()
   local rows = {}
   for i, unit in ipairs(units) do
     local name
-    if IsInRaid() then name = GetRaidRosterInfo(i) else name = UnitName(unit) end
+    if ns.InHomeRaid() then name = GetRaidRosterInfo(i) else name = UnitName(unit) end
     if name then
       local exists = unit == "player" or UnitExists(unit)
       local r = exists and readUnit(unit) or { flask = false, elixirs = 0, food = false, world = 0 }

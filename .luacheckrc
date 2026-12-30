@@ -22,6 +22,7 @@ globals = {
 -- The game's own functions and tables the addon uses. A name missing here
 -- is flagged, which catches typos; add new game functions as they're used.
 read_globals = {
+  "LE_PARTY_CATEGORY_HOME", "LE_PARTY_CATEGORY_INSTANCE",
   -- 6.0.0
   "ERR_GUILD_JOIN_S", "LOOT_ROLL_PASSED_SELF", "UnitHealth", "UnitHealthMax", "IsControlKeyDown",
   "IsFishingLoot", "GetLootSlotInfo", "GetMoney", "EventRegistry", "GetBattlefieldScore", "GetBattlefieldWinner", "GetNumBattlefieldScores",

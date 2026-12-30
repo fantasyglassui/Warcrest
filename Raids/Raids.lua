@@ -221,7 +221,7 @@ end
 -- Everyone in your raid: name, class, role, online, and whether they're in the guild.
 function ns.CurrentRaidMembers()
   local out = {}
-  if not IsInRaid() then return out end
+  if not ns.InHomeRaid() then return out end
   for i = 1, GetNumGroupMembers() do
     local name, _, _, level, className, classFile, _, online, _, _, _, combatRole = GetRaidRosterInfo(i)
     if name then
@@ -352,7 +352,7 @@ end
 
 function ns.StartRaidSession(eventId, title, onTime, hourly, boss)
   if not ns.IsAddonOfficer() then ns.Say("Only officers can start a raid.") return end
-  if not IsInRaid() then ns.Say("You need to be in a raid group to start a raid.") return end
+  if not ns.InHomeRaid() then ns.Say("You need to be in a raid group to start a raid.") return end
   if ns.ActiveSession() then ns.Say("A raid is already in progress. End it first.") return end
   onTime, hourly, boss = tonumber(onTime) or 0, tonumber(hourly) or 0, tonumber(boss) or 0
   if not ns.UsesDKP() then onTime, hourly, boss = 0, 0, 0 end -- the guild doesn't use DKP
@@ -656,20 +656,20 @@ end
 
 local function inviteMore()
   if #inviteQueue == 0 then return end
-  local room = IsInRaid() and 40 or 5
+  local room = ns.InHomeRaid() and 40 or 5
   local size = math.max(1, GetNumGroupMembers())
   -- A party holds 5: invite 4, then turn it into a raid once someone joins.
-  local n = IsInRaid() and #inviteQueue or math.min(#inviteQueue, room - size)
+  local n = ns.InHomeRaid() and #inviteQueue or math.min(#inviteQueue, room - size)
   for _ = 1, n do invite(table.remove(inviteQueue, 1)) end
 end
 
 ns.OnEvent("GROUP_ROSTER_UPDATE", function()
   if #inviteQueue == 0 then return end
-  if IsInGroup() and not IsInRaid() and UnitIsGroupLeader("player") then
+  if ns.InHomeGroup() and not ns.InHomeRaid() and UnitIsGroupLeader("player") then
     local f = C_PartyInfo.ConvertToRaid
     if f then pcall(f) end
   end
-  if IsInRaid() then inviteMore() end
+  if ns.InHomeRaid() then inviteMore() end
 end)
 
 -- Invite these guild members: the online ones not already in your group.
@@ -677,7 +677,7 @@ end)
 function ns.InviteNames(names, what)
   local inGroup = {}
   for _, m in ipairs(ns.CurrentRaidMembers()) do inGroup[ns.Key(m.name)] = true end
-  if IsInGroup() and not IsInRaid() then
+  if ns.InHomeGroup() and not ns.InHomeRaid() then
     for i = 1, GetNumGroupMembers() - 1 do
       local n = UnitName("party" .. i)
       if n then inGroup[ns.Key(n)] = true end

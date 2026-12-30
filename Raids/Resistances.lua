@@ -40,7 +40,7 @@ end
 
 -- Share yours with the raid. force: someone asked.
 local function share(force)
-  if not IsInRaid() then return end
+  if not ns.InHomeRaid() then return end
   local text = encode(ns.MyResistances())
   local now = GetTime()
   if not force and (text == lastSent or now - sentAt < MIN_GAP) then return end
@@ -61,7 +61,7 @@ end
 
 -- Ask everyone in the raid for theirs (opening the raid check).
 function ns.AskResistances()
-  if not IsInRaid() then return end
+  if not ns.InHomeRaid() then return end
   ns.SendRaid("RZQ")
 end
 
@@ -102,4 +102,4 @@ local function soon()
   C_Timer.After(5, function() pending = nil; share(false) end)
 end
 ns.OnEvent("GROUP_ROSTER_UPDATE", soon)
-ns.OnEvent("PLAYER_EQUIPMENT_CHANGED", function() if IsInRaid() then soon() end end)
+ns.OnEvent("PLAYER_EQUIPMENT_CHANGED", function() if ns.InHomeRaid() then soon() end end)

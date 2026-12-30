@@ -150,7 +150,7 @@ ns.OnEvent("ENCOUNTER_END", function(_, name, _, _, success)
   started[name] = nil
   local raid, kind = GetInstanceInfo()
   raid = ns.Usable(raid)
-  if kind ~= "raid" or not IsInRaid() or not raid then return end
+  if kind ~= "raid" or not ns.InHomeRaid() or not raid then return end
   local ok = ns.Usable(success)
   ok = ok == 1 or ok == true
   if not ok and secs < MIN_SECS then return end

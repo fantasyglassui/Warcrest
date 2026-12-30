@@ -117,6 +117,18 @@ ns.GROUP_LABELS = { death = "Deaths", kill = "PvP kills by guild members", strea
   wanted = "Wanted list", achievement = "Achievements", raid = "Raids", celebrate = "Celebrations" }
 ns.PVP_TYPES = { pvp = true }
 
+-- In your own raid or group? A battleground's (or another instance's) group
+-- doesn't count: Warcrest's raid tools are for the guild's raids, and the
+-- raid channel there answers "You are not in a raid group".
+function ns.InHomeRaid()
+  local ok, yes = pcall(IsInRaid, LE_PARTY_CATEGORY_HOME or 1)
+  return ok and yes == true
+end
+function ns.InHomeGroup()
+  local ok, yes = pcall(IsInGroup, LE_PARTY_CATEGORY_HOME or 1)
+  return ok and yes == true
+end
+
 local frame = CreateFrame("Frame")
 local events, inits, handlers = {}, {}, {}
 ns.loadErrors = {}
@@ -368,7 +380,7 @@ local function deliver(m)
     return true
   end
   if (m.channel == "GUILD" or m.channel == "OFFICER") and not IsInGuild() then return true end
-  if m.channel == "RAID" and not IsInRaid() then return true end
+  if m.channel == "RAID" and not ns.InHomeRaid() then return true end
   if m.channel == "WHISPER" then
     m.target = ns.WhisperName(m.target)
     if not m.target then
@@ -691,7 +703,7 @@ end
 
 -- Send a message to everyone in your raid running the addon.
 function ns.SendRaid(...)
-  if not IsInRaid() then return end
+  if not ns.InHomeRaid() then return end
   enqueue(URGENT[(...)] and 1 or 2, ns.PREFIX, "RAID", nil, encode(...))
 end
 

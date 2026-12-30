@@ -204,7 +204,7 @@ local function RefreshGroup(event)
   P.group:SetItems(members)
   local inGuild = 0
   for _, m in ipairs(members) do if m.inGuild then inGuild = inGuild + 1 end end
-  P.groupInfo:SetText(IsInRaid()
+  P.groupInfo:SetText(ns.InHomeRaid()
     and ("%d in your raid, %d of them guild members.%s"):format(#members, inGuild,
       event and (" Sign-ups shown for " .. event.title .. ".") or "")
     or "You're not in a raid group.")

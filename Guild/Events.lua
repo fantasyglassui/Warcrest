@@ -199,12 +199,12 @@ local function groupMembers()
     end
   end
   add(UnitName("player"))
-  if IsInRaid() then
+  if ns.InHomeRaid() then
     for i = 1, GetNumGroupMembers() do
       local name, _, _, _, _, _, _, online = GetRaidRosterInfo(i)
       if online then add(name) end
     end
-  elseif IsInGroup() then
+  elseif ns.InHomeGroup() then
     for i = 1, GetNumGroupMembers() - 1 do
       if UnitIsConnected("party" .. i) then add(UnitName("party" .. i)) end
     end
@@ -216,7 +216,7 @@ end
 function ns.TakeEventAttendance(id)
   local e = ns.GuildEvent(id)
   if not ns.CanManageEvent(e) then ns.Say("Only whoever made the event, or an officer, can take attendance.") return end
-  if not IsInGroup() then
+  if not ns.InHomeGroup() then
     ns.Say("Group up with everyone at the event first: attendance is everyone in your group.")
     return
   end

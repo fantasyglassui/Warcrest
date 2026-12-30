@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.5.2
+- Fix: **titles couldn't be changed** from where Warcrest pointed you. My Character's "Pick a title" (and the /wc flex hint) opened the guild's title wall, which had no way to change yours. "Pick a title" now opens the title picker, and the Titles view has its own "Title: ..." button.
+- Battlegrounds and arenas: nothing from the Wanted list there any more. Wanted players aren't looked for or reported from inside one, and sightings from the world aren't shown while you're in one (they're still kept for the Wanted list). Battleground and arena kills and deaths already never counted.
+- Fix: "You are not in a raid group" in battlegrounds. Warcrest shared your resistances with "the raid" when the battleground group changed; raid tools now only use your own raid, never a battleground's.
+
 ## 6.5.1
 - Fix: lines of "No player named ... is currently playing" could still appear for a guildmate the guild roster showed online when the game couldn't reach them. Before whispering a guildmate who hasn't said anything in the last 20 seconds, Warcrest now asks "are you there?" and their Warcrest answers at once. With no answer, nothing more is sent to them for 5 minutes, or until they say something. A catch-up sync takes just as long as before. This works once both of you have 6.5.1; whispers to older versions still wait for the roster, as in 6.0.2.
 - Fix: **Giant Slayer** (and Fear No Level) weren't being earned in group kills. When a higher-level guildmate in the same fight also reported the kill, their real view of the enemy's level replaced your "??". Warcrest now remembers who saw "??", and that survives the kill-log sync. Kills from before this update that already lost the "??" can't be recovered.

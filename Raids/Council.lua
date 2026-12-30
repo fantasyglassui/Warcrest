@@ -43,7 +43,7 @@ end
 ------------------------------------------------------------------------
 function ns.StartCouncil(link, seconds)
   if not ns.IsAddonOfficer() then ns.Say("Only officers can start a loot council vote.") return end
-  if not IsInRaid() then ns.Say("You need to be in a raid group to start a loot council vote.") return end
+  if not ns.InHomeRaid() then ns.Say("You need to be in a raid group to start a loot council vote.") return end
   if ns.council and not ns.council.done then ns.Say("A loot council vote is already open.") return end
   link = strtrim(link or "")
   if link == "" then ns.Say("Put an item in first: Shift-click it into the item box.") return end

@@ -4399,3 +4399,6 @@
 4399	Behoben: keine Zeilen mehr mit „Kein Spieler namens ... spielt gerade“ für ein Gildenmitglied, das laut Liste online ist, aber nicht erreichbar (sobald ihr beide 6.5.1 habt).
 4400	Behoben: Wochenberichte und Ergebnis eines langen Gildenkriegs konnten ausbleiben, nachdem ein neuerer, kürzerer Krieg endete.
 4401	Flüssiger in großen Gilden: die Monatsgeschichte hinter Chronik, Rückblick, Saisons und Ansehen wird im Hintergrund berechnet, nie im Kampf.
+4402	Behoben: Titel lassen sich wieder ändern. „Titel wählen“ unter Mein Charakter öffnet die Titelauswahl, und die Titel-Ansicht hat einen eigenen Titel-Knopf.
+4403	Schlachtfelder und Arenen: dort nichts mehr von der Gesuchtenliste. Gesuchte werden von dort nicht gemeldet, und Sichtungen werden dort nicht angezeigt.
+4404	Behoben: „Ihr seid in keiner Schlachtzugsgruppe“ auf Schlachtfeldern. Schlachtzugswerkzeuge nutzen jetzt nur euren eigenen Schlachtzug.
