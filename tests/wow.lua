@@ -463,6 +463,8 @@ function SendChatMessage(text, chatType, lang, target) table.insert(chatSent, { 
 function UnitIsConnected() return true end
 guildInvites = {}
 function GuildInvite(name) table.insert(guildInvites, name) end
+ERR_BG_PLAYER_JOINED_SS = "|Hplayer:%s|h[%s]|h has joined the battle."
+ERR_BG_PLAYER_LEFT_S = "%s has left the battle."
 chatFilters = {}   -- event -> { filter functions }
 function ChatFrame_AddMessageEventFilter(event, fn)
   chatFilters[event] = chatFilters[event] or {}

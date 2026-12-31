@@ -4402,3 +4402,6 @@
 4402	Behoben: Titel lassen sich wieder ändern. „Titel wählen“ unter Mein Charakter öffnet die Titelauswahl, und die Titel-Ansicht hat einen eigenen Titel-Knopf.
 4403	Schlachtfelder und Arenen: dort nichts mehr von der Gesuchtenliste. Gesuchte werden von dort nicht gemeldet, und Sichtungen werden dort nicht angezeigt.
 4404	Behoben: „Ihr seid in keiner Schlachtzugsgruppe“ auf Schlachtfeldern. Schlachtzugswerkzeuge nutzen jetzt nur euren eigenen Schlachtzug.
+4405	„hat sich der Schlacht angeschlossen“ ausblenden
+4406	Beitrittszeilen auf Schlachtfeldern
+4407	Auf Schlachtfeldern schreibt das Spiel für jeden Spieler, der kommt oder geht, eine Zeile in den Chat. An: Warcrest blendet diese Zeilen aus.

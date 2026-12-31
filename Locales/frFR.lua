@@ -4411,4 +4411,7 @@ ns.LOCALES.frFR = {
   ["Fixed: titles can be changed again. \"Pick a title\" on My Character opens the title picker, and the Titles view has its own Title button."] = "Corrigé : les titres peuvent à nouveau être changés. « Choisir un titre » dans Mon personnage ouvre le choix des titres, et la vue Titres a son propre bouton Titre.",
   ["Battlegrounds and arenas: nothing from the Wanted list there any more. Wanted players aren't reported from inside one, and sightings aren't shown while you're in one."] = "Champs de bataille et arènes : plus rien de la liste des recherchés. Les recherchés n'y sont pas signalés, et les repérages n'y sont pas affichés.",
   ["Fixed: \"You are not in a raid group\" in battlegrounds. Raid tools now only use your own raid."] = "Corrigé : « Vous n'êtes pas dans un groupe de raid » en champ de bataille. Les outils de raid n'utilisent plus que votre propre raid.",
+  ["Hide \"has joined the battle\" lines"] = "Masquer « a rejoint la bataille »",
+  ["Battleground join lines"] = "Lignes d'arrivée en champ de bataille",
+  ["In battlegrounds, the game writes a line in chat for every player who joins or leaves. On: Warcrest hides those lines."] = "En champ de bataille, le jeu écrit une ligne dans la discussion pour chaque joueur qui arrive ou part. Activé : Warcrest masque ces lignes.",
 }

@@ -4411,4 +4411,7 @@ ns.LOCALES.deDE = {
   ["Fixed: titles can be changed again. \"Pick a title\" on My Character opens the title picker, and the Titles view has its own Title button."] = "Behoben: Titel lassen sich wieder ändern. „Titel wählen“ unter Mein Charakter öffnet die Titelauswahl, und die Titel-Ansicht hat einen eigenen Titel-Knopf.",
   ["Battlegrounds and arenas: nothing from the Wanted list there any more. Wanted players aren't reported from inside one, and sightings aren't shown while you're in one."] = "Schlachtfelder und Arenen: dort nichts mehr von der Gesuchtenliste. Gesuchte werden von dort nicht gemeldet, und Sichtungen werden dort nicht angezeigt.",
   ["Fixed: \"You are not in a raid group\" in battlegrounds. Raid tools now only use your own raid."] = "Behoben: „Ihr seid in keiner Schlachtzugsgruppe“ auf Schlachtfeldern. Schlachtzugswerkzeuge nutzen jetzt nur euren eigenen Schlachtzug.",
+  ["Hide \"has joined the battle\" lines"] = "„hat sich der Schlacht angeschlossen“ ausblenden",
+  ["Battleground join lines"] = "Beitrittszeilen auf Schlachtfeldern",
+  ["In battlegrounds, the game writes a line in chat for every player who joins or leaves. On: Warcrest hides those lines."] = "Auf Schlachtfeldern schreibt das Spiel für jeden Spieler, der kommt oder geht, eine Zeile in den Chat. An: Warcrest blendet diese Zeilen aus.",
 }

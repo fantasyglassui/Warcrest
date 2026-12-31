@@ -569,13 +569,38 @@ local function onSystemMessage(msg)
   if who then ns.MarkOffline((who:gsub("|H.-|h%[?(.-)%]?|h", "%1"))) end
 end
 
+-- "[Name] has joined the battle." / "Name has left the battle.": a line for
+-- every player coming and going in a battleground. Hidden there unless
+-- Settings > General > PvP says otherwise (6.5.3).
+local bgLines
+local function isBattlegroundComing(text)
+  if not bgLines then
+    bgLines = {}
+    for _, g in ipairs({ "ERR_BG_PLAYER_JOINED_SS", "ERR_BG_PLAYER_LEFT_S" }) do
+      local pattern = ns.FormatToPattern(_G[g])
+      if pattern then bgLines[#bgLines + 1] = pattern end
+    end
+  end
+  for _, pattern in ipairs(bgLines) do
+    if text:match(pattern) then return true end
+  end
+  return false
+end
+ns.IsBattlegroundJoinLine = isBattlegroundComing
+
 local function hideOurEcho(_, _, msg, ...)
   -- This runs for every system line shown in chat: a secret one (battlegrounds)
   -- must pass through untouched, or the chat window errors on each one.
   local readable = ns.Usable(msg)
-  local who = type(readable) == "string" and readable:match(NOT_FOUND)
-  local at = who and whisperedAt[plain(who)]
-  if at and GetTime() - at <= WHISPER_ECHO then return true end
+  if type(readable) == "string" then
+    local who = readable:match(NOT_FOUND)
+    local at = who and whisperedAt[plain(who)]
+    if at and GetTime() - at <= WHISPER_ECHO then return true end
+    if ns.db and ns.db.hideBGJoins ~= false and ns.InBattleground and ns.InBattleground()
+      and isBattlegroundComing(readable) then
+      return true
+    end
+  end
   return false, msg, ...
 end
 local function addEchoFilter()

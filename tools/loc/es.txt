@@ -4402,3 +4402,6 @@
 4402	Corregido: los títulos se pueden volver a cambiar. «Elige un título» en Mi personaje abre el selector de títulos, y la vista Títulos tiene su propio botón Título.
 4403	Campos de batalla y arenas: ya nada de la lista de buscados. No se informa de buscados desde dentro, y los avistamientos no se muestran mientras estás en uno.
 4404	Corregido: «No estás en un grupo de banda» en campos de batalla. Las herramientas de banda ahora solo usan tu propia banda.
+4405	Ocultar «se ha unido a la batalla»
+4406	Líneas de entrada en campos de batalla
+4407	En los campos de batalla, el juego escribe una línea en el chat por cada jugador que entra o sale. Activado: Warcrest oculta esas líneas.

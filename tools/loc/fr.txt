@@ -4402,3 +4402,6 @@
 4402	Corrigé : les titres peuvent à nouveau être changés. « Choisir un titre » dans Mon personnage ouvre le choix des titres, et la vue Titres a son propre bouton Titre.
 4403	Champs de bataille et arènes : plus rien de la liste des recherchés. Les recherchés n'y sont pas signalés, et les repérages n'y sont pas affichés.
 4404	Corrigé : « Vous n'êtes pas dans un groupe de raid » en champ de bataille. Les outils de raid n'utilisent plus que votre propre raid.
+4405	Masquer « a rejoint la bataille »
+4406	Lignes d'arrivée en champ de bataille
+4407	En champ de bataille, le jeu écrit une ligne dans la discussion pour chaque joueur qui arrive ou part. Activé : Warcrest masque ces lignes.

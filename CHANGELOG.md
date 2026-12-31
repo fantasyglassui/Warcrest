@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.5.3 (not released yet)
+- Battlegrounds: the "[Name] has joined the battle" and "has left the battle" lines are hidden. There's one for every player coming and going. Turn this off in Settings > General > PvP.
+
 ## 6.5.2
 - Fix: **titles couldn't be changed** from where Warcrest pointed you. My Character's "Pick a title" (and the /wc flex hint) opened the guild's title wall, which had no way to change yours. "Pick a title" now opens the title picker, and the Titles view has its own "Title: ..." button.
 - Battlegrounds and arenas: nothing from the Wanted list there any more. Wanted players aren't looked for or reported from inside one, and sightings from the world aren't shown while you're in one (they're still kept for the Wanted list). Battleground and arena kills and deaths already never counted.

@@ -67,3 +67,18 @@ def test_no_raid_channel_messages_in_a_battleground_raid():
     a.ns.SendRaid("RZQ")
     guild.run(3)
     assert [m for m in guild.sent[start:] if m[0] == "Alice" and m[2] == "RAID"]
+
+
+def test_join_and_leave_lines_are_hidden_in_a_battleground():
+    guild = Guild([("Alice", 1), ("Bob", 3)])
+    a = guild["Alice"]
+    show = lambda text: a.lua.globals().ShowChat("CHAT_MSG_SYSTEM", text)
+    joined = "|Hplayer:Grimtusk|h[Grimtusk]|h has joined the battle."
+    left = "Grimtusk has left the battle."
+    assert show(joined) == joined                 # out in the world: left alone
+    in_bg(a)
+    assert show(joined) is None and show(left) is None
+    assert show("You are now Away.") == "You are now Away."
+    a.ns.db.hideBGJoins = False                   # the setting off: shown
+    assert show(joined) == joined
+    assert a.errors() == []
