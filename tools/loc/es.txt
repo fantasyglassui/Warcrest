@@ -4405,3 +4405,4 @@
 4405	Ocultar «se ha unido a la batalla»
 4406	Líneas de entrada en campos de batalla
 4407	En los campos de batalla, el juego escribe una línea en el chat por cada jugador que entra o sale. Activado: Warcrest oculta esas líneas.
+4408	Campos de batalla: se ocultan las líneas «se ha unido a la batalla» y «ha abandonado la batalla». Se puede desactivar en Ajustes > General > JcJ.

@@ -4405,3 +4405,4 @@
 4405	„hat sich der Schlacht angeschlossen“ ausblenden
 4406	Beitrittszeilen auf Schlachtfeldern
 4407	Auf Schlachtfeldern schreibt das Spiel für jeden Spieler, der kommt oder geht, eine Zeile in den Chat. An: Warcrest blendet diese Zeilen aus.
+4408	Schlachtfelder: die Zeilen „hat sich der Schlacht angeschlossen“ und „hat die Schlacht verlassen“ werden ausgeblendet. Abschaltbar unter Einstellungen > Allgemein > PvP.

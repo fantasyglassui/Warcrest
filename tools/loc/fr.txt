@@ -4405,3 +4405,4 @@
 4405	Masquer « a rejoint la bataille »
 4406	Lignes d'arrivée en champ de bataille
 4407	En champ de bataille, le jeu écrit une ligne dans la discussion pour chaque joueur qui arrive ou part. Activé : Warcrest masque ces lignes.
+4408	Champs de bataille : les lignes « a rejoint la bataille » et « a quitté la bataille » sont masquées. Désactivable dans Paramètres > Général > JcJ.

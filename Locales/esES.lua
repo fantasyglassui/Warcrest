@@ -4414,4 +4414,5 @@ ns.LOCALES.esES = {
   ["Hide \"has joined the battle\" lines"] = "Ocultar «se ha unido a la batalla»",
   ["Battleground join lines"] = "Líneas de entrada en campos de batalla",
   ["In battlegrounds, the game writes a line in chat for every player who joins or leaves. On: Warcrest hides those lines."] = "En los campos de batalla, el juego escribe una línea en el chat por cada jugador que entra o sale. Activado: Warcrest oculta esas líneas.",
+  ["Battlegrounds: the \"has joined the battle\" and \"has left the battle\" lines are hidden. Turn this off in Settings > General > PvP."] = "Campos de batalla: se ocultan las líneas «se ha unido a la batalla» y «ha abandonado la batalla». Se puede desactivar en Ajustes > General > JcJ.",
 }

@@ -4414,4 +4414,5 @@ ns.LOCALES.deDE = {
   ["Hide \"has joined the battle\" lines"] = "„hat sich der Schlacht angeschlossen“ ausblenden",
   ["Battleground join lines"] = "Beitrittszeilen auf Schlachtfeldern",
   ["In battlegrounds, the game writes a line in chat for every player who joins or leaves. On: Warcrest hides those lines."] = "Auf Schlachtfeldern schreibt das Spiel für jeden Spieler, der kommt oder geht, eine Zeile in den Chat. An: Warcrest blendet diese Zeilen aus.",
+  ["Battlegrounds: the \"has joined the battle\" and \"has left the battle\" lines are hidden. Turn this off in Settings > General > PvP."] = "Schlachtfelder: die Zeilen „hat sich der Schlacht angeschlossen“ und „hat die Schlacht verlassen“ werden ausgeblendet. Abschaltbar unter Einstellungen > Allgemein > PvP.",
 }

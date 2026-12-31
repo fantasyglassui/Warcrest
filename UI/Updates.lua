@@ -11,6 +11,9 @@ local UI = ns.UI
 
 -- Newest first. Players see every entry newer than the version they last used.
 local CHANGES = {
+  { version = "6.5.3", date = "Dec 30, 2026", items = {
+    "Battlegrounds: the \"has joined the battle\" and \"has left the battle\" lines are hidden. Turn this off in Settings > General > PvP.",
+  } },
   { version = "6.5.2", date = "Dec 30, 2026", items = {
     "Fixed: titles can be changed again. \"Pick a title\" on My Character opens the title picker, and the Titles view has its own Title button.",
     "Battlegrounds and arenas: nothing from the Wanted list there any more. Wanted players aren't reported from inside one, and sightings aren't shown while you're in one.",

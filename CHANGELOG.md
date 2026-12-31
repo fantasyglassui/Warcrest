@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.5.3 (not released yet)
+## 6.5.3
 - Battlegrounds: the "[Name] has joined the battle" and "has left the battle" lines are hidden. There's one for every player coming and going. Turn this off in Settings > General > PvP.
 
 ## 6.5.2

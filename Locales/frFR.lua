@@ -4414,4 +4414,5 @@ ns.LOCALES.frFR = {
   ["Hide \"has joined the battle\" lines"] = "Masquer « a rejoint la bataille »",
   ["Battleground join lines"] = "Lignes d'arrivée en champ de bataille",
   ["In battlegrounds, the game writes a line in chat for every player who joins or leaves. On: Warcrest hides those lines."] = "En champ de bataille, le jeu écrit une ligne dans la discussion pour chaque joueur qui arrive ou part. Activé : Warcrest masque ces lignes.",
+  ["Battlegrounds: the \"has joined the battle\" and \"has left the battle\" lines are hidden. Turn this off in Settings > General > PvP."] = "Champs de bataille : les lignes « a rejoint la bataille » et « a quitté la bataille » sont masquées. Désactivable dans Paramètres > Général > JcJ.",
 }
